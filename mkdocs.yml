@@ -105,6 +105,9 @@ nav:
     - "Ch 23: Light World and Dialogue":  characters/light-world-and-dialogue.md
     - "Ch 24: Joining the Party":        characters/joining-the-party.md
 
+  - Part 6 — Your Own Game:
+    - "Ch 25: How the Game Starts":      your-game/how-the-game-starts.md
+
   - Reference:
     - "enemy()":                         reference/enemy-struct.md
     - "enc_set()":                       reference/enc-set.md

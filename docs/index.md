@@ -15,7 +15,7 @@ Part of the **[LambdaGeo](https://lambdageo.github.io/ebooks/)** collection of o
 |---|---|
 | **Who it is for** | Anyone who wants to build a DELTARUNE-style game — including people who have never opened GameMaker. Where the book assumes GameMaker or GML knowledge, it says so |
 | **Prerequisites** | GameMaker installed; no prior DELTARUNE-style battle experience assumed |
-| **Structure** | 24 chapters in 5 parts, plus 5 reference pages |
+| **Structure** | 25 chapters in 6 parts, plus 5 reference pages |
 | **Status** | Work in progress — written as I learn, and still moving |
 | **Engine version** | Verified against tlDR Engine commit `73280a31`; the author's own documentation refers to v2.2.1. Reference checks were re-run in November 2026 against the then-current upstream with no broken references |
 | **Licence** | Text under CC BY 4.0. The engine itself is MIT, © tweenko |
@@ -110,6 +110,12 @@ Making party members of your own, instead of using Kris, Susie, Ralsei and Noell
 * **[Stats, equipment and spells](characters/stats-and-equipment.md)** — description, power stats, a weapon, armour and a spell
 * **[Light World and dialogue](characters/light-world-and-dialogue.md)** — `_light` sprites, a face portrait and a voice
 * **[Joining the party](characters/joining-the-party.md)** — scenes where he joins and leaves, and a checklist
+
+### 🎮 Part 6 — Your Own Game
+
+Replacing the engine's demo with a game that is yours from the moment it starts.
+
+* **[How the game starts](your-game/how-the-game-starts.md)** — what happens when you press Run, the chapter select, intro, save select and naming already in the engine, your own chapter and title card, and the version trap in `game_info`
 
 ### 📕 Reference
 

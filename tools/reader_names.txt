@@ -9,6 +9,7 @@ o_my_turn
 o_my_custom_shopkeep
 o_hazard_car
 o_player_torch
+o_intro_sanctuary
 room_sanctuary
 room_dark_cavern
 room_my_next_area
