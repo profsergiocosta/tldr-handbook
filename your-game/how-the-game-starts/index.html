@@ -17,7 +17,7 @@
         <link rel="prev" href="../../characters/joining-the-party/">
       
       
-        <link rel="next" href="../../reference/enemy-struct/">
+        <link rel="next" href="../the-bedroom/">
       
       
         
@@ -1501,6 +1501,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../the-bedroom/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 26: The Bedroom
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -1869,8 +1897,16 @@ the way DELTARUNE does: a chapter select, a title card, a file select, a name, a
 <em>our</em> first room.</p>
 <p>This chapter takes the engine's demo start apart and puts our own in its place. It ends
 with the game booting into a chapter select, playing a title card we made, asking for a
-name, and dropping the party into <code>room_sanctuary</code> from
-<a href="../../overworld/your-first-room/">Your first room</a>.</p>
+name, and dropping the character into <code>room_bedroom</code>, the bedroom where our game
+begins. That room is built in the <a href="../the-bedroom/">next chapter</a>.</p>
+<div class="admonition note">
+<p class="admonition-title">Make the room first</p>
+<p>Everything here needs <code>room_bedroom</code> to exist, or GameMaker will not compile the
+code that names it. Before Step 1, do
+<a href="../the-bedroom/#step-1-an-empty-light-world-room">Step 1 of The bedroom</a>: a room
+with just <code>o_dev_world</code> and <code>o_dev_playermarker</code> is enough for this chapter. You
+furnish it in the next one.</p>
+</div>
 <p>The surprising part, for me, was that the engine already has the whole DELTARUNE start
 sequence built in. It just is not switched on.</p>
 <hr />
@@ -2003,12 +2039,12 @@ the chapter select instead of the next room.</p>
 <li>
 <p>Go to the very last line and change it:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>// objects/o_world/Other_2.gml (last line)
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>room_goto(room_sanctuary)   // &lt;-- yours: was room_goto_next()
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>room_goto(room_bedroom)   // &lt;-- yours: was room_goto_next()
 </code></pre></div>
 </li>
 </ol>
 <p><strong>Test:</strong> press <strong>Run</strong>. The party appears at the <code>o_dev_playermarker</code> of
-<code>room_sanctuary</code>, with no menu in between.</p>
+<code>room_bedroom</code>, with no menu in between.</p>
 <div class="admonition warning">
 <p class="admonition-title">Good for testing, not for a game</p>
 <p>This skips the save select, so the player never picks a file or a name. It also does
@@ -2032,7 +2068,7 @@ so our list simply overwrites theirs.</p>
 <a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>        spr_ui_chs_ch1,        // icon (the engine's, for now)
 <a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>        snd_ui_scary,          // sound when chosen
 <a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>        1,                     // chapter number
-<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>        room_sanctuary,        // where a new file starts
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>        room_bedroom,          // where a new file starts
 <a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>        o_intro_none,          // intro on the first run
 <a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>        o_intro_none,          // intro while there are saves
 <a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>        o_intro_none           // intro otherwise
@@ -2082,7 +2118,8 @@ you straight back there (<code>objects/o_ui_save_select/Step_0.gml:133-135</code
 <li><strong>The save select</strong>, with three empty files.</li>
 <li>Choose a file and confirm. <strong>The naming screen</strong> opens: type a name with the arrow
    keys and <span class="keys"><kbd class="key-enter">Enter</kbd></span>, pick <strong>END</strong>, then <strong>YES</strong>.</li>
-<li>After a flash, <strong>the party is in <code>room_sanctuary</code></strong>.</li>
+<li>After a flash, <strong>the party is in <code>room_bedroom</code></strong>. (The whole party, for now: the
+   next chapter makes the character wake up alone.)</li>
 </ol>
 <div class="admonition info">
 <p class="admonition-title">The file is not on disk yet</p>
@@ -2155,7 +2192,7 @@ an array is wrapped into one for you (<code>scripts/cutscene_events/cutscene_eve
 </li>
 <li>
 <p>In Step 2's chapter, put the new object in the <strong>first-run</strong> slot:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>    room_sanctuary,        // where a new file starts
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>    room_bedroom,          // where a new file starts
 <a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>    o_intro_sanctuary,     // intro on the first run   &lt;-- changed
 <a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>    o_intro_none,          // intro while there are saves
 <a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>    o_intro_none           // intro otherwise
@@ -2163,9 +2200,11 @@ an array is wrapped into one for you (<code>scripts/cutscene_events/cutscene_eve
 </li>
 </ol>
 <p><strong>Test:</strong> wipe the saves (<span class="keys"><kbd class="key-tab">Tab</kbd></span> + <span class="keys"><kbd class="key-d">D</kbd></span>), run, and choose <strong>Yes</strong> in the chapter
-select. The title fades in and out on black, then the save select appears. Save at a
-save point in <code>room_sanctuary</code>, quit, and run again: now there is a save, so the chapter
-plays <code>o_intro_none</code> and goes straight to the save select. That is the same rule
+select. The title fades in and out on black, then the save select appears. Our bedroom
+has no save point yet, so go to the engine's <code>room_ex_light_world</code> with <span class="keys"><kbd class="key-tab">Tab</kbd></span> + <span class="keys"><kbd class="key-r">R</kbd></span>,
+which has one (<code>o_ow_save</code>, <code>rooms/room_ex_light_world/room_ex_light_world.yy:36</code>), save
+there, quit, and run again: now there is a save, so the chapter plays <code>o_intro_none</code> and
+goes straight to the save select. That is the same rule
 DELTARUNE follows, where the opening only plays on a fresh start.</p>
 <div class="admonition tip">
 <p class="admonition-title">Testing the intro without the menus</p>
@@ -2262,7 +2301,9 @@ written here, treat it as a bug in this chapter and please tell me.</p>
 <li><strong>Chapter defaults.</strong> <code>chapter_option</code>'s <code>_set_defaults_method</code> runs just before the
   saves are read (<code>scripts/chapter_select/chapter_select.gml:43</code>). It is the place to
   give a new file a different party, money or items per chapter, with
-  <code>save_entry_set_default</code> (<code>scripts/save_entries/save_entries.gml:34</code>).</li>
+  <code>save_entry_set_default</code> (<code>scripts/save_entries/save_entries.gml:34</code>). The next
+  chapter uses it for the party, in
+  <a href="../the-bedroom/#step-7-wake-up-alone">Wake up alone</a>; money and items work the same way.</li>
 <li><strong>Completing a chapter</strong> with <code>save_complete</code>, which is what makes the "Chapter 1 was
   completed" text, the completed icon and the fountain theme of the save select appear
   (<code>scripts/save/save.gml:244</code>).</li>
@@ -2270,9 +2311,9 @@ written here, treat it as a bug in this chapter and please tell me.</p>
   <em>Ch 1 Files</em> button, <code>objects/o_ui_save_select/Step_0.gml:499-508</code>).</li>
 </ul>
 <h2 id="next">Next<a class="headerlink" href="#next" title="Permanent link">&para;</a></h2>
-<p>Your game now starts as your game. Take the party from <code>room_sanctuary</code> to wherever the
-story goes next, and when the first fight comes, <a href="../../battle-system/overview/">How a fight works</a>
-is where it begins.</p>
+<p>Your game now starts as your game, in a room that is still empty.
+<a href="../the-bedroom/">The bedroom</a> furnishes it: a bed, a desk, a door and an opening line,
+in the Light World.</p>
 
 
 
