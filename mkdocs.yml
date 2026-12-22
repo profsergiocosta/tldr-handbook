@@ -107,6 +107,7 @@ nav:
 
   - Part 6 — Your Own Game:
     - "Ch 25: How the Game Starts":      your-game/how-the-game-starts.md
+    - "Ch 26: The Bedroom":              your-game/the-bedroom.md
 
   - Reference:
     - "enemy()":                         reference/enemy-struct.md

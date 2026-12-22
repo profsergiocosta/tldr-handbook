@@ -10,7 +10,11 @@ o_my_custom_shopkeep
 o_hazard_car
 o_player_torch
 o_intro_sanctuary
+o_bedroom_bed
+o_bedroom_desk
+o_bedroom_door
 room_sanctuary
+room_bedroom
 room_dark_cavern
 room_my_next_area
 spr_my_enemy_attack

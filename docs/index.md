@@ -15,7 +15,7 @@ Part of the **[LambdaGeo](https://lambdageo.github.io/ebooks/)** collection of o
 |---|---|
 | **Who it is for** | Anyone who wants to build a DELTARUNE-style game — including people who have never opened GameMaker. Where the book assumes GameMaker or GML knowledge, it says so |
 | **Prerequisites** | GameMaker installed; no prior DELTARUNE-style battle experience assumed |
-| **Structure** | 25 chapters in 6 parts, plus 5 reference pages |
+| **Structure** | 26 chapters in 6 parts, plus 5 reference pages |
 | **Status** | Work in progress — written as I learn, and still moving |
 | **Engine version** | Verified against tlDR Engine commit `73280a31`; the author's own documentation refers to v2.2.1. Reference checks were re-run in November 2026 against the then-current upstream with no broken references |
 | **Licence** | Text under CC BY 4.0. The engine itself is MIT, © tweenko |
@@ -113,9 +113,19 @@ Making party members of your own, instead of using Kris, Susie, Ralsei and Noell
 
 ### 🎮 Part 6 — Your Own Game
 
-Replacing the engine's demo with a game that is yours from the moment it starts.
+Replacing the engine's demo with a game that is yours from the moment it starts. This part builds **one game, step by step**, in the order the player meets it. Each chapter says what to do now and links back to the earlier chapter that explains it, so nothing is explained twice.
 
 * **[How the game starts](your-game/how-the-game-starts.md)** — what happens when you press Run, the chapter select, intro, save select and naming already in the engine, your own chapter and title card, and the version trap in `game_info`
+* **[The bedroom](your-game/the-bedroom.md)** — the first room of the game, in the Light World: a bed, a desk that remembers, a door, an opening line, and waking up alone
+
+Planned next, not written yet:
+
+* **Leaving home** — the door becomes an exit, a hallway, and someone from the family to talk to
+* **The fall to the Dark World** — the scene that takes the character from the Light World to the sanctuary
+* **Berto joins the party**
+* **The first real fight**
+* **A save point and music of your own**
+* **Game over and exporting the game** to show to friends
 
 ### 📕 Reference
 
