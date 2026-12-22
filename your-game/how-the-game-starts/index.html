@@ -1,0 +1,2340 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="A practical guide to building a DELTARUNE-style game with the tlDR Engine: the overworld, the battle system, and a field reference.
+">
+      
+      
+        <meta name="author" content="Sergio Souza Costa">
+      
+      
+      
+        <link rel="prev" href="../../characters/joining-the-party/">
+      
+      
+        <link rel="next" href="../../reference/enemy-struct/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Ch 25: How the Game Starts - The tlDR Engine Handbook</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/lambdageo.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#how-the-game-starts" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="The tlDR Engine Handbook" class="md-header__button md-logo" aria-label="The tlDR Engine Handbook" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            The tlDR Engine Handbook
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Ch 25: How the Game Starts
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+          <a href="javascript:void(0)" class="md-search__icon md-icon" title="Share" aria-label="Share" data-clipboard data-clipboard-text="" data-md-component="search-share" tabindex="-1">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"/></svg>
+          </a>
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="The tlDR Engine Handbook" class="md-nav__button md-logo" aria-label="The tlDR Engine Handbook" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    The tlDR Engine Handbook
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://lambdageo.github.io/ebooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⇦ Coleção LambdaGeo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introduction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 1 — Getting Started
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Part 1 — Getting Started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 1: Installation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/fonts-and-accents/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 2: Fonts and Accents
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 2 — The Overworld
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Part 2 — The Overworld
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../overworld/rooms-and-collision/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 3: Rooms and Collision
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../overworld/npcs-and-dialogue/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 4: NPCs and Dialogue
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../overworld/tiles-and-tilesets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 5: Tiles and Tilesets
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../overworld/your-first-room/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 6: Your First Room
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../overworld/cutscenes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 7: Cutscenes and Camera
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../overworld/climbing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 8: Climbing and Traversal
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../overworld/hazards-and-chases/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 9: Hazards and Dodging
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../overworld/shortcuts-and-triggers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 10: Shortcuts and Mechanisms
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../overworld/lighting-and-atmosphere/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 11: Lighting and Atmosphere
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 3 — The Battle System
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Part 3 — The Battle System
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../battle-system/overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 12: How a Fight Works
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../battle-system/your-first-enemy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 13: Your First Enemy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../battle-system/the-arena/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 14: The Arena
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../battle-system/advanced-patterns/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 15: Advanced Patterns
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 4 — Systems and Economy
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Part 4 — Systems and Economy
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../systems/items-and-equipment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 16: Items and Equipment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../systems/shops-and-vendors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 17: Shops and Vendors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../systems/party-and-light-world/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 18: Party and the Light World
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 5 — Your Own Characters
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Part 5 — Your Own Characters
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../characters/sprites/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 19: Character Sprites
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../characters/first-party-member/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 20: Your First Party Member
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../characters/battle-sprites/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 21: Battle Sprites and Icons
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../characters/stats-and-equipment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 22: Stats, Equipment and Spells
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../characters/light-world-and-dialogue/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 23: Light World and Dialogue
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../characters/joining-the-party/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 24: Joining the Party
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 6 — Your Own Game
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Part 6 — Your Own Game
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 25: How the Game Starts
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 25: How the Game Starts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#what-happens-when-you-press-run" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What happens when you press Run
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-start-sequence-the-engine-already-has" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The start sequence the engine already has
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-1-the-quick-way-start-in-your-own-room" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 1 — The quick way: start in your own room
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-2-register-your-chapter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 2 — Register your chapter
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-3-boot-into-the-chapter-select" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 3 — Boot into the chapter select
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-4-a-title-card-of-your-own" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 4 — A title card of your own
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-5-your-games-name-and-version" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 5 — Your game's name and version
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#common-problems" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Common problems
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#left-for-later-chapters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Left for later chapters
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#next" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Next
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/enemy-struct/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    enemy()
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/enc-set/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    enc_set()
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/turn-object/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    turn_object
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/item-struct/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    item()
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/shop-struct/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    shop()
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#what-happens-when-you-press-run" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What happens when you press Run
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-start-sequence-the-engine-already-has" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The start sequence the engine already has
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-1-the-quick-way-start-in-your-own-room" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 1 — The quick way: start in your own room
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-2-register-your-chapter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 2 — Register your chapter
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-3-boot-into-the-chapter-select" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 3 — Boot into the chapter select
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-4-a-title-card-of-your-own" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 4 — A title card of your own
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-5-your-games-name-and-version" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 5 — Your game's name and version
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#common-problems" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Common problems
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#left-for-later-chapters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Left for later chapters
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#next" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Next
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="how-the-game-starts">How the game starts<a class="headerlink" href="#how-the-game-starts" title="Permanent link">&para;</a></h1>
+<p>Every time I pressed <strong>Run</strong> so far, I landed in the engine's test zone, next to the
+example rooms. That was fine while I was learning, but a game of our own should start
+the way DELTARUNE does: a chapter select, a title card, a file select, a name, and then
+<em>our</em> first room.</p>
+<p>This chapter takes the engine's demo start apart and puts our own in its place. It ends
+with the game booting into a chapter select, playing a title card we made, asking for a
+name, and dropping the party into <code>room_sanctuary</code> from
+<a href="../../overworld/your-first-room/">Your first room</a>.</p>
+<p>The surprising part, for me, was that the engine already has the whole DELTARUNE start
+sequence built in. It just is not switched on.</p>
+<hr />
+<h2 id="what-happens-when-you-press-run">What happens when you press Run<a class="headerlink" href="#what-happens-when-you-press-run" title="Permanent link">&para;</a></h2>
+<p>GameMaker always starts in the <strong>first room of the Room Order</strong>. In this engine that is
+<code>room_init</code>, an empty room holding a single instance of <code>o_world</code>
+(<code>rooms/room_init/room_init.yy:14</code>). <code>o_world</code> is persistent, so it survives every room
+change after that (<code>persistent: true</code> in <code>objects/o_world/o_world.yy:21</code>).</p>
+<p><code>o_world</code> does all of the setting up in its <strong>Game Start</strong> event
+(<code>objects/o_world/Other_2.gml</code>): it creates the camera, the window, the fader and the
+console, declares the save entries, registers the party, loads the last save slot, and
+then, on its very last line, leaves:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>// objects/o_world/Other_2.gml (last line)
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>room_goto_next()
+</code></pre></div>
+<p>(<code>objects/o_world/Other_2.gml:173</code>.) <code>room_goto_next()</code> means "the next room in the Room
+Order", and in the project file the room after <code>room_init</code> is <code>room_test_main</code>
+(<code>tldr-engine.yyp</code>, lines 1747 and 1748, in the <code>RoomOrderNodes</code> list). That is the
+whole reason the game opens in the test zone: no menu, no logo, just the second room on
+a list.</p>
+<div class="admonition note">
+<p class="admonition-title">Leave <code>room_init</code> first</p>
+<p><code>o_world</code> has to exist before anything else runs, and <code>room_init</code> is where it
+lives. Whatever you change in this chapter, keep <code>room_init</code> at the top of the Room
+Order.</p>
+</div>
+<hr />
+<h2 id="the-start-sequence-the-engine-already-has">The start sequence the engine already has<a class="headerlink" href="#the-start-sequence-the-engine-already-has" title="Permanent link">&para;</a></h2>
+<p>Reading the objects whose names start with <code>o_intro</code> and <code>o_ui_</code>, I found a complete
+DELTARUNE start, wired together like this:</p>
+<pre class="mermaid"><code>flowchart TD
+    A[room_chapter_select&lt;br/&gt;o_ui_chapter_select] --&gt;|player picks a chapter| B[chapter_option.exec]
+    B --&gt; C[room_intro&lt;br/&gt;an intro object]
+    C --&gt;|o_intro_legend| D[room_logo&lt;br/&gt;o_intro_logo]
+    C --&gt;|o_intro_none or your own| E
+    D --&gt; E[room_save_select&lt;br/&gt;o_ui_save_select]
+    E --&gt;|file exists| F[the room saved in the file]
+    E --&gt;|empty file| G[o_ui_naming]
+    G --&gt; H[the chapter's first room]</code></pre>
+<p>One piece at a time:</p>
+<p><strong>Chapter select.</strong> <code>room_chapter_select</code> holds <code>o_ui_chapter_select</code>. Its list of
+chapters is not built into the object: it reads <code>global.registered_chapters</code>, an array
+that <code>o_world</code> fills in its <strong>Create</strong> event
+(<code>objects/o_world/Create_0.gml:142-150</code>). Each entry is a <code>chapter_option</code>, and an
+entry of <code>-1</code> draws as an empty "- -" slot (<code>objects/o_ui_chapter_select/Draw_64.gml:109</code>).</p>
+<p><strong><code>chapter_option</code>.</strong> The constructor is in <code>scripts/chapter_select/chapter_select.gml:14</code>.
+Its arguments, in order:</p>
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>_name</code></td>
+<td>The title shown in the list. It goes through <code>loc()</code>, so a plain string works (<code>scripts/loc/loc.gml:68</code>)</td>
+</tr>
+<tr>
+<td><code>_icon</code></td>
+<td>The icon sprite on the right of the list</td>
+</tr>
+<tr>
+<td><code>_sound</code></td>
+<td>The sound that plays when the chapter is chosen</td>
+</tr>
+<tr>
+<td><code>_target_chapter</code></td>
+<td>The chapter number. Save files are named after it (<code>save_ch{chapter}_{slot}</code>, <code>scripts/save/save.gml:1</code>)</td>
+</tr>
+<tr>
+<td><code>_default_room</code></td>
+<td><strong>The room a new file starts in.</strong> This is the one we care about</td>
+</tr>
+<tr>
+<td><code>_intro_seq_firstrun</code></td>
+<td>Intro object to play when no slot has a save for this chapter. <code>-1</code> means "use the default"</td>
+</tr>
+<tr>
+<td><code>_intro_seq_midgame</code></td>
+<td>Intro object to play when there are saves but none of them is a completed chapter</td>
+</tr>
+<tr>
+<td><code>_intro_seq_default</code></td>
+<td>Intro object for every other case. If you leave it out, it is <code>o_intro_legend</code>, the DELTARUNE legend</td>
+</tr>
+<tr>
+<td>the rest</td>
+<td>The save-select themes, a function for chapter defaults, and an icon for completed chapters</td>
+</tr>
+</tbody>
+</table>
+<p>When the player chooses a chapter, <code>exec</code> runs
+(<code>scripts/chapter_select/chapter_select.gml:30-77</code>). It plays the sound, and then:</p>
+<ol>
+<li>sets <code>global.chapter</code> to the chapter number (line 39);</li>
+<li>makes <code>_default_room</code> the default value of the <code>ROOM</code> save entry, so that a <strong>new</strong>
+   file starts there (<code>save_entry_set_default("ROOM", target_room)</code>, line 41);</li>
+<li>picks one of the three intro objects, by looking for save files
+   (lines 48-59);</li>
+<li>goes to <code>room_intro</code>, creates the intro object there, and calls its <code>__intro_init()</code>
+   (lines 61-73).</li>
+</ol>
+<p><strong>Intro objects.</strong> Every intro is a child of <code>o_intro</code>. <code>__intro_init()</code> sets
+<code>target_room</code> to <code>room_save_select</code> and fires <strong>User Event 0</strong>
+(<code>objects/o_intro/Create_0.gml:3-11</code>). User Event 0 is where the intro itself lives,
+and its job is to finish with <code>room_goto(target_room)</code>. The smallest intro in the engine,
+<code>o_intro_none</code>, does nothing else: its whole User Event 0 is that one line
+(<code>objects/o_intro_none/Other_10.gml:1</code>). The DELTARUNE legend, <code>o_intro_legend</code>, goes
+to <code>room_logo</code> instead and hands its <code>target_room</code> to the logo
+(<code>objects/o_intro_legend/Other_10.gml:497</code> and <code>:506-507</code>), and the logo goes on to the
+save select when it fades out (<code>objects/o_intro_logo/Step_0.gml:33-34</code>).</p>
+<p><strong>Save select.</strong> <code>room_save_select</code> holds <code>o_ui_save_select</code>. When the player picks a
+slot, it either loads the file and goes to the room saved in it, or, if the slot is
+empty, opens the naming screen (<code>objects/o_ui_save_select/Step_0.gml:129-145</code>).</p>
+<p><strong>Naming.</strong> <code>o_ui_naming</code> is the A-to-Z keyboard
+(<code>objects/o_ui_naming/Create_0.gml:4-8</code>, up to 12 letters, line 16). When the player
+confirms, it loads a fresh file from the <strong>default</strong> values, writes the name into it and
+goes to the file's room (<code>objects/o_ui_naming/Alarm_0.gml:3-7</code>). Because <code>exec</code> changed
+the default <code>ROOM</code> in step 2, that room is the chapter's <code>_default_room</code>.</p>
+<p>So the plan is short: tell the chapter list about our chapter, and make <code>o_world</code> go to
+the chapter select instead of the next room.</p>
+<hr />
+<h2 id="step-1-the-quick-way-start-in-your-own-room">Step 1 — The quick way: start in your own room<a class="headerlink" href="#step-1-the-quick-way-start-in-your-own-room" title="Permanent link">&para;</a></h2>
+<p>Before the full sequence, the one-line version, which I still use while building a room.</p>
+<ol>
+<li>Open <strong><code>o_world</code></strong> (Asset Browser, search <code>o_world</code>, it is in <code>@Engine</code>) and its
+   <strong>Game Start</strong> event, as in <a href="../../characters/first-party-member/#step-3-register-him">Your first party member</a>.</li>
+<li>
+<p>Go to the very last line and change it:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>// objects/o_world/Other_2.gml (last line)
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>room_goto(room_sanctuary)   // &lt;-- yours: was room_goto_next()
+</code></pre></div>
+</li>
+</ol>
+<p><strong>Test:</strong> press <strong>Run</strong>. The party appears at the <code>o_dev_playermarker</code> of
+<code>room_sanctuary</code>, with no menu in between.</p>
+<div class="admonition warning">
+<p class="admonition-title">Good for testing, not for a game</p>
+<p>This skips the save select, so the player never picks a file or a name. It also does
+not change where a <em>new file</em> starts: the default <code>ROOM</code> is still <code>room_test_main</code>
+(<code>objects/o_world/Other_2.gml:64</code>). If you open the menu and choose to return to the
+title, the engine goes to the save select (<code>objects/o_ui_menu/Alarm_2.gml:3</code>), and a
+new file made there drops you in the test zone. Steps 2 and 3 fix both.</p>
+</div>
+<hr />
+<h2 id="step-2-register-your-chapter">Step 2 — Register your chapter<a class="headerlink" href="#step-2-register-your-chapter" title="Permanent link">&para;</a></h2>
+<p>The engine's own list has five DELTARUNE chapters pointing at the example rooms
+(<code>objects/o_world/Create_0.gml:142-150</code>). We replace it with ours. I do this in the
+<strong>Game Start</strong> event rather than editing the engine's list in <strong>Create</strong>, so that the
+engine's lines stay untouched and updates merge cleanly. Game Start runs after Create,
+so our list simply overwrites theirs.</p>
+<p>In <code>o_world</code>'s <strong>Game Start</strong>, just above the last line:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>// objects/o_world/Other_2.gml (just above the last line)
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>global.registered_chapters = [   // &lt;-- yours
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>    new chapter_option(
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>        "A Quiet Sanctuary",   // title in the list
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>        spr_ui_chs_ch1,        // icon (the engine's, for now)
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>        snd_ui_scary,          // sound when chosen
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>        1,                     // chapter number
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>        room_sanctuary,        // where a new file starts
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>        o_intro_none,          // intro on the first run
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>        o_intro_none,          // intro while there are saves
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>        o_intro_none           // intro otherwise
+<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>    ),
+<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>    -1,
+<a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a>    -1,
+<a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a>]
+</code></pre></div>
+<p>Three details matter more than they look:</p>
+<ul>
+<li><strong>The chapter number must match the position in the list.</strong> Chapter 1 goes first,
+  chapter 2 second. The save select finds its theme with
+  <code>global.registered_chapters[global.chapter-1]</code>
+  (<code>objects/o_ui_save_select/Other_11.gml:5</code>), and the chapter select starts from
+  <code>incomplete_ch - 1</code> the same way (<code>objects/o_ui_chapter_select/Other_10.gml:37</code>).</li>
+<li><strong>Keep the two <code>-1</code> at the end.</strong> Once a chapter has been completed, the chapter select
+  looks two places past it (<code>global.registered_chapters[complete_ch + 1]</code>,
+  <code>objects/o_ui_chapter_select/Other_10.gml:51</code>). With a one-chapter list and no padding,
+  that index does not exist and the game stops with an error. The engine's own list ends
+  with two <code>-1</code> too. (You will not complete a chapter until your game marks one as
+  complete, but it is cheap insurance.)</li>
+<li><strong><code>o_intro_none</code> three times</strong> means no intro at all for now. Step 4 replaces the
+  first one with a title card.</li>
+</ul>
+<p><code>spr_ui_chs_ch1</code> and <code>snd_ui_scary</code> are the icon and sound of the engine's own
+chapter 1 (<code>objects/o_world/Create_0.gml:143</code>). Drawing an icon of your own is left for
+later; any sprite works in that slot.</p>
+<hr />
+<h2 id="step-3-boot-into-the-chapter-select">Step 3 — Boot into the chapter select<a class="headerlink" href="#step-3-boot-into-the-chapter-select" title="Permanent link">&para;</a></h2>
+<p>Now change the last line again, from Step 1's room to the chapter select:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>// objects/o_world/Other_2.gml (last line)
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>room_goto(room_chapter_select)   // &lt;-- yours: was room_goto_next()
+</code></pre></div>
+<p>The end of your Game Start now reads:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>global.registered_chapters = [ ... ]   // from Step 2
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>room_goto(room_chapter_select)
+</code></pre></div>
+<p><strong>Before you test, wipe the saves</strong> with <span class="keys"><kbd class="key-tab">Tab</kbd></span> + <span class="keys"><kbd class="key-d">D</kbd></span>. Old test files were made with
+the engine's chapter list and remember rooms such as <code>room_test_main</code>; loading one sends
+you straight back there (<code>objects/o_ui_save_select/Step_0.gml:133-135</code>).</p>
+<p><strong>Test:</strong> press <strong>Run</strong>. You should go through:</p>
+<ol>
+<li><strong>The chapter select</strong>, opening with a question built from
+   <code>datafiles/loc/chapter_select.json</code> ("Continue from Chapter 1?") and <strong>Yes</strong> / <strong>No</strong>.
+   <strong>No</strong> shows the list, with <em>A Quiet Sanctuary</em> and two empty slots.</li>
+<li>Choose <strong>Yes</strong>. The chapter sound plays and the screen shrinks away.</li>
+<li><strong>The save select</strong>, with three empty files.</li>
+<li>Choose a file and confirm. <strong>The naming screen</strong> opens: type a name with the arrow
+   keys and <span class="keys"><kbd class="key-enter">Enter</kbd></span>, pick <strong>END</strong>, then <strong>YES</strong>.</li>
+<li>After a flash, <strong>the party is in <code>room_sanctuary</code></strong>.</li>
+</ol>
+<div class="admonition info">
+<p class="admonition-title">The file is not on disk yet</p>
+<p>Naming does not write a save file: it fills <code>global.save</code> with the defaults and the
+name (<code>objects/o_ui_naming/Alarm_0.gml:3-4</code>). The file appears only when the player
+saves at a save point, which calls <code>save_export_to_file()</code>
+(<code>objects/o_ui_save/Step_0.gml:61</code>). Until then, the save select keeps showing the
+slot as empty, and every run counts as a <strong>first run</strong> for the intro choice in Step 4.</p>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">If the question says 'Would you like to start'</p>
+<p>I expected "Would you like to start from Chapter 1?" on a fresh game, but the code
+only uses that text when <code>global.chapter</code> is <code>0</code>, and <code>o_world</code> sets it to <code>1</code>
+(<code>objects/o_world/Other_2.gml:55</code>, <code>objects/o_ui_chapter_select/Other_10.gml:47-50</code>).
+So "Continue from Chapter 1?" is what I expect you to see. Tell me if yours differs.</p>
+</div>
+<hr />
+<h2 id="step-4-a-title-card-of-your-own">Step 4 — A title card of your own<a class="headerlink" href="#step-4-a-title-card-of-your-own" title="Permanent link">&para;</a></h2>
+<p>An intro is any child of <code>o_intro</code> whose User Event 0 ends in <code>room_goto(target_room)</code>.
+The engine's example <code>o_ex_intro_tldr</code> is a good model: it is one sprite, a short
+cutscene and a fade (<code>objects/o_ex_intro_tldr/Other_10.gml</code>). Ours is even simpler: the
+game's title fades in, stays, and fades out. No sprite needed.</p>
+<ol>
+<li><strong>Create → Object</strong>, name it <strong><code>o_intro_sanctuary</code></strong>, and set its <strong>Parent</strong> to
+   <strong><code>o_intro</code></strong>.</li>
+<li>
+<p><strong>Create</strong> event:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>// objects/o_intro_sanctuary/Create_0.gml
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>event_inherited()
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>title_alpha = 0
+</code></pre></div>
+<p><code>event_inherited()</code> is what defines <code>__intro_init()</code> and <code>target_room</code>. Without it
+the chapter's <code>exec</code> has nothing to call.</p>
+</li>
+<li>
+<p><strong>Draw</strong> event:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>// objects/o_intro_sanctuary/Draw_0.gml
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>draw_set_font(loc_font("main"))
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>draw_set_halign(fa_center)
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>draw_set_color(c_white)
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>draw_set_alpha(title_alpha)
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>draw_text(160, 110, "A QUIET SANCTUARY")
+<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>draw_set_alpha(1)
+<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>draw_set_halign(fa_left)
+</code></pre></div>
+<p><code>room_intro</code> is 320 pixels wide (<code>rooms/room_intro/room_intro.yy</code>), so <code>160</code> is the
+middle, the same centre <code>o_ex_intro_tldr</code> uses. <code>loc_font("main")</code> is the font the
+engine's menus use (<code>scripts/loc/loc.gml:107</code>; it is <code>font_main</code>, see the table in
+<a href="../../getting-started/fonts-and-accents/">Fonts and accents</a>). The title is plain
+capital letters, so accents are not a problem here. Setting the alpha and alignment back at the end matters:
+GameMaker keeps them for whatever draws next.</p>
+</li>
+<li>
+<p><strong>User Event 0</strong> (Add Event → Other → User Events → User Event 0):</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>// objects/o_intro_sanctuary/Other_10.gml
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>cutscene_create()
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>cutscene_sleep(20)
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>cutscene_animate(0, 1, 30, anime_curve.linear, id, "title_alpha")
+<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>cutscene_sleep(90)
+<a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a>cutscene_animate(1, 0, 30, anime_curve.linear, id, "title_alpha")
+<a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a>cutscene_sleep(40)
+<a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a>cutscene_func(room_goto, target_room)
+<a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a>cutscene_play()
+</code></pre></div>
+<p>At 30 frames per second that is: two thirds of a second of black, a one-second fade
+in, three seconds on screen, a one-second fade out, and then the save select.
+<code>cutscene_func(room_goto, target_room)</code> is written exactly as the engine's example
+writes it (<code>objects/o_ex_intro_tldr/Other_10.gml:41</code>); a single argument that is not
+an array is wrapped into one for you (<code>scripts/cutscene_events/cutscene_events.gml:116-119</code>).</p>
+</li>
+<li>
+<p>In Step 2's chapter, put the new object in the <strong>first-run</strong> slot:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>    room_sanctuary,        // where a new file starts
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>    o_intro_sanctuary,     // intro on the first run   &lt;-- changed
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>    o_intro_none,          // intro while there are saves
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>    o_intro_none           // intro otherwise
+</code></pre></div>
+</li>
+</ol>
+<p><strong>Test:</strong> wipe the saves (<span class="keys"><kbd class="key-tab">Tab</kbd></span> + <span class="keys"><kbd class="key-d">D</kbd></span>), run, and choose <strong>Yes</strong> in the chapter
+select. The title fades in and out on black, then the save select appears. Save at a
+save point in <code>room_sanctuary</code>, quit, and run again: now there is a save, so the chapter
+plays <code>o_intro_none</code> and goes straight to the save select. That is the same rule
+DELTARUNE follows, where the opening only plays on a fresh start.</p>
+<div class="admonition tip">
+<p class="admonition-title">Testing the intro without the menus</p>
+<p>The console's <strong>Open Intro Sequence</strong> (<span class="keys"><kbd class="key-tab">Tab</kbd></span> + <span class="keys"><kbd class="key-n">N</kbd></span>) lists every object tagged
+<code>TLDR_Intro</code> (<code>objects/o_dev_introselect/Create_0.gml:36</code>) and plays the one you
+pick, then returns to the room you were in (<code>objects/o_intro/Create_0.gml:6-8</code>). If
+you give <code>o_intro_sanctuary</code> the tag <code>TLDR_Intro</code>, it shows up there under
+<em>Uncategorized</em> (<code>objects/o_dev_selector/Create_0.gml:70</code>). I have not checked where
+the Tags box is in the GameMaker IDE; look for it in the object's asset properties.</p>
+</div>
+<hr />
+<h2 id="step-5-your-games-name-and-version">Step 5 — Your game's name and version<a class="headerlink" href="#step-5-your-games-name-and-version" title="Permanent link">&para;</a></h2>
+<p>The bottom corner of the chapter select and the save select shows the engine's name and
+version (<code>objects/o_ui_chapter_select/Create_0.gml:13-14</code>,
+<code>objects/o_ui_save_select/Create_0.gml:70</code>). Both come from macros in the <code>game_info</code>
+script (<code>scripts/game_info/game_info.gml:1-3</code>):</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>// scripts/game_info/game_info.gml
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>#macro GAME_VERSION "v0.1.0"
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>#macro GAME_NAME "A Quiet Sanctuary"
+<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>#macro GAME_LAST_COMPATIBLE_VERSION "v0.1.0" // last compatible save version
+</code></pre></div>
+<div class="admonition danger">
+<p class="admonition-title">Change <code>GAME_VERSION</code> and <code>GAME_LAST_COMPATIBLE_VERSION</code> together</p>
+<p>When the game starts, <code>o_world</code> compares the version saved in the settings file with
+<code>GAME_LAST_COMPATIBLE_VERSION</code>. If the saved one is <strong>older</strong>, it opens a prompt to
+wipe the save data, and the game closes after you answer
+(<code>objects/o_world/Other_2.gml:12-20</code>). The settings file stores the current
+<code>GAME_VERSION</code> (<code>objects/o_world/Create_0.gml:113</code>). So if you set <code>GAME_VERSION</code> to
+<code>"v0.1.0"</code> and leave <code>GAME_LAST_COMPATIBLE_VERSION</code> at the engine's <code>"v3.1.0"</code>, the
+game works once, saves <code>v0.1.0</code>, and from then on asks to wipe everything on every
+start.</p>
+<p>Keep the leading <code>v</code>, too. The comparison removes the first character and reads the
+rest as numbers separated by dots (<code>scripts/game_info/game_info.gml:11-14</code>), so
+<code>"0.1.0"</code> without the <code>v</code> would be read wrongly.</p>
+</div>
+<p>Do not change <code>GAME_W_GUI</code> or <code>GAME_H_GUI</code> in the same file unless you also resize
+<code>room_init</code>; the file says so in a comment (<code>scripts/game_info/game_info.gml:7-8</code>).</p>
+<hr />
+<h2 id="common-problems">Common problems<a class="headerlink" href="#common-problems" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Likely cause</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The game still opens in the test zone</td>
+<td>The last line of <code>o_world</code>'s Game Start is still <code>room_goto_next()</code></td>
+</tr>
+<tr>
+<td>After naming, the party is in <code>room_test_main</code></td>
+<td>You loaded an old file instead of naming a new one, or the save select was reached without going through the chapter select (Step 1's shortcut). Wipe the saves and start from the chapter select</td>
+</tr>
+<tr>
+<td>The chapter select shows the five DELTARUNE chapters</td>
+<td>Your <code>global.registered_chapters</code> block is not in Game Start, or it is below <code>room_goto(...)</code> and never runs</td>
+</tr>
+<tr>
+<td>An error about an index out of range in <code>o_ui_chapter_select</code></td>
+<td>The two <code>-1</code> at the end of the list are missing</td>
+</tr>
+<tr>
+<td>An error in <code>o_ui_save_select</code> about <code>registered_chapters</code></td>
+<td>The chapter number does not match its position in the list</td>
+</tr>
+<tr>
+<td>The title card never appears</td>
+<td>A save exists (only the first run plays it; wipe the saves), or <code>o_intro_sanctuary</code> is not in the first-run slot</td>
+</tr>
+<tr>
+<td>The title card appears and the game hangs on black</td>
+<td>User Event 0 does not end with <code>room_goto(target_room)</code>, or the Create event is missing <code>event_inherited()</code></td>
+</tr>
+<tr>
+<td>Every start asks to wipe the save data, then closes</td>
+<td><code>GAME_LAST_COMPATIBLE_VERSION</code> is newer than <code>GAME_VERSION</code> (Step 5)</td>
+</tr>
+</tbody>
+</table>
+<p>I traced every step above through the engine's source, but I have not run this exact
+chapter list and title card in GameMaker. If something on screen does not match what is
+written here, treat it as a bug in this chapter and please tell me.</p>
+<hr />
+<h2 id="left-for-later-chapters">Left for later chapters<a class="headerlink" href="#left-for-later-chapters" title="Permanent link">&para;</a></h2>
+<p>These are real parts of the start sequence, but each one is a chapter's worth of work:</p>
+<ul>
+<li><strong>A logo like DELTARUNE's.</strong> <code>o_intro_logo</code> draws the logo with a wave effect and the
+  chapter number from <code>spr_intro_chapter_number</code> (<code>objects/o_intro_logo/Draw_0.gml</code>).
+  Making one with your own art means new sprites of the right sizes.</li>
+<li><strong>Your own chapter icon</strong> in place of <code>spr_ui_chs_ch1</code>, and an icon for a completed
+  chapter (<code>_icon_completed</code>).</li>
+<li><strong>Chapter defaults.</strong> <code>chapter_option</code>'s <code>_set_defaults_method</code> runs just before the
+  saves are read (<code>scripts/chapter_select/chapter_select.gml:43</code>). It is the place to
+  give a new file a different party, money or items per chapter, with
+  <code>save_entry_set_default</code> (<code>scripts/save_entries/save_entries.gml:34</code>).</li>
+<li><strong>Completing a chapter</strong> with <code>save_complete</code>, which is what makes the "Chapter 1 was
+  completed" text, the completed icon and the fountain theme of the save select appear
+  (<code>scripts/save/save.gml:244</code>).</li>
+<li><strong>A second chapter</strong>, and carrying a file over from the first one (the save select's
+  <em>Ch 1 Files</em> button, <code>objects/o_ui_save_select/Step_0.gml:499-508</code>).</li>
+</ul>
+<h2 id="next">Next<a class="headerlink" href="#next" title="Permanent link">&para;</a></h2>
+<p>Your game now starts as your game. Take the party from <code>room_sanctuary</code> to wherever the
+story goes next, and when the first fight comes, <a href="../../battle-system/overview/">How a fight works</a>
+is where it begins.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.tracking", "navigation.sections", "navigation.expand", "navigation.top", "search.highlight", "search.share", "content.code.annotate", "content.code.copy", "content.tabs.link", "content.tooltips", "toc.follow"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
