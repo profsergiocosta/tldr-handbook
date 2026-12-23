@@ -22,19 +22,58 @@ the items stay separate.
 
 ## Step 1 — Description and power stats
 
-Open `party_m_berto` and add these fields. Noelle's, for comparison, are
-`desc = "party_noelle_desc"` and three `power_stats` (`party_m_noelle` in
-`scripts/party_init/party_init.gml`):
+Open your script **`rpg_party`** and, in `party_m_berto`, add the lines marked `new`,
+under the stats. Noelle's, for comparison, are `desc = "party_noelle_desc"` and three
+`power_stats` (`party_m_noelle` in `scripts/party_init/party_init.gml`). The whole
+constructor then reads:
 
 ```gml
-lv   = 1
-desc = "A cheerful newcomer with a lot to prove."
+// scripts/rpg_party/rpg_party.gml: party_m_berto
+function party_m_berto(_initialized_name) : party_m(_initialized_name) constructor {
+    name = "Berto"
+    action_letter = "B"
+    obj = o_actor_berto
 
-power_stats = [
-    new party_power_stat("Bravery",    spr_ui_menu_icon_exclamation, 80),
-    new party_power_stat("Clumsiness", spr_ui_menu_icon_snow, 12),
-    new party_power_stat_images("party_stat_guts", spr_ui_menu_icon_fire, 2),
-]
+    // colours (used by the menu, the battle UI and the light effects)
+    color     = c_orange
+    darkcolor = c_maroon
+    iconcolor = #FFA040
+
+    // stats
+    max_hp  = 80
+    hp      = max_hp
+    attack  = 10
+    defense = 2
+    magic   = 1
+
+    lv   = 1    // <-- new
+    desc = "A cheerful newcomer with a lot to prove."    // <-- new
+
+    power_stats = [    // <-- new
+        new party_power_stat("Bravery",    spr_ui_menu_icon_exclamation, 80),
+        new party_power_stat("Clumsiness", spr_ui_menu_icon_snow, 12),
+        new party_power_stat_images("party_stat_guts", spr_ui_menu_icon_fire, 2),
+    ]
+
+    // every fighter needs a weapon
+    weapon = new item_w_wood_blade()
+
+    // sprites: the name the engine uses to build every sprite name
+    s_name = "berto"
+
+    // battle
+    s_battle_intro = 1
+    battle_sprites.idle   = spr_bberto_idle
+    battle_sprites.hurt   = spr_bberto_hurt
+    battle_sprites.defeat = spr_bberto_defeat
+    battle_sprites.attackready = spr_bberto_attackready
+    battle_sprites.attack      = [spr_bberto_attack, true]
+    battle_sprites.attack_eff  = spr_bberto_attackeff
+
+    // icons
+    s_icon    = spr_ui_berto_icon
+    s_icon_ow = spr_ui_berto_head
+}
 ```
 
 - `lv` is the level shown in the menu. The engine's characters use
@@ -96,10 +135,57 @@ Four things to notice:
 - For the Light World, weapons also have an `lw_counterpart`. This chapter leaves it out;
   [Light World and Dark World](../overworld/light-and-dark-world.md#equipment-in-the-light-world) shows it.
 
-Now equip it in `party_m_berto`:
+Now equip it: in `party_m_berto`, change the `weapon` line, which held the placeholder
+`item_w_wood_blade` from [Making Berto a party member](berto-party-member.md#step-2-the-data-struct).
+The whole constructor then reads:
 
 ```gml
-weapon = new item_w_berto_staff()    // replaces the placeholder item_w_wood_blade from Making Berto a party member
+// scripts/rpg_party/rpg_party.gml: party_m_berto
+function party_m_berto(_initialized_name) : party_m(_initialized_name) constructor {
+    name = "Berto"
+    action_letter = "B"
+    obj = o_actor_berto
+
+    // colours (used by the menu, the battle UI and the light effects)
+    color     = c_orange
+    darkcolor = c_maroon
+    iconcolor = #FFA040
+
+    // stats
+    max_hp  = 80
+    hp      = max_hp
+    attack  = 10
+    defense = 2
+    magic   = 1
+
+    lv   = 1
+    desc = "A cheerful newcomer with a lot to prove."
+
+    power_stats = [
+        new party_power_stat("Bravery",    spr_ui_menu_icon_exclamation, 80),
+        new party_power_stat("Clumsiness", spr_ui_menu_icon_snow, 12),
+        new party_power_stat_images("party_stat_guts", spr_ui_menu_icon_fire, 2),
+    ]
+
+    // equipment
+    weapon = new item_w_berto_staff()    // <-- changed: was item_w_wood_blade
+
+    // sprites: the name the engine uses to build every sprite name
+    s_name = "berto"
+
+    // battle
+    s_battle_intro = 1
+    battle_sprites.idle   = spr_bberto_idle
+    battle_sprites.hurt   = spr_bberto_hurt
+    battle_sprites.defeat = spr_bberto_defeat
+    battle_sprites.attackready = spr_bberto_attackready
+    battle_sprites.attack      = [spr_bberto_attack, true]
+    battle_sprites.attack_eff  = spr_bberto_attackeff
+
+    // icons
+    s_icon    = spr_ui_berto_icon
+    s_icon_ow = spr_ui_berto_head
+}
 ```
 
 **Test:** wipe the save, add Berto, open the menu and look at his stats: **Attack** and
@@ -132,11 +218,58 @@ item_register(item_a_berto_charm)
 Armour has `armor_blacklist` (the opposite of the weapon whitelist: who may **not** wear
 it). Leaving it empty means anyone can.
 
-Equip it in `party_m_berto`. A character has two armour slots:
+Equip it in `party_m_berto`, under the weapon. A character has two armour slots. The
+whole constructor then reads:
 
 ```gml
-armor1 = new item_a_berto_charm()
-armor2 = new item_a_ambercard()
+// scripts/rpg_party/rpg_party.gml: party_m_berto
+function party_m_berto(_initialized_name) : party_m(_initialized_name) constructor {
+    name = "Berto"
+    action_letter = "B"
+    obj = o_actor_berto
+
+    // colours (used by the menu, the battle UI and the light effects)
+    color     = c_orange
+    darkcolor = c_maroon
+    iconcolor = #FFA040
+
+    // stats
+    max_hp  = 80
+    hp      = max_hp
+    attack  = 10
+    defense = 2
+    magic   = 1
+
+    lv   = 1
+    desc = "A cheerful newcomer with a lot to prove."
+
+    power_stats = [
+        new party_power_stat("Bravery",    spr_ui_menu_icon_exclamation, 80),
+        new party_power_stat("Clumsiness", spr_ui_menu_icon_snow, 12),
+        new party_power_stat_images("party_stat_guts", spr_ui_menu_icon_fire, 2),
+    ]
+
+    // equipment
+    weapon = new item_w_berto_staff()
+    armor1 = new item_a_berto_charm()    // <-- new
+    armor2 = new item_a_ambercard()    // <-- new
+
+    // sprites: the name the engine uses to build every sprite name
+    s_name = "berto"
+
+    // battle
+    s_battle_intro = 1
+    battle_sprites.idle   = spr_bberto_idle
+    battle_sprites.hurt   = spr_bberto_hurt
+    battle_sprites.defeat = spr_bberto_defeat
+    battle_sprites.attackready = spr_bberto_attackready
+    battle_sprites.attack      = [spr_bberto_attack, true]
+    battle_sprites.attack_eff  = spr_bberto_attackeff
+
+    // icons
+    s_icon    = spr_ui_berto_icon
+    s_icon_ow = spr_ui_berto_head
+}
 ```
 
 **Test:** wipe the save, restart, add Berto. His Defense reflects both pieces.
@@ -196,12 +329,62 @@ How it works, line by line:
     This one has none, to keep the example short. The cutscene functions are in the
     [Cutscenes](../overworld/cutscenes.md) chapter.
 
-Give it to Berto in `party_m_berto`:
+Give it to Berto: in `party_m_berto`, add `spells` under the armour. The whole
+constructor then reads:
 
 ```gml
-spells = [
-    new item_s_berto_zap(),
-]
+// scripts/rpg_party/rpg_party.gml: party_m_berto
+function party_m_berto(_initialized_name) : party_m(_initialized_name) constructor {
+    name = "Berto"
+    action_letter = "B"
+    obj = o_actor_berto
+
+    // colours (used by the menu, the battle UI and the light effects)
+    color     = c_orange
+    darkcolor = c_maroon
+    iconcolor = #FFA040
+
+    // stats
+    max_hp  = 80
+    hp      = max_hp
+    attack  = 10
+    defense = 2
+    magic   = 1
+
+    lv   = 1
+    desc = "A cheerful newcomer with a lot to prove."
+
+    power_stats = [
+        new party_power_stat("Bravery",    spr_ui_menu_icon_exclamation, 80),
+        new party_power_stat("Clumsiness", spr_ui_menu_icon_snow, 12),
+        new party_power_stat_images("party_stat_guts", spr_ui_menu_icon_fire, 2),
+    ]
+
+    // equipment
+    weapon = new item_w_berto_staff()
+    armor1 = new item_a_berto_charm()
+    armor2 = new item_a_ambercard()
+
+    spells = [    // <-- new
+        new item_s_berto_zap(),
+    ]
+
+    // sprites: the name the engine uses to build every sprite name
+    s_name = "berto"
+
+    // battle
+    s_battle_intro = 1
+    battle_sprites.idle   = spr_bberto_idle
+    battle_sprites.hurt   = spr_bberto_hurt
+    battle_sprites.defeat = spr_bberto_defeat
+    battle_sprites.attackready = spr_bberto_attackready
+    battle_sprites.attack      = [spr_bberto_attack, true]
+    battle_sprites.attack_eff  = spr_bberto_attackeff
+
+    // icons
+    s_icon    = spr_ui_berto_icon
+    s_icon_ow = spr_ui_berto_head
+}
 ```
 
 **Test:** wipe the save, add Berto, and start a fight (++tab++ + ++e++). Fill the TP bar

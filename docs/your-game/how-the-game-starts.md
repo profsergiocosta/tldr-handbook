@@ -151,8 +151,8 @@ What each object does is in [Your first room](../overworld/your-first-room.md#st
 
 Before the full sequence, the one-line version, which I still use while building a room.
 
-1. Open **`o_world`** (Asset Browser, search `o_world`, it is in `@Engine`) and its
-   **Game Start** event, as in [Making Berto a party member](berto-party-member.md#step-3-register-him), later in this part.
+1. Open **`o_world`**: in the Asset Browser, search `o_world` (it is in `@Engine`) and
+   double-click it. In its **Events** panel, double-click **Game Start** (under *Other*).
 2. Go to the very last line and change it:
 
     ```gml

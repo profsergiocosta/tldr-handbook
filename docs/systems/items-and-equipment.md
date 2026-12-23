@@ -255,3 +255,7 @@ Spells are items too, but they inherit from `item_spell()` and their `use` funct
 | Character cannot equip a weapon | Character name is missing from `weapon_whitelist` array |
 | Weapon stats do not apply to attack/defense | Misspelled stats struct fields (e.g. `att` instead of `attack`) |
 | Chest resets to closed every time you enter the room | Chest ID memory was overwritten or not saved properly |
+
+## Next
+
+[Shops and vendors](shops-and-vendors.md) sells these items in a shop of your own.

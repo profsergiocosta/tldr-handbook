@@ -537,7 +537,7 @@ That is the default — a column on the left, vertically centred according to pa
 
 | Symptom | Cause |
 |---|---|
-| Instance-not-found error when touching the box | you configured it in Create or User Event 0; the box only exists from User Event 2 |
+| Variable-not-set error when touching the box | you configured it in Create or User Event 0; the box only exists from User Event 2 |
 | Variable-not-set error in Step, right as the fight starts | missing `if timer == 0 exit` — the turn object runs several frames before the box exists |
 | `pattern_pool` stopped choosing | you overrode User Event 2 without `event_inherited()` |
 | The arena is the wrong size after swapping sprites | you did not recalculate `sprite_w` / `sprite_h` |
@@ -596,3 +596,7 @@ allow_same_turns    // false: duplicate turns become buff; true: independent tur
 sine(divisor, amplitude)                            // per-frame sine
 animate(from, to, frames, curve, inst, "field")     // animate any variable
 ```
+
+## Next
+
+[Advanced patterns](advanced-patterns.md): custom bullets, animated paths, support enemies and difficulty that scales with the encounter.

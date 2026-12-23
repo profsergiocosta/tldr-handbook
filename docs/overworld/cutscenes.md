@@ -340,3 +340,7 @@ cutscene_func(party_heal, ["kris", 50]);
 | Sprite change is ignored by the character | Did not call `cutscene_actor_override(inst, true)` before setting `sprite_index` |
 | Cutscene repeats every time you walk into the room | Did not save memory state with `memory_set("cutscenes", id, true)` and check `memory_get(...)` |
 | Camera snaps violently instead of panning smoothly | Forgot to set `o_camera.target = noone` before calling `cutscene_camera_pan()` |
+
+## Next
+
+[Light World and Dark World](light-and-dark-world.md): what decides which of the two worlds a room is in, and what changes with it.

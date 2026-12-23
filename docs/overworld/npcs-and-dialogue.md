@@ -38,7 +38,7 @@ Three consequences worth internalising:
 
 | Parent | Use for | Blocks movement? |
 |---|---|---|
-| **`o_ow_interactable`** | props: signs, chests, scenery | inherits from `o_ow_depthobj`, which sorts by depth |
+| **`o_ow_interactable`** | props: signs, chests, scenery | yes — its parent `o_ow_depthobj` is a child of `o_block`, and it also sorts itself by depth |
 | **`o_actor_interactable`** | characters that walk, animate, or need actor behaviour | yes — `collide = true` by default |
 
 Both define the same two fields in their Create event:
@@ -157,7 +157,11 @@ If the prop should also block movement or animate like a character, parent it to
 | Nothing happens when you press confirm | the object is not parented to `o_ow_interactable` or `o_actor_interactable` |
 | It only works from one side | expected — the scan is directional; the player must face it |
 | The dialogue box opens in the wrong place during a fight | used `dialogue_start()` instead of `encounter_scene_dialogue()` |
-| The NPC does not animate while talking | `talking` is never set — use the `{link(...)}` tag |
+| The NPC does not animate while talking | `talking` is never set — give the NPC a `link_id` and put the matching `{link(...)}` tag in the text ([Leaving home](../your-game/leaving-home.md#her-object) does it step by step) |
 | The text prints the tags literally | a typo in the tag name; unknown commands are not errors |
 | The NPC forgets it met you | `memory_set` was never called, or it ran outside the cutscene queue |
 | Accents missing only in battle bubbles | `{preset(enemy_text)}` uses a different font — see [Fonts and accents](../getting-started/fonts-and-accents.md) |
+
+## Next
+
+[Cutscenes and camera](cutscenes.md): a list of steps that makes characters move and talk in a scripted scene.

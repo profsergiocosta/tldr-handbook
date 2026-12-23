@@ -212,8 +212,8 @@ searches for (`scripts/party_scripts/party_scripts.gml:225`, `party_get_cardinal
 | `spr_berto_ball`, `spr_berto_landed`, `spr_berto_slide` | The ball, landing and sliding poses (`objects/o_actor/Other_12.gml`). |
 
 A **state** is a suffix at the very end of the name (`spr_berto_down_happy`), chosen
-by the character's `s_state` field, which the next chapter introduces. You can
-ignore it for now.
+by the party member's `s_state` field (Susie's can be `"bangs"`, for example,
+`scripts/party_init/party_init.gml:276`). You can ignore it for now.
 
 !!! tip "Using a project prefix"
     The scheme begins with `{prefix}`, which is empty by default. If you give the

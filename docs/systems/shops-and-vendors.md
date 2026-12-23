@@ -234,3 +234,7 @@ Without the `{link(...)}` in `flavor_prefix`, `talking` never becomes `true` and
 | Shop items show cost 0 | `buy_price` was omitted or set to 0 in the item struct definition |
 | Shop crashes on talk option | Topic dialogue array was not formatted as string array or string |
 | Vending machine crashes | Used `shop_start()` instead of `shop_ow_start()` without setting return room |
+
+## Next
+
+Part 5 builds one game from start to end, beginning with [How the game starts](../your-game/how-the-game-starts.md).

@@ -387,3 +387,7 @@ Before you call a pattern finished:
 - [ ] Does it look like it came from *this* creature, and not from a bullet library?
 - [ ] Does the turn object clean up everything it spawned?
 - [ ] Does the turn actually end — every path, including the ones you did not plan?
+
+## Next
+
+Part 4 starts with [Items and equipment](../systems/items-and-equipment.md): snacks, a weapon and a treasure chest.

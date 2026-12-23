@@ -305,7 +305,7 @@ How it behaves, with the reasons:
 - **Only once.** The trigger already fires only once per visit (it sets `triggered` and
   nothing resets it, see [Triggers](../overworld/rooms-and-collision.md#2-o_trigger-fires-once)).
   The memory flag makes it once per *save file*: when Kris comes back from the living room
-  in the next chapter, the room is created again, the trigger is new, and only the flag
+  in [Leaving home](leaving-home.md), the room is created again, the trigger is new, and only the flag
   stops it.
 - **I set the flag first,** before queuing the cutscene, so nothing can make it run twice.
 

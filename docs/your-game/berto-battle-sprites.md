@@ -108,7 +108,7 @@ They are 11 frames, but almost all of them start from **one** drawing: the overw
 `spr_berto_right` standing pose, because in a battle the party faces right. On top of
 that pose:
 
-- **idle:** his staff (the weapon he gets in [Stats, equipment and spells](berto-stats.md)) standing in front of him. Frame 1 is frame 0 with the upper body
+- **idle:** his staff (the weapon he gets in [Berto's stats, equipment and spell](berto-stats.md)) standing in front of him. Frame 1 is frame 0 with the upper body
   one pixel lower, so he seems to breathe.
 - **attackready** and **attack:** the same body, with the staff in a different place
   in each frame (raised, swinging forward, down in front). The two swinging frames use
@@ -182,14 +182,40 @@ Animated sprites use the Fps of the engine's own: about 6 for idle. `hurt` and
 
 1. Create **`spr_bberto_idle`**, **`spr_bberto_hurt`** and **`spr_bberto_defeat`**, with
    the origin at the feet.
-2. In `party_m_berto` (your script), add below `s_name`:
+2. Open your script **`rpg_party`** and, in `party_m_berto`, add four lines below
+   `s_name`, the ones marked `new`. The whole constructor then reads:
 
     ```gml
-    s_battle_intro = 1
+    // scripts/rpg_party/rpg_party.gml: party_m_berto
+    function party_m_berto(_initialized_name) : party_m(_initialized_name) constructor {
+        name = "Berto"
+        action_letter = "B"
+        obj = o_actor_berto
 
-    battle_sprites.idle   = spr_bberto_idle
-    battle_sprites.hurt   = spr_bberto_hurt
-    battle_sprites.defeat = spr_bberto_defeat
+        // colours (used by the menu, the battle UI and the light effects)
+        color     = c_orange
+        darkcolor = c_maroon
+        iconcolor = #FFA040
+
+        // stats
+        max_hp  = 80
+        hp      = max_hp
+        attack  = 10
+        defense = 2
+        magic   = 1
+
+        // every fighter needs a weapon
+        weapon = new item_w_wood_blade()
+
+        // sprites: the name the engine uses to build every sprite name
+        s_name = "berto"
+
+        // battle
+        s_battle_intro = 1    // <-- new
+        battle_sprites.idle   = spr_bberto_idle    // <-- new
+        battle_sprites.hurt   = spr_bberto_hurt    // <-- new
+        battle_sprites.defeat = spr_bberto_defeat    // <-- new
+    }
     ```
 
     This only works because each party member gets its **own** copy of the base
@@ -220,10 +246,43 @@ and **`attack_eff`** (the slash on the enemy).
 `attack_eff` is the exception to the feet rule: it is an **effect**, so its origin is its
 **centre** (22, 22 on a 44 × 45 sprite), because it is drawn on top of the enemy.
 
+In `party_m_berto`, add three lines under the other `battle_sprites` lines, the ones
+marked `new`. The whole constructor then reads:
+
 ```gml
-battle_sprites.attackready = spr_bberto_attackready
-battle_sprites.attack      = [spr_bberto_attack, true]
-battle_sprites.attack_eff  = spr_bberto_attackeff
+// scripts/rpg_party/rpg_party.gml: party_m_berto
+function party_m_berto(_initialized_name) : party_m(_initialized_name) constructor {
+    name = "Berto"
+    action_letter = "B"
+    obj = o_actor_berto
+
+    // colours (used by the menu, the battle UI and the light effects)
+    color     = c_orange
+    darkcolor = c_maroon
+    iconcolor = #FFA040
+
+    // stats
+    max_hp  = 80
+    hp      = max_hp
+    attack  = 10
+    defense = 2
+    magic   = 1
+
+    // every fighter needs a weapon
+    weapon = new item_w_wood_blade()
+
+    // sprites: the name the engine uses to build every sprite name
+    s_name = "berto"
+
+    // battle
+    s_battle_intro = 1
+    battle_sprites.idle   = spr_bberto_idle
+    battle_sprites.hurt   = spr_bberto_hurt
+    battle_sprites.defeat = spr_bberto_defeat
+    battle_sprites.attackready = spr_bberto_attackready    // <-- new
+    battle_sprites.attack      = [spr_bberto_attack, true]    // <-- new
+    battle_sprites.attack_eff  = spr_bberto_attackeff    // <-- new
+}
 ```
 
 `attack` is `[sprite, true]`: it plays once and **freezes on its last frame**, which is
@@ -254,7 +313,8 @@ These shapes come from Noelle's and Susie's structs. `defend` is a plain sprite 
 Noelle and `[sprite, true]` for Susie; either works.
 
 When you have everything, you can stop patching the base struct and **write the whole
-struct** in the constructor instead, so that nothing of Susie's is left:
+struct** in the constructor instead, in place of the `battle_sprites.…` lines, so that
+nothing of Susie's is left:
 
 ```gml
 battle_sprites = {
@@ -297,11 +357,47 @@ placeholders (`spr_ui_default_icon` and `spr_ui_default_head`).
 For icons, the origin is the **top-left**, the opposite of the character sprites.
 
 Create `spr_ui_berto_icon` (35 × 24), `spr_ui_berto_head` (25 × 20) and
-`spr_ui_berto_icon_hurt` (35 × 24), and set:
+`spr_ui_berto_icon_hurt` (35 × 24). Then add the two lines marked `new` at the end of
+`party_m_berto`. The whole constructor then reads:
 
 ```gml
-s_icon    = spr_ui_berto_icon
-s_icon_ow = spr_ui_berto_head
+// scripts/rpg_party/rpg_party.gml: party_m_berto
+function party_m_berto(_initialized_name) : party_m(_initialized_name) constructor {
+    name = "Berto"
+    action_letter = "B"
+    obj = o_actor_berto
+
+    // colours (used by the menu, the battle UI and the light effects)
+    color     = c_orange
+    darkcolor = c_maroon
+    iconcolor = #FFA040
+
+    // stats
+    max_hp  = 80
+    hp      = max_hp
+    attack  = 10
+    defense = 2
+    magic   = 1
+
+    // every fighter needs a weapon
+    weapon = new item_w_wood_blade()
+
+    // sprites: the name the engine uses to build every sprite name
+    s_name = "berto"
+
+    // battle
+    s_battle_intro = 1
+    battle_sprites.idle   = spr_bberto_idle
+    battle_sprites.hurt   = spr_bberto_hurt
+    battle_sprites.defeat = spr_bberto_defeat
+    battle_sprites.attackready = spr_bberto_attackready
+    battle_sprites.attack      = [spr_bberto_attack, true]
+    battle_sprites.attack_eff  = spr_bberto_attackeff
+
+    // icons
+    s_icon    = spr_ui_berto_icon    // <-- new
+    s_icon_ow = spr_ui_berto_head    // <-- new
+}
 ```
 
 Notice the third sprite: when a party member is hurt, the battle box swaps the icon

@@ -164,7 +164,7 @@ Save everything (++ctrl+s++) and run. The cat now attacks with… nothing, for 3
 exactly what we wanted to confirm before writing any pattern.
 
 !!! tip "If the battle freezes and never comes back"
-    Hold ++tab++ +++w++ (`encounter_end`) to break out without killing the game.
+    Hold ++tab++ + ++w++ (`encounter_end`) to break out without killing the game.
     Then check that `event_inherited()` is the first line of your Step.
 
 ---
@@ -405,7 +405,7 @@ the hook reads pre-damage HP, so the effect lags a turn):
 | A TIRED icon (`spr_ui_enc_tiredmark`) appears next to the name | same |
 | The status now reads `(Tired)` | same |
 | The line becomes "Sonso hisses. His ears are flat." | the speech bubble |
-| The flavor becomes "The air is tense. And furry." | above the menu |
+| The flavor becomes "The sanctuary air is tense. And furry." | above the menu |
 | The attack becomes the **Hiss** | the dodging phase |
 
 If the name does not change colour, `ev_hurt` did not run: put
@@ -572,7 +572,7 @@ Sonso is a mould. Change the theme and the structure repeats:
    efficient, the player will kill, and all of your writing goes in the bin.
 
 And the workflow itself is reusable: **four pieces, register it in the picker,
-then never leave the edit → ++f5++ → ++tab++ +++e++ loop until the fight is
+then never leave the edit → ++f5++ → ++tab++ + ++e++ loop until the fight is
 finished.** Rooms come last.
 
 Next: [The arena](the-arena.md), where the box itself joins the performance.

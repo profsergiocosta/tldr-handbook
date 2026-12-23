@@ -258,3 +258,7 @@ Order that works:
 
 Undo:                git checkout -- fonts/
 ```
+
+## Next
+
+[Your first room](../overworld/your-first-room.md), the first chapter of Part 2. To build a game straight away, go to [How the game starts](../your-game/how-the-game-starts.md) instead.
