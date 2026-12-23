@@ -100,3 +100,8 @@ room_dark_arrival
 spr_dark_floor
 spr_dark_wall
 spr_living_front_door_open
+
+# Part 6, Ch 26: Berto joins the party
+room_dark_meeting
+o_dark_berto
+spr_dark_wall_2

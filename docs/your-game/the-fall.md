@@ -379,8 +379,9 @@ treat it as a bug in this chapter and please tell me.
 
 ## Left for later
 
-- **The arch.** The way out of this room is drawn but blocked. The next chapter puts
-  someone on the other side and opens it, with an `o_trigger_warp` as in
+- **The arch.** The way out of this room is drawn but blocked.
+  [Berto joins the party](berto-joins.md#step-2-the-arch-both-ways) puts someone on the
+  other side and opens it, with an `o_trigger_warp` as in
   [Leaving home](leaving-home.md#step-2-the-bedroom-door-becomes-an-exit).
 - **Music for the Dark World.** Music has its own chapter later in this part.
 - **Kris falling in the house too.** Here Kris walks into the doorway and the screen
@@ -392,5 +393,6 @@ treat it as a bug in this chapter and please tell me.
 
 ## Next
 
-The character is alone in a strange place, and the arch leads on. **Berto joins the
-party** is next: the first person the character meets in the Dark World.
+The character is alone in a strange place, and the arch leads on.
+**[Berto joins the party](berto-joins.md)** is next: the first person the character
+meets in the Dark World.

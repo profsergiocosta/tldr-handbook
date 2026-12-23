@@ -107,12 +107,13 @@ nav:
     - "Ch 23: Drawing the Bedroom":      your-game/drawing-the-bedroom.md
     - "Ch 24: Leaving Home":             your-game/leaving-home.md
     - "Ch 25: The Fall to the Dark World": your-game/the-fall.md
+    - "Ch 26: Berto Joins the Party":    your-game/berto-joins.md
 
   - Part 7 — More of the World (optional):
-    - "Ch 26: Climbing and Traversal":   overworld/climbing.md
-    - "Ch 27: Hazards and Dodging":      overworld/hazards-and-chases.md
-    - "Ch 28: Shortcuts and Mechanisms": overworld/shortcuts-and-triggers.md
-    - "Ch 29: Lighting and Atmosphere":  overworld/lighting-and-atmosphere.md
+    - "Ch 27: Climbing and Traversal":   overworld/climbing.md
+    - "Ch 28: Hazards and Dodging":      overworld/hazards-and-chases.md
+    - "Ch 29: Shortcuts and Mechanisms": overworld/shortcuts-and-triggers.md
+    - "Ch 30: Lighting and Atmosphere":  overworld/lighting-and-atmosphere.md
 
   - Appendix:
     - "More About Fonts":                appendix/fonts.md
