@@ -636,7 +636,8 @@ please tell me.
 ## Left for later
 
 - **Losing.** If the spores take everyone's HP, the game goes to the game over screen.
-  A later chapter in this part makes it the game's own.
+  [Game over, and exporting the game](game-over-and-export.md) explains it and makes it
+  the game's own.
 - **The recruit counter.** When Lumo is spared, a small "1/2" may appear over it: every
   `enemy()` can be recruited by default, and Lumo shares the engine's sample recruit.
   [Advanced patterns](../battle-system/advanced-patterns.md#how-recruits-work) shows

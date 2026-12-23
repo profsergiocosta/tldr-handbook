@@ -529,7 +529,8 @@ me.
 ## Left for later
 
 - **Losing.** Now that the game can save, losing a fight can send the player back to
-  the last save. That is the game over screen, in the next chapter.
+  the last save. That is the game over screen, in
+  [Game over, and exporting the game](game-over-and-export.md).
 - **A save point in the house.** The same `o_save_crystal` works in the Light World;
   there the menu offers **Return to title** instead of Storage
   (`objects/o_ui_save/Create_0.gml:26-33`), and the engine makes the save point fade
@@ -547,5 +548,5 @@ me.
 
 The game now has a beginning, a fight, a place to rest and music of its own. Two things
 are left before showing it to friends: **game over**, so that losing sends the player
-back to the crystal, and **exporting the game**, so that it runs on a computer without
-GameMaker.
+back to a crystal, and **exporting the game**, so that it runs on a computer without
+GameMaker. Both are in [Game over, and exporting the game](game-over-and-export.md).

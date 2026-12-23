@@ -125,3 +125,6 @@ o_save_crystal
 mus_home
 mus_caves
 mus_lumo
+
+# Part 5: game over and exporting
+mus_gameover

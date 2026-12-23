@@ -111,12 +111,13 @@ nav:
     - "Ch 25: Berto's Stats, Equipment and Spell": your-game/berto-stats.md
     - "Ch 26: The First Fight":          your-game/the-first-fight.md
     - "Ch 27: A Save Point and Music":   your-game/save-and-music.md
+    - "Ch 28: Game Over and Exporting":  your-game/game-over-and-export.md
 
   - Part 6 — More of the World (optional):
-    - "Ch 28: Climbing and Traversal":   overworld/climbing.md
-    - "Ch 29: Hazards and Dodging":      overworld/hazards-and-chases.md
-    - "Ch 30: Shortcuts and Mechanisms": overworld/shortcuts-and-triggers.md
-    - "Ch 31: Lighting and Atmosphere":  overworld/lighting-and-atmosphere.md
+    - "Ch 29: Climbing and Traversal":   overworld/climbing.md
+    - "Ch 30: Hazards and Dodging":      overworld/hazards-and-chases.md
+    - "Ch 31: Shortcuts and Mechanisms": overworld/shortcuts-and-triggers.md
+    - "Ch 32: Lighting and Atmosphere":  overworld/lighting-and-atmosphere.md
 
   - Appendix:
     - "More About Fonts":                appendix/fonts.md
