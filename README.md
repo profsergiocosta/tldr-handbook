@@ -92,7 +92,7 @@ Pushing to `main` publishes to GitHub Pages automatically
 | **3 The Battle System** | how a fight works; a worked enemy and its attack; the arena; advanced patterns |
 | **4 Items and Shops** | items and equipment; shops |
 | **5 Your Own Characters** | a party member of your own, from sprites to joining the party |
-| **6 Your Own Game** | one game built step by step: how it starts, the bedroom, drawing it |
+| **6 Your Own Game** | one game built step by step: how it starts, the bedroom, drawing it, leaving home, the fall to the Dark World |
 | **7 More of the World** (optional) | climbing, hazards and dodging, shortcuts, lighting |
 | **Appendix** | more about fonts |
 | **Reference** | rooms, tiles, the console, dialogue markup, cutscene functions, `enemy()`, `enc_set()`, the turn object, `item()`, `shop()`, party members, `chapter_option` |

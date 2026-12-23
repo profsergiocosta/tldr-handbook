@@ -372,8 +372,9 @@ The test for a flag that was never set is the same as the desk's: `memory_get` r
 again: you have the key. Go to the bedroom and back: the door still knows.
 
 !!! note "In the next chapter"
-    The front door does not open yet. The next chapter, **the fall to the Dark World**,
-    makes it the way out of the house, and only once Grandma has given the key.
+    The front door does not open yet. The next chapter,
+    [The fall to the Dark World](the-fall.md), makes it the way out of the house, and
+    only once Grandma has given the key.
 
 ---
 
@@ -424,5 +425,5 @@ import and mask options are, treat it as a bug in this chapter and please tell m
 
 ## Next
 
-The front door is waiting, and the player has a key. **The fall to the Dark World** is
+The front door is waiting, and the player has a key. [The fall to the Dark World](the-fall.md) is
 next: the character steps outside, and the ordinary morning stops being ordinary.

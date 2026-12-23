@@ -94,3 +94,9 @@ spr_ui_berto_head
 spr_ui_berto_icon_hurt
 spr_ui_berto_icon
 spr_x
+
+# Part 6, Ch 25: the fall to the Dark World
+room_dark_arrival
+spr_dark_floor
+spr_dark_wall
+spr_living_front_door_open

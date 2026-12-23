@@ -118,10 +118,10 @@ Replacing the engine's demo with a game that is yours from the moment it starts.
 * **[The bedroom](your-game/the-bedroom.md)** — the first room of the game, in the Light World: a bed, a desk that remembers, a door, an opening line, and waking up alone
 * **[Drawing the bedroom](your-game/drawing-the-bedroom.md)** — drawing the bed, desk, door, wall and floor in GameMaker's sprite editor, and swapping them in for the coloured squares without changing any code
 * **[Leaving home](your-game/leaving-home.md)** — the bedroom door becomes a two-way exit to the living room, Grandma talks with a moving mouth and gives a key, and the front door remembers it
+* **[The fall to the Dark World](your-game/the-fall.md)** — the front door opens onto nothing, the screen goes black, and the character drops into the first Dark World room, in Dark World clothes
 
 Planned next, not written yet:
 
-* **The fall to the Dark World** — the scene that takes the character from the Light World to the sanctuary
 * **Berto joins the party**
 * **The first real fight**
 * **A save point and music of your own**
