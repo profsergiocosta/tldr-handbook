@@ -1,0 +1,2910 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="A practical guide to building a DELTARUNE-style game with the tlDR Engine: the overworld, the battle system, and a field reference.
+">
+      
+      
+        <meta name="author" content="Sergio Souza Costa">
+      
+      
+      
+        <link rel="prev" href="../the-fall/">
+      
+      
+        <link rel="next" href="../../overworld/climbing/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Ch 26: Berto Joins the Party - The tlDR Engine Handbook</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/lambdageo.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#berto-joins-the-party" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="The tlDR Engine Handbook" class="md-header__button md-logo" aria-label="The tlDR Engine Handbook" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            The tlDR Engine Handbook
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Ch 26: Berto Joins the Party
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+          <a href="javascript:void(0)" class="md-search__icon md-icon" title="Share" aria-label="Share" data-clipboard data-clipboard-text="" data-md-component="search-share" tabindex="-1">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"/></svg>
+          </a>
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="The tlDR Engine Handbook" class="md-nav__button md-logo" aria-label="The tlDR Engine Handbook" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    The tlDR Engine Handbook
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://lambdageo.github.io/ebooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⇦ Coleção LambdaGeo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introduction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 1 — Getting Started
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Part 1 — Getting Started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/what-kind-of-game/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 1: What Kind of Game Is This
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 2: Installation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/gamemaker-basics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 3: GameMaker in Twenty Minutes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/fonts-and-accents/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 4: Fonts and Accents
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 2 — The Overworld
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Part 2 — The Overworld
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../overworld/your-first-room/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 5: Your First Room
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../overworld/npcs-and-dialogue/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 6: NPCs and Dialogue
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../overworld/cutscenes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 7: Cutscenes and Camera
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 3 — The Battle System
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Part 3 — The Battle System
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../battle-system/overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 8: How a Fight Works
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../battle-system/your-first-enemy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 9: Your First Enemy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../battle-system/the-enemys-attack/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 10: The Enemy's Attack
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../battle-system/the-arena/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 11: The Arena
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../battle-system/advanced-patterns/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 12: Advanced Patterns
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 4 — Items and Shops
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Part 4 — Items and Shops
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../systems/items-and-equipment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 13: Items and Equipment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../systems/shops-and-vendors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 14: Shops and Vendors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 5 — Your Own Characters
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Part 5 — Your Own Characters
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../characters/sprites/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 15: Character Sprites
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../characters/first-party-member/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 16: Your First Party Member
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../characters/battle-sprites/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 17: Battle Sprites and Icons
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../characters/stats-and-equipment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 18: Stats, Equipment and Spells
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../characters/light-world-and-dialogue/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 19: Light World and Dialogue
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../characters/joining-the-party/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 20: Joining the Party
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 6 — Your Own Game
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Part 6 — Your Own Game
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../how-the-game-starts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 21: How the Game Starts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../the-bedroom/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 22: The Bedroom
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../drawing-the-bedroom/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 23: Drawing the Bedroom
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../leaving-home/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 24: Leaving Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../the-fall/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 25: The Fall to the Dark World
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 26: Berto Joins the Party
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 26: Berto Joins the Party
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#what-we-are-building" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What we are building
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="What we are building">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#example-drawings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Example drawings
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-a-statue-becomes-a-party-member" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How a statue becomes a party member
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-1-the-second-cave" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 1 — The second cave
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-2-the-arch-both-ways" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 2 — The arch, both ways
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-3-berto-standing-in-the-cave" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 3 — Berto, standing in the cave
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-4-the-talk-and-the-join" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 4 — The talk, and the join
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-5-walking-together" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 5 — Walking together
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#testing-checklist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Testing checklist
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#common-problems" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Common problems
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#left-for-later" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Left for later
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#next" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Next
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 7 — More of the World (optional)
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Part 7 — More of the World (optional)
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../overworld/climbing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 27: Climbing and Traversal
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../overworld/hazards-and-chases/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 28: Hazards and Dodging
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../overworld/shortcuts-and-triggers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 29: Shortcuts and Mechanisms
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../overworld/lighting-and-atmosphere/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 30: Lighting and Atmosphere
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_10" >
+        
+          
+          <label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Appendix
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Appendix
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../appendix/fonts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    More About Fonts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_11" >
+        
+          
+          <label class="md-nav__link" for="__nav_11" id="__nav_11_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_11_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_11">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../overworld/rooms-and-collision/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rooms and collision
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../overworld/tiles-and-tilesets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tiles and tilesets
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/console/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The console
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/dialogue-markup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dialogue markup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/cutscene-functions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cutscene functions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/enemy-struct/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    enemy()
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/enc-set/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    enc_set()
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/turn-object/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    turn_object
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/item-struct/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    item()
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/shop-struct/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    shop()
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/party-member/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Party members
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/chapter-option/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    chapter_option
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#what-we-are-building" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What we are building
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="What we are building">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#example-drawings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Example drawings
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-a-statue-becomes-a-party-member" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How a statue becomes a party member
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-1-the-second-cave" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 1 — The second cave
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-2-the-arch-both-ways" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 2 — The arch, both ways
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-3-berto-standing-in-the-cave" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 3 — Berto, standing in the cave
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-4-the-talk-and-the-join" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 4 — The talk, and the join
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-5-walking-together" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 5 — Walking together
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#testing-checklist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Testing checklist
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#common-problems" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Common problems
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#left-for-later" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Left for later
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#next" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Next
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="berto-joins-the-party">Berto joins the party<a class="headerlink" href="#berto-joins-the-party" title="Permanent link">&para;</a></h1>
+<p>At the end of the last chapter the character stood alone in a purple cave, with a dark
+arch in the back wall that did not open. In this chapter it opens. On the other side is
+a second cave, and someone is already there: <strong>Berto</strong>, the party member from Part 5,
+who fell into the Dark World before you did. The character talks to him, he asks to come
+along, and from then on he walks behind the character into every room.</p>
+<p>By the end, the arch works both ways, Berto stands in the new cave until you talk to
+him, and after the talk he is in the party, follows the character through the arch, and
+is never standing in the cave twice.</p>
+<p>Almost all of this is old. Rooms and walls are as in <a href="../the-bedroom/">The bedroom</a>, the
+two-way door is the one from <a href="../leaving-home/">Leaving home</a>, and someone you talk to is
+Grandma again. Joining the party was <a href="../../characters/joining-the-party/">Joining the party</a>,
+in Part 5. One thing is new: a character who is a <strong>statue</strong> first and a <strong>party member</strong>
+afterwards, on the same spot.</p>
+<div class="admonition info">
+<p class="admonition-title">How Part 6 works</p>
+<p>Each chapter adds one piece to the same game. What a step relies on is explained in
+the chapter it links to. The plan for the whole part is in the
+<a href="../../#part-6-your-own-game">Introduction</a>.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Berto has to exist first</p>
+<p>This chapter uses the Berto you built in Part 5. At the very least you need his
+sprites from <a href="../../characters/sprites/">Character sprites</a> and the three pieces from
+<a href="../../characters/first-party-member/">Your first party member</a>: <code>o_actor_berto</code>,
+<code>party_m_berto</code> and the registration in <code>o_world</code>. His face in the text box comes
+from <a href="../../characters/light-world-and-dialogue/#part-2-face-and-voice">Light World and dialogue, Part 2</a>;
+if you skipped it, take the <code>{char(berto, ...)}</code> tags out of the text in Step 4 and
+the scene still works. The next chapter is a fight, and for that he will also need
+<a href="../../characters/battle-sprites/">Battle sprites and icons</a> and
+<a href="../../characters/stats-and-equipment/">Stats, equipment and spells</a>.</p>
+</div>
+<hr />
+<h2 id="what-we-are-building">What we are building<a class="headerlink" href="#what-we-are-building" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Piece</th>
+<th>Object</th>
+<th>Explained in</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The second Dark World room</td>
+<td><code>room_dark_meeting</code>, with <code>o_dev_world</code> left on <code>WORLD_TYPE.DARK</code></td>
+<td><a href="../the-fall/#step-3-the-first-dark-world-room">The fall, Step 3</a></td>
+</tr>
+<tr>
+<td>The arch, both ways</td>
+<td><code>o_trigger_warp</code> in each room, with no sounds</td>
+<td><a href="../leaving-home/#step-2-the-bedroom-door-becomes-an-exit">Leaving home</a> and <a href="../../overworld/your-first-room/#option-a-open-corridor-transition">Your first room</a></td>
+</tr>
+<tr>
+<td>Where the party arrives</td>
+<td><code>o_dev_marker_land</code> in each room</td>
+<td><a href="../leaving-home/#how-a-door-moves-the-party">Leaving home</a></td>
+</tr>
+<tr>
+<td>Berto, standing in the cave</td>
+<td><code>o_dark_berto</code>, a child of <code>o_ow_npc</code></td>
+<td><a href="../leaving-home/#step-5-grandma">Leaving home, Step 5</a></td>
+</tr>
+<tr>
+<td>Berto joining</td>
+<td>a cutscene with <code>party_member_add</code></td>
+<td><a href="../../characters/joining-the-party/#step-1-a-scene-where-he-joins">Joining the party</a></td>
+</tr>
+</tbody>
+</table>
+<h3 id="example-drawings">Example drawings<a class="headerlink" href="#example-drawings" title="Permanent link">&para;</a></h3>
+<p>There is one new picture: the back wall of the second cave. The arch on the left is the
+way back to the first room; the cave mouth on the right is the way on, which a later
+chapter opens. The floor is the same <code>spr_dark_floor</code> as before, and Berto is the
+example Berto from <a href="../../characters/sprites/#an-example-berto">Character sprites</a>. This
+is the room with him in it, enlarged three times:</p>
+<p><img alt="The second Dark World room: the same purple rock with cyan crystals, a dark arch on
+the left, a rough cave mouth on the right, and Berto in his orange shirt standing on
+the indigo floor, facing down" src="../../images/dark-world/preview/room_dark_meeting_x3.png" /></p>
+<p>The wall, at its real size and ready to <strong>Import</strong> in the sprite editor, is
+<a href="../../images/dark-world/spr_dark_wall_2.png"><code>spr_dark_wall_2.png</code></a> (320 × 60). It is an
+original drawing for this book, not taken from DELTARUNE.</p>
+<div class="admonition tip">
+<p class="admonition-title">No drawing yet? Use the first wall</p>
+<p><code>spr_dark_wall</code> from <a href="../the-fall/#example-drawings">The fall</a> works too. Its arch is
+in the middle, so put the way back there (Step 2 says where to change it).</p>
+</div>
+<hr />
+<h2 id="how-a-statue-becomes-a-party-member">How a statue becomes a party member<a class="headerlink" href="#how-a-statue-becomes-a-party-member" title="Permanent link">&para;</a></h2>
+<p>Before Berto joins, he is not part of the party at all. The party is the list of names
+in <code>global.party_names</code>, and an actor exists for each name, created by the room's player
+marker (<code>objects/o_dev_playermarker/Other_4.gml:1-4</code>). After the bedroom, that list is
+only <code>["kris"]</code> (<a href="../the-bedroom/#step-7-wake-up-alone">The bedroom, Step 7</a>). So the
+Berto standing in the cave is a different kind of thing: an <strong>NPC</strong>, like Grandma, that
+happens to use Berto's sprite.</p>
+<p>The join is a swap, done in one frame:</p>
+<ol>
+<li><strong>The NPC is destroyed.</strong></li>
+<li><strong><code>party_member_add("berto", x, y, false)</code></strong> puts <code>"berto"</code> at the end of the list
+   and creates his real actor, <code>o_actor_berto</code>, at the spot where the NPC stood
+   (<code>scripts/party_scripts/party_scripts.gml:16-24</code>, which creates him through
+   <code>party_member_create</code>, <code>:91-107</code>). Same picture, same place: the player sees no
+   change.</li>
+<li><strong>His trail is joined to the character's.</strong> A follower walks by copying the
+   leader's recent positions, and a new one has not seen any yet. Step 4 says how this
+   is fixed.</li>
+</ol>
+<p>The engine's own example does exactly this. In its cutscene test room, Noelle lies on
+the floor as a plain actor, and when she joins, the scene adds <code>"noelle"</code> to the list,
+creates her party actor at the same <code>x</code> and <code>y</code>, and destroys the one on the floor
+(<code>rooms/room_test_cutscene/InstanceCreationCode_inst_172DAEE9.gml:144-152</code>).
+<code>party_member_add</code> does the first two of those in one call (<code>:17</code> and <code>:24</code> of the
+party script).</p>
+<p>From then on, every room creates Berto too, because his name is in the list. That is
+also why the NPC has to check, every time the room is created, whether Berto has
+already joined (Step 3).</p>
+<hr />
+<h2 id="step-1-the-second-cave">Step 1 — The second cave<a class="headerlink" href="#step-1-the-second-cave" title="Permanent link">&para;</a></h2>
+<p>This is <a href="../the-fall/#step-3-the-first-dark-world-room">The fall, Step 3</a> again, with a
+new name and a new wall.</p>
+<ol>
+<li><strong>Create → Room</strong>, name it <strong><code>room_dark_meeting</code></strong>. <strong>Width <code>320</code></strong>, <strong>Height <code>240</code></strong>,
+   grid <strong>20 × 20</strong>.</li>
+<li>Add the same four layers: <code>collisions</code> (0), <code>Instances</code> (300), <code>walls</code> (600),
+   <code>Background</code> (1200).</li>
+<li>On <strong><code>Instances</code></strong>, place <strong><code>o_dev_world</code></strong> at <code>(0, 0)</code> and leave its <strong><code>world</code></strong> on
+   <strong><code>WORLD_TYPE.DARK</code></strong>.</li>
+<li>On <strong><code>Instances</code></strong>, place <strong><code>o_dev_playermarker</code></strong> at <strong><code>(60, 100)</code></strong>, below the
+   arch on the left.</li>
+<li><strong>Create → Sprite</strong>, <strong><code>spr_dark_wall_2</code></strong>, <strong>Import</strong>
+   <a href="../../images/dark-world/spr_dark_wall_2.png"><code>spr_dark_wall_2.png</code></a>, origin top-left.
+   On <strong><code>walls</code></strong>, drag it in at <strong><code>(0, 0)</code></strong>.</li>
+<li>On <strong><code>Background</code></strong>, set the <strong>Sprite</strong> to <code>spr_dark_floor</code> and tick <strong>Horizontal
+   Tile</strong> and <strong>Vertical Tile</strong>, as in the first cave.</li>
+<li>On <strong><code>collisions</code></strong>, the same four <code>o_block</code> walls: back <code>(0, 0)</code> 16 × 3, left
+   <code>(0, 0)</code> 1 × 12, right <code>(300, 0)</code> 1 × 12, bottom <code>(0, 220)</code> 16 × 1. The back wall
+   covers the arch and the cave mouth; you walk <em>into</em> the arch, not through it (Step 2).</li>
+</ol>
+<p><strong>Test:</strong> run, <span class="keys"><kbd class="key-tab">Tab</kbd></span> + <span class="keys"><kbd class="key-r">R</kbd></span>, pick <code>room_dark_meeting</code>. Kris stands below the arch on
+the left, in the Dark World sprites, and cannot leave the room.</p>
+<hr />
+<h2 id="step-2-the-arch-both-ways">Step 2 — The arch, both ways<a class="headerlink" href="#step-2-the-arch-both-ways" title="Permanent link">&para;</a></h2>
+<p>The arch is the bedroom door from <a href="../leaving-home/#step-2-the-bedroom-door-becomes-an-exit">Leaving home, Steps 2 and 3</a>,
+with one difference: a passage in rock makes no door sounds.</p>
+<p><strong>From the first cave to the second.</strong> Open <strong><code>room_dark_arrival</code></strong>.</p>
+<ol>
+<li>On <strong><code>Instances</code></strong>, place an <strong><code>o_trigger_warp</code></strong> at <strong><code>(140, 60)</code></strong>, scale <strong><code>2</code></strong> ×
+   <strong><code>1</code></strong>: a strip 40 pixels wide on the first row of floor, right under the arch.</li>
+<li>
+<p>In its <strong>Variables</strong> panel, set:</p>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>target_room</code></td>
+<td><code>room_dark_meeting</code></td>
+</tr>
+<tr>
+<td><code>target_marker</code></td>
+<td><code>0</code></td>
+</tr>
+<tr>
+<td><code>enter_sound</code></td>
+<td>leave it empty</td>
+</tr>
+<tr>
+<td><code>exit_sound</code></td>
+<td>leave it empty</td>
+</tr>
+<tr>
+<td><code>exit_direction</code></td>
+<td><code>DIR.DOWN</code></td>
+</tr>
+</tbody>
+</table>
+<p>The two sounds are empty by default (<code>objects/o_trigger_warp/o_trigger_warp.yy:38-43</code>),
+and the warp only plays a sound that exists
+(<code>objects/o_trigger_warp/Other_10.gml:7-8</code> and <code>objects/o_trigger_warp/Alarm_0.gml:2-3</code>).
+That is the <strong>open corridor</strong> kind of exit from
+<a href="../../overworld/your-first-room/#option-a-open-corridor-transition">Your first room</a>.</p>
+</li>
+<li>
+<p>Open <strong><code>room_dark_meeting</code></strong> and place an <strong><code>o_dev_marker_land</code></strong> at <strong><code>(60, 100)</code></strong>,
+   on the player marker. Its <code>m_id</code> is already <code>0</code>.</p>
+</li>
+</ol>
+<p><strong>And back.</strong></p>
+<ol>
+<li>In <strong><code>room_dark_meeting</code></strong>, place an <strong><code>o_trigger_warp</code></strong> at <strong><code>(40, 60)</code></strong>, scale
+   <strong><code>2</code></strong> × <strong><code>1</code></strong>, under the arch on the left: <code>target_room</code> <strong><code>room_dark_arrival</code></strong>,
+   <code>target_marker</code> <strong><code>0</code></strong>, no sounds, <code>exit_direction</code> <strong><code>DIR.DOWN</code></strong>.</li>
+<li>In <strong><code>room_dark_arrival</code></strong>, place an <strong><code>o_dev_marker_land</code></strong> at <strong><code>(160, 100)</code></strong>,
+   below the middle arch.</li>
+</ol>
+<p>If you used the first wall in this room (the tip under <em>Example drawings</em>), its arch is
+in the middle: put this warp at <code>(140, 60)</code> and the player marker and the landing marker
+at <code>(160, 100)</code> instead.</p>
+<div class="admonition note">
+<p class="admonition-title">What about the landing scene?</p>
+<p>Coming back to the first cave, the party lands at <code>(160, 100)</code>, above the trigger
+from <a href="../the-fall/#step-4-the-landing">The fall, Step 4</a>, which starts at <code>y</code> 120.
+Kris's feet end at <code>y</code> 99, so the trigger is not touched. If the player later walks
+over it, the flag <code>dark_world/landed</code> is already set and it only fades the screen
+in, which changes nothing on a screen that is already visible.</p>
+</div>
+<p><strong>Test:</strong> do the whole way from the bedroom, or <span class="keys"><kbd class="key-tab">Tab</kbd></span> + <span class="keys"><kbd class="key-r">R</kbd></span> to <code>room_dark_arrival</code>
+after the landing. Walk up into the arch: the screen goes black without a sound and Kris
+is in the second cave, below the left arch, facing down. Walk up into that arch: back in
+the first cave, below the middle arch. The fall does not play again.</p>
+<hr />
+<h2 id="step-3-berto-standing-in-the-cave">Step 3 — Berto, standing in the cave<a class="headerlink" href="#step-3-berto-standing-in-the-cave" title="Permanent link">&para;</a></h2>
+<p>Berto starts as an NPC, like Grandma in <a href="../leaving-home/#step-5-grandma">Leaving home, Step 5</a>,
+with his own walking sprite as the picture.</p>
+<ol>
+<li><strong>Create → Object</strong>, <strong><code>o_dark_berto</code></strong>, <strong>Sprite</strong> <strong><code>spr_berto_down</code></strong>, <strong>Parent</strong>
+   <strong><code>o_ow_npc</code></strong>. Leave the <strong>Collision Mask</strong> on <em>Same as Sprite</em>: it is the feet mask
+   you drew in <a href="../../characters/sprites/#step-1-the-down-sprite-size-origin-and-collision-mask">Character sprites, Step 1</a>,
+   so Kris bumps into his feet and can walk behind his head, as with Grandma.</li>
+<li>Place it on <strong><code>Instances</code></strong> at <strong><code>(240, 130)</code></strong>. His origin is at the feet, so that
+   is where he stands.</li>
+<li>
+<p><strong>Instance Creation Code</strong>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>// room_dark_meeting, o_dark_berto: Instance Creation Code
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>if party_contains("berto", true) {
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>    instance_destroy()
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    exit
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>}
+</code></pre></div>
+</li>
+</ol>
+<p>Why this is enough to make a statue:</p>
+<ul>
+<li><strong>He does not walk in place.</strong> <code>spr_berto_down</code> has four walking frames, but an
+  <code>o_ow_npc</code> starts with <code>image_speed</code> at 0 (<code>objects/o_ow_npc/Create_0.gml:5</code>) and
+  only plays its frames while it is talking (<code>objects/o_ow_npc/Step_0.gml:1-9</code>). Berto
+  has no <code>link_id</code>, so nothing ever makes him talk that way, and he stays on frame 0,
+  standing. His mouth is not needed: his face in the text box does the talking.</li>
+<li><strong>He blocks the way</strong>, like every <code>o_ow_interactable</code>
+  (<a href="../drawing-the-bedroom/#why-nothing-else-had-to-change">Drawing the bedroom</a> traces
+  why).</li>
+<li><strong>The first lines remove him once he has joined.</strong> After the join, the room's player
+  marker creates the real Berto every time the room is created
+  (<code>objects/o_dev_playermarker/Other_4.gml:2-4</code>). Without this check, coming back
+  through the arch would show two Bertos: one following Kris, one still standing by the
+  crystals. The engine's Noelle scene starts with the same kind of check: a flag, then
+  <code>instance_destroy()</code> and <code>exit</code>
+  (<code>rooms/room_test_cutscene/InstanceCreationCode_inst_172DAEE9.gml:1-5</code>). The <code>true</code>
+  asks about the whole party, not only the members who fit in a battle
+  (<a href="../../characters/joining-the-party/#the-functions">Joining the party</a>).</li>
+</ul>
+<p><strong>Test:</strong> <span class="keys"><kbd class="key-tab">Tab</kbd></span> + <span class="keys"><kbd class="key-r">R</kbd></span> to <code>room_dark_meeting</code>. Berto stands near the crystals, facing
+down, without moving. Kris stops at his feet and can walk behind him. Pressing <span class="keys"><kbd class="key-z">Z</kbd></span> in
+front of him does nothing yet.</p>
+<hr />
+<h2 id="step-4-the-talk-and-the-join">Step 4 — The talk, and the join<a class="headerlink" href="#step-4-the-talk-and-the-join" title="Permanent link">&para;</a></h2>
+<p>Add the scene under the lines from Step 3, so that the whole Instance Creation Code
+reads:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>// room_dark_meeting, o_dark_berto: Instance Creation Code
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>if party_contains("berto", true) {
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>    instance_destroy()
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>    exit
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>}
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>interaction_code = function() {
+<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>    cutscene_create()
+<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>    cutscene_player_canmove(false)
+<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>
+<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>    cutscene_dialogue([
+<a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a>        "{char(berto, 0)}* Whoa! Did you fall from up there too?",
+<a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a>        "* I'm Berto. I landed here this morning.",
+<a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a>        "* Every way out of this cave is dark.",
+<a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a>        "{char(berto, 1)}* Can I come with you? Nobody should walk in here alone."
+<a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a>    ])
+<a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a>
+<a id="__codelineno-1-18" name="__codelineno-1-18" href="#__codelineno-1-18"></a>    // the statue becomes a party member, on the same spot
+<a id="__codelineno-1-19" name="__codelineno-1-19" href="#__codelineno-1-19"></a>    cutscene_func(instance_destroy, [id])
+<a id="__codelineno-1-20" name="__codelineno-1-20" href="#__codelineno-1-20"></a>    cutscene_func(party_member_add, ["berto", x, y, false])
+<a id="__codelineno-1-21" name="__codelineno-1-21" href="#__codelineno-1-21"></a>    cutscene_party_interpolate()
+<a id="__codelineno-1-22" name="__codelineno-1-22" href="#__codelineno-1-22"></a>
+<a id="__codelineno-1-23" name="__codelineno-1-23" href="#__codelineno-1-23"></a>    cutscene_audio_play(mus_charjoin)
+<a id="__codelineno-1-24" name="__codelineno-1-24" href="#__codelineno-1-24"></a>    cutscene_dialogue("* (Berto joined your party.)")
+<a id="__codelineno-1-25" name="__codelineno-1-25" href="#__codelineno-1-25"></a>    cutscene_dialogue("{char(berto, 1)}* Let's find a way out of here!")
+<a id="__codelineno-1-26" name="__codelineno-1-26" href="#__codelineno-1-26"></a>
+<a id="__codelineno-1-27" name="__codelineno-1-27" href="#__codelineno-1-27"></a>    cutscene_player_canmove(true)
+<a id="__codelineno-1-28" name="__codelineno-1-28" href="#__codelineno-1-28"></a>    cutscene_play()
+<a id="__codelineno-1-29" name="__codelineno-1-29" href="#__codelineno-1-29"></a>}
+</code></pre></div>
+<p>It is the scene from <a href="../../characters/joining-the-party/#step-1-a-scene-where-he-joins">Joining the party, Step 1</a>,
+started by talking instead of by a trigger, with three changes. Line by line:</p>
+<ul>
+<li><strong><code>cutscene_func(instance_destroy, [id])</code></strong> removes the NPC. <code>id</code>, <code>x</code> and <code>y</code> are
+  read when the player presses <span class="keys"><kbd class="key-z">Z</kbd></span>, the moment <code>interaction_code</code> runs, and kept in
+  the cutscene's list. So the next line still knows where Berto stood after he is
+  gone. The engine destroys an object from its own cutscene the same way
+  (<code>objects/o_eff_revivesong/Create_0.gml:52</code>). The cutscene keeps running: it is not
+  part of the NPC, but a separate timer (<code>scripts/cutscenes/cutscenes.gml:13-21</code>).</li>
+<li><strong><code>party_member_add("berto", x, y, false)</code></strong> creates the party Berto on the NPC's
+  spot. The <code>false</code> matters. Without it, the function lines the whole party up again
+  starting from that spot (<code>scripts/party_scripts/party_scripts.gml:25-26</code>), and that
+  starts by moving the <strong>leader</strong> there (<code>:136-140</code>): Kris would jump onto Berto's
+  feet. With <code>false</code>, nobody else moves.</li>
+<li><strong><code>cutscene_party_interpolate()</code></strong> joins Berto to Kris's trail. A follower stands on
+  an old position of the leader's, <code>pos</code> steps back (<code>objects/o_actor/Step_0.gml:135-140</code>).
+  For Berto, the second in the list, <code>pos</code> is 12 (<code>objects/o_actor/Create_0.gml:28</code>
+  and <code>scripts/party_scripts/party_scripts.gml:96</code>), and his trail starts filled with
+  his own spot (<code>objects/o_actor/Other_11.gml:11</code>). Without the interpolation he would
+  stand still for twelve steps and then jump behind Kris. With it, the trail becomes a
+  straight line from Kris to Berto (<code>scripts/party_scripts/party_scripts.gml:118-128</code>),
+  so he walks over smoothly, and he turns to face Kris at once. The engine ends its
+  own scenes with it (<code>rooms/room_test_cutscene/InstanceCreationCode_inst_172DAEE9.gml:163</code>).</li>
+<li><strong><code>mus_charjoin</code></strong> is the engine's short "someone joined" tune, with the line in
+  brackets after it, as in the Noelle scene
+  (<code>rooms/room_test_cutscene/InstanceCreationCode_inst_172DAEE9.gml:141-142</code>).</li>
+</ul>
+<div class="admonition tip">
+<p class="admonition-title">Why not <code>party_member_add</code> alone?</p>
+<p><a href="../../characters/joining-the-party/#step-1-a-scene-where-he-joins">Joining the party</a>
+calls <code>party_member_add("berto")</code> with only the name. That creates Berto on the
+leader's own spot (<code>scripts/party_scripts/party_scripts.gml:19-22</code>), which is fine
+when he walks in from nowhere. Here he is already standing in the room, so he has
+to appear where he stands, or the player would see him vanish by the crystals and
+reappear inside Kris.</p>
+</div>
+<p><strong>Test:</strong> <span class="keys"><kbd class="key-tab">Tab</kbd></span> + <span class="keys"><kbd class="key-r">R</kbd></span> to <code>room_dark_meeting</code>, walk up to Berto, face him and press
+<span class="keys"><kbd class="key-z">Z</kbd></span>. His four lines play with his face in the box. Then he turns towards Kris, the
+tune plays with the bracketed line, and he says the last line. When it closes, walk
+around: Berto walks after Kris, a little behind, through the whole room.</p>
+<hr />
+<h2 id="step-5-walking-together">Step 5 — Walking together<a class="headerlink" href="#step-5-walking-together" title="Permanent link">&para;</a></h2>
+<p>Nothing new is needed for the rest. Now that <code>"berto"</code> is in <code>global.party_names</code>:</p>
+<ul>
+<li><strong>Every room creates him.</strong> The player marker makes one actor for each name
+  (<code>objects/o_dev_playermarker/Other_4.gml:1-4</code>).</li>
+<li><strong>Every warp brings him along.</strong> A warp moves the leader and every follower to the
+  landing marker (<code>scripts/party_scripts/party_scripts.gml:67-88</code>).</li>
+<li><strong>The Dark World menu shows him.</strong> Press <span class="keys"><kbd class="key-c">C</kbd></span>: he is in the party, with the stats
+  you gave him in Part 5.</li>
+</ul>
+<p><strong>Test the whole way:</strong> start in the bedroom, get the key from Grandma, open the front
+door, fall, walk up into the arch, talk to Berto. Then walk back through the left arch
+and into the second cave again: Berto follows both times, and there is only one Berto.</p>
+<div class="admonition note">
+<p class="admonition-title">Until there is a save point</p>
+<p>The party list, like the memory flags, lives only while the game runs. Close the
+game and run it again, and a new file starts with Kris alone and Berto back by the
+crystals. Saving it is the job of the save point, later in this part.</p>
+</div>
+<hr />
+<h2 id="testing-checklist">Testing checklist<a class="headerlink" href="#testing-checklist" title="Permanent link">&para;</a></h2>
+<ul>
+<li>[ ] Walking into the middle arch of the first cave goes to the second cave, without a sound.</li>
+<li>[ ] Walking into the left arch of the second cave goes back, below the middle arch, facing down.</li>
+<li>[ ] The fall does not play again when coming back to the first cave.</li>
+<li>[ ] Berto stands still by the crystals, facing down, and Kris cannot walk through his feet.</li>
+<li>[ ] Talking to him plays his lines with his face, then the tune and "(Berto joined your party.)".</li>
+<li>[ ] After the talk, Berto turns to Kris and follows without jumping.</li>
+<li>[ ] Going back and forth through the arch, Berto follows, and he is never also standing by the crystals.</li>
+<li>[ ] <span class="keys"><kbd class="key-c">C</kbd></span> shows Berto in the party.</li>
+</ul>
+<hr />
+<h2 id="common-problems">Common problems<a class="headerlink" href="#common-problems" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Likely cause</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Berto walks in place while standing</td>
+<td>His parent is not <code>o_ow_npc</code>, or something sets his <code>image_speed</code>; an <code>o_ow_npc</code> starts at 0 (Step 3)</td>
+</tr>
+<tr>
+<td>Two Bertos after coming back to the cave</td>
+<td>The <code>party_contains</code> check is missing at the top of the Instance Creation Code (Step 3)</td>
+</tr>
+<tr>
+<td>Berto is never in the cave</td>
+<td>He is already in the party, for example added with <span class="keys"><kbd class="key-tab">Tab</kbd></span> + <span class="keys"><kbd class="key-p">P</kbd></span> while testing (<a href="../../reference/console/">The console</a>). Take him out there, or close the game and run it again</td>
+</tr>
+<tr>
+<td>Kris jumps onto Berto's spot when he joins</td>
+<td><code>party_member_add</code> is missing the <code>false</code> at the end (Step 4)</td>
+</tr>
+<tr>
+<td>Berto stands still after joining, then jumps behind Kris</td>
+<td><code>cutscene_party_interpolate()</code> is missing (Step 4)</td>
+</tr>
+<tr>
+<td>Berto appears inside Kris and the statue vanishes</td>
+<td><code>party_member_add</code> has only the name; give it <code>x, y, false</code> (Step 4)</td>
+</tr>
+<tr>
+<td>No face in the box, or the game stops at Berto's first line</td>
+<td>Berto has no face entry yet; do <a href="../../characters/light-world-and-dialogue/#part-2-face-and-voice">Light World and dialogue, Part 2</a> or remove the <code>{char(berto, ...)}</code> tags</td>
+</tr>
+<tr>
+<td>Nothing stands by the crystals, and Berto is not in the party either</td>
+<td><code>o_dark_berto</code> has no <strong>Sprite</strong>; set it to <code>spr_berto_down</code></td>
+</tr>
+<tr>
+<td>The screen goes black and Kris appears at the player marker</td>
+<td>The landing marker is missing in the room you arrive in, or its <code>m_id</code> is not <code>0</code> (Step 2)</td>
+</tr>
+<tr>
+<td>Kris is sent back and forth between the caves</td>
+<td>A landing marker is inside a warp; keep markers at <code>y</code> 100 (Step 2)</td>
+</tr>
+</tbody>
+</table>
+<p>I checked every step against the engine's source, but I have not built these rooms in
+GameMaker. If something on screen does not match, treat it as a bug in this chapter and
+please tell me.</p>
+<hr />
+<h2 id="left-for-later">Left for later<a class="headerlink" href="#left-for-later" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>The cave mouth.</strong> The way on is drawn on the right but blocked. The next chapter
+  opens it, and something is waiting there to fight.</li>
+<li><strong>Berto turning when you talk to him.</strong> The NPC only has his front picture. Swapping
+  <code>sprite_index</code> to <code>spr_berto_left</code>, <code>spr_berto_right</code> or <code>spr_berto_up</code> before the
+  talk, depending on where Kris stands, would make him face the character, as
+  <a href="../the-fall/#step-2-the-door-opens-onto-nothing">The fall</a> swaps the door's picture.</li>
+<li><strong>Berto walking up to Kris.</strong> Here Kris walks to Berto. A scene where Berto notices
+  Kris and comes over is <code>cutscene_actor_move</code>, as in
+  <a href="../the-fall/#step-2-the-door-opens-onto-nothing">The fall, Step 2</a>, but on an actor
+  that exists from the start, as the engine does with Noelle
+  (<code>rooms/room_test_cutscene/InstanceCreationCode_inst_172DAEE9.gml:9-12</code>).</li>
+<li><strong>Berto leaving.</strong> <a href="../../characters/joining-the-party/#step-2-a-scene-where-he-leaves">Joining the party, Step 2</a>
+  has the scene for that, when the story needs it.</li>
+</ul>
+<h2 id="next">Next<a class="headerlink" href="#next" title="Permanent link">&para;</a></h2>
+<p>The character is not alone any more, and the cave mouth leads on. <strong>The first real
+fight</strong> is next: the first enemy, with Berto fighting at the character's side.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.tracking", "navigation.sections", "navigation.expand", "navigation.top", "search.highlight", "search.share", "content.code.annotate", "content.code.copy", "content.tabs.link", "content.tooltips", "toc.follow"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
