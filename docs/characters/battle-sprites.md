@@ -89,6 +89,53 @@ Leave it at `1`. That way you need neither `intro` nor `introb`.
 
 ---
 
+## An example set to start from
+
+The [previous chapter](sprites.md#an-example-berto) has an example Berto for the
+overworld. Here is the same Berto for the steps below: the six sprites this chapter
+treats as required, enlarged six times. Each row is one sprite:
+
+![The example Berto's battle sprites, one per row: idle (two frames), hurt, defeat
+(sitting on the floor), attackready (staff raised), attack (three frames of a swing)
+and the attack effect (a star burst in three frames)](../images/berto/preview/battle_x6.png)
+
+The attack, then back to idle:
+
+![The example Berto swinging his staff and going back to standing](../images/berto/preview/attack_x8.gif)
+
+They are 11 frames, but almost all of them start from **one** drawing: the overworld
+`spr_berto_right` standing pose, because in a battle the party faces right. On top of
+that pose:
+
+- **idle:** his staff (the weapon he gets in [Stats, equipment and spells](stats-and-equipment.md)) standing in front of him. Frame 1 is frame 0 with the upper body
+  one pixel lower, so he seems to breathe.
+- **attackready** and **attack:** the same body, with the staff in a different place
+  in each frame (raised, swinging forward, down in front). The two swinging frames use
+  the stride legs of the walk.
+- **hurt:** the upper body pushed back two pixels, eyes shut and mouth open.
+- **defeat:** the same head and hoodie, drawn lower, sitting with the legs forward.
+- **attack_eff:** three star shapes that grow and fade. This is the only new drawing.
+
+The real-size strips:
+
+| Sprite | File | Size | Frames | Fps | Origin |
+|---|---|---|---|---|---|
+| `spr_bberto_idle` | [strip](../images/berto/spr_bberto_idle_strip2.png) | 24 × 40 | 2 | 6 | 10, 39 |
+| `spr_bberto_hurt` | [strip](../images/berto/spr_bberto_hurt_strip1.png) | 24 × 40 | 1 | 0 | 10, 39 |
+| `spr_bberto_defeat` | [strip](../images/berto/spr_bberto_defeat_strip1.png) | 24 × 40 | 1 | 0 | 10, 39 |
+| `spr_bberto_attackready` | [strip](../images/berto/spr_bberto_attackready_strip1.png) | 28 × 40 | 1 | 0 | 10, 39 |
+| `spr_bberto_attack` | [strip](../images/berto/spr_bberto_attack_strip3.png) | 36 × 40 | 3 | 10 | 10, 39 |
+| `spr_bberto_attackeff` | [strip](../images/berto/spr_bberto_attackeff_strip3.png) | 32 × 32 | 3 | 15 | 16, 16 |
+
+They follow the two rules of Step 2: every character sprite is **40 pixels tall** with
+the origin at **10, 39**, so his feet never move when the pose changes, and the effect
+has its origin in the centre. They are 40 tall and not 46 like Noelle's because the
+height only has to be the same for one character. Import them the same way as the
+overworld strips; fewer frames than the engine's own (Noelle's idle has 5) is fine,
+the animation just loops sooner.
+
+---
+
 ## Step 1 — See him fight as Susie
 
 Before drawing, confirm the pipeline works. Open `room_test_characters`, add Berto to

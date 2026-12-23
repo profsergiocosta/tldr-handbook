@@ -39,6 +39,53 @@ without touching what you already drew.
 
 ---
 
+### An example Berto
+
+To show how small this job can be, I drew one example Berto. It is an original design
+for this book (an orange hoodie, because orange is his colour in
+[the next chapter](first-party-member.md)), not taken from DELTARUNE. Here are his four
+sprites, enlarged six times. Each row is one sprite, frames 0 to 3 from left to right:
+
+![The example Berto in four rows: walking down, up, left and right, four frames each.
+He has brown hair, an orange hoodie, blue trousers and brown boots](../images/berto/preview/map_x6.png)
+
+And walking, at the speed the engine plays it:
+
+![The example Berto walking in the four directions](../images/berto/preview/walk_x8.gif)
+
+The 16 frames are only **5 real drawings**. The rest are copies:
+
+- **Frame 2 is a copy of frame 0** in every direction: the standing pose shows twice
+  in the walk.
+- **Down:** only the legs change. Frame 1 lifts one foot; frame 3 is frame 1 with the
+  legs mirrored.
+- **Up:** the same body and legs as *down*, with hair where the face was.
+- **Left:** the whole *right* sprite, mirrored (in the sprite editor, *Image* →
+  *Mirror*). Mirroring moves the origin too: on a 20-pixel-wide sprite, an origin at
+  `x = 10` becomes `x = 9`.
+- **Right:** frame 3 is frame 1 with the colours of the two legs swapped, so the
+  other leg looks in front.
+
+The files, at real size, are strips with the four frames side by side:
+[`spr_berto_down_strip4.png`](../images/berto/spr_berto_down_strip4.png),
+[`spr_berto_up_strip4.png`](../images/berto/spr_berto_up_strip4.png),
+[`spr_berto_left_strip4.png`](../images/berto/spr_berto_left_strip4.png) and
+[`spr_berto_right_strip4.png`](../images/berto/spr_berto_right_strip4.png).
+To use one, create the sprite and choose **Import**: GameMaker cuts a file whose
+name ends in `_strip4` into 4 frames. (If your version does not, use *Image* →
+*Import Strip Image* in the sprite editor and say 4 frames. I have not tried either
+with these files.) Then set them up as Step 1 says:
+
+| Sprite | Size | Origin (x, y) | Fps |
+|---|---|---|---|
+| `spr_berto_down`, `spr_berto_up`, `spr_berto_right` | 20 × 40 | 10, 39 | 4 |
+| `spr_berto_left` | 20 × 40 | 9, 39 | 4 |
+
+For the collision mask of `spr_berto_down`, the recipe in Step 1 gives
+**3, 31 → 17, 38** (15 × 8).
+
+---
+
 ## Do all characters need the same size?
 
 No. The engine's own party members are different sizes, on purpose:
