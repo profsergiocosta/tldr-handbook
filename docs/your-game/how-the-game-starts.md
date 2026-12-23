@@ -189,7 +189,7 @@ In `o_world`'s **Game Start**, just above the last line:
 // objects/o_world/Other_2.gml (just above the last line)
 global.registered_chapters = [   // <-- yours
     new chapter_option(
-        "A Quiet Sanctuary",   // title in the list
+        "Beyond the Door",     // title in the list
         spr_ui_chs_ch1,        // icon (the engine's, for now)
         snd_ui_scary,          // sound when chosen
         1,                     // chapter number
@@ -250,7 +250,7 @@ you straight back there (`objects/o_ui_save_select/Step_0.gml:133-135`).
 
 1. **The chapter select**, opening with a question built from
    `datafiles/loc/chapter_select.json` ("Continue from Chapter 1?") and **Yes** / **No**.
-   **No** shows the list, with *A Quiet Sanctuary* and two empty slots.
+   **No** shows the list, with *Beyond the Door* and two empty slots.
 2. Choose **Yes**. The chapter sound plays and the screen shrinks away.
 3. **The save select**, with three empty files.
 4. Choose a file and confirm. **The naming screen** opens: type a name with the arrow
@@ -280,12 +280,12 @@ The engine's example `o_ex_intro_tldr` is a good model: it is one sprite, a shor
 cutscene and a fade (`objects/o_ex_intro_tldr/Other_10.gml`). Ours is even simpler: the
 game's title fades in, stays, and fades out. No sprite needed.
 
-1. **Create → Object**, name it **`o_intro_sanctuary`**, and set its **Parent** to
+1. **Create → Object**, name it **`o_intro_door`**, and set its **Parent** to
    **`o_intro`**.
 2. **Create** event:
 
     ```gml
-    // objects/o_intro_sanctuary/Create_0.gml
+    // objects/o_intro_door/Create_0.gml
     event_inherited()
     title_alpha = 0
     ```
@@ -296,12 +296,12 @@ game's title fades in, stays, and fades out. No sprite needed.
 3. **Draw** event:
 
     ```gml
-    // objects/o_intro_sanctuary/Draw_0.gml
+    // objects/o_intro_door/Draw_0.gml
     draw_set_font(loc_font("main"))
     draw_set_halign(fa_center)
     draw_set_color(c_white)
     draw_set_alpha(title_alpha)
-    draw_text(160, 110, "A QUIET SANCTUARY")
+    draw_text(160, 110, "BEYOND THE DOOR")
     draw_set_alpha(1)
     draw_set_halign(fa_left)
     ```
@@ -318,7 +318,7 @@ game's title fades in, stays, and fades out. No sprite needed.
    [User Events in the engine](../reference/user-events.md):
 
     ```gml
-    // objects/o_intro_sanctuary/Other_10.gml
+    // objects/o_intro_door/Other_10.gml
     cutscene_create()
     cutscene_sleep(20)
     cutscene_animate(0, 1, 30, anime_curve.linear, id, "title_alpha")
@@ -339,18 +339,18 @@ game's title fades in, stays, and fades out. No sprite needed.
    Open **`o_world`** again, its **Game Start** event, and find the
    `global.registered_chapters` block just above the last line. Change **one line** in
    it: the first `o_intro_none`, the one marked *intro on the first run*, becomes
-   **`o_intro_sanctuary`**. The whole block then reads:
+   **`o_intro_door`**. The whole block then reads:
 
     ```gml
     // objects/o_world/Other_2.gml (o_world, Game Start): the block from Step 2
     global.registered_chapters = [
         new chapter_option(
-            "A Quiet Sanctuary",   // title in the list
+            "Beyond the Door",     // title in the list
             spr_ui_chs_ch1,        // icon (the engine's, for now)
             snd_ui_scary,          // sound when chosen
             1,                     // chapter number
             room_bedroom,          // where a new file starts
-            o_intro_sanctuary,     // intro on the first run   <-- changed: was o_intro_none
+            o_intro_door,          // intro on the first run   <-- changed: was o_intro_none
             o_intro_none,          // intro while there are saves
             o_intro_none           // intro otherwise
         ),
@@ -375,7 +375,7 @@ DELTARUNE follows, where the opening only plays on a fresh start.
     The console's **Open Intro Sequence** (++tab++ + ++n++) lists every object tagged
     `TLDR_Intro` (`objects/o_dev_introselect/Create_0.gml:36`) and plays the one you
     pick, then returns to the room you were in (`objects/o_intro/Create_0.gml:6-8`). If
-    you give `o_intro_sanctuary` the tag `TLDR_Intro`, it shows up there under
+    you give `o_intro_door` the tag `TLDR_Intro`, it shows up there under
     *Uncategorized* (`objects/o_dev_selector/Create_0.gml:70`). I have not checked where
     the Tags box is in the GameMaker IDE; look for it in the object's asset properties.
 
@@ -391,7 +391,7 @@ script (`scripts/game_info/game_info.gml:1-3`):
 ```gml
 // scripts/game_info/game_info.gml
 #macro GAME_VERSION "v0.1.0"
-#macro GAME_NAME "A Quiet Sanctuary"
+#macro GAME_NAME "Beyond the Door"
 #macro GAME_LAST_COMPATIBLE_VERSION "v0.1.0" // last compatible save version
 ```
 
@@ -423,7 +423,7 @@ Do not change `GAME_W_GUI` or `GAME_H_GUI` in the same file unless you also resi
 | The chapter select shows the five DELTARUNE chapters | Your `global.registered_chapters` block is not in Game Start, or it is below `room_goto(...)` and never runs |
 | An error about an index out of range in `o_ui_chapter_select` | The two `-1` at the end of the list are missing |
 | An error in `o_ui_save_select` about `registered_chapters` | The chapter number does not match its position in the list |
-| The title card never appears | A save exists (only the first run plays it; wipe the saves), or `o_intro_sanctuary` is not in the first-run slot |
+| The title card never appears | A save exists (only the first run plays it; wipe the saves), or `o_intro_door` is not in the first-run slot |
 | The title card appears and the game hangs on black | User Event 0 does not end with `room_goto(target_room)`, or the Create event is missing `event_inherited()` |
 | Every start asks to wipe the save data, then closes | `GAME_LAST_COMPATIBLE_VERSION` is newer than `GAME_VERSION` (Step 5) |
 

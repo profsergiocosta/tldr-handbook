@@ -91,18 +91,10 @@ already done.
 
 **Test:** press **Run**, hold ++tab++ + ++r++, and pick `room_bedroom`. Kris stands in an
 empty black room in the striped sweater. If Susie and Ralsei came along from the test
-zone, that is expected for now (Step 7 deals with it). Notice what the Light World
-changes on its own:
-
-- **The sprites.** In a Light World room the engine adds `_light` to every sprite name it
-  looks for (`scripts/party_scripts/party_scripts.gml:268`).
-- **The pause menu.** ++c++ opens `o_ui_menu_lw`, the small ITEM / STAT / CELL menu,
-  instead of the Dark World one (`objects/o_actor/Step_0.gml:127-130`).
-- **Walking speed.** The player walks at 3 pixels per frame instead of 2
-  (`objects/o_actor/Create_0.gml:15`).
-- **The text box**, which you will see in Step 3: a white frame around black
-  (`scripts/misc/misc.gml:105-106`) and text with no shadow
-  (`objects/o_text_typer/Create_0.gml:13`).
+zone, that is expected for now (Step 7 deals with it). The Light World changes the
+sprites, the pause menu (++c++), the walking speed and the text box on its own;
+[Light World and Dark World](../overworld/light-and-dark-world.md#what-changes-in-the-light-world)
+lists each change.
 
 !!! note "Why the order of the two objects does not matter"
     `o_dev_world` switches the world in its **Create** event. `o_dev_playermarker` creates
@@ -342,12 +334,12 @@ block, and leave the last line, `room_goto(room_chapter_select)`, where it is.
 // objects/o_world/Other_2.gml (o_world, Game Start): replaces the block from How the game starts
 global.registered_chapters = [
     new chapter_option(
-        "A Quiet Sanctuary",           // title in the list
+        "Beyond the Door",             // title in the list
         spr_ui_chs_ch1,                // icon
         snd_ui_scary,                  // sound when chosen
         1,                             // chapter number
         room_bedroom,                  // where a new file starts
-        o_intro_sanctuary,             // intro on the first run
+        o_intro_door,                  // intro on the first run
         o_intro_none,                  // intro while there are saves
         o_intro_none,                  // intro otherwise
         SAVE_SELECT_THEME.GREAT_DOOR,  // save select theme (the default)

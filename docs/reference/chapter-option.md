@@ -4,12 +4,12 @@ One entry in the chapter select. The constructor is in `scripts/chapter_select/c
 
 ```gml
 new chapter_option(
-    "A Quiet Sanctuary",           // _name
+    "Beyond the Door",             // _name
     spr_ui_chs_ch1,                // _icon
     snd_ui_scary,                  // _sound
     1,                             // _target_chapter
     room_bedroom,                  // _default_room
-    o_intro_sanctuary,             // _intro_seq_firstrun
+    o_intro_door,                  // _intro_seq_firstrun
     o_intro_none,                  // _intro_seq_midgame
     o_intro_none,                  // _intro_seq_default
     SAVE_SELECT_THEME.GREAT_DOOR,  // save select theme

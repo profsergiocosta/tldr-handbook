@@ -7,13 +7,13 @@ If your game is in English, you can skip this chapter. If it is in Portuguese, S
 Write a line with an accent and run it:
 
 ```gml
-text = "{col(y)}* Bem-vindo Sérgio, Bonitão.{col(w)}{p}{e}"
+text = "{col(y)}* Bem-vindo, você é o campeão da nação.{col(w)}{p}{e}"
 ```
 
 On screen you get:
 
 ```text
-* Bem-vindo Srgio, Bonito.
+* Bem-vindo, voc  o campeo da nao.
 ```
 
 The accented characters vanish, and the letters carrying them go with them. No error, no warning, nothing in the Output window.
@@ -69,10 +69,10 @@ Do not test in the middle of your game. A minimal room opens in two seconds and 
 3. Select the sign and put this in its **Instance Creation Code**:
 
     ```gml
-    text = "{col(y)}* Bem-vindo Sérgio, Bonitão.{col(w)}{p}{e}"
+    text = "{col(y)}* Bem-vindo, você é o campeão da nação.{col(w)}{p}{e}"
     ```
 
-    That sentence carries two different accent families: `é` (acute, 233) and `ã` (tilde, 227). If both survive, the rest will too.
+    That sentence carries four accented letters from different families: `ê` (circumflex, 234), `é` (acute, 233), `ã` (tilde, 227) and `ç` (cedilla, 231). If all four survive, the rest will too.
 
 4. Run. If `RoomTest` is not the first room, hold ++tab++ + ++r++ (Room Select) and pick it.
 5. Read the sign, and **write down what you saw**. That is your "before".
@@ -165,7 +165,7 @@ The enemy's speech bubble in a battle and the menus use the other two assets, so
 | Pixel art, but the accents are blank gaps | the selected typeface lacks those glyphs — revisit step 3 |
 | Smooth, larger letters with no pixels | the IDE did not find the font — close it, reopen, redo this step |
 
-Run `RoomTest`. The sign should now read **`Bem-vindo Sérgio, Bonitão.`** — but with letter spacing that looks different from the rest of the game. Step 5 fixes that.
+Run `RoomTest`. The sign should now read **`Bem-vindo, você é o campeão da nação.`** — but with letter spacing that looks different from the rest of the game. Step 5 fixes that.
 
 ---
 
@@ -204,9 +204,9 @@ It is safe because no glyph in the font is drawn wider than 8px, so nothing can 
 
 | Stage | Expected result |
 |---|---|
-| Before anything | `* Bem-vindo Srgio, Bonito.` |
-| After step 4 | `* Bem-vindo Sérgio, Bonitão.` with tight, uneven spacing |
-| After step 5 | `* Bem-vindo Sérgio, Bonitão.` with the engine's regular rhythm |
+| Before anything | `* Bem-vindo, voc  o campeo da nao.` |
+| After step 4 | `* Bem-vindo, você é o campeão da nação.` with tight, uneven spacing |
+| After step 5 | `* Bem-vindo, você é o campeão da nação.` with the engine's regular rhythm |
 
 Compare the last one against any other text in the game — a menu, a sign in `room_ex_church` — to confirm the letter rhythm matches.
 

@@ -39,6 +39,8 @@ When you switch between worlds, the engine changes these rules and looks:
 | **Pause Menu** | Full `o_ui_menu` (ITEMS, EQUIP, POWER, CONFIG) | Minimal `o_ui_menu_lw` (ITEM, STAT, CELL, CONFIG) |
 | **Stats Display** | HP, Attack, Defense, Magic, TP Bar | HP, LV, EXP, Next, Guts |
 | **Equipment** | Magic Swords, Axes, Scarves, Ribbons | School Pencils, Wristwatches, Bandages |
+| **Walking speed** | 2 pixels per frame | 3 pixels per frame (`objects/o_actor/Create_0.gml:15`) |
+| **Text box** | Dark World frame (`scripts/misc/misc.gml:91-103`), text with a shadow | White frame around black (`scripts/misc/misc.gml:105-106`), no shadow (`objects/o_text_typer/Create_0.gml:13`) |
 
 ---
 

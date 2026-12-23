@@ -83,7 +83,7 @@ in [The bedroom, Step 6](../your-game/the-bedroom.md#step-6-the-opening-text) an
 | `o_intro` (and every intro, its children) | **0** | **play the intro**. In `o_intro` it is empty: each intro writes its own, and it must end with `room_goto(target_room)` (`objects/o_intro/Other_10.gml:1-2`) | by `__intro_init()`, which first sets `target_room` to the save select (`objects/o_intro/Create_0.gml:3-10`). When the player picks a chapter, the chapter's `exec` creates the intro and calls `__intro_init()` (`scripts/chapter_select/chapter_select.gml:61-73`) |
 | `o_intro_none` | **0** | goes straight on: its whole User Event 0 is one `room_goto` | `objects/o_intro_none/Other_10.gml:1` |
 
-Your own: `o_intro_sanctuary` in
+Your own: `o_intro_door` in
 [How the game starts, Step 4](../your-game/how-the-game-starts.md#step-4-a-title-card-of-your-own).
 
 ---

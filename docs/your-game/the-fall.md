@@ -211,21 +211,12 @@ the new room fades it back in yet. Step 4 does.
 
 ### What the Dark World changes on its own
 
-Walk around and open the menu. Compared with the bedroom, without any code of yours:
-
-- **The sprites** have no `_light` (*How the fall works*, point 4).
-- **The pause menu.** ++c++ opens `o_ui_menu`, the big Dark World menu, instead of the
-  small Light World one (`objects/o_actor/Step_0.gml:126-130`).
-- **Walking speed.** 2 pixels per frame instead of 3
-  (`objects/o_actor/Create_0.gml:15`).
-- **The text box**, which you will see in Step 4: the Dark World frame
-  (`scripts/misc/misc.gml:91-103`) and text with a shadow
-  (`objects/o_text_typer/Create_0.gml:13`).
-- **The pockets.** When the world switches from Light to Dark, `world_switch` calls
-  `convert_leader_equipment` (`scripts/misc/misc.gml:287-293`), which turns every Light
-  World item that has a Dark World counterpart into it, weapons and armour included
-  (`scripts/misc/misc.gml:265-284`). [Light World and Dark World](../overworld/light-and-dark-world.md#equipment-in-the-light-world)
-  shows how to give an item a counterpart.
+Walk around and open the menu. Compared with the bedroom, without any code of yours,
+the sprites have no `_light` (*How the fall works*, point 4), ++c++ opens the big Dark
+World menu, the walk is slower, the text box has the Dark World frame, and Light World
+items with a Dark World counterpart are swapped for it.
+[Light World and Dark World](../overworld/light-and-dark-world.md#what-changes-in-the-light-world)
+lists each change.
 
 ---
 
