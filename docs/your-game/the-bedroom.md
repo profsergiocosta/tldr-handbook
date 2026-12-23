@@ -13,10 +13,10 @@ Nothing here is new engine knowledge. Every piece was explained in an earlier ch
 and each step links back to it instead of explaining it again. What is new is putting
 the pieces together into the first room of *our* game.
 
-!!! info "How Part 6 works"
+!!! info "How Part 5 works"
     From here on, each chapter adds one piece to the same game, in the order the player
     meets it. The chapter says what to do; the *why* lives in the chapter it links to.
-    The plan for the whole part is in the [Introduction](../index.md#part-6-your-own-game).
+    The plan for the whole part is in the [Introduction](../index.md#part-5-your-own-game).
 
 ---
 
@@ -26,7 +26,7 @@ A one-screen room called **`room_bedroom`**:
 
 | Piece | Object | Explained in |
 |---|---|---|
-| The Light World switch | `o_dev_world` with `world` set to `WORLD_TYPE.LIGHT` | [Light World and dialogue](../characters/light-world-and-dialogue.md#what-makes-a-room-a-light-world-room) |
+| The Light World switch | `o_dev_world` with `world` set to `WORLD_TYPE.LIGHT` | [Light World and Dark World](../overworld/light-and-dark-world.md#what-makes-a-room-a-light-world-room) |
 | Where the character stands | `o_dev_playermarker` | [Your first room](../overworld/your-first-room.md#step-1-the-two-essential-objects) |
 | Walls | `o_block` | [Rooms and collision](../overworld/rooms-and-collision.md#walls) |
 | The bed | `o_bedroom_bed`, a child of `o_ow_sign` | [NPCs and dialogue](../overworld/npcs-and-dialogue.md#a-sign) |
@@ -47,8 +47,8 @@ the real furniture can come later without changing any code.
     The leader of a new file is `kris`, the first name in `global.party_names`
     (`objects/o_world/Other_2.gml:141-143`), and the engine already has Kris's Light World
     sprites (`spr_kris_down_light` and the others). So for now the character waking up
-    is Kris. Making your own main character is the work of
-    [Part 5](../characters/sprites.md).
+    is Kris. A character of your own comes later in this part, in
+    [A new character](berto-sprites.md).
 
 ---
 

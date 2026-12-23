@@ -2,9 +2,10 @@
 
 At the end of the last chapter the character stood alone in a purple cave, with a dark
 arch in the back wall that did not open. In this chapter it opens. On the other side is
-a second cave, and someone is already there: **Berto**, the party member from Part 5,
-who fell into the Dark World before you did. The character talks to him, he asks to come
-along, and from then on he walks behind the character into every room.
+a second cave, and someone is already there: **Berto**, the character you drew and
+registered in the last two chapters, who fell into the Dark World before you did. The
+character talks to him, he asks to come along, and from then on he walks behind the
+character into every room.
 
 By the end, the arch works both ways, Berto stands in the new cave until you talk to
 him, and after the talk he is in the party, follows the character through the arch, and
@@ -12,25 +13,15 @@ is never standing in the cave twice.
 
 Almost all of this is old. Rooms and walls are as in [The bedroom](the-bedroom.md), the
 two-way door is the one from [Leaving home](leaving-home.md), and someone you talk to is
-Grandma again. Joining the party was [Joining the party](../characters/joining-the-party.md),
-in Part 5. One thing is new: a character who is a **statue** first and a **party member**
-afterwards, on the same spot.
+Grandma again. Berto himself, his sprites, his registration and his face, comes from
+[A new character](berto-sprites.md) and [Making Berto a party member](berto-party-member.md).
+Two things are new: joining the party, and a character who is a **statue** first and a
+**party member** afterwards, on the same spot.
 
-!!! info "How Part 6 works"
+!!! info "How Part 5 works"
     Each chapter adds one piece to the same game. What a step relies on is explained in
     the chapter it links to. The plan for the whole part is in the
-    [Introduction](../index.md#part-6-your-own-game).
-
-!!! warning "Berto has to exist first"
-    This chapter uses the Berto you built in Part 5. At the very least you need his
-    sprites from [Character sprites](../characters/sprites.md) and the three pieces from
-    [Your first party member](../characters/first-party-member.md): `o_actor_berto`,
-    `party_m_berto` and the registration in `o_world`. His face in the text box comes
-    from [Light World and dialogue, Part 2](../characters/light-world-and-dialogue.md#part-2-face-and-voice);
-    if you skipped it, take the `{char(berto, ...)}` tags out of the text in Step 4 and
-    the scene still works. The next chapter is a fight, and for that he will also need
-    [Battle sprites and icons](../characters/battle-sprites.md) and
-    [Stats, equipment and spells](../characters/stats-and-equipment.md).
+    [Introduction](../index.md#part-5-your-own-game).
 
 ---
 
@@ -42,14 +33,14 @@ afterwards, on the same spot.
 | The arch, both ways | `o_trigger_warp` in each room, with no sounds | [Leaving home](leaving-home.md#step-2-the-bedroom-door-becomes-an-exit) and [Your first room](../overworld/your-first-room.md#option-a-open-corridor-transition) |
 | Where the party arrives | `o_dev_marker_land` in each room | [Leaving home](leaving-home.md#how-a-door-moves-the-party) |
 | Berto, standing in the cave | `o_dark_berto`, a child of `o_ow_npc` | [Leaving home, Step 5](leaving-home.md#step-5-grandma) |
-| Berto joining | a cutscene with `party_member_add` | [Joining the party](../characters/joining-the-party.md#step-1-a-scene-where-he-joins) |
+| Berto joining | a cutscene with `party_member_add` | Step 4 below, and the [party functions](../reference/party-member.md#functions-that-take-the-registration-name) |
 
 ### Example drawings
 
 There is one new picture: the back wall of the second cave. The arch on the left is the
 way back to the first room; the cave mouth on the right is the way on, which a later
 chapter opens. The floor is the same `spr_dark_floor` as before, and Berto is the
-example Berto from [Character sprites](../characters/sprites.md#an-example-berto). This
+example Berto from [A new character](berto-sprites.md#an-example-berto). This
 is the room with him in it, enlarged three times:
 
 ![The second Dark World room: the same purple rock with cyan crystals, a dark arch on
@@ -188,7 +179,7 @@ with his own walking sprite as the picture.
 
 1. **Create → Object**, **`o_dark_berto`**, **Sprite** **`spr_berto_down`**, **Parent**
    **`o_ow_npc`**. Leave the **Collision Mask** on *Same as Sprite*: it is the feet mask
-   you drew in [Character sprites, Step 1](../characters/sprites.md#step-1-the-down-sprite-size-origin-and-collision-mask),
+   you drew in [A new character, Step 1](berto-sprites.md#step-1-the-down-sprite-size-origin-and-collision-mask),
    so Kris bumps into his feet and can walk behind his head, as with Grandma.
 2. Place it on **`Instances`** at **`(240, 130)`**. His origin is at the feet, so that
    is where he stands.
@@ -220,7 +211,7 @@ Why this is enough to make a statue:
   `instance_destroy()` and `exit`
   (`rooms/room_test_cutscene/InstanceCreationCode_inst_172DAEE9.gml:1-5`). The `true`
   asks about the whole party, not only the members who fit in a battle
-  ([Joining the party](../characters/joining-the-party.md#the-functions)).
+  ([the party functions](../reference/party-member.md#functions-that-take-the-registration-name)).
 
 **Test:** ++tab++ + ++r++ to `room_dark_meeting`. Berto stands near the crystals, facing
 down, without moving. Kris stops at his feet and can walk behind him. Pressing ++z++ in
@@ -265,8 +256,9 @@ interaction_code = function() {
 }
 ```
 
-It is the scene from [Joining the party, Step 1](../characters/joining-the-party.md#step-1-a-scene-where-he-joins),
-started by talking instead of by a trigger, with three changes. Line by line:
+It is a talk like Grandma's, with the join at the end. The dialogue and
+`cutscene_func` work as in [Cutscenes](../overworld/cutscenes.md). The new lines, one
+by one:
 
 - **`cutscene_func(instance_destroy, [id])`** removes the NPC. `id`, `x` and `y` are
   read when the player presses ++z++, the moment `interaction_code` runs, and kept in
@@ -293,8 +285,7 @@ started by talking instead of by a trigger, with three changes. Line by line:
   (`rooms/room_test_cutscene/InstanceCreationCode_inst_172DAEE9.gml:141-142`).
 
 !!! tip "Why not `party_member_add` alone?"
-    [Joining the party](../characters/joining-the-party.md#step-1-a-scene-where-he-joins)
-    calls `party_member_add("berto")` with only the name. That creates Berto on the
+    `party_member_add("berto")`, with only the name, also works. That creates Berto on the
     leader's own spot (`scripts/party_scripts/party_scripts.gml:19-22`), which is fine
     when he walks in from nowhere. Here he is already standing in the room, so he has
     to appear where he stands, or the player would see him vanish by the crystals and
@@ -316,7 +307,7 @@ Nothing new is needed for the rest. Now that `"berto"` is in `global.party_names
 - **Every warp brings him along.** A warp moves the leader and every follower to the
   landing marker (`scripts/party_scripts/party_scripts.gml:67-88`).
 - **The Dark World menu shows him.** Press ++c++: he is in the party, with the stats
-  you gave him in Part 5.
+  you gave him in [Making Berto a party member](berto-party-member.md#step-2-the-data-struct).
 
 **Test the whole way:** start in the bedroom, get the key from Grandma, open the front
 door, fall, walk up into the arch, talk to Berto. Then walk back through the left arch
@@ -353,7 +344,7 @@ and into the second cave again: Berto follows both times, and there is only one 
 | Kris jumps onto Berto's spot when he joins | `party_member_add` is missing the `false` at the end (Step 4) |
 | Berto stands still after joining, then jumps behind Kris | `cutscene_party_interpolate()` is missing (Step 4) |
 | Berto appears inside Kris and the statue vanishes | `party_member_add` has only the name; give it `x, y, false` (Step 4) |
-| No face in the box, or the game stops at Berto's first line | Berto has no face entry yet; do [Light World and dialogue, Part 2](../characters/light-world-and-dialogue.md#part-2-face-and-voice) or remove the `{char(berto, ...)}` tags |
+| No face in the box, or the game stops at Berto's first line | Berto has no face entry yet; do [Making Berto a party member, Step 5](berto-party-member.md#step-5-a-face-and-a-voice) or remove the `{char(berto, ...)}` tags |
 | Nothing stands by the crystals, and Berto is not in the party either | `o_dark_berto` has no **Sprite**; set it to `spr_berto_down` |
 | The screen goes black and Kris appears at the player marker | The landing marker is missing in the room you arrive in, or its `m_id` is not `0` (Step 2) |
 | Kris is sent back and forth between the caves | A landing marker is inside a warp; keep markers at `y` 100 (Step 2) |
@@ -378,11 +369,13 @@ please tell me.
   [The fall, Step 2](the-fall.md#step-2-the-door-opens-onto-nothing), but on an actor
   that exists from the start, as the engine does with Noelle
   (`rooms/room_test_cutscene/InstanceCreationCode_inst_172DAEE9.gml:9-12`).
-- **Berto leaving.** [Joining the party, Step 2](../characters/joining-the-party.md#step-2-a-scene-where-he-leaves)
+- **Berto leaving.** [Party members](../reference/party-member.md#a-scene-where-he-leaves)
   has the scene for that, when the story needs it.
 
 ## Next
 
 The character is not alone any more, and the cave mouth leads on.
-[The first fight](the-first-fight.md) is next: the first enemy, with Berto fighting at
-the character's side.
+Before the first fight, Berto needs to look like himself in a battle and to have numbers
+of his own: [Berto's battle sprites](berto-battle-sprites.md) is next, then
+[Berto's stats, equipment and spell](berto-stats.md), and then
+[The first fight](the-first-fight.md).

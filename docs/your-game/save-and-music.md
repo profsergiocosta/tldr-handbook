@@ -19,10 +19,10 @@ in [The bedroom](the-bedroom.md). Two things are new: the engine's **save point*
 does all the saving for you once you place it, and the engine's **music objects**, which
 decide what plays in each room.
 
-!!! info "How Part 6 works"
+!!! info "How Part 5 works"
     Each chapter adds one piece to the same game. What a step relies on is explained in
     the chapter it links to. The plan for the whole part is in the
-    [Introduction](../index.md#part-6-your-own-game).
+    [Introduction](../index.md#part-5-your-own-game).
 
 ---
 
@@ -213,7 +213,7 @@ is a child of `o_actor_e`
 1. **Create → Sprite**, name it **`spr_save_crystal`**, and **Import**
    [`spr_save_crystal_strip4.png`](../images/save/spr_save_crystal_strip4.png):
    GameMaker cuts a file whose name ends in `_strip4` into 4 frames, as for Berto's walk
-   ([Character sprites](../characters/sprites.md#an-example-berto)).
+   ([A new character](berto-sprites.md#an-example-berto)).
 2. Set the **origin** to **Bottom Centre** (`10, 19`) and **Fps** to **6**. That is
    what the engine's own save point uses: origin `10, 19` and 6 frames per second
    (`sprites/spr_ow_save/spr_ow_save.yy:31`, `:67`, `:88-89`).

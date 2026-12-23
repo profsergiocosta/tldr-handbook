@@ -1,21 +1,21 @@
-# Stats, equipment and spells
+# Berto's stats, equipment and spell
 
-Berto is registered and has his own sprites. His numbers are the few you set in
-[Your first party member](first-party-member.md) (80 HP, attack 10, the borrowed
+Berto is in the party and has his own battle sprites. His numbers are the few you set in
+[Making Berto a party member](berto-party-member.md#step-2-the-data-struct) (80 HP, attack 10, the borrowed
 `item_w_wood_blade`), and everything else is still the base `party_m`'s: no armour and
 one test spell. This chapter gives him a description, three "power" stats for the menu,
 a weapon, armour and a spell of his own, testing after each.
 
-You need the previous chapter's `party_m_berto` script. Put the new item constructors in
+You need the `party_m_berto` script from [Making Berto a party member](berto-party-member.md#step-2-the-data-struct). Put the new item constructors in
 **another** script of your own, for example **`rpg_items`**, so that the party data and
 the items stay separate.
 
 !!! danger "Wipe your save while you iterate"
     Party data is part of the save: when a save file exists, the game **loads Berto's
     stats and equipment from it**, not from your constructor (`save_load` in
-    `objects/o_world/Other_2.gml`, the same mechanism that made him disappear in the
-    previous chapter). After you change his constructor, old saves keep the old values.
-    Use ++tab++ + ++d++ (*Wipe Save Files*) or delete the `save_ch*` files before
+    `objects/o_world/Other_2.gml`, the same mechanism that could make him disappear in
+    [Making Berto a party member](berto-party-member.md#step-3-register-him)). After you
+    change his constructor, old saves keep the old values. Use ++tab++ + ++d++ (*Wipe Save Files*) or delete the `save_ch*` files before
     testing a change.
 
 ---
@@ -94,12 +94,12 @@ Four things to notice:
 - `item_register(...)` after the constructor tags the item for the engine. Every
   base-game item ends with it, so do the same.
 - For the Light World, weapons also have an `lw_counterpart`. This chapter leaves it out;
-  [the next one](light-world-and-dialogue.md) is about the Light World.
+  [Light World and Dark World](../overworld/light-and-dark-world.md#equipment-in-the-light-world) shows it.
 
 Now equip it in `party_m_berto`:
 
 ```gml
-weapon = new item_w_berto_staff()    // replaces the placeholder item_w_wood_blade from the previous chapters
+weapon = new item_w_berto_staff()    // replaces the placeholder item_w_wood_blade from Making Berto a party member
 ```
 
 **Test:** wipe the save, add Berto, open the menu and look at his stats: **Attack** and
@@ -228,5 +228,5 @@ in this chapter.
 
 ## Next
 
-[Light World and dialogue](light-world-and-dialogue.md): his Light World sprites, and
-making him speak.
+[The first fight](the-first-fight.md): the cave mouth opens, and Berto fights at the
+character's side.

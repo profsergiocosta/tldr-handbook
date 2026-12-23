@@ -9,10 +9,10 @@ So the chapter is split the same way: one part about **drawing** a sprite in Gam
 own editor, and one part about **swapping** it into the room. No code changes. Everything the furniture *does* (the
 text, the memory, the walls) stays exactly as the last chapter left it.
 
-!!! info "How Part 6 works"
+!!! info "How Part 5 works"
     Each chapter adds one piece to the same game. What a step relies on is explained in
     the chapter it links to. The plan for the whole part is in the
-    [Introduction](../index.md#part-6-your-own-game).
+    [Introduction](../index.md#part-5-your-own-game).
 
 ---
 
@@ -261,13 +261,13 @@ once more; nothing about where Kris can go has changed.
 
 The one waking up in the bedroom is still Kris, in Kris's Light World sprites, because
 the party is `["kris"]` ([The bedroom](the-bedroom.md#step-7-wake-up-alone)). Drawing your
-own main character is a bigger job, and it has its own chapters:
+own main character is a bigger job, and it has its own chapters later in this part:
 
-- [Character sprites](../characters/sprites.md): the four directions, origin at the feet,
+- [A new character](berto-sprites.md): the four directions, origin at the feet,
   and the collision box;
-- [Light World and dialogue](../characters/light-world-and-dialogue.md#part-1-the-light-world):
+- [Light World and Dark World](../overworld/light-and-dark-world.md#how-the-engine-picks-the-light-world-sprite):
   the `_light` versions, which is what the bedroom shows;
-- [Your first party member](../characters/first-party-member.md): registering the
+- [Making Berto a party member](berto-party-member.md): registering the
   character, so that its name can go into that `["kris"]` list.
 
 Unlike the furniture, a character's origin goes at the **feet**, not the top-left

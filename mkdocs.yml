@@ -85,41 +85,38 @@ nav:
     - "Ch 5: Your First Room":           overworld/your-first-room.md
     - "Ch 6: NPCs and Dialogue":         overworld/npcs-and-dialogue.md
     - "Ch 7: Cutscenes and Camera":      overworld/cutscenes.md
+    - "Ch 8: Light World and Dark World": overworld/light-and-dark-world.md
 
   - Part 3 — The Battle System:
-    - "Ch 8: How a Fight Works":         battle-system/overview.md
-    - "Ch 9: Your First Enemy":          battle-system/your-first-enemy.md
-    - "Ch 10: The Enemy's Attack":       battle-system/the-enemys-attack.md
-    - "Ch 11: The Arena":                battle-system/the-arena.md
-    - "Ch 12: Advanced Patterns":        battle-system/advanced-patterns.md
+    - "Ch 9: How a Fight Works":         battle-system/overview.md
+    - "Ch 10: Your First Enemy":         battle-system/your-first-enemy.md
+    - "Ch 11: The Enemy's Attack":       battle-system/the-enemys-attack.md
+    - "Ch 12: The Arena":                battle-system/the-arena.md
+    - "Ch 13: Advanced Patterns":        battle-system/advanced-patterns.md
 
   - Part 4 — Items and Shops:
-    - "Ch 13: Items and Equipment":      systems/items-and-equipment.md
-    - "Ch 14: Shops and Vendors":        systems/shops-and-vendors.md
+    - "Ch 14: Items and Equipment":      systems/items-and-equipment.md
+    - "Ch 15: Shops and Vendors":        systems/shops-and-vendors.md
 
-  - Part 5 — Your Own Characters:
-    - "Ch 15: Character Sprites":        characters/sprites.md
-    - "Ch 16: Your First Party Member":  characters/first-party-member.md
-    - "Ch 17: Battle Sprites and Icons": characters/battle-sprites.md
-    - "Ch 18: Stats, Equipment and Spells": characters/stats-and-equipment.md
-    - "Ch 19: Light World and Dialogue":  characters/light-world-and-dialogue.md
-    - "Ch 20: Joining the Party":        characters/joining-the-party.md
+  - Part 5 — Your Own Game:
+    - "Ch 16: How the Game Starts":      your-game/how-the-game-starts.md
+    - "Ch 17: The Bedroom":              your-game/the-bedroom.md
+    - "Ch 18: Drawing the Bedroom":      your-game/drawing-the-bedroom.md
+    - "Ch 19: Leaving Home":             your-game/leaving-home.md
+    - "Ch 20: The Fall to the Dark World": your-game/the-fall.md
+    - "Ch 21: A New Character: Berto's Sprites": your-game/berto-sprites.md
+    - "Ch 22: Making Berto a Party Member": your-game/berto-party-member.md
+    - "Ch 23: Berto Joins the Party":    your-game/berto-joins.md
+    - "Ch 24: Berto's Battle Sprites":   your-game/berto-battle-sprites.md
+    - "Ch 25: Berto's Stats, Equipment and Spell": your-game/berto-stats.md
+    - "Ch 26: The First Fight":          your-game/the-first-fight.md
+    - "Ch 27: A Save Point and Music":   your-game/save-and-music.md
 
-  - Part 6 — Your Own Game:
-    - "Ch 21: How the Game Starts":      your-game/how-the-game-starts.md
-    - "Ch 22: The Bedroom":              your-game/the-bedroom.md
-    - "Ch 23: Drawing the Bedroom":      your-game/drawing-the-bedroom.md
-    - "Ch 24: Leaving Home":             your-game/leaving-home.md
-    - "Ch 25: The Fall to the Dark World": your-game/the-fall.md
-    - "Ch 26: Berto Joins the Party":    your-game/berto-joins.md
-    - "Ch 27: The First Fight":          your-game/the-first-fight.md
-    - "Ch 28: A Save Point and Music":   your-game/save-and-music.md
-
-  - Part 7 — More of the World (optional):
-    - "Ch 29: Climbing and Traversal":   overworld/climbing.md
-    - "Ch 30: Hazards and Dodging":      overworld/hazards-and-chases.md
-    - "Ch 31: Shortcuts and Mechanisms": overworld/shortcuts-and-triggers.md
-    - "Ch 32: Lighting and Atmosphere":  overworld/lighting-and-atmosphere.md
+  - Part 6 — More of the World (optional):
+    - "Ch 28: Climbing and Traversal":   overworld/climbing.md
+    - "Ch 29: Hazards and Dodging":      overworld/hazards-and-chases.md
+    - "Ch 30: Shortcuts and Mechanisms": overworld/shortcuts-and-triggers.md
+    - "Ch 31: Lighting and Atmosphere":  overworld/lighting-and-atmosphere.md
 
   - Appendix:
     - "More About Fonts":                appendix/fonts.md

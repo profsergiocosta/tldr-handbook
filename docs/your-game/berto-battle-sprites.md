@@ -1,11 +1,12 @@
-# Battle sprites and icons
+# Berto's battle sprites and icons
 
-Right now Berto fights **as Susie**: you registered him in the
-[previous chapter](first-party-member.md), and everything you did not set in
+Berto has joined the party, and the next cave holds the first fight. Right now he would
+fight **as Susie**: you registered him in
+[Making Berto a party member](berto-party-member.md), and everything you did not set in
 `party_m_berto` came from the base `party_m`, which holds Susie's battle sprites. This
 chapter gives him his own, plus his own menu icons.
 
-It is the biggest art job in Part 5, so it is done **one piece at a time**: first you
+It is the biggest art job in this part, so it is done **one piece at a time**: first you
 see him fight with the borrowed sprites, then you replace them in the order the battle
 needs them, testing after each.
 
@@ -91,7 +92,7 @@ Leave it at `1`. That way you need neither `intro` nor `introb`.
 
 ## An example set to start from
 
-The [previous chapter](sprites.md#an-example-berto) has an example Berto for the
+[A new character](berto-sprites.md#an-example-berto) has an example Berto for the
 overworld. Here is the same Berto for the steps below: the six sprites this chapter
 treats as required, enlarged six times. Each row is one sprite:
 
@@ -107,7 +108,7 @@ They are 11 frames, but almost all of them start from **one** drawing: the overw
 `spr_berto_right` standing pose, because in a battle the party faces right. On top of
 that pose:
 
-- **idle:** his staff (the weapon he gets in [Stats, equipment and spells](stats-and-equipment.md)) standing in front of him. Frame 1 is frame 0 with the upper body
+- **idle:** his staff (the weapon he gets in [Stats, equipment and spells](berto-stats.md)) standing in front of him. Frame 1 is frame 0 with the upper body
   one pixel lower, so he seems to breathe.
 - **attackready** and **attack:** the same body, with the staff in a different place
   in each frame (raised, swinging forward, down in front). The two swinging frames use
@@ -140,11 +141,12 @@ the animation just loops sooner.
 
 ## Step 1 — See him fight as Susie
 
-Before drawing, confirm the pipeline works. Open `room_test_characters`, add Berto to
-the party with ++tab++ + ++p++ (right arrow four times, ++enter++), then start a fight
-with ++tab++ + ++e++ (Encounter Select) and pick any encounter.
+Before drawing, confirm the pipeline works. Run the game and get Berto into the party:
+talk to him in `room_dark_meeting`, as in [Berto joins the party](berto-joins.md), or add
+him with ++tab++ + ++p++ (right arrow four times, ++enter++). Then start a fight with
+++tab++ + ++e++ (Encounter Select) and pick any encounter of the engine's.
 
-Berto fights, with Susie's sprites and Susie's placeholder icon. (If the game crashes the first time he attacks, with `weapon_element` in the error, he has no weapon: see the danger box in [Your first party member](first-party-member.md), Step 2.) Use ++tab++ + ++w++ to
+Berto fights, with Susie's sprites and Susie's placeholder icon. (If the game crashes the first time he attacks, with `weapon_element` in the error, he has no weapon: see the danger box in [Making Berto a party member](berto-party-member.md#step-2-the-data-struct), Step 2.) Use ++tab++ + ++w++ to
 leave the fight. If this step fails, fix it before drawing anything.
 
 ---
@@ -331,5 +333,5 @@ treat it as a bug in this chapter.
 
 ## Next
 
-[Stats, equipment and spells](stats-and-equipment.md) gives Berto his **own stats, weapon, armour and spells**, instead of
-the values he inherited from the base party member.
+[Berto's stats, equipment and spell](berto-stats.md) gives Berto his **own stats, weapon, armour and a spell**, instead of
+the values he inherited from the base party member. Then comes the first fight.

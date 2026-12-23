@@ -307,7 +307,7 @@ Whichever transition style you use, the destination room **must** know where the
 ---
 
 !!! tip "What about DELTARUNE's Fast-Travel Shortcut Door?"
-    If you are looking for the iconic black door wrapped in red fire that opens a menu with multiple destination choices (`{choice(...)}`), tlDR Engine provides a specialized object: **`o_ow_shortcut_door`**. It is in [Shortcut doors and mechanisms](shortcuts-and-triggers.md), in the optional Part 7.
+    If you are looking for the iconic black door wrapped in red fire that opens a menu with multiple destination choices (`{choice(...)}`), tlDR Engine provides a specialized object: **`o_ow_shortcut_door`**. It is in [Shortcut doors and mechanisms](shortcuts-and-triggers.md), in the optional Part 6.
 
 ---
 

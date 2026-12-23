@@ -1,0 +1,133 @@
+# Light World and Dark World
+
+DELTARUNE has two worlds. The **Light World** is the everyday one: a town, a school, a
+house, Kris in a green sweater. The **Dark World** is the strange one under it, where
+the fights happen and everyone looks like a hero. The tlDR Engine knows both, and a room
+says which one it belongs to.
+
+This chapter is short. It explains what decides the world of a room, what changes when
+the world changes, and how sprites and items follow along. It ends with a room you
+already have shown in the Light World.
+
+---
+
+## What makes a room a Light World room
+
+To make any room a Light World room:
+
+1. Place **`o_dev_world`** on the `Instances` layer (depth `300`).
+2. Open its **Variable Definitions** in the Inspector.
+3. Set **`world`** to **`WORLD_TYPE.LIGHT`**.
+
+When the room loads, `o_dev_world` calls `world_switch(WORLD_TYPE.LIGHT)` (`scripts/misc/misc.gml:287`), which sets `global.world` and converts the **leader's** equipment (`convert_leader_equipment()`). From then on, the rest of the engine reads `global.world`:
+
+- Party sprites switch to their `_light` variants, e.g. `spr_kris_down_light` (`scripts/party_scripts/party_scripts.gml:268`).
+- Items with an `lw_counterpart` are converted (`scripts/misc/misc.gml:250`).
+- The pause menu opens `o_ui_menu_lw` instead of the Dark World menu.
+
+`world_switch` does **not** remove anyone from the party. Who follows Kris in the Light World is still `global.party_names`; use `party_member_kick` if a scene needs Kris alone.
+
+---
+
+## What changes in the Light World
+
+When you switch between worlds, the engine changes these rules and looks:
+
+| Feature | Dark World (`WORLD_TYPE.DARK`) | Light World (`WORLD_TYPE.LIGHT`) |
+|---|---|---|
+| **Kris Appearance** | Blue skin, silver armor, cape | Striped green sweater, brown skin |
+| **Pause Menu** | Full `o_ui_menu` (ITEMS, EQUIP, POWER, CONFIG) | Minimal `o_ui_menu_lw` (ITEM, STAT, CELL, CONFIG) |
+| **Stats Display** | HP, Attack, Defense, Magic, TP Bar | HP, LV, EXP, Next, Guts |
+| **Equipment** | Magic Swords, Axes, Scarves, Ribbons | School Pencils, Wristwatches, Bandages |
+
+---
+
+## How the engine picks the Light World sprite
+
+In a Light World room the engine adds `_light` to the end of every party sprite name it
+looks for (`party_m_get_cardinal` in `scripts/party_scripts/party_scripts.gml`). For Kris:
+
+| Dark World | Light World |
+|---|---|
+| `spr_kris_down` | `spr_kris_down_light` |
+| `spr_kris_up` | `spr_kris_up_light` |
+| `spr_kris_left` | `spr_kris_left_light` |
+| `spr_kris_right` | `spr_kris_right_light` |
+
+The engine's other Light World sprites follow the same naming (`spr_noelle_down_light`,
+...). Per the comment on `asset_get_index_state` (`scripts/custom/custom.gml`), if the
+`_light` sprite **does not exist, the normal sprite is used instead**. So a character of
+your own, such as the Berto of [Part 5](../your-game/berto-sprites.md), looks the same in
+both worlds until you draw his `_light` versions. If you do, follow the same rules as his
+Dark World sprites (4 frames, origin at the feet, Fps 4) and add `_light` to each name.
+Light World characters are usually drawn smaller and plainer: the engine's are the
+school-day versions of the characters.
+
+---
+
+## Try it: your first room, in the Light World
+
+1. In `room_sanctuary` from [Your first room](your-first-room.md), select the
+   **`o_dev_world`** instance and, in the **Inspector**, open its *Variable
+   Definitions*. Set **`world`** to **`WORLD_TYPE.LIGHT`**.
+2. Run, go to the room with ++tab++ + ++r++, and walk.
+
+Kris and Susie switch to their Light World sprites. Ralsei has none in the engine, so
+he looks the same: that is the fallback above. The pause menu (++c++) is the small Light
+World one. Set `world` back to `WORLD_TYPE.DARK` when you are done.
+
+---
+
+## Equipment in the Light World
+
+When the **leader** enters the Light World, the engine converts their weapon and armour
+to their `lw_counterpart`. An item whose `lw_counterpart` is `undefined` (the default) has
+no Light World version, and per the engine's comment on that field "nothing appears in the
+light world" for it (`scripts/item/item.gml`).
+
+This only matters for the leader. When a character of your own leads, give their items a
+counterpart, for example the engine's `item_w_lw_pencil`:
+
+```gml
+// inside the weapon's constructor, in your own items script
+lw_counterpart = item_w_lw_pencil
+```
+
+`lw_counterpart` is a **script reference**, not a string: write `item_w_lw_pencil`, not
+`"item_w_lw_pencil"`.
+
+The way back is `dw_counterpart`, on the Light World item:
+
+```gml
+// Dark World Item definition
+function item_w_spookysword() : item_weapon() constructor {
+    name = ["Spookysword"];
+    stats = { attack: 2 };
+    
+    // Automatically transforms into this item when entering the Light World
+    lw_counterpart = item_w_lw_halloween_pencil;
+}
+
+// Light World Item definition
+function item_w_lw_halloween_pencil() : item_weapon() constructor {
+    name = ["Halloween Pencil"];
+    stats = { attack: 1 };
+    
+    // Automatically transforms back when entering the Dark World
+    dw_counterpart = item_w_spookysword;
+}
+```
+
+---
+
+## Common problems
+
+| Symptom | Likely cause |
+|---|---|
+| A character looks the same in the Light World | The `_light` sprites do not exist or are misspelled (this is the fallback, not an error), or the room's `world` variable is not `WORLD_TYPE.LIGHT` |
+| An item vanishes in the Light World | Its `lw_counterpart` is `undefined` |
+| The big Dark World menu opens in a Light World room | The room's `o_dev_world` still has `world` set to `WORLD_TYPE.DARK` |
+
+## Next
+
+Part 3 starts with [How a fight works](../battle-system/overview.md).

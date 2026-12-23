@@ -15,10 +15,10 @@ that makes a scene was explained in [Cutscenes and camera](../overworld/cutscene
 Two things are new: a scene that **changes room** in the middle, and a character drawn
 somewhere other than where it stands, which is how the fall is done.
 
-!!! info "How Part 6 works"
+!!! info "How Part 5 works"
     Each chapter adds one piece to the same game. What a step relies on is explained in
     the chapter it links to. The plan for the whole part is in the
-    [Introduction](../index.md#part-6-your-own-game).
+    [Introduction](../index.md#part-5-your-own-game).
 
 ---
 
@@ -36,8 +36,8 @@ somewhere other than where it stands, which is how the fall is done.
 ### Example drawings
 
 As in the last two chapters, I made one example of each new picture. This is the new
-room, enlarged three times. The arch in the middle is the way on; the next chapter
-opens it.
+room, enlarged three times. The arch in the middle is the way on;
+[Berto joins the party](berto-joins.md) opens it.
 
 ![The first Dark World room: a cliff of purple rock with cracks and small glowing cyan
 crystals, a dark arch in the middle, over a floor of deep indigo stone](../images/dark-world/preview/room_dark_arrival_x3.png)
@@ -199,7 +199,8 @@ once more, with one value different.
    [Drawing the bedroom](drawing-the-bedroom.md#the-floor).
 6. On **`collisions`**, the same four `o_block` walls as the bedroom: back `(0, 0)`
    16 × 3, left `(0, 0)` 1 × 12, right `(300, 0)` 1 × 12, bottom `(0, 220)` 16 × 1. The
-   back wall covers the arch too; it stays closed until the next chapter.
+   back wall covers the arch too; it stays closed until
+   [Berto joins the party](berto-joins.md).
 
 **Test:** run, ++tab++ + ++r++, pick `room_dark_arrival`. Kris stands in the middle of a
 purple cave, in the dark armour with the sword, not the striped sweater. Then do the
@@ -223,7 +224,7 @@ Walk around and open the menu. Compared with the bedroom, without any code of yo
 - **The pockets.** When the world switches from Light to Dark, `world_switch` calls
   `convert_leader_equipment` (`scripts/misc/misc.gml:287-293`), which turns every Light
   World item that has a Dark World counterpart into it, weapons and armour included
-  (`scripts/misc/misc.gml:265-284`). [Light World and dialogue](../characters/light-world-and-dialogue.md#equipment-in-the-light-world)
+  (`scripts/misc/misc.gml:265-284`). [Light World and Dark World](../overworld/light-and-dark-world.md#equipment-in-the-light-world)
   shows how to give an item a counterpart.
 
 ---
@@ -395,6 +396,7 @@ treat it as a bug in this chapter and please tell me.
 
 ## Next
 
-The character is alone in a strange place, and the arch leads on.
-**[Berto joins the party](berto-joins.md)** is next: the first person the character
-meets in the Dark World.
+The character is alone in a strange place, and the arch leads on. Behind it waits the
+first person the character meets in the Dark World, a character of your own. Before he
+can be there, he needs a body: **[A new character: Berto's sprites](berto-sprites.md)**
+is next.

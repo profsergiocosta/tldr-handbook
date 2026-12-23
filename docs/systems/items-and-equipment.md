@@ -2,7 +2,7 @@
 
 In tlDR Engine, all items (snacks, key items, swords, defensive ribbons and magic spells) inherit from a single structure: the **`item()` constructor** (`scripts/item/item.gml`). Each kind has its own child to start from: `item_consumable()` for snacks, `item_weapon()` and `item_armor()` for equipment, `item_spell()` for spells. Items can be used from the overworld pause menu, selected during turn-based combat, equipped by specific party members, bought/sold in shops, or discovered inside chests.
 
-This chapter covers the item architecture, then a step-by-step tutorial to create consumables, a weapon and a treasure chest. Spells are written differently; they are in [Stats, equipment and spells](../characters/stats-and-equipment.md#step-4-a-spell).
+This chapter covers the item architecture, then a step-by-step tutorial to create consumables, a weapon and a treasure chest. Spells are written differently; they are in [Berto's stats, equipment and spell](../your-game/berto-stats.md#step-4-a-spell).
 
 ---
 
@@ -50,7 +50,7 @@ Let's create:
 ### Step 0 — Create your items script
 
 1. In the GameMaker **Asset Browser**, right-click `scripts` → **Create** → **Script**.
-2. Name it **`rpg_items`**, the same script [Stats, equipment and spells](../characters/stats-and-equipment.md) uses later.
+2. Name it **`rpg_items`**, the same script [Berto's stats, equipment and spell](../your-game/berto-stats.md) uses in Part 5.
 3. Clear any default template code.
 
 ---
@@ -241,7 +241,7 @@ if item_inventory_contains(item_key_cell_phone) {
 
 ## Magic spells
 
-Spells are items too, but they inherit from `item_spell()` and their `use` function receives the caster's name instead of an inventory slot. A worked damage spell, Berto's *Zap*, is in [Stats, equipment and spells](../characters/stats-and-equipment.md#step-4-a-spell).
+Spells are items too, but they inherit from `item_spell()` and their `use` function receives the caster's name instead of an inventory slot. A worked damage spell, Berto's *Zap*, is in [Berto's stats, equipment and spell](../your-game/berto-stats.md#step-4-a-spell).
 
 ---
 

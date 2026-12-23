@@ -13,7 +13,7 @@ A DELTARUNE-style game moves between two worlds:
 - the **Light World**, the ordinary town: school, home, a small menu (ITEM, STAT, CELL), characters in everyday clothes;
 - the **Dark World**, the fantasy places: bigger menus, equipment, magic, and the battles this book spends most time on.
 
-The engine treats them as a setting of each room, not as two games. One object in the room says which world it is, and the sprites, the menu and the equipment follow ([Your first room](../overworld/your-first-room.md#step-1-the-two-essential-objects) places it; [Light World and dialogue](../characters/light-world-and-dialogue.md#part-1-the-light-world) has the details).
+The engine treats them as a setting of each room, not as two games. One object in the room says which world it is, and the sprites, the menu and the equipment follow ([Your first room](../overworld/your-first-room.md#step-1-the-two-essential-objects) places it; [Light World and Dark World](../overworld/light-and-dark-world.md) has the details).
 
 ---
 

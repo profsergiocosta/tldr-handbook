@@ -1,16 +1,26 @@
-# Character sprites
+# A new character: Berto's sprites
 
-Before a new party member can exist, it needs a body. This chapter is about the
-**overworld sprites** of a character of your own: how big they may be, where the
-origin goes, how the collision mask works, and what the engine expects them to be
-called. It ends with your character standing in a room, with its origin and
-collision box drawn on top of it so you can check both by eye.
+The character has fallen into the Dark World alone. In the second cave someone will be
+waiting: **Berto**, a character of your own, who joins the party. Before he can exist he
+needs a body, and this chapter and the next four build him at the point the game needs
+each piece: here his walking sprites, then his registration, face and voice, then the scene
+where he joins, then his battle sprites and his numbers, just before the first fight.
 
-It does not make the character a *party member* yet. That is
-[the next chapter](first-party-member.md).
+This chapter is about the **overworld sprites** of a character of your own: how big
+they may be, where the origin goes, how the collision mask works, and what the engine
+expects them to be called. It ends with Berto standing in the first Dark World room,
+with his origin and collision box drawn on top of him so you can check both by eye.
 
-We will build a character called **Berto**. Use any name you like, but keep it
-lowercase and without spaces, because it becomes part of every asset name.
+It does not make him a *party member* yet. That is
+[the next chapter](berto-party-member.md).
+
+The book calls him **Berto**. Use any name you like, but keep it lowercase and without
+spaces, because it becomes part of every asset name.
+
+!!! info "How Part 5 works"
+    Each chapter adds one piece to the same game. What a step relies on is explained in
+    the chapter it links to. The plan for the whole part is in the
+    [Introduction](../index.md#part-5-your-own-game).
 
 ---
 
@@ -43,7 +53,7 @@ without touching what you already drew.
 
 To show how small this job can be, I drew one example Berto. It is an original design
 for this book (an orange hoodie, because orange is his colour in
-[the next chapter](first-party-member.md)), not taken from DELTARUNE. Here are his four
+[the next chapter](berto-party-member.md)), not taken from DELTARUNE. Here are his four
 sprites, enlarged six times. Each row is one sprite, frames 0 to 3 from left to right:
 
 ![The example Berto in four rows: walking down, up, left and right, four frames each.
@@ -257,33 +267,21 @@ the character; the character comes in the next chapter.)
 
 The object is done. To see it you need a room, which is the next step.
 
-## Step 4 — A minimal test room
+## Step 4 — Put him in the first Dark World room
 
-You do not need a finished area, only somewhere to put the object. If you have
-never made a room, this is the shortest recipe. (A complete, decorated room is
-built in [Your first room](../overworld/your-first-room.md).)
+You already have a room for him: `room_dark_arrival`, where the character lands in
+[The fall](the-fall.md#step-3-the-first-dark-world-room). Berto's sprites are Dark World
+sprites, so that is the right place to look at them.
 
-1. In the **Asset Browser**, right-click your rooms folder → **Create → Room**.
-   Name it **`room_test_characters`**.
-2. In the room's settings, set the size to **640 × 480** and the grid to
-   **20 × 20**, as in that chapter.
-3. On the room's default **Instances** layer, place two objects:
-    - **`o_dev_world`**, anywhere (for example at `20, 20`);
-    - **`o_dev_playermarker`**, at `320, 380`: this is where the party appears.
-4. Place **`o_test_berto`** a little to the right of the marker, for example at
-   `400, 380`.
-5. Run the game (++f5++), hold ++tab++ + ++r++ and pick `room_test_characters`.
+1. Open **`room_dark_arrival`**.
+2. Place **`o_test_berto`** on the **`Instances`** layer, a little to the side of where
+   the character lands, so that the two do not overlap.
+3. Run the game (++f5++), hold ++tab++ + ++r++ and pick `room_dark_arrival`.
 
-As in every room, do not place an `o_camera`
-([why](../overworld/your-first-room.md#step-1-the-two-essential-objects)).
+The first time you arrive, the landing from The fall plays; after that the room just
+fades in.
 
-This room has no tiles, so you will see a plain background. That is enough for
-this chapter; the book's own first room was also blank at this point
-(see [Your first room](../overworld/your-first-room.md)). I have not tested a room
-with no layers other than Instances, so if anything misbehaves, compare with
-that chapter's layer setup.
-
-You should see Berto next to Kris and company. He only plays his animation in place: **he does not walk and is not in the party yet**; that is the next chapter. Check that there is:
+You should see Berto near the character. He only plays his animation in place: **he does not walk and is not in the party yet**; that is the next chapter. Check that there is:
 
 - a **green dot at the feet**, in the middle of the character;
 - a **small red box around the feet**, not around the whole body.
@@ -296,7 +294,8 @@ Berto is a grey square, the sprite name is wrong (Step 2).
     A party actor looks its data up in the party registry when it is created
     (`objects/o_actor/Other_12.gml`). Until Berto is registered as a party member,
     which is what the next chapter does, an `o_actor_berto` would not find its
-    data. That is why this chapter uses a plain test object.
+    data. That is why this chapter uses a plain test object. Leave `o_test_berto` in
+    the room for now: the next chapter replaces it.
 
 ---
 
@@ -311,5 +310,6 @@ Berto is a grey square, the sprite name is wrong (Step 2).
 
 ## Next
 
-[Your first party member](first-party-member.md): turn these sprites into a
-character the engine knows about, and make it follow Kris.
+[Making Berto a party member](berto-party-member.md): turn these sprites into a
+character the engine knows about, give him a face and a voice, and make him follow the
+character.

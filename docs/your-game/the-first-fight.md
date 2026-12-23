@@ -1,7 +1,7 @@
 # The first fight
 
-At the end of the last chapter the character and Berto stood in the second cave, next
-to a dark cave mouth on the right that did not open. In this chapter it opens. Behind
+At the end of [Berto joins the party](berto-joins.md) the character and Berto stood in
+the second cave, next to a dark cave mouth on the right that did not open. In this chapter it opens. Behind
 it is a third cave, full of small glowing mushrooms, and one of them is in the way:
 **Lumo**, a shy mushroom who glows when it is happy and hides under its cap when it is
 scared. Touch it and the first real fight starts, with Berto fighting at the
@@ -20,19 +20,17 @@ does each of those steps once, small, for Lumo, and links to the step that expla
 it. Two things are new: an **ACT that Berto does together** with the character, and an
 enemy on the map that **stays beaten** when you come back.
 
-!!! info "How Part 6 works"
+!!! info "How Part 5 works"
     Each chapter adds one piece to the same game. What a step relies on is explained in
     the chapter it links to. The plan for the whole part is in the
-    [Introduction](../index.md#part-6-your-own-game).
+    [Introduction](../index.md#part-5-your-own-game).
 
-!!! warning "Berto has to be ready to fight"
-    In a fight, every party member stands in the battle and takes a turn. So Berto
-    needs what Part 5 gives him for that:
-    [Battle sprites and icons](../characters/battle-sprites.md) (at least `idle`,
-    `hurt`, `attack` and his icon) and
-    [Stats, equipment and spells](../characters/stats-and-equipment.md), above all a
-    **weapon**: without one, the game stops the first time he attacks (the danger box
-    in [Your first party member, Step 2](../characters/first-party-member.md#step-2-the-data-struct)).
+!!! note "Berto is ready to fight"
+    In a fight, every party member stands in the battle and takes a turn. The last two
+    chapters got Berto ready for that: his poses and icon in
+    [Berto's battle sprites](berto-battle-sprites.md), and his own weapon in
+    [Berto's stats, equipment and spell](berto-stats.md). The weapon matters most:
+    without one, the game stops the first time he attacks.
 
 ---
 
@@ -182,7 +180,7 @@ Lumo is an `enemy()`, written like Sonso in
    **`spr_lumo_hurt`** and **`spr_lumo_spare`**. For all three, set the **origin** to
    **Bottom Centre**, so Lumo stands on its feet. For `spr_lumo_idle`, set **Fps** to
    **4**, as for Berto's walk in
-   [Character sprites](../characters/sprites.md#step-1-the-down-sprite-size-origin-and-collision-mask).
+   [A new character](berto-sprites.md#step-1-the-down-sprite-size-origin-and-collision-mask).
 3. At the bottom of `rpg_enc_enemies`, write:
 
 ```gml
@@ -572,7 +570,7 @@ first line fetches Lumo's sheet, and the text goes through
   `act` battle sprite, he shows it.
 - **His icon is drawn next to the name** in the ACT list, from his `s_icon`
   (`objects/o_enc/Draw_64.gml:278-288`), the icon from
-  [Battle sprites and icons](../characters/battle-sprites.md).
+  [Berto's battle sprites](berto-battle-sprites.md).
 - **Without Berto in the party, the ACT is not offered**: the list drops any ACT whose
   `party` names someone missing (`objects/o_enc/Create_0.gml:288-300`).
 

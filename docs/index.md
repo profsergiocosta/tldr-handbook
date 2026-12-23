@@ -23,9 +23,9 @@ Part of the **[LambdaGeo](https://lambdageo.github.io/ebooks/)** collection of o
 If you have never played DELTARUNE or Undertale, the first chapter, **[What kind of game is this](getting-started/what-kind-of-game.md)**, explains the genre before any GameMaker.
 
 !!! tip "Two ways to read this book"
-    **To build a game:** read Part 1, then follow [Part 6](#part-6-your-own-game), which builds one game in the order the player meets it and links back to the chapter that explains each piece.
+    **To build a game:** read Part 1, then follow [Part 5](#part-5-your-own-game) from its first chapter to its last. It builds one game in the order the player meets it, including a character of your own, Berto, at the point he joins the story, and links back to Parts 2 to 4 wherever a piece is explained there.
 
-    **To learn by topic:** read Parts 1 to 5 in order. Each part ends with something running on your screen. Part 7 and the Reference are for when you need them.
+    **To learn by topic:** read Parts 1 to 4 in order. Each part ends with something running on your screen. For a character of your own, read the four Berto chapters of Part 5: his sprites, making him a party member, his battle sprites, and his stats. Part 6 and the Reference are for when you need them.
 
 ---
 
@@ -83,6 +83,7 @@ The rooms the player walks through and the things they talk to.
 * **[Your first room](overworld/your-first-room.md)** — layers, walls, painting tiles, a sign, an NPC with memory, a glowing prophecy mural, triggers and a doorway
 * **[NPCs and dialogue](overworld/npcs-and-dialogue.md)** — how interaction works, the dialogue markup you need first, and props of your own
 * **[Cutscenes and camera](overworld/cutscenes.md)** — the event queue, moving characters, a first scripted scene, and camera choreography
+* **[Light World and Dark World](overworld/light-and-dark-world.md)** — what makes a room a Light World room, what changes there, `_light` sprites, and items that change with the world
 
 ### 📗 Part 3 — The Battle System
 
@@ -99,29 +100,22 @@ The heart of the engine, built up to a complete, playable enemy.
 * **[Items and equipment](systems/items-and-equipment.md)** — consumables, weapons and treasure chests
 * **[Shops and vendors](systems/shops-and-vendors.md)** — shop rooms, shopkeeper reactions, talk topics, and vending machines
 
-### 🧑‍🎤 Part 5 — Your Own Characters
+### 🎮 Part 5 — Your Own Game
 
-Making party members of your own, instead of using Kris, Susie, Ralsei and Noelle.
+Replacing the engine's demo with a game that is yours from the moment it starts. This part builds **one game, step by step**, in the order the player meets it. Each chapter says what to do now and links back to the earlier chapter that explains it, so nothing is explained twice. The game starts with Kris in a bedroom; a character of your own, Berto, is built right after the fall to the Dark World, just before he joins the party.
 
-* **[Character sprites](characters/sprites.md)** — sizes, origin, the feet-sized collision mask, the naming scheme, and an example Berto to import
-* **[Your first party member](characters/first-party-member.md)** — the actor object, the `party_m` constructor, registering with `party_m_initialize`, and adding him to the party
-* **[Battle sprites and icons](characters/battle-sprites.md)** — the `battle_sprites` struct, an example set, and his menu icons
-* **[Stats, equipment and spells](characters/stats-and-equipment.md)** — description, power stats, a weapon, armour and a spell
-* **[Light World and dialogue](characters/light-world-and-dialogue.md)** — what the Light World changes, `_light` sprites, a face portrait and a voice
-* **[Joining the party](characters/joining-the-party.md)** — the party functions, scenes where he joins and leaves, and a checklist
-
-### 🎮 Part 6 — Your Own Game
-
-Replacing the engine's demo with a game that is yours from the moment it starts. This part builds **one game, step by step**, in the order the player meets it. Each chapter says what to do now and links back to the earlier chapter that explains it, so nothing is explained twice.
-
-Every example drawing and song in the book, from Berto in Part 5 to the save crystal, is also in one file, one folder per chapter: [`all-example-files.zip`](downloads/all-example-files.zip).
+Every example drawing and song in the book, from Berto to the save crystal, is also in one file, one folder per chapter: [`all-example-files.zip`](downloads/all-example-files.zip).
 
 * **[How the game starts](your-game/how-the-game-starts.md)** — what happens when you press Run, the chapter select, intro, save select and naming already in the engine, your own chapter and title card, and the version trap in `game_info`
 * **[The bedroom](your-game/the-bedroom.md)** — the first room of the game, in the Light World: a bed, a desk that remembers, a door, an opening line, and waking up alone
 * **[Drawing the bedroom](your-game/drawing-the-bedroom.md)** — drawing the bed, desk, door, wall and floor in GameMaker's sprite editor, and swapping them in for the coloured squares without changing any code
 * **[Leaving home](your-game/leaving-home.md)** — the bedroom door becomes a two-way exit to the living room, Grandma talks with a moving mouth and gives a key, and the front door remembers it
 * **[The fall to the Dark World](your-game/the-fall.md)** — the front door opens onto nothing, the screen goes black, and the character drops into the first Dark World room, in Dark World clothes
+* **[A new character: Berto's sprites](your-game/berto-sprites.md)** — sizes, origin, the feet-sized collision mask, the naming scheme, and an example Berto to import, checked in the first Dark World room
+* **[Making Berto a party member](your-game/berto-party-member.md)** — the actor object, the `party_m` constructor, registering with `party_m_initialize`, a face portrait and a voice
 * **[Berto joins the party](your-game/berto-joins.md)** — the arch opens onto a second cave, Berto stands there until you talk to him, joins with a tune, and follows the character through every door
+* **[Berto's battle sprites](your-game/berto-battle-sprites.md)** — the `battle_sprites` struct, an example set, and his menu icons
+* **[Berto's stats, equipment and spell](your-game/berto-stats.md)** — description, power stats, a weapon, armour and a spell
 * **[The first fight](your-game/the-first-fight.md)** — the cave mouth opens onto a mushroom cave, a shy enemy on the map starts a fight, Berto hums along in an ACT that needs him, and the enemy stays beaten
 * **[A save point and music of your own](your-game/save-and-music.md)** — the tunnel opens onto a quiet cave with a save crystal that heals and saves, what the save file keeps and how loading it brings the party back, and songs of your own for the house, the caves and the fight
 
@@ -129,7 +123,7 @@ Planned next, not written yet:
 
 * **Game over and exporting the game** to show to friends
 
-### 🧭 Part 7 — More of the World (optional)
+### 🧭 Part 6 — More of the World (optional)
 
 Mechanics to add once the game has rooms, dialogue and a fight.
 

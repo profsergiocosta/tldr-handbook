@@ -14,10 +14,10 @@ Most of this is not new. Rooms, walls, signs and memory flags were all in
 Two things are new here: a door that works **both ways**, and a character who
 **moves her mouth** while she talks.
 
-!!! info "How Part 6 works"
+!!! info "How Part 5 works"
     Each chapter adds one piece to the same game. What a step relies on is explained in
     the chapter it links to. The plan for the whole part is in the
-    [Introduction](../index.md#part-6-your-own-game).
+    [Introduction](../index.md#part-5-your-own-game).
 
 ---
 
@@ -261,7 +261,7 @@ Grandma follows it.
 3. Set the **Origin** to **`16, 39`**, the middle of the bottom row (the **Bottom Centre** preset, then one pixel up if it shows `40`). A character the
    player walks around needs its origin at the feet, so that sorting by `y` puts it in
    front of or behind the player correctly
-   ([Character sprites](../characters/sprites.md) explains it for the party). The test
+   ([A new character](berto-sprites.md), later in this part, explains it for the party). The test
    NPC's origin is near its bottom too (`sprites/spr_ow_test_npc/spr_ow_test_npc.yy:80-81`).
 4. Set the **Collision Mask** to **Manual** and draw it over the **lower half** only, the
    armchair's seat and legs (about rows 20 to 39). The test NPC does the same: its mask
@@ -338,7 +338,7 @@ Kris passes behind her head and stops at the armchair.
     (`objects/o_text_typer/Other_10.gml:199-213`). Without the `unlink`, both move their
     mouths together. The `{char(...)}` tag that
     shows a face in the box is a different thing, for characters with a portrait; see
-    [Light World and dialogue](../characters/light-world-and-dialogue.md#part-2-face-and-voice).
+    [Making Berto a party member](berto-party-member.md#step-5-a-face-and-a-voice), later in this part.
 
 ---
 
@@ -422,7 +422,7 @@ import and mask options are, treat it as a bug in this chapter and please tell m
 - **Grandma calling out when you come in.** A trigger at the landing marker with a
   memory flag, like the opening text of the bedroom.
 - **Her face in the text box**, with `{char(...)}`: a portrait and a voice, as in
-  [Light World and dialogue](../characters/light-world-and-dialogue.md#part-2-face-and-voice).
+  [Making Berto a party member](berto-party-member.md#step-5-a-face-and-a-voice).
 - **The character's name in her lines.** Grandma says "sleepyhead" for now.
 
 ## Next

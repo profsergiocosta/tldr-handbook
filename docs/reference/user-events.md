@@ -125,7 +125,7 @@ User Event 0 as it is.
 | `o_actor_e` | **3** | finds its chase zone, for an enemy that chases (`objects/o_actor_e/Other_13.gml:1-8`) | one frame after it is created: its Create sets Alarm 0 to 1 (`objects/o_actor_e/Create_0.gml:36`), and Alarm 0 calls it (`objects/o_actor_e/Alarm_0.gml:2`) |
 
 User Event 2 of `o_actor` is where the ball, landing and sliding sprites of
-[Character sprites](../characters/sprites.md) are read: the engine runs it for every
+[A new character](../your-game/berto-sprites.md) are read: the engine runs it for every
 party member, so you never call it.
 
 ---

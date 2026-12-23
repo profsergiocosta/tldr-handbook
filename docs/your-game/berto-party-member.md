@@ -1,9 +1,17 @@
-# Your first party member
+# Making Berto a party member
 
-In [Character sprites](sprites.md) you drew Berto and checked him with a plain
-test object. That object just stands there. This chapter makes him a real **party
-member**: the engine will know who he is, he can be added to and removed from the
-party, and he will follow Kris around the room, walking with the sprites you drew.
+In [the last chapter](berto-sprites.md) you drew Berto and checked him with a plain
+test object in the first Dark World room. That object just stands there. This chapter
+makes him a real **party member**: the engine will know who he is, he can be added to
+and removed from the party, he follows the character around the room with the sprites
+you drew, and he has a **face and a voice** for the text box. In the
+[next chapter](berto-joins.md) the story puts him in the party; here you only test him
+with the console.
+
+!!! info "How Part 5 works"
+    Each chapter adds one piece to the same game. What a step relies on is explained in
+    the chapter it links to. The plan for the whole part is in the
+    [Introduction](../index.md#part-5-your-own-game).
 
 A party member is three things that must agree with each other:
 
@@ -23,7 +31,7 @@ The name `"berto"` ties them together, so keep it exactly the same everywhere.
 2. Set its **Parent** to **`o_actor`**. (This is what makes it walk, follow the
    leader and collide.)
 3. Set its **Sprite** to `spr_berto_down`, and its **Collision Mask** to
-   `spr_berto_down` as well. The mask is why Step 1 of the previous chapter
+   `spr_berto_down` as well. The mask is why Step 1 of [the last chapter](berto-sprites.md#step-1-the-down-sprite-size-origin-and-collision-mask)
    mattered: the engine's own actors do exactly this (for example
    `o_actor_noelle` uses `spr_noelle_down` for both).
 4. In the **Create** event, add:
@@ -99,7 +107,7 @@ What each part does:
     (`objects/o_enc_fightstick/Other_11.gml:27-36`). Every character the engine ships has
     one, which is why you never see this error with them. The line `weapon = new
     item_w_wood_blade()` above is a placeholder from the engine's own weapons;
-    [Stats, equipment and spells](stats-and-equipment.md) replaces it with a weapon of
+    [Berto's stats, equipment and spell](berto-stats.md) replaces it with a weapon of
     his own.
 
 !!! warning "Berto will fight like Susie, for now"
@@ -107,7 +115,7 @@ What each part does:
     the battle sprites (`battle_sprites`), and the placeholder menu icons
     (`spr_ui_default_icon` and `spr_ui_default_head`) that every new character gets.
     So Berto works in a fight, but looks like Susie in it. Giving him his own
-    battle sprites and icons is [the next chapter](battle-sprites.md).
+    battle sprites and icons is [Berto's battle sprites](berto-battle-sprites.md), after he joins.
 
 ---
 
@@ -181,10 +189,11 @@ list of who is in the party right now, and Berto is not in it yet.
 
 ## Step 4 — Test: add Berto to the party
 
-Open `room_test_characters` from the previous chapter. First **delete the
+Open `room_dark_arrival`, the first Dark World room from
+[The fall](the-fall.md#step-3-the-first-dark-world-room). First **delete the
 `o_test_berto` instance** from the room, since the real Berto replaces it.
 
-Run the game, go to the room, and use the console's **Party Select**: hold
+Run the game, go to the room (++tab++ + ++r++), and use the console's **Party Select**: hold
 ++tab++ + ++p++. The list is built from every registered party member, so **Berto
 appears in it**, after the engine's four. It shows only three icons at a time, so
 press the right arrow four times to reach him. Move to him with the arrow keys and press
@@ -197,8 +206,94 @@ Walk around. You should see:
 - he **animates while walking** and **stops on the first frame** when you stop;
 - he turns with Kris, using your `up`, `down`, `left` and `right` sprites.
 
-If you would rather have him in the party from the start, add `"berto"` to
-`global.party_names` in the same `o_world` Game Start event.
+When you are done, open Party Select again and press ++enter++ on Berto to take him out.
+In the game he joins by talking to him, which is the next chapter.
+
+---
+
+## Step 5 — A face and a voice
+
+Dialogue text can name a speaking character: `{char(susie, 14)}* Hey, Kris.` The
+engine looks `susie` up in a registry of **typer characters**, which supplies the face
+portrait and the voice blips. Grandma in [Leaving home](leaving-home.md#step-5-grandma)
+had no portrait: her own sprite moved its mouth instead. Berto gets a portrait, so that
+`{char(berto, 1)}` shows his face in the box. He needs three things: a face sprite, a
+typer character, and its registration.
+
+This is how the engine's own look:
+
+```gml
+// scripts/typer_chars/typer_chars.gml
+function typer_char_noelle() : typer_char() constructor {
+    name = "noelle"
+
+    face_sprite = spr_face_noelle
+    voice = snd_text_noelle
+}
+```
+
+`typer_char` (the base) has more fields you can set: `font`, `voice_pitch_calc`,
+`voice_interrupt` and `voice_skip`. The engine's example `ex_typer_gerson`
+(`scripts/ex_typer_chars/`) uses a custom voice that plays every third frame at a random pitch.
+
+### The face sprite
+
+Create **`spr_face_berto`**. It is a single sprite whose **frames are expressions**:
+frame 0 is the default face, frame 1 the next expression, and so on. The engine's are about
+54 × 62 with the origin in the **centre** (Noelle's: 54 × 62, 51 frames, origin 27, 31).
+Frame numbers are what you write in `{char(berto, N)}`. The next chapter uses frames 0
+and 1, so draw at least two expressions; you can add more later.
+
+### The typer character
+
+In **your own script** `rpg_party`, under `party_m_berto`, add:
+
+```gml
+// scripts/rpg_party/rpg_party.gml
+function typer_char_berto() : typer_char() constructor {
+    name = "berto"                // the name used in {char(berto, 0)}
+
+    face_sprite = spr_face_berto
+    voice = snd_text              // the engine's default blip; change it later
+}
+```
+
+`name` is what you type in the dialogue tag, and it does not have to match the party
+registration name, although it is simpler if it does.
+
+A custom voice is a sound asset: import a short blip as a sound, and put it in `voice`
+instead of `snd_text`. The engine's voices are `snd_text_susie`, `snd_text_ralsei` and
+`snd_text_noelle`.
+
+### Register it
+
+Open **`o_world`**'s **Game Start** event again, as in Step 3. Near the end it
+initialises the typer characters; add yours under the engine's example:
+
+```gml
+// objects/o_world/Other_2.gml (o_world, Game Start)
+typer_chars_init()
+
+new ex_typer_gerson().__initialize()
+new typer_char_berto().__initialize()      // <-- yours
+// << initialize your typer chars here
+```
+
+`__initialize` adds the character to the registry (`global.typer_chars`).
+
+**Test:** the real test is the next chapter, where Berto talks. To see the face now,
+place a temporary **`o_ow_sign`** in `room_dark_arrival`, with this Instance Creation Code:
+
+```gml
+// room_dark_arrival, the temporary o_ow_sign: Instance Creation Code
+text = [
+    "{char(berto, 0)}* Hi! I'm Berto.",
+    "{char(berto, 1)}* Nice to meet you!"
+]
+```
+
+Run, walk up to the sign and press ++z++. You should see Berto's face, expression 0 and
+then expression 1, with the default blip. Delete the sign afterwards.
 
 ---
 
@@ -207,12 +302,15 @@ If you would rather have him in the party from the start, add `"berto"` to
 | Symptom | Likely cause |
 |---|---|
 | Berto is not in Party Select | He is the fifth entry, so press the right arrow four times. Otherwise: a registration line (Step 3) is missing or its name does not match, or an old save is overriding `global.party` (the second block in Step 3) |
-| Berto is a grey square | The sprite names do not match `s_name`; see *Naming scheme* in the previous chapter |
+| Berto is a grey square | The sprite names do not match `s_name`; see [Step 2 of the last chapter](berto-sprites.md#step-2-the-other-directions-and-the-naming-scheme) |
 | He walks, but the animation is too fast or too slow | Change the sprite's **Fps** in the sprite editor (the engine's own use 4) |
 | He floats above, or sinks into, the ground | The sprite origin is not at the feet |
 | Walls stop him at the chest | The object's collision mask is not the manual box from `spr_berto_down` |
 | The game crashes when Berto attacks, with `weapon_element` / `element` in the error | He has no weapon; add `weapon = new item_w_wood_blade()` (see the warning in Step 2) and wipe the save |
 | The game stops at startup with an error about `party_m_berto` | The script with the constructor is missing, or the name is misspelled in `o_world` |
+| The text shows but there is no face | `face_sprite` is not set, the sprite is missing, or the `{char(...)}` name does not match `name` |
+| The game fails when the text starts | The name in `{char(...)}` was never registered with `__initialize()` in `o_world` |
+| An expression number shows the wrong face | Frames start at 0: frame 0 is the first drawing |
 
 I have checked each step against the engine's source, but have not run a custom
 character through it in GameMaker. If one of the table's causes does not match what
@@ -220,5 +318,5 @@ you see, treat it as a bug in this chapter.
 
 ## Next
 
-[Battle sprites and icons](battle-sprites.md) gives Berto his own **battle sprites**, so that he stops looking
-like Susie in a fight.
+[Berto joins the party](berto-joins.md): the arch of the first Dark World room opens,
+and Berto is waiting on the other side.
