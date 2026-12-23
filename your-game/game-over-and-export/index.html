@@ -1,0 +1,3281 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="A practical guide to building a DELTARUNE-style game with the tlDR Engine: the overworld, the battle system, and a field reference.
+">
+      
+      
+        <meta name="author" content="Sergio Souza Costa">
+      
+      
+      
+        <link rel="prev" href="../save-and-music/">
+      
+      
+        <link rel="next" href="../../overworld/climbing/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Ch 28: Game Over and Exporting - The tlDR Engine Handbook</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/lambdageo.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#game-over-and-exporting-the-game" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="The tlDR Engine Handbook" class="md-header__button md-logo" aria-label="The tlDR Engine Handbook" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            The tlDR Engine Handbook
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Ch 28: Game Over and Exporting
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+          <a href="javascript:void(0)" class="md-search__icon md-icon" title="Share" aria-label="Share" data-clipboard data-clipboard-text="" data-md-component="search-share" tabindex="-1">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"/></svg>
+          </a>
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="The tlDR Engine Handbook" class="md-nav__button md-logo" aria-label="The tlDR Engine Handbook" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    The tlDR Engine Handbook
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://lambdageo.github.io/ebooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⇦ Coleção LambdaGeo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introduction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 1 — Getting Started
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Part 1 — Getting Started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/what-kind-of-game/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 1: What Kind of Game Is This
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 2: Installation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/gamemaker-basics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 3: GameMaker in Twenty Minutes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/fonts-and-accents/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 4: Fonts and Accents
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 2 — The Overworld
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Part 2 — The Overworld
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../overworld/your-first-room/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 5: Your First Room
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../overworld/npcs-and-dialogue/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 6: NPCs and Dialogue
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../overworld/cutscenes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 7: Cutscenes and Camera
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../overworld/light-and-dark-world/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 8: Light World and Dark World
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 3 — The Battle System
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Part 3 — The Battle System
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../battle-system/overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 9: How a Fight Works
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../battle-system/your-first-enemy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 10: Your First Enemy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../battle-system/the-enemys-attack/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 11: The Enemy's Attack
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../battle-system/the-arena/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 12: The Arena
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../battle-system/advanced-patterns/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 13: Advanced Patterns
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 4 — Items and Shops
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Part 4 — Items and Shops
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../systems/items-and-equipment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 14: Items and Equipment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../systems/shops-and-vendors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 15: Shops and Vendors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 5 — Your Own Game
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Part 5 — Your Own Game
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../how-the-game-starts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 16: How the Game Starts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../the-bedroom/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 17: The Bedroom
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../drawing-the-bedroom/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 18: Drawing the Bedroom
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../leaving-home/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 19: Leaving Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../the-fall/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 20: The Fall to the Dark World
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../berto-sprites/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 21: A New Character: Berto's Sprites
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../berto-party-member/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 22: Making Berto a Party Member
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../berto-joins/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 23: Berto Joins the Party
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../berto-battle-sprites/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 24: Berto's Battle Sprites
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../berto-stats/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 25: Berto's Stats, Equipment and Spell
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../the-first-fight/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 26: The First Fight
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../save-and-music/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 27: A Save Point and Music
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 28: Game Over and Exporting
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 28: Game Over and Exporting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#what-we-are-building" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What we are building
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="What we are building">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#example-song" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Example song
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-game-over-works" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How game over works
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="How game over works">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-continue-brings-back" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What CONTINUE brings back
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-1-a-save-point-before-the-fight" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 1 — A save point before the fight
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-2-losing-on-purpose" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 2 — Losing on purpose
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-3-a-word-from-berto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 3 — A word from Berto
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-4-a-song-for-game-over" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 4 — A song for game over
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-5-a-small-fix-choose-before-confirming" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 5 — A small fix: choose before confirming
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#before-exporting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Before exporting
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-6-the-console-only-while-you-build" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 6 — The console only while you build
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-7-name-version-and-icon" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 7 — Name, version and icon
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-8-making-the-executable" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 8 — Making the executable
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#why-not-a-web-version-yet" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why not a web version, yet
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#testing-checklist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Testing checklist
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#common-problems" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Common problems
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#left-for-later" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Left for later
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#next" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Next
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 6 — More of the World (optional)
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Part 6 — More of the World (optional)
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../overworld/climbing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 29: Climbing and Traversal
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../overworld/hazards-and-chases/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 30: Hazards and Dodging
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../overworld/shortcuts-and-triggers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 31: Shortcuts and Mechanisms
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../overworld/lighting-and-atmosphere/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 32: Lighting and Atmosphere
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Appendix
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Appendix
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../appendix/fonts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    More About Fonts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_10" >
+        
+          
+          <label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../overworld/rooms-and-collision/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rooms and collision
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../overworld/tiles-and-tilesets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tiles and tilesets
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/console/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The console
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/dialogue-markup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dialogue markup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/cutscene-functions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cutscene functions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/enemy-struct/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    enemy()
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/enc-set/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    enc_set()
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/turn-object/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    turn_object
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/item-struct/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    item()
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/shop-struct/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    shop()
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/party-member/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Party members
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/chapter-option/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    chapter_option
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/user-events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User Events in the engine
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#what-we-are-building" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What we are building
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="What we are building">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#example-song" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Example song
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-game-over-works" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How game over works
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="How game over works">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-continue-brings-back" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What CONTINUE brings back
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-1-a-save-point-before-the-fight" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 1 — A save point before the fight
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-2-losing-on-purpose" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 2 — Losing on purpose
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-3-a-word-from-berto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 3 — A word from Berto
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-4-a-song-for-game-over" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 4 — A song for game over
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-5-a-small-fix-choose-before-confirming" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 5 — A small fix: choose before confirming
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#before-exporting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Before exporting
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-6-the-console-only-while-you-build" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 6 — The console only while you build
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-7-name-version-and-icon" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 7 — Name, version and icon
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-8-making-the-executable" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 8 — Making the executable
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#why-not-a-web-version-yet" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why not a web version, yet
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#testing-checklist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Testing checklist
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#common-problems" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Common problems
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#left-for-later" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Left for later
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#next" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Next
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="game-over-and-exporting-the-game">Game over, and exporting the game<a class="headerlink" href="#game-over-and-exporting-the-game" title="Permanent link">&para;</a></h1>
+<p>At the end of the last chapter the game could save, and a player could close it and
+come back. This chapter finishes the first version of the game in two halves.</p>
+<p>The first half is <strong>losing</strong>. When the spores take everyone's HP, the engine already
+shows a game over screen: the soul breaks, <strong>GAME OVER</strong> appears, and the player
+chooses <strong>CONTINUE</strong> or <strong>GIVE UP</strong>. We look at what each one does, put a save crystal
+just before the fight so that CONTINUE has somewhere sensible to go back to, lose on
+purpose to test it, and make the screen a little more our own: a line from Berto, a
+song, and one small fix.</p>
+<p>The second half is <strong>exporting</strong>: turning the project into a game that runs on a
+Windows computer without GameMaker, with its own name, version and icon, and without
+the debug console.</p>
+<p>By the end, losing to Lumo sends the party back to the crystal in the mushroom cave,
+Berto says something as the screen goes dark, and the game is a zip file you can give
+to someone else.</p>
+<p>Most of this is old. The second save crystal is the one from
+<a href="../save-and-music/#step-2-the-save-crystal">A save point and music</a>, and the game over
+song goes in the way the songs of that chapter did. What is new is the engine's game
+over object, <strong><code>o_gameover</code></strong>, and GameMaker's <strong>Create Executable</strong>.</p>
+<div class="admonition info">
+<p class="admonition-title">How Part 5 works</p>
+<p>Each chapter adds one piece to the same game. What a step relies on is explained in
+the chapter it links to. The plan for the whole part is in the
+<a href="../../#part-5-your-own-game">Introduction</a>.</p>
+</div>
+<hr />
+<h2 id="what-we-are-building">What we are building<a class="headerlink" href="#what-we-are-building" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Piece</th>
+<th>Object or setting</th>
+<th>Explained in</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The game over screen</td>
+<td>the engine's <code>o_gameover</code>, already there</td>
+<td>this chapter, <em>How game over works</em></td>
+</tr>
+<tr>
+<td>A save point before the fight</td>
+<td>a second <code>o_save_crystal</code>, in <code>room_dark_glowcave</code></td>
+<td><a href="../save-and-music/#step-2-the-save-crystal">A save point and music, Steps 2 and 3</a></td>
+</tr>
+<tr>
+<td>Losing on purpose</td>
+<td>a stronger spore in <code>o_turn_lumo</code>, for one test</td>
+<td><a href="../the-first-fight/#step-4-lumos-attack">The first fight, Step 4</a></td>
+</tr>
+<tr>
+<td>Berto's line</td>
+<td>the Create event of <code>o_gameover</code></td>
+<td>this chapter, Step 3</td>
+</tr>
+<tr>
+<td>A game over song</td>
+<td>a <strong>Sound</strong> asset, <code>mus_gameover</code></td>
+<td>this chapter, Step 4, and <a href="../save-and-music/#step-5-bringing-in-your-songs">A save point and music, Step 5</a></td>
+</tr>
+<tr>
+<td>No console for players</td>
+<td>one line in the Create event of <code>o_world</code></td>
+<td>this chapter, Step 6</td>
+</tr>
+<tr>
+<td>Name, version and icon</td>
+<td>the <strong>Windows</strong> page of the Game Options</td>
+<td>this chapter, Step 7</td>
+</tr>
+<tr>
+<td>The game, outside GameMaker</td>
+<td><strong>Create Executable</strong></td>
+<td>this chapter, Step 8</td>
+</tr>
+</tbody>
+</table>
+<h3 id="example-song">Example song<a class="headerlink" href="#example-song" title="Permanent link">&para;</a></h3>
+<p>There is one new song, a short and quiet loop for the game over screen, made for this
+book like the three in the last chapter:</p>
+<table>
+<thead>
+<tr>
+<th>Song</th>
+<th>For</th>
+<th>Length</th>
+<th>Listen</th>
+<th>File</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>mus_gameover</code></td>
+<td>the game over screen: slow, A minor, with an echo</td>
+<td>15 s</td>
+<td><audio controls preload="none" src="../../audio/mus_gameover.wav"></audio></td>
+<td><a href="../../audio/mus_gameover.wav"><code>mus_gameover.wav</code></a></td>
+</tr>
+</tbody>
+</table>
+<p><a class="md-button" href="../../downloads/game-over-and-export.zip">Download the game over song (.zip)</a></p>
+<p>As before, it is a placeholder to learn with. Any <strong>WAV</strong>, <strong>OGG</strong> or <strong>MP3</strong> of your
+own works the same way.</p>
+<hr />
+<h2 id="how-game-over-works">How game over works<a class="headerlink" href="#how-game-over-works" title="Permanent link">&para;</a></h2>
+<p>The engine does all of this by itself; nothing in our game has to call it. This is what
+happens, from the last hit to the choice.</p>
+<ol>
+<li><strong>After every hit, the engine checks whether the party is down.</strong> In a fight, a party
+   member whose HP would drop to 0 or less is set to minus half their maximum HP and
+   shows <strong>down</strong> (<code>scripts/party_hp/party_hp.gml:76-79</code>). Then
+   <code>party_check_gameover()</code> looks at everyone: in a fight, when <strong>nobody has more than
+   0 HP</strong>, it calls <code>enc_gameover()</code> (<code>scripts/party_hp/party_hp.gml:205-216</code>).</li>
+<li><strong><code>enc_gameover()</code> freezes the picture and changes room.</strong> It takes a picture of the
+   screen, creates <code>o_gameover</code> where the soul was and in the soul's colour, goes to
+   the room <code>room_gameover</code>, stops every sound and plays <code>snd_hurt</code>
+   (<code>scripts/enc_scripts/enc_scripts.gml:176-194</code>). <code>o_gameover</code> is <strong>persistent</strong>
+   (<code>objects/o_gameover/o_gameover.yy:19</code>), so it is still there in the new room.</li>
+<li><strong>The soul breaks.</strong> The Step event counts frames (30 frames are one second): at
+   30 the frozen picture goes and the soul is shown, at 50 it cracks with
+   <code>snd_break1</code>, at 90 it shatters into six pieces with <code>snd_break2</code>, at 140 the words
+   <strong>GAME OVER</strong> fade in, and at 200 the song <code>mus_defeat</code> starts, looping
+   (<code>objects/o_gameover/Step_0.gml:4-36</code> and <code>:49-52</code>). The words are the sprite
+   <code>spr_ui_gameover</code>, drawn twice as big at the top of the screen
+   (<code>objects/o_gameover/Draw_64.gml:24</code>).</li>
+<li><strong>A party member may say something.</strong> If Susie or Ralsei is in the party, the Create
+   event picks one of their lines (<code>objects/o_gameover/Create_0.gml:20-28</code>), and it is
+   typed under the words (<code>objects/o_gameover/Step_0.gml:53-66</code>). The lines are in the
+   engine's text file <code>datafiles/loc/game_over.json</code>. Our party is Kris and Berto, so
+   nobody speaks yet; Step 3 gives Berto a line.</li>
+<li><strong>The choice.</strong> <strong>CONTINUE</strong> on the left and <strong>GIVE UP</strong> on the right
+   (<code>objects/o_gameover/Create_0.gml:17</code>). <span class="keys"><kbd class="key-arrow-left">Left</kbd></span> and <span class="keys"><kbd class="key-arrow-right">Right</kbd></span> choose, and <span class="keys"><kbd class="key-z">Z</kbd></span>
+   confirms (<code>objects/o_gameover/Step_0.gml:67-80</code>).</li>
+<li><strong>CONTINUE.</strong> The song stops, <code>snd_dtrans_lw</code> plays, the screen fades to white
+   (<code>objects/o_gameover/Step_0.gml:81-95</code>, <code>objects/o_gameover/Draw_64.gml:44</code>), and
+   then User Event 0 loads the save and goes to the room in it:
+   <code>music_stop_all()</code>, <code>save_load(global.save_slot)</code> and
+   <code>room_goto(save_get("room"))</code> (<code>objects/o_gameover/Other_10.gml:3-8</code>).</li>
+<li><strong>GIVE UP.</strong> The text <em>"THEN THE WORLD WAS COVERED IN DARKNESS."</em> is typed, the song
+   <code>mus_darkness</code> plays once, and when it ends <strong>the game closes</strong> (<code>game_end()</code>,
+   <code>objects/o_gameover/Step_0.gml:96-116</code>).</li>
+</ol>
+<div class="admonition tip">
+<p class="admonition-title">Skipping the animation</p>
+<p>Pressing <span class="keys"><kbd class="key-z">Z</kbd></span> five times while the soul breaks goes straight to CONTINUE, with no
+choice (<code>objects/o_gameover/Step_0.gml:38-46</code>).</p>
+</div>
+<h3 id="what-continue-brings-back">What CONTINUE brings back<a class="headerlink" href="#what-continue-brings-back" title="Permanent link">&para;</a></h3>
+<p>CONTINUE loads <strong><code>global.save_slot</code></strong>: the slot of the last file the player <strong>saved</strong>
+or <strong>loaded</strong> (<code>objects/o_ui_save/Step_0.gml:60</code> and <code>:88</code>,
+<code>scripts/save/save.gml:156</code>). Everything in that file comes back as it was when it was
+saved, as in the table of
+<a href="../save-and-music/#how-a-save-point-works">A save point and music</a>: the room, the
+memories, who is in the party and their HP. The party appears at the room's
+<code>o_dev_playermarker</code>, as when loading from the save select
+(<a href="../save-and-music/#step-4-saving-and-coming-back">A save point and music, Step 4</a>).</p>
+<p><strong>And if the player never saved?</strong> Then that slot has no file, and <code>save_load</code> loads
+the <strong>default</strong> value of every save entry instead
+(<code>scripts/save/save.gml:143-146</code>). Our chapter changed two of those defaults when the
+player chose it: the room is <code>room_bedroom</code>
+(<a href="../how-the-game-starts/#step-2-register-your-chapter">How the game starts, Step 2</a>)
+and the party is Kris alone
+(<a href="../the-bedroom/#step-7-wake-up-alone">The bedroom, Step 7</a>). So a player who loses
+before saving starts the game again, in the bedroom, with every memory gone. (The name
+typed at the start goes back to the engine's default, <code>"PLAYER"</code>,
+<code>objects/o_world/Other_2.gml:63</code>, but nothing in our game shows it except the save
+menu.)</p>
+<p>That is why the next step puts a save crystal <strong>before</strong> Lumo. Right now the only
+crystal is after the fight, so a player who loses to Lumo goes all the way back to the
+bedroom.</p>
+<hr />
+<h2 id="step-1-a-save-point-before-the-fight">Step 1 — A save point before the fight<a class="headerlink" href="#step-1-a-save-point-before-the-fight" title="Permanent link">&para;</a></h2>
+<p>This is <a href="../save-and-music/#step-3-placing-it-with-a-name-and-a-line-of-text">A save point and music, Step 3</a>
+again, in another room. The crystal object <code>o_save_crystal</code> already exists.</p>
+<ol>
+<li>Open <strong><code>room_dark_glowcave</code></strong> and place an <strong><code>o_save_crystal</code></strong> on <strong><code>Instances</code></strong> at
+   <strong><code>(110, 150)</code></strong>: on the floor, below and to the right of where the party arrives,
+   and out of the way between the cave mouth and Lumo.</li>
+<li>In its <strong>Variable Definitions</strong>, set <strong><code>save_room_name</code></strong> to <strong><code>Mushroom Cave</code></strong>.</li>
+<li>
+<p>In its <strong>Instance Creation Code</strong>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>// room_dark_glowcave, o_save_crystal: Instance Creation Code
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>text = "* (The crystal hums. Something small is waiting ahead.){p}{c}* (Everyone feels rested.)"
+</code></pre></div>
+</li>
+</ol>
+<p>Two save points one room apart is normal before a fight: the player saves, tries, and
+if it goes wrong, tries again from right here.</p>
+<p><strong>Test:</strong> <span class="keys"><kbd class="key-tab">Tab</kbd></span> + <span class="keys"><kbd class="key-r">R</kbd></span> to <code>room_dark_glowcave</code>. The crystal floats below the cave
+mouth, and the save menu it opens says <strong>Mushroom Cave</strong>.</p>
+<hr />
+<h2 id="step-2-losing-on-purpose">Step 2 — Losing on purpose<a class="headerlink" href="#step-2-losing-on-purpose" title="Permanent link">&para;</a></h2>
+<p>Lumo's spores take 10 HP a hit (<a href="../the-first-fight/#step-4-lumos-attack">The first fight, Step 4</a>),
+so losing to it takes patience. For the test, make the spores much stronger, and put
+them back afterwards.</p>
+<p>Open <strong><code>o_turn_lumo</code></strong> and its <strong>Step</strong> event, from
+<a href="../the-first-fight/#step-4-lumos-attack">The first fight, Step 4</a>. Change only the
+number after <code>att:</code>, from <code>2</code> to <code>30</code>. The whole event then reads:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>// o_turn_lumo, Step (from The first fight, Step 4)
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>event_inherited()          // counts `timer` and ends the turn at `timer_end`
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>if timer == 0
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>    exit                   // the box is not there yet
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>var every = (enemy_struct.scared ? 8 : 16)     // frames between two spores
+<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>
+<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>if timer % every == 0 &amp;&amp; timer &lt; timer_end - 20 {
+<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>    instance_create(o_enc_bullet,
+<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>        o_enc_box.x + irandom_range(-32, 32),
+<a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a>        o_enc_box.y - 60,
+<a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a>        DEPTH_ENCOUNTER.BULLETS_OUTSIDE, {
+<a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a>            speed: 2, direction: 270, att: 30   // &lt;-- changed, FOR TESTING ONLY: was att: 2
+<a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a>        })
+<a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a>}
+</code></pre></div>
+<p>A hit costs <code>5 × att</code> before defence (<a href="../../battle-system/overview/#the-bullet">How a fight works</a>),
+so now about 150 HP: one or two spores put a party member down.</p>
+<p><strong>Test 1, losing after a save.</strong></p>
+<ol>
+<li>Wipe the saves (<span class="keys"><kbd class="key-tab">Tab</kbd></span> + <span class="keys"><kbd class="key-d">D</kbd></span>), run the game, choose the chapter and start a new
+   file. Play to the mushroom cave, or jump there with <span class="keys"><kbd class="key-tab">Tab</kbd></span> + <span class="keys"><kbd class="key-r">R</kbd></span> and add Berto
+   with <span class="keys"><kbd class="key-tab">Tab</kbd></span> + <span class="keys"><kbd class="key-p">P</kbd></span>.</li>
+<li>Touch the new crystal and <strong>Save</strong> in a slot.</li>
+<li>Walk into Lumo, choose any action, and let the spores hit you. Within a turn or two
+   everyone is down and the soul breaks.</li>
+<li>Watch the whole screen once: the soul cracks and shatters, <strong>GAME OVER</strong> fades in, the
+   song starts. Press <span class="keys"><kbd class="key-arrow-left">Left</kbd></span> and then <span class="keys"><kbd class="key-z">Z</kbd></span> for <strong>CONTINUE</strong>.</li>
+<li>The screen goes white, and the party, with Berto, is in the mushroom cave at the
+   player marker, with full HP. Lumo is there again, because the file was saved before
+   the fight.</li>
+</ol>
+<p><strong>Test 2, giving up.</strong> Lose again, and this time choose <span class="keys"><kbd class="key-arrow-right">Right</kbd></span> and <span class="keys"><kbd class="key-z">Z</kbd></span> for
+<strong>GIVE UP</strong>. The text is typed, a short song plays, and the game closes.</p>
+<p><strong>Test 3, losing before any save.</strong> Wipe the saves, start a new file, jump to the
+mushroom cave and lose <strong>without touching the crystal</strong>. CONTINUE puts Kris alone in the
+bedroom, as at the start of a new game.</p>
+<div class="admonition warning">
+<p class="admonition-title">Choose the chapter before jumping with <span class="keys"><kbd class="key-tab">Tab</kbd></span> + <span class="keys"><kbd class="key-r">R</kbd></span></p>
+<p>The new-file defaults (the bedroom, Kris alone) are set when the chapter is chosen in
+the chapter select. If you jump to a room with the console <strong>before</strong> choosing it,
+the defaults are still the engine's, and CONTINUE with no save sends you to the
+engine's test room, with Kris, Susie and Ralsei
+(<code>objects/o_world/Other_2.gml:64</code> and <code>:141-143</code>).</p>
+</div>
+<p><strong>Now put the spores back.</strong> In the same Step event, change <code>att: 30</code> back to
+<strong><code>att: 2</code></strong>, so the line reads as it did in The first fight:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>            speed: 2, direction: 270, att: 2
+</code></pre></div>
+<hr />
+<h2 id="step-3-a-word-from-berto">Step 3 — A word from Berto<a class="headerlink" href="#step-3-a-word-from-berto" title="Permanent link">&para;</a></h2>
+<p>When the party loses, Susie or Ralsei would say something. Berto can too. This changes
+an object of the engine, <code>o_gameover</code>, so it is worth reading the tip at the end of the
+step.</p>
+<p>Open <strong><code>o_gameover</code></strong> (search for it in the Asset Browser; it is in <code>@Engine</code>) and its
+<strong>Create</strong> event. Add the four lines marked <code>new</code>, under the two lines for Ralsei, and
+leave everything else as it is. The whole event then reads:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>// objects/o_gameover/Create_0.gml (o_gameover, Create)
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>state = 0
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>timer = 0
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>freezeframe = -1;
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>freezeframe_gui = -1;
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>freezeframe_tp = -1;
+<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>
+<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>ui_alpha = 0
+<a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a>fader_alpha = 0
+<a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a>inst_dialogue = noone
+<a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a>dia_created = false
+<a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a>confirm_pressed = 0
+<a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a>
+<a id="__codelineno-3-15" name="__codelineno-3-15" href="#__codelineno-3-15"></a>selection = -1
+<a id="__codelineno-3-16" name="__codelineno-3-16" href="#__codelineno-3-16"></a>soulx = 320
+<a id="__codelineno-3-17" name="__codelineno-3-17" href="#__codelineno-3-17"></a>souly = 360 + 20
+<a id="__codelineno-3-18" name="__codelineno-3-18" href="#__codelineno-3-18"></a>choice = [loc("game_over_continue"), loc("game_over_give_up")]
+<a id="__codelineno-3-19" name="__codelineno-3-19" href="#__codelineno-3-19"></a>
+<a id="__codelineno-3-20" name="__codelineno-3-20" href="#__codelineno-3-20"></a>_dialogue = undefined
+<a id="__codelineno-3-21" name="__codelineno-3-21" href="#__codelineno-3-21"></a>var dialogue_variants = []
+<a id="__codelineno-3-22" name="__codelineno-3-22" href="#__codelineno-3-22"></a>
+<a id="__codelineno-3-23" name="__codelineno-3-23" href="#__codelineno-3-23"></a>if party_contains("susie")
+<a id="__codelineno-3-24" name="__codelineno-3-24" href="#__codelineno-3-24"></a>    array_push(dialogue_variants, loc("game_over_dialogue_susie"))
+<a id="__codelineno-3-25" name="__codelineno-3-25" href="#__codelineno-3-25"></a>if party_contains("ralsei")
+<a id="__codelineno-3-26" name="__codelineno-3-26" href="#__codelineno-3-26"></a>    array_push(dialogue_variants, loc("game_over_dialogue_ralsei"))
+<a id="__codelineno-3-27" name="__codelineno-3-27" href="#__codelineno-3-27"></a>if party_contains("berto")                                // &lt;-- new
+<a id="__codelineno-3-28" name="__codelineno-3-28" href="#__codelineno-3-28"></a>    array_push(dialogue_variants, [                       // &lt;-- new
+<a id="__codelineno-3-29" name="__codelineno-3-29" href="#__codelineno-3-29"></a>        "{voice(snd_text)}Hey...{br}get up!",            // &lt;-- new
+<a id="__codelineno-3-30" name="__codelineno-3-30" href="#__codelineno-3-30"></a>        "I'm not going{br}on alone...!" ])                // &lt;-- new
+<a id="__codelineno-3-31" name="__codelineno-3-31" href="#__codelineno-3-31"></a>
+<a id="__codelineno-3-32" name="__codelineno-3-32" href="#__codelineno-3-32"></a>if array_length(dialogue_variants) &gt; 0
+<a id="__codelineno-3-33" name="__codelineno-3-33" href="#__codelineno-3-33"></a>    _dialogue = array_shuffle(dialogue_variants)[0]
+<a id="__codelineno-3-34" name="__codelineno-3-34" href="#__codelineno-3-34"></a>
+<a id="__codelineno-3-35" name="__codelineno-3-35" href="#__codelineno-3-35"></a>image_alpha = 0
+</code></pre></div>
+<p>How the new lines work:</p>
+<ul>
+<li><strong><code>party_contains("berto")</code></strong> is true when Berto is in the party, so the line only
+  appears after <a href="../berto-joins/">Berto joins the party</a>.</li>
+<li><strong>The list has one entry per box.</strong> <code>["first", "second"]</code> is two boxes, one after the
+  other, the same as Susie's and Ralsei's lines in <code>datafiles/loc/game_over.json</code>
+  (lines 13-32). Between the entries the engine puts <code>{p}{c}</code>: wait for the player, then
+  clear (<code>scripts/dialogue_system/dialogue_system.gml:18-26</code>).</li>
+<li><strong><code>{br}</code></strong> breaks the line. The text is typed large, starting near the left edge of
+  the screen (<code>objects/o_gameover/Step_0.gml:56</code>), so keep each line short: about fifteen
+  letters, like the engine's.</li>
+<li><strong><code>{voice(snd_text)}</code></strong> sets the typing sound for the rest of the text. <code>snd_text</code> is
+  the voice Berto was given in
+  <a href="../berto-party-member/#step-5-a-face-and-a-voice">Making Berto a party member, Step 5</a>;
+  if you gave him his own blip, put its name here instead.</li>
+<li><strong>If more than one party member has a line</strong>, one is picked at random
+  (<code>array_shuffle</code>), so with Susie and Berto in the party, sometimes Susie speaks and
+  sometimes Berto.</li>
+</ul>
+<p>The engine keeps its own lines in <code>game_over.json</code> so that they can be translated
+(<code>loc()</code>, <a href="../save-and-music/#step-3-placing-it-with-a-name-and-a-line-of-text">A save point and music, Step 3</a>).
+Writing Berto's text straight in the code is simpler for a game in one language.</p>
+<p><strong>Test:</strong> with <code>att: 30</code> back for a moment (Step 2), lose with Berto in the party. After
+<strong>GAME OVER</strong> appears, Berto's two boxes are typed one after the other, and then the
+choice appears. Put <code>att: 2</code> back.</p>
+<div class="admonition tip">
+<p class="admonition-title">Keep a list of what you change in the engine</p>
+<p><code>o_gameover</code> and <code>o_world</code> belong to the engine. If one day you copy your game into
+a newer version of the engine, those changes are not carried over by themselves.
+A short text file in your project listing each change (object, event, what and why)
+makes that an afternoon's work instead of a mystery.</p>
+</div>
+<hr />
+<h2 id="step-4-a-song-for-game-over">Step 4 — A song for game over<a class="headerlink" href="#step-4-a-song-for-game-over" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>Create → Sound</strong>, name it <strong><code>mus_gameover</code></strong>, and load
+   <a href="../../audio/mus_gameover.wav"><code>mus_gameover.wav</code></a> or a song of your own, as in
+   <a href="../save-and-music/#step-5-bringing-in-your-songs">A save point and music, Step 5</a>.</li>
+<li>
+<p>Open <strong><code>o_gameover</code></strong> and its <strong>Step</strong> event. Find the block for frame 200 (lines
+   33-36) and change only the name of the song, from <code>mus_defeat</code> to <strong><code>mus_gameover</code></strong>.
+   Leave the rest of the event as it is. The whole block then reads:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>// objects/o_gameover/Step_0.gml (o_gameover, Step), the block at lines 33-36
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>    if timer == 200 {
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>        music_play(mus_gameover, 0, true)   // &lt;-- changed: was mus_defeat
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>        state = 3
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>    }
+</code></pre></div>
+</li>
+</ol>
+<p><code>music_play(song, slot, loop)</code> plays the song on slot 0, the room's slot, and <code>true</code>
+makes it loop (<a href="../save-and-music/#how-the-engine-plays-music">How the engine plays music</a>).
+CONTINUE stops slot 0 (<code>objects/o_gameover/Step_0.gml:85-86</code>), and the room you
+continue in starts its own song with its <code>o_dev_music</code>.</p>
+<p>GIVE UP keeps the engine's <code>mus_darkness</code>. The game closes when that song ends
+(<code>objects/o_gameover/Step_0.gml:113-115</code>), so a song you put there must <strong>not</strong> loop.</p>
+<p><strong>Test:</strong> lose once more (Step 2). The new song starts as <strong>GAME OVER</strong> appears, loops
+while you choose, and stops when you choose CONTINUE.</p>
+<hr />
+<h2 id="step-5-a-small-fix-choose-before-confirming">Step 5 — A small fix: choose before confirming<a class="headerlink" href="#step-5-a-small-fix-choose-before-confirming" title="Permanent link">&para;</a></h2>
+<p>On the choice, nothing is selected at first (<code>selection = -1</code>,
+<code>objects/o_gameover/Create_0.gml:14</code>). If the player presses <span class="keys"><kbd class="key-z">Z</kbd></span> <strong>before</strong> pressing
+<span class="keys"><kbd class="key-arrow-left">Left</kbd></span> or <span class="keys"><kbd class="key-arrow-right">Right</kbd></span>, the screen leaves the choice (<code>objects/o_gameover/Step_0.gml:76-79</code>)
+but neither CONTINUE (<code>:81</code>) nor GIVE UP (<code>:96</code>) runs, because neither was chosen. The
+game stays on that screen for ever, and the player has to close it.</p>
+<p>The fix is to accept <span class="keys"><kbd class="key-z">Z</kbd></span> only once something is chosen. In the same <strong>Step</strong> event of
+<strong><code>o_gameover</code></strong>, find the block <code>if state == 4</code> (lines 67-80) and add
+<code>&amp;&amp; selection != -1</code> to the line with <code>INPUT_VERB.SELECT</code>. Leave the rest of the event
+as it is. The whole block then reads:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>// objects/o_gameover/Step_0.gml (o_gameover, Step), the block at lines 67-80
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>if state == 4 {
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>    if ui_alpha &lt; 1
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>        ui_alpha += .05
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>    if InputPressed(INPUT_VERB.LEFT) 
+<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>        selection = 0
+<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a>    else if InputPressed(INPUT_VERB.RIGHT) 
+<a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a>        selection = 1
+<a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a>
+<a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a>    if InputPressed(INPUT_VERB.SELECT) &amp;&amp; ui_alpha &gt; .5 &amp;&amp; selection != -1 {   // &lt;-- changed
+<a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a>        timer = 0
+<a id="__codelineno-5-13" name="__codelineno-5-13" href="#__codelineno-5-13"></a>        state = 5
+<a id="__codelineno-5-14" name="__codelineno-5-14" href="#__codelineno-5-14"></a>    }
+<a id="__codelineno-5-15" name="__codelineno-5-15" href="#__codelineno-5-15"></a>}
+</code></pre></div>
+<p><strong>Test:</strong> lose, and when the choice appears press <span class="keys"><kbd class="key-z">Z</kbd></span> straight away. Nothing happens.
+Press <span class="keys"><kbd class="key-arrow-left">Left</kbd></span>: the soul moves next to CONTINUE, and <span class="keys"><kbd class="key-z">Z</kbd></span> now works.</p>
+<hr />
+<h2 id="before-exporting">Before exporting<a class="headerlink" href="#before-exporting" title="Permanent link">&para;</a></h2>
+<p>Exporting makes a copy of the game that runs on its own. Three things in the project are
+fine while you build, but not in a copy for other people:</p>
+<ul>
+<li><strong>The debug console</strong> works in the exported game too. <code>o_world</code> turns it on for every
+  build (<code>global.console_enabled = true</code>, <code>objects/o_world/Create_0.gml:31</code>) and creates
+  it when the game starts (<code>objects/o_world/Other_2.gml:21-22</code>). A player holding
+  <span class="keys"><kbd class="key-tab">Tab</kbd></span> could jump to any room or win any fight. Step 6.</li>
+<li><strong>The name, version and icon</strong> of the Windows game are still the engine's. Step 7.</li>
+<li><strong>Your test save files.</strong> Wipe them before you export, so that the exported game does
+  not start with your test files in its save select: <span class="keys"><kbd class="key-tab">Tab</kbd></span> + <span class="keys"><kbd class="key-d">D</kbd></span>, in a run from
+  GameMaker, before Step 6 turns the console off for good in exported builds. I have
+  not checked whether the exported game reads the same save folder as the game run from
+  GameMaker; wiping first is safe either way.</li>
+</ul>
+<p>Two keys stay in every build, and that is fine for players: <span class="keys"><kbd class="key-f4">F4</kbd></span> switches between a
+window and full screen, and <span class="keys"><kbd class="key-f2">F2</kbd></span> restarts the game (<code>objects/o_world/Step_0.gml:6-12</code>).</p>
+<hr />
+<h2 id="step-6-the-console-only-while-you-build">Step 6 — The console only while you build<a class="headerlink" href="#step-6-the-console-only-while-you-build" title="Permanent link">&para;</a></h2>
+<p>GameMaker has a built-in constant, <strong><code>GM_build_type</code></strong>, that is <code>"run"</code> when the game is
+started from GameMaker with <strong>Run</strong> and <code>"exe"</code> in an exported game. The engine uses it
+already, in its input library (<code>scripts/InputDefineVerb/InputDefineVerb.gml:34</code>).</p>
+<p>Open <strong><code>o_world</code></strong> and its <strong>Create</strong> event (as in
+<a href="../berto-party-member/#step-3-register-him">Making Berto a party member, Step 3</a>, but the
+<strong>Create</strong> event this time, not Game Start). Change only line 31, from <code>true</code> to the
+test below, and leave the rest of the event as it is:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>// objects/o_world/Create_0.gml (o_world, Create), line 31
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>global.console_enabled = (GM_build_type == "run")   // &lt;-- changed: was true
+</code></pre></div>
+<p>Now the console works when you press <strong>Run</strong> in GameMaker, as before, and does not exist
+in the exported game.</p>
+<p><strong>Test:</strong> press <strong>Run</strong>: <span class="keys"><kbd class="key-tab">Tab</kbd></span> + <span class="keys"><kbd class="key-h">H</kbd></span> still shows the console's help. The other half
+of the test is in Step 8.</p>
+<hr />
+<h2 id="step-7-name-version-and-icon">Step 7 — Name, version and icon<a class="headerlink" href="#step-7-name-version-and-icon" title="Permanent link">&para;</a></h2>
+<p>The settings of the Windows game are in the <strong>Game Options</strong>, on the <strong>Windows</strong> page.
+In the project they are kept in <code>options/windows/options_windows.yy</code>, and right now they
+still describe the engine:</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Now (in <code>options_windows.yy</code>)</th>
+<th>For our game</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Display name</td>
+<td><code>Totally Lit DELTARUNE Engine</code> (line 14)</td>
+<td><strong><code>Beyond the Door</code></strong></td>
+</tr>
+<tr>
+<td>Version</td>
+<td><code>0.8.0.0</code> (line 34)</td>
+<td><strong><code>0.1.0.0</code></strong>, to match <code>GAME_VERSION</code> <code>v0.1.0</code> from <a href="../how-the-game-starts/#step-5-your-games-name-and-version">How the game starts, Step 5</a></td>
+</tr>
+<tr>
+<td>Company</td>
+<td><code>YoYo Games Ltd</code> (line 7)</td>
+<td>your name</td>
+</tr>
+<tr>
+<td>Product</td>
+<td><code>Created with GameMaker</code> (line 23)</td>
+<td><strong><code>Beyond the Door</code></strong></td>
+</tr>
+<tr>
+<td>Description</td>
+<td><code>A GameMaker Game</code> (line 11)</td>
+<td>one line about the game</td>
+</tr>
+<tr>
+<td>Copyright</td>
+<td>empty (line 8)</td>
+<td>for example, <code>(c) 2027 your name</code></td>
+</tr>
+<tr>
+<td>Executable name</td>
+<td><code>${project_name}.exe</code> (line 16), the project's name</td>
+<td>leave it, or type <code>BeyondTheDoor.exe</code></td>
+</tr>
+<tr>
+<td>Icon</td>
+<td>the engine's, <code>options/windows/icons/icon.ico</code> (line 17)</td>
+<td>an icon of your own</td>
+</tr>
+</tbody>
+</table>
+<ol>
+<li>Open the <strong>Game Options</strong> and choose <strong>Windows</strong>.</li>
+<li>Fill in the fields in the right-hand column. The version has <strong>four</strong> numbers
+   separated by dots; <code>GAME_VERSION</code> in the <code>game_info</code> script has three and a <code>v</code>.
+   They are separate: <code>GAME_VERSION</code> is what the chapter select shows, and this one is
+   what Windows shows in the file's properties. Change both when you make a new version.</li>
+<li>For the icon, the field takes an <strong><code>.ico</code></strong> file. Many free image editors can save
+   a picture as <code>.ico</code>; a 256 × 256 picture of the save crystal or Berto's face works
+   well, and pixel art stays sharp if you enlarge it by a whole number (×8, ×16)
+   before saving.</li>
+<li>Leave <strong>Interpolate colours between pixels</strong> off (line 20), so the pixel art stays
+   sharp, as in <a href="../drawing-the-bedroom/">Drawing the bedroom</a>.</li>
+</ol>
+<div class="admonition note">
+<p class="admonition-title">What I could and could not check here</p>
+<p>The values in the middle column are in the engine's file, at the lines given. The
+names of the fields in the Game Options window are as I expect them from those
+values; I have not checked their exact labels in the GameMaker window.</p>
+</div>
+<hr />
+<h2 id="step-8-making-the-executable">Step 8 — Making the executable<a class="headerlink" href="#step-8-making-the-executable" title="Permanent link">&para;</a></h2>
+<ol>
+<li>In GameMaker's <strong>Targets</strong> (the platform settings at the top of the window), choose
+   <strong>Windows</strong>. If GameMaker offers to download what Windows builds need, accept.</li>
+<li>Choose <strong>Build → Create Executable</strong> (or the <strong>Create Executable</strong> button next to
+   <strong>Run</strong>).</li>
+<li>GameMaker asks where to save the game and in what form. Choose the <strong>zip</strong>: a single
+   file that you unzip and run, with nothing to install. Give it a name like
+   <code>BeyondTheDoor-0.1.0</code>.</li>
+<li>Wait for the build to finish. The first one takes a while.</li>
+</ol>
+<p><strong>Test it as a player would.</strong></p>
+<ol>
+<li>Unzip the file into a new folder, <strong>close GameMaker</strong>, and double-click the <code>.exe</code>.</li>
+<li>The window title says <strong>Beyond the Door</strong>, and the <code>.exe</code> has your icon.</li>
+<li>Hold <span class="keys"><kbd class="key-tab">Tab</kbd></span> + <span class="keys"><kbd class="key-h">H</kbd></span>: nothing happens. The console is gone (Step 6).</li>
+<li>Play from the chapter select to the mushroom cave, save at the crystal, close the game,
+   open it again and load the file. Lose to Lumo if you have the patience.</li>
+<li>If you can, try it on another computer: copy the zip there, unzip and run it.</li>
+</ol>
+<div class="admonition warning">
+<p class="admonition-title">Windows may warn about an unknown program</p>
+<p>A game you made is not signed by a company Windows knows, so on another computer
+Windows may show a warning before it runs, with a way to run it anyway. That is
+expected for any small home-made game. Tell the friends you give it to, so they are
+not surprised.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">What I could not check here</p>
+<p>The names <strong>Targets</strong>, <strong>Build → Create Executable</strong> and the zip option are how
+GameMaker describes them in its manual and in recent versions; menus move between
+versions, so look for those words if yours are elsewhere. Exporting may also depend
+on your GameMaker licence: check that yours covers exporting for Windows.</p>
+</div>
+<hr />
+<h2 id="why-not-a-web-version-yet">Why not a web version, yet<a class="headerlink" href="#why-not-a-web-version-yet" title="Permanent link">&para;</a></h2>
+<p>GameMaker can also export a game that runs in a web browser (the <strong>HTML5</strong> target).
+This engine is not ready for it. When the game starts, <code>o_world</code> works out how big to
+make the window from the size of the <strong>whole screen</strong>
+(<code>objects/o_world/Other_2.gml:24-38</code>) and asks for a window of that size
+(<code>scripts/borders/borders.gml:95-113</code>). On a 1920 × 1080 screen that is a 1280 × 960
+window (<code>objects/o_world/Other_2.gml:29</code> and <code>scripts/borders/borders.gml:97</code>). In a
+browser tab, which is smaller than the screen, that picture does not fit, and the bottom
+of the game is cut off.</p>
+<p>Making it fit means changing how the engine sizes its window when it runs in a browser.
+That is a larger change than this chapter, so the game in this part is a Windows game.
+I have not exported this game to HTML5 myself.</p>
+<hr />
+<h2 id="testing-checklist">Testing checklist<a class="headerlink" href="#testing-checklist" title="Permanent link">&para;</a></h2>
+<ul>
+<li>[ ] The crystal in the mushroom cave says <strong>Mushroom Cave</strong> and saves.</li>
+<li>[ ] Losing after saving there: the soul breaks, <strong>GAME OVER</strong> appears, Berto speaks, the game over song plays.</li>
+<li>[ ] <span class="keys"><kbd class="key-z">Z</kbd></span> before choosing does nothing; <span class="keys"><kbd class="key-arrow-left">Left</kbd></span> and then <span class="keys"><kbd class="key-z">Z</kbd></span> is CONTINUE.</li>
+<li>[ ] CONTINUE puts the party, with Berto and full HP, in the mushroom cave, with Lumo there.</li>
+<li>[ ] GIVE UP types its text, plays a short song and closes the game.</li>
+<li>[ ] Losing with no save sends Kris alone to the bedroom.</li>
+<li>[ ] Lumo's spores are back to <strong><code>att: 2</code></strong>.</li>
+<li>[ ] In <strong>Run</strong>, the console still works; in the exported game, it does not.</li>
+<li>[ ] The exported game's window says <strong>Beyond the Door</strong>, the <code>.exe</code> has your icon, and it runs with GameMaker closed.</li>
+</ul>
+<hr />
+<h2 id="common-problems">Common problems<a class="headerlink" href="#common-problems" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Likely cause</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lumo's spores still hit very hard</td>
+<td><code>att: 30</code> is still in <code>o_turn_lumo</code>'s Step (Step 2)</td>
+</tr>
+<tr>
+<td>You can never lose to Lumo</td>
+<td><code>att</code> is 2, as it should be: use <code>att: 30</code> only for the test (Step 2)</td>
+</tr>
+<tr>
+<td>CONTINUE sends the party to the bedroom</td>
+<td>No file was saved in the slot, so the new-file defaults were loaded (<em>What CONTINUE brings back</em>); save at a crystal first</td>
+</tr>
+<tr>
+<td>CONTINUE sends you to an engine test room, with Susie and Ralsei</td>
+<td>You jumped with <span class="keys"><kbd class="key-tab">Tab</kbd></span> + <span class="keys"><kbd class="key-r">R</kbd></span> before choosing the chapter, so the defaults are the engine's (Step 2)</td>
+</tr>
+<tr>
+<td>CONTINUE puts the party in another room than the last crystal</td>
+<td>The slot holds a file saved somewhere else; CONTINUE loads the last file saved <strong>or loaded</strong></td>
+</tr>
+<tr>
+<td>The game over screen stays on the choice and does nothing</td>
+<td>Step 5 is missing, and <span class="keys"><kbd class="key-z">Z</kbd></span> was pressed before choosing</td>
+</tr>
+<tr>
+<td>Berto says nothing</td>
+<td>Berto is not in the party, or the four lines are not in <code>o_gameover</code>'s <strong>Create</strong> event (Step 3)</td>
+</tr>
+<tr>
+<td>The game stops when the game over screen opens</td>
+<td>A typo in the four new lines, such as a missing comma between the two strings or a missing <code>]</code> (Step 3)</td>
+</tr>
+<tr>
+<td>The engine's game over song still plays</td>
+<td><code>mus_defeat</code> is still in the frame-200 block of the Step event (Step 4)</td>
+</tr>
+<tr>
+<td>GIVE UP never closes the game</td>
+<td>The song at GIVE UP loops; the game closes only when it ends (Step 4)</td>
+</tr>
+<tr>
+<td>The console still works in the exported game</td>
+<td>Line 31 of <code>o_world</code>'s Create still says <code>true</code> (Step 6)</td>
+</tr>
+<tr>
+<td>The window title still says <em>Totally Lit DELTARUNE Engine</em></td>
+<td>The display name was not changed on the <strong>Windows</strong> page of the Game Options (Step 7)</td>
+</tr>
+<tr>
+<td>The bottom of the game is cut off</td>
+<td>You exported for a browser; see <em>Why not a web version, yet</em></td>
+</tr>
+</tbody>
+</table>
+<p>I checked every step against the engine's source, and listened to the example song only
+as a file, not inside a game. I have not built this chapter in GameMaker, and I have not
+made an executable of this game myself. If something on screen does not match, treat it
+as a bug in this chapter and please tell me.</p>
+<hr />
+<h2 id="left-for-later">Left for later<a class="headerlink" href="#left-for-later" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>A GAME OVER picture of your own.</strong> The words are the sprite <code>spr_ui_gameover</code>,
+  320 × 90, drawn twice as big (<code>objects/o_gameover/Draw_64.gml:24</code>); the engine finds
+  it by the name in <code>datafiles/loc/game_over.json</code> (lines 2-4). Drawing over it, or
+  making a new sprite and putting its name there, changes the picture.</li>
+<li><strong>Losing on the map.</strong> In the optional part, hazards on the map can take HP too, and
+  a party with nobody above 1 HP goes to the same screen
+  (<a href="../../overworld/hazards-and-chases/#overworld-game-over-dodge_gameover">Hazards, chases and dodging</a>).</li>
+<li><strong>The parts of the start still borrowed from the engine</strong>: a logo of your own, your
+  own chapter icon, marking the chapter as completed with <code>save_complete</code>, and a second
+  chapter (<a href="../how-the-game-starts/#left-for-later-chapters">How the game starts, Left for later</a>).</li>
+<li><strong>A smaller download.</strong> The exported game still carries the engine's example rooms,
+  enemies and songs. Removing them from the project makes the zip smaller, but it is
+  easy to remove something the engine still needs, so do it with a copy of the project.</li>
+<li><strong>Other computers.</strong> GameMaker can also export for macOS and Linux. This chapter only
+  covers Windows.</li>
+</ul>
+<h2 id="next">Next<a class="headerlink" href="#next" title="Permanent link">&para;</a></h2>
+<p>The first version of the game is done: it starts as your game, has a house, a fall into
+the Dark World, a friend, a fight, a place to rest, music, and an ending when things go
+wrong, and it runs outside GameMaker.</p>
+<p><a href="../../#part-6-more-of-the-world-optional">Part 6</a> is optional: climbing, hazards on
+the map, shortcuts and lighting, to add to these rooms or to the next ones.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.tracking", "navigation.sections", "navigation.expand", "navigation.top", "search.highlight", "search.share", "content.code.annotate", "content.code.copy", "content.tabs.link", "content.tooltips", "toc.follow"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
