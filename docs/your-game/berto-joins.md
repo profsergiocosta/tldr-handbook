@@ -365,8 +365,9 @@ please tell me.
 
 ## Left for later
 
-- **The cave mouth.** The way on is drawn on the right but blocked. The next chapter
-  opens it, and something is waiting there to fight.
+- **The cave mouth.** The way on is drawn on the right but blocked.
+  [The first fight](the-first-fight.md) opens it, and something is waiting there to
+  fight.
 - **Berto turning when you talk to him.** The NPC only has his front picture. Swapping
   `sprite_index` to `spr_berto_left`, `spr_berto_right` or `spr_berto_up` before the
   talk, depending on where Kris stands, would make him face the character, as
@@ -381,5 +382,6 @@ please tell me.
 
 ## Next
 
-The character is not alone any more, and the cave mouth leads on. **The first real
-fight** is next: the first enemy, with Berto fighting at the character's side.
+The character is not alone any more, and the cave mouth leads on.
+[The first fight](the-first-fight.md) is next: the first enemy, with Berto fighting at
+the character's side.

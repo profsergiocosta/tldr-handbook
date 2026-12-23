@@ -120,10 +120,10 @@ Replacing the engine's demo with a game that is yours from the moment it starts.
 * **[Leaving home](your-game/leaving-home.md)** — the bedroom door becomes a two-way exit to the living room, Grandma talks with a moving mouth and gives a key, and the front door remembers it
 * **[The fall to the Dark World](your-game/the-fall.md)** — the front door opens onto nothing, the screen goes black, and the character drops into the first Dark World room, in Dark World clothes
 * **[Berto joins the party](your-game/berto-joins.md)** — the arch opens onto a second cave, Berto stands there until you talk to him, joins with a tune, and follows the character through every door
+* **[The first fight](your-game/the-first-fight.md)** — the cave mouth opens onto a mushroom cave, a shy enemy on the map starts a fight, Berto hums along in an ACT that needs him, and the enemy stays beaten
 
 Planned next, not written yet:
 
-* **The first real fight**
 * **A save point and music of your own**
 * **Game over and exporting the game** to show to friends
 

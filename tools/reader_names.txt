@@ -105,3 +105,13 @@ spr_living_front_door_open
 room_dark_meeting
 o_dark_berto
 spr_dark_wall_2
+
+# Part 6, Ch 27: the first fight (Lumo and the mushroom cave)
+room_dark_glowcave
+spr_dark_wall_3
+o_actor_lumo
+o_turn_lumo
+spr_lumo_idle
+spr_lumo_idle_strip2
+spr_lumo_hurt
+spr_lumo_spare
