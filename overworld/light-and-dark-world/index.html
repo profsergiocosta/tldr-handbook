@@ -14,10 +14,10 @@
       
       
       
-        <link rel="prev" href="../../systems/shops-and-vendors/">
+        <link rel="prev" href="../cutscenes/">
       
       
-        <link rel="next" href="../first-party-member/">
+        <link rel="next" href="../../battle-system/overview/">
       
       
         
@@ -28,7 +28,7 @@
     
     
       
-        <title>Ch 15: Character Sprites - The tlDR Engine Handbook</title>
+        <title>Ch 8: Light World and Dark World - The tlDR Engine Handbook</title>
       
     
     
@@ -75,7 +75,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#character-sprites" class="md-skip">
+        <a href="#light-world-and-dark-world" class="md-skip">
           Skip to content
         </a>
       
@@ -111,7 +111,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Ch 15: Character Sprites
+              Ch 8: Light World and Dark World
             
           </span>
         </div>
@@ -462,8 +462,10 @@
       
   
   
+    
   
   
+  
     
     
     
@@ -474,13 +476,11 @@
       
     
     
-    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
       
         
         
-          
-        
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
         
           
           <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
@@ -501,7 +501,7 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
           <label class="md-nav__title" for="__nav_4">
             <span class="md-nav__icon md-icon"></span>
             
@@ -519,7 +519,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../overworld/your-first-room/" class="md-nav__link">
+      <a href="../your-first-room/" class="md-nav__link">
         
   
   
@@ -547,7 +547,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../overworld/npcs-and-dialogue/" class="md-nav__link">
+      <a href="../npcs-and-dialogue/" class="md-nav__link">
         
   
   
@@ -575,7 +575,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../overworld/cutscenes/" class="md-nav__link">
+      <a href="../cutscenes/" class="md-nav__link">
         
   
   
@@ -591,6 +591,158 @@
   
 
       </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 8: Light World and Dark World
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 8: Light World and Dark World
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#what-makes-a-room-a-light-world-room" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What makes a room a Light World room
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-changes-in-the-light-world" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What changes in the Light World
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-the-engine-picks-the-light-world-sprite" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How the engine picks the Light World sprite
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#try-it-your-first-room-in-the-light-world" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Try it: your first room, in the Light World
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#equipment-in-the-light-world" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Equipment in the Light World
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#common-problems" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Common problems
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#next" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Next
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
     </li>
   
 
@@ -671,7 +823,7 @@
   <span class="md-ellipsis">
     
   
-    Ch 8: How a Fight Works
+    Ch 9: How a Fight Works
   
 
     
@@ -699,7 +851,7 @@
   <span class="md-ellipsis">
     
   
-    Ch 9: Your First Enemy
+    Ch 10: Your First Enemy
   
 
     
@@ -727,7 +879,7 @@
   <span class="md-ellipsis">
     
   
-    Ch 10: The Enemy's Attack
+    Ch 11: The Enemy's Attack
   
 
     
@@ -755,7 +907,7 @@
   <span class="md-ellipsis">
     
   
-    Ch 11: The Arena
+    Ch 12: The Arena
   
 
     
@@ -783,7 +935,7 @@
   <span class="md-ellipsis">
     
   
-    Ch 12: Advanced Patterns
+    Ch 13: Advanced Patterns
   
 
     
@@ -872,7 +1024,7 @@
   <span class="md-ellipsis">
     
   
-    Ch 13: Items and Equipment
+    Ch 14: Items and Equipment
   
 
     
@@ -900,7 +1052,7 @@
   <span class="md-ellipsis">
     
   
-    Ch 14: Shops and Vendors
+    Ch 15: Shops and Vendors
   
 
     
@@ -925,8 +1077,6 @@
       
   
   
-    
-  
   
   
     
@@ -939,11 +1089,13 @@
       
     
     
-    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" checked>
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_7" >
         
           
           <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
@@ -953,7 +1105,7 @@
   <span class="md-ellipsis">
     
   
-    Part 5 — Your Own Characters
+    Part 5 — Your Own Game
   
 
     
@@ -964,12 +1116,12 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="true">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_7">
             <span class="md-nav__icon md-icon"></span>
             
   
-    Part 5 — Your Own Characters
+    Part 5 — Your Own Game
   
 
           </label>
@@ -979,214 +1131,17 @@
                 
   
   
-    
-  
-  
-  
-    <li class="md-nav__item md-nav__item--active">
-      
-      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
-      
-      
-        
-      
-      
-        <label class="md-nav__link md-nav__link--active" for="__toc">
-          
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Ch 15: Character Sprites
-  
-
-    
-  </span>
-  
-  
-
-          <span class="md-nav__icon md-icon"></span>
-        </label>
-      
-      <a href="./" class="md-nav__link md-nav__link--active">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Ch 15: Character Sprites
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-      
-        
-
-<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
-  
-  
-  
-    
-  
-  
-    <label class="md-nav__title" for="__toc">
-      <span class="md-nav__icon md-icon"></span>
-      Table of contents
-    </label>
-    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
-      
-        <li class="md-nav__item">
-  <a href="#what-you-need-to-draw" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        What you need to draw
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="What you need to draw">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#an-example-berto" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        An example Berto
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#do-all-characters-need-the-same-size" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Do all characters need the same size?
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#step-1-the-down-sprite-size-origin-and-collision-mask" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Step 1 — The down sprite: size, origin and collision mask
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Step 1 — The down sprite: size, origin and collision mask">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#where-the-mask-really-comes-from" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Where the mask really comes from
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#step-2-the-other-directions-and-the-naming-scheme" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Step 2 — The other directions, and the naming scheme
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#step-3-see-it-a-test-object" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Step 3 — See it: a test object
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#step-4-a-minimal-test-room" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Step 4 — A minimal test room
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#common-problems" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Common problems
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#next" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Next
-      
-    </span>
-  </a>
-  
-</li>
-      
-    </ul>
-  
-</nav>
-      
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
   
   
     <li class="md-nav__item">
-      <a href="../first-party-member/" class="md-nav__link">
+      <a href="../../your-game/how-the-game-starts/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Ch 16: Your First Party Member
+    Ch 16: How the Game Starts
   
 
     
@@ -1207,14 +1162,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../battle-sprites/" class="md-nav__link">
+      <a href="../../your-game/the-bedroom/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Ch 17: Battle Sprites and Icons
+    Ch 17: The Bedroom
   
 
     
@@ -1235,14 +1190,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../stats-and-equipment/" class="md-nav__link">
+      <a href="../../your-game/drawing-the-bedroom/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Ch 18: Stats, Equipment and Spells
+    Ch 18: Drawing the Bedroom
   
 
     
@@ -1263,14 +1218,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../light-world-and-dialogue/" class="md-nav__link">
+      <a href="../../your-game/leaving-home/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Ch 19: Light World and Dialogue
+    Ch 19: Leaving Home
   
 
     
@@ -1291,14 +1246,210 @@
   
   
     <li class="md-nav__item">
-      <a href="../joining-the-party/" class="md-nav__link">
+      <a href="../../your-game/the-fall/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Ch 20: Joining the Party
+    Ch 20: The Fall to the Dark World
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../your-game/berto-sprites/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 21: A New Character: Berto's Sprites
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../your-game/berto-party-member/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 22: Making Berto a Party Member
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../your-game/berto-joins/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 23: Berto Joins the Party
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../your-game/berto-battle-sprites/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 24: Berto's Battle Sprites
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../your-game/berto-stats/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 25: Berto's Stats, Equipment and Spell
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../your-game/the-first-fight/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 26: The First Fight
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../your-game/save-and-music/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 27: A Save Point and Music
   
 
     
@@ -1351,7 +1502,7 @@
   <span class="md-ellipsis">
     
   
-    Part 6 — Your Own Game
+    Part 6 — More of the World (optional)
   
 
     
@@ -1367,7 +1518,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Part 6 — Your Own Game
+    Part 6 — More of the World (optional)
   
 
           </label>
@@ -1380,14 +1531,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../your-game/how-the-game-starts/" class="md-nav__link">
+      <a href="../climbing/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Ch 21: How the Game Starts
+    Ch 28: Climbing and Traversal
   
 
     
@@ -1408,14 +1559,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../your-game/the-bedroom/" class="md-nav__link">
+      <a href="../hazards-and-chases/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Ch 22: The Bedroom
+    Ch 29: Hazards and Dodging
   
 
     
@@ -1436,14 +1587,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../your-game/drawing-the-bedroom/" class="md-nav__link">
+      <a href="../shortcuts-and-triggers/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Ch 23: Drawing the Bedroom
+    Ch 30: Shortcuts and Mechanisms
   
 
     
@@ -1464,126 +1615,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../your-game/leaving-home/" class="md-nav__link">
+      <a href="../lighting-and-atmosphere/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Ch 24: Leaving Home
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../your-game/the-fall/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Ch 25: The Fall to the Dark World
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../your-game/berto-joins/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Ch 26: Berto Joins the Party
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../your-game/the-first-fight/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Ch 27: The First Fight
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../your-game/save-and-music/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Ch 28: A Save Point and Music
+    Ch 31: Lighting and Atmosphere
   
 
     
@@ -1636,7 +1675,7 @@
   <span class="md-ellipsis">
     
   
-    Part 7 — More of the World (optional)
+    Appendix
   
 
     
@@ -1649,179 +1688,6 @@
         
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_9">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Part 7 — More of the World (optional)
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../overworld/climbing/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Ch 29: Climbing and Traversal
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../overworld/hazards-and-chases/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Ch 30: Hazards and Dodging
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../overworld/shortcuts-and-triggers/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Ch 31: Shortcuts and Mechanisms
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../overworld/lighting-and-atmosphere/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Ch 32: Lighting and Atmosphere
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    
-    
-    
-    
-      
-        
-        
-      
-    
-    
-    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
-      
-        
-        
-          
-        
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_10" >
-        
-          
-          <label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Appendix
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_10">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1888,10 +1754,10 @@
         
           
         
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_11" >
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_10" >
         
           
-          <label class="md-nav__link" for="__nav_11" id="__nav_11_label" tabindex="">
+          <label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="">
             
   
   
@@ -1909,8 +1775,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_11_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_11">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1927,7 +1793,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../overworld/rooms-and-collision/" class="md-nav__link">
+      <a href="../rooms-and-collision/" class="md-nav__link">
         
   
   
@@ -1955,7 +1821,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../overworld/tiles-and-tilesets/" class="md-nav__link">
+      <a href="../tiles-and-tilesets/" class="md-nav__link">
         
   
   
@@ -2318,38 +2184,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#what-you-need-to-draw" class="md-nav__link">
+  <a href="#what-makes-a-room-a-light-world-room" class="md-nav__link">
     <span class="md-ellipsis">
       
-        What you need to draw
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="What you need to draw">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#an-example-berto" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        An example Berto
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#do-all-characters-need-the-same-size" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Do all characters need the same size?
+        What makes a room a Light World room
       
     </span>
   </a>
@@ -2357,38 +2195,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#step-1-the-down-sprite-size-origin-and-collision-mask" class="md-nav__link">
+  <a href="#what-changes-in-the-light-world" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Step 1 — The down sprite: size, origin and collision mask
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Step 1 — The down sprite: size, origin and collision mask">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#where-the-mask-really-comes-from" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Where the mask really comes from
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#step-2-the-other-directions-and-the-naming-scheme" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Step 2 — The other directions, and the naming scheme
+        What changes in the Light World
       
     </span>
   </a>
@@ -2396,10 +2206,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#step-3-see-it-a-test-object" class="md-nav__link">
+  <a href="#how-the-engine-picks-the-light-world-sprite" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Step 3 — See it: a test object
+        How the engine picks the Light World sprite
       
     </span>
   </a>
@@ -2407,10 +2217,21 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#step-4-a-minimal-test-room" class="md-nav__link">
+  <a href="#try-it-your-first-room-in-the-light-world" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Step 4 — A minimal test room
+        Try it: your first room, in the Light World
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#equipment-in-the-light-world" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Equipment in the Light World
       
     </span>
   </a>
@@ -2456,402 +2277,154 @@
 
 
 
-<h1 id="character-sprites">Character sprites<a class="headerlink" href="#character-sprites" title="Permanent link">&para;</a></h1>
-<p>Before a new party member can exist, it needs a body. This chapter is about the
-<strong>overworld sprites</strong> of a character of your own: how big they may be, where the
-origin goes, how the collision mask works, and what the engine expects them to be
-called. It ends with your character standing in a room, with its origin and
-collision box drawn on top of it so you can check both by eye.</p>
-<p>It does not make the character a <em>party member</em> yet. That is
-<a href="../first-party-member/">the next chapter</a>.</p>
-<p>We will build a character called <strong>Berto</strong>. Use any name you like, but keep it
-lowercase and without spaces, because it becomes part of every asset name.</p>
+<h1 id="light-world-and-dark-world">Light World and Dark World<a class="headerlink" href="#light-world-and-dark-world" title="Permanent link">&para;</a></h1>
+<p>DELTARUNE has two worlds. The <strong>Light World</strong> is the everyday one: a town, a school, a
+house, Kris in a green sweater. The <strong>Dark World</strong> is the strange one under it, where
+the fights happen and everyone looks like a hero. The tlDR Engine knows both, and a room
+says which one it belongs to.</p>
+<p>This chapter is short. It explains what decides the world of a room, what changes when
+the world changes, and how sprites and items follow along. It ends with a room you
+already have shown in the Light World.</p>
 <hr />
-<h2 id="what-you-need-to-draw">What you need to draw<a class="headerlink" href="#what-you-need-to-draw" title="Permanent link">&para;</a></h2>
-<p>The short answer: <strong>4 sprites, each with 4 frames — 16 small drawings.</strong></p>
-<table>
-<thead>
-<tr>
-<th>Sprite</th>
-<th>Frames</th>
-<th>What it is</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>spr_berto_down</code></td>
-<td>4</td>
-<td>walking animation, facing the camera</td>
-</tr>
-<tr>
-<td><code>spr_berto_up</code></td>
-<td>4</td>
-<td>walking animation, facing away</td>
-</tr>
-<tr>
-<td><code>spr_berto_left</code></td>
-<td>4</td>
-<td>walking animation, facing left</td>
-</tr>
-<tr>
-<td><code>spr_berto_right</code></td>
-<td>4</td>
-<td>walking animation, facing right</td>
-</tr>
-</tbody>
-</table>
-<p>There is no separate "standing" sprite and no separate "walking" sprite at this
-point: one walking animation per direction does both. When Berto is not moving the
-engine stops the animation on frame 0, so <strong>frame 0 should be the standing pose</strong>.
-(The base-game sprites all have 4 frames and the engine counts frames from the
-sprite itself instead of fixing the number. It also stops the animation on even
-frames, so I recommend keeping to an even number such as 4. I have not tested
-other counts.)</p>
-<p>That is the complete minimum for a character who can walk around. Everything in
-Step 2 beyond these four sprites is an <strong>optional extra</strong>, and you can add it later
-without touching what you already drew.</p>
-<hr />
-<h3 id="an-example-berto">An example Berto<a class="headerlink" href="#an-example-berto" title="Permanent link">&para;</a></h3>
-<p>To show how small this job can be, I drew one example Berto. It is an original design
-for this book (an orange hoodie, because orange is his colour in
-<a href="../first-party-member/">the next chapter</a>), not taken from DELTARUNE. Here are his four
-sprites, enlarged six times. Each row is one sprite, frames 0 to 3 from left to right:</p>
-<p><img alt="The example Berto in four rows: walking down, up, left and right, four frames each.
-He has brown hair, an orange hoodie, blue trousers and brown boots" src="../../images/berto/preview/map_x6.png" /></p>
-<p>And walking, at the speed the engine plays it:</p>
-<p><img alt="The example Berto walking in the four directions" src="../../images/berto/preview/walk_x8.gif" /></p>
-<p>The 16 frames are only <strong>5 real drawings</strong>. The rest are copies:</p>
+<h2 id="what-makes-a-room-a-light-world-room">What makes a room a Light World room<a class="headerlink" href="#what-makes-a-room-a-light-world-room" title="Permanent link">&para;</a></h2>
+<p>To make any room a Light World room:</p>
+<ol>
+<li>Place <strong><code>o_dev_world</code></strong> on the <code>Instances</code> layer (depth <code>300</code>).</li>
+<li>Open its <strong>Variable Definitions</strong> in the Inspector.</li>
+<li>Set <strong><code>world</code></strong> to <strong><code>WORLD_TYPE.LIGHT</code></strong>.</li>
+</ol>
+<p>When the room loads, <code>o_dev_world</code> calls <code>world_switch(WORLD_TYPE.LIGHT)</code> (<code>scripts/misc/misc.gml:287</code>), which sets <code>global.world</code> and converts the <strong>leader's</strong> equipment (<code>convert_leader_equipment()</code>). From then on, the rest of the engine reads <code>global.world</code>:</p>
 <ul>
-<li><strong>Frame 2 is a copy of frame 0</strong> in every direction: the standing pose shows twice
-  in the walk.</li>
-<li><strong>Down:</strong> only the legs change. Frame 1 lifts one foot; frame 3 is frame 1 with the
-  legs mirrored.</li>
-<li><strong>Up:</strong> the same body and legs as <em>down</em>, with hair where the face was.</li>
-<li><strong>Left:</strong> the whole <em>right</em> sprite, mirrored (in the sprite editor, <em>Image</em> →
-  <em>Mirror</em>). Mirroring moves the origin too: on a 20-pixel-wide sprite, an origin at
-  <code>x = 10</code> becomes <code>x = 9</code>.</li>
-<li><strong>Right:</strong> frame 3 is frame 1 with the colours of the two legs swapped, so the
-  other leg looks in front.</li>
+<li>Party sprites switch to their <code>_light</code> variants, e.g. <code>spr_kris_down_light</code> (<code>scripts/party_scripts/party_scripts.gml:268</code>).</li>
+<li>Items with an <code>lw_counterpart</code> are converted (<code>scripts/misc/misc.gml:250</code>).</li>
+<li>The pause menu opens <code>o_ui_menu_lw</code> instead of the Dark World menu.</li>
 </ul>
-<p>The files, at real size, are strips with the four frames side by side:
-<a href="../../images/berto/spr_berto_down_strip4.png"><code>spr_berto_down_strip4.png</code></a>,
-<a href="../../images/berto/spr_berto_up_strip4.png"><code>spr_berto_up_strip4.png</code></a>,
-<a href="../../images/berto/spr_berto_left_strip4.png"><code>spr_berto_left_strip4.png</code></a> and
-<a href="../../images/berto/spr_berto_right_strip4.png"><code>spr_berto_right_strip4.png</code></a>,
-or all four in one file:</p>
-<p><a class="md-button" href="../../downloads/berto-overworld.zip">Download Berto's four walking strips (.zip)</a></p>
-<p>To use one, create the sprite and choose <strong>Import</strong>: GameMaker cuts a file whose
-name ends in <code>_strip4</code> into 4 frames. (If your version does not, use <em>Image</em> →
-<em>Import Strip Image</em> in the sprite editor and say 4 frames. I have not tried either
-with these files.) Then set them up as Step 1 says:</p>
+<p><code>world_switch</code> does <strong>not</strong> remove anyone from the party. Who follows Kris in the Light World is still <code>global.party_names</code>; use <code>party_member_kick</code> if a scene needs Kris alone.</p>
+<hr />
+<h2 id="what-changes-in-the-light-world">What changes in the Light World<a class="headerlink" href="#what-changes-in-the-light-world" title="Permanent link">&para;</a></h2>
+<p>When you switch between worlds, the engine changes these rules and looks:</p>
 <table>
 <thead>
 <tr>
-<th>Sprite</th>
-<th>Size</th>
-<th>Origin (x, y)</th>
-<th>Fps</th>
+<th>Feature</th>
+<th>Dark World (<code>WORLD_TYPE.DARK</code>)</th>
+<th>Light World (<code>WORLD_TYPE.LIGHT</code>)</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>spr_berto_down</code>, <code>spr_berto_up</code>, <code>spr_berto_right</code></td>
-<td>20 × 40</td>
-<td>10, 39</td>
-<td>4</td>
+<td><strong>Kris Appearance</strong></td>
+<td>Blue skin, silver armor, cape</td>
+<td>Striped green sweater, brown skin</td>
 </tr>
 <tr>
-<td><code>spr_berto_left</code></td>
-<td>20 × 40</td>
-<td>9, 39</td>
-<td>4</td>
+<td><strong>Pause Menu</strong></td>
+<td>Full <code>o_ui_menu</code> (ITEMS, EQUIP, POWER, CONFIG)</td>
+<td>Minimal <code>o_ui_menu_lw</code> (ITEM, STAT, CELL, CONFIG)</td>
+</tr>
+<tr>
+<td><strong>Stats Display</strong></td>
+<td>HP, Attack, Defense, Magic, TP Bar</td>
+<td>HP, LV, EXP, Next, Guts</td>
+</tr>
+<tr>
+<td><strong>Equipment</strong></td>
+<td>Magic Swords, Axes, Scarves, Ribbons</td>
+<td>School Pencils, Wristwatches, Bandages</td>
+</tr>
+<tr>
+<td><strong>Walking speed</strong></td>
+<td>2 pixels per frame</td>
+<td>3 pixels per frame (<code>objects/o_actor/Create_0.gml:15</code>)</td>
+</tr>
+<tr>
+<td><strong>Text box</strong></td>
+<td>Dark World frame (<code>scripts/misc/misc.gml:91-103</code>), text with a shadow</td>
+<td>White frame around black (<code>scripts/misc/misc.gml:105-106</code>), no shadow (<code>objects/o_text_typer/Create_0.gml:13</code>)</td>
 </tr>
 </tbody>
 </table>
-<p>For the collision mask of <code>spr_berto_down</code>, the recipe in Step 1 gives
-<strong>3, 31 → 17, 38</strong> (15 × 8).</p>
 <hr />
-<h2 id="do-all-characters-need-the-same-size">Do all characters need the same size?<a class="headerlink" href="#do-all-characters-need-the-same-size" title="Permanent link">&para;</a></h2>
-<p>No. The engine's own party members are different sizes, on purpose:</p>
+<h2 id="how-the-engine-picks-the-light-world-sprite">How the engine picks the Light World sprite<a class="headerlink" href="#how-the-engine-picks-the-light-world-sprite" title="Permanent link">&para;</a></h2>
+<p>In a Light World room the engine adds <code>_light</code> to the end of every party sprite name it
+looks for (<code>party_m_get_cardinal</code> in <code>scripts/party_scripts/party_scripts.gml</code>). For Kris:</p>
 <table>
 <thead>
 <tr>
-<th>Sprite</th>
-<th>Size</th>
-<th>Origin (x, y)</th>
+<th>Dark World</th>
+<th>Light World</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>spr_kris_down</code></td>
-<td>19 × 38</td>
-<td>10, 37</td>
+<td><code>spr_kris_down_light</code></td>
 </tr>
 <tr>
-<td><code>spr_susie_down</code></td>
-<td>26 × 43</td>
-<td>13, 43</td>
+<td><code>spr_kris_up</code></td>
+<td><code>spr_kris_up_light</code></td>
 </tr>
 <tr>
-<td><code>spr_ralsei_down</code></td>
-<td>21 × 41</td>
-<td>10, 40</td>
+<td><code>spr_kris_left</code></td>
+<td><code>spr_kris_left_light</code></td>
 </tr>
 <tr>
-<td><code>spr_noelle_down</code></td>
-<td>23 × 48</td>
-<td>11, 46</td>
+<td><code>spr_kris_right</code></td>
+<td><code>spr_kris_right_light</code></td>
 </tr>
 </tbody>
 </table>
-<p>Draw Berto as tall and as wide as the design needs. What has to be consistent is
-not the size of the picture but two things the engine reads from it:</p>
-<ol>
-<li><strong>The origin</strong> — the point that is Berto's position. It goes at the <strong>feet</strong>.</li>
-<li><strong>The collision mask</strong> — the box used to bump into walls. It is a small box
-   around the feet, <em>not</em> the whole body.</li>
-</ol>
-<p>Both are explained below. Get these two right and any size works.</p>
+<p>The engine's other Light World sprites follow the same naming (<code>spr_noelle_down_light</code>,
+...). Per the comment on <code>asset_get_index_state</code> (<code>scripts/custom/custom.gml</code>), if the
+<code>_light</code> sprite <strong>does not exist, the normal sprite is used instead</strong>. So a character of
+your own, such as the Berto of <a href="../../your-game/berto-sprites/">Part 5</a>, looks the same in
+both worlds until you draw his <code>_light</code> versions. If you do, follow the same rules as his
+Dark World sprites (4 frames, origin at the feet, Fps 4) and add <code>_light</code> to each name.
+Light World characters are usually drawn smaller and plainer: the engine's are the
+school-day versions of the characters.</p>
 <hr />
-<h2 id="step-1-the-down-sprite-size-origin-and-collision-mask">Step 1 — The <code>down</code> sprite: size, origin and collision mask<a class="headerlink" href="#step-1-the-down-sprite-size-origin-and-collision-mask" title="Permanent link">&para;</a></h2>
-<p><code>down</code> is the most important sprite, because the engine uses it as the character's
-collision shape (more on that in a moment).</p>
+<h2 id="try-it-your-first-room-in-the-light-world">Try it: your first room, in the Light World<a class="headerlink" href="#try-it-your-first-room-in-the-light-world" title="Permanent link">&para;</a></h2>
 <ol>
-<li>In the Asset Browser, <strong>Create → Sprite</strong>, name it <strong><code>spr_berto_down</code></strong>.</li>
-<li>Import or draw four frames. The engine's walk sprites have <strong>4 frames</strong>; the
-   first frame is the standing pose, which the engine shows when the character is
-   not moving (<code>objects/o_actor/Step_0.gml:327</code>).</li>
-<li>
-<p>Set the <strong>origin</strong> to the feet: horizontally centred, vertically on the bottom
-   row of the sprite. In the sprite editor's <strong>Properties</strong> panel, open the <em>Origin</em>
-   drop-down (it starts at <em>Top Left</em>) and choose <strong>Bottom Centre</strong>; you can then
-   adjust X and Y by hand. Kris, for instance, is <code>10, 37</code> on a 19 × 38 sprite.</p>
-<div class="admonition warning">
-<p class="admonition-title">Never leave the origin at the GameMaker default</p>
-<p>The default is the top-left corner. A character whose origin is at the head
-floats above the ground, and the party lines up by their heads instead of
-their feet.</p>
-</div>
-</li>
-<li>
-<p>In the same Properties panel, set <strong>Fps</strong> to <strong>4</strong>. The editor starts at 30
-   frames per second, which makes a walking animation run far too fast; the
-   base-game character sprites use 4 (<em>Time Units</em>: <em>Frames per second</em>).</p>
-</li>
-<li>
-<p>Set the <strong>collision mask</strong> to <em>Manual</em>, type <em>Rectangle</em>, and make it a small
-   box at the feet. Look at what the base-game characters use:</p>
-<table>
-<thead>
-<tr>
-<th>Sprite</th>
-<th>Mask (left, top → right, bottom)</th>
-<th>Size</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>spr_kris_down</code></td>
-<td>2, 29 → 16, 36</td>
-<td>15 × 8</td>
-</tr>
-<tr>
-<td><code>spr_susie_down</code></td>
-<td>5, 35 → 19, 42</td>
-<td>15 × 8</td>
-</tr>
-<tr>
-<td><code>spr_ralsei_down</code></td>
-<td>3, 32 → 17, 39</td>
-<td>15 × 8</td>
-</tr>
-<tr>
-<td><code>spr_noelle_down</code></td>
-<td>4, 38 → 18, 45</td>
-<td>15 × 8</td>
-</tr>
-</tbody>
-</table>
-<p>Every one of them is <strong>15 × 8 pixels</strong>, roughly centred horizontally on the
-origin (within a pixel or two), with the bottom edge one row above the origin
-row. Copy that recipe: for a sprite whose origin is <code>(ox, oy)</code>, make a box
-about 15 pixels wide centred on <code>ox</code>, 8 pixels tall, with
-bottom = <code>oy - 1</code> and top = <code>oy - 8</code>.</p>
-</li>
+<li>In <code>room_sanctuary</code> from <a href="../your-first-room/">Your first room</a>, select the
+   <strong><code>o_dev_world</code></strong> instance and, in the <strong>Inspector</strong>, open its <em>Variable
+   Definitions</em>. Set <strong><code>world</code></strong> to <strong><code>WORLD_TYPE.LIGHT</code></strong>.</li>
+<li>Run, go to the room with <span class="keys"><kbd class="key-tab">Tab</kbd></span> + <span class="keys"><kbd class="key-r">R</kbd></span>, and walk.</li>
 </ol>
-<div class="admonition info">
-<p class="admonition-title">Why a small box at the feet?</p>
-<p>DELTARUNE is drawn with the characters' heads overlapping what is "behind"
-them. If the collision box covered the whole body, a character could not walk
-close to a wall without their head stopping them. A box at the feet lets the
-head pass in front of a wall while the feet stay on the floor.</p>
-</div>
-<h3 id="where-the-mask-really-comes-from">Where the mask really comes from<a class="headerlink" href="#where-the-mask-really-comes-from" title="Permanent link">&para;</a></h3>
-<p>The mask belongs to the <strong>object</strong>, not to each sprite. In the engine, each party
-actor object (<code>o_actor_kris</code>, <code>o_actor_susie</code>, …) has its <em>Collision Mask</em> set to
-that character's <code>_down</code> sprite, and the same box is used no matter which direction
-the character faces. The <code>up</code>, <code>left</code> and <code>right</code> sprites of Kris have an automatic
-mask (the whole picture), which is simply never used for walls.</p>
-<p>So you only need the careful manual mask on <strong>one</strong> sprite, <code>spr_berto_down</code>, and
-the object you make in the next chapter will point at it.</p>
+<p>Kris and Susie switch to their Light World sprites. Ralsei has none in the engine, so
+he looks the same: that is the fallback above. The pause menu (<span class="keys"><kbd class="key-c">C</kbd></span>) is the small Light
+World one. Set <code>world</code> back to <code>WORLD_TYPE.DARK</code> when you are done.</p>
 <hr />
-<h2 id="step-2-the-other-directions-and-the-naming-scheme">Step 2 — The other directions, and the naming scheme<a class="headerlink" href="#step-2-the-other-directions-and-the-naming-scheme" title="Permanent link">&para;</a></h2>
-<p>The engine finds a character's sprites <strong>by name</strong>, not by a list you fill in.
-For a character named <code>berto</code>, with no prefix, it builds names with this scheme
-(<code>scripts/party_scripts/party_scripts.gml:202</code>, <code>party_get_sprite_from_scheme</code>):</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>spr_{prefix}_{name}_{identifier}      →      spr_berto_down
+<h2 id="equipment-in-the-light-world">Equipment in the Light World<a class="headerlink" href="#equipment-in-the-light-world" title="Permanent link">&para;</a></h2>
+<p>When the <strong>leader</strong> enters the Light World, the engine converts their weapon and armour
+to their <code>lw_counterpart</code>. An item whose <code>lw_counterpart</code> is <code>undefined</code> (the default) has
+no Light World version, and per the engine's comment on that field "nothing appears in the
+light world" for it (<code>scripts/item/item.gml</code>).</p>
+<p>This only matters for the leader. When a character of your own leads, give their items a
+counterpart, for example the engine's <code>item_w_lw_pencil</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>// inside the weapon's constructor, in your own items script
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>lw_counterpart = item_w_lw_pencil
 </code></pre></div>
-<p>The minimum a walking character needs is four sprites, one per direction:</p>
-<table>
-<thead>
-<tr>
-<th>Sprite</th>
-<th>Used for</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>spr_berto_down</code></td>
-<td>facing / walking down</td>
-</tr>
-<tr>
-<td><code>spr_berto_up</code></td>
-<td>facing / walking up</td>
-</tr>
-<tr>
-<td><code>spr_berto_left</code></td>
-<td>facing / walking left</td>
-</tr>
-<tr>
-<td><code>spr_berto_right</code></td>
-<td>facing / walking right</td>
-</tr>
-</tbody>
-</table>
-<p>Create the other three in the same way as <code>spr_berto_down</code>: same origin rule,
-4 frames each. (The mask does not matter for them, as explained above.)</p>
-<p>Everything else is optional, and each optional sprite has a name the engine
-searches for (<code>scripts/party_scripts/party_scripts.gml:225</code>, <code>party_get_cardinal</code>):</p>
-<table>
-<thead>
-<tr>
-<th>Name pattern</th>
-<th>What it adds</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>spr_berto_walk_down</code> (and <code>_up</code>, <code>_left</code>, <code>_right</code>)</td>
-<td>A separate walking sprite. If it exists it is used for walking instead of <code>spr_berto_down</code>.</td>
-</tr>
-<tr>
-<td><code>spr_berto_idle_down</code> (and the others)</td>
-<td>A separate standing animation. Without it, the engine shows frame 0 of the walking sprite and freezes it.</td>
-</tr>
-<tr>
-<td><code>spr_berto_down_light</code></td>
-<td>The Light World version. In the Light World the engine appends <code>_light</code> to the name it looks for (<code>party_m_get_cardinal</code>).</td>
-</tr>
-<tr>
-<td><code>spr_berto_ball</code>, <code>spr_berto_landed</code>, <code>spr_berto_slide</code></td>
-<td>The ball, landing and sliding poses (<code>objects/o_actor/Other_12.gml</code>).</td>
-</tr>
-</tbody>
-</table>
-<p>A <strong>state</strong> is a suffix at the very end of the name (<code>spr_berto_down_happy</code>), chosen
-by the character's <code>s_state</code> field, which the next chapter introduces. You can
-ignore it for now.</p>
-<div class="admonition tip">
-<p class="admonition-title">Using a project prefix</p>
-<p>The scheme begins with <code>{prefix}</code>, which is empty by default. If you give the
-character a prefix (the engine's own examples use <code>ex</code>), every name gains it:
-<code>spr_ex_berto_down</code>. Double underscores are collapsed, which is why an empty
-prefix does not leave a gap in the name.</p>
-</div>
-<div class="admonition warning">
-<p class="admonition-title">A wrong name gives you a grey square, not an error</p>
-<p>When the engine cannot find a sprite by name it silently uses <code>spr_default</code>, a
-20 × 20 placeholder. So <code>spr_berto_dowm</code> (typo) will not crash anything. Berto
-will just turn into a square. If a direction shows the placeholder, check the
-spelling of that sprite first.</p>
-</div>
-<div class="admonition note">
-<p class="admonition-title">Climbing sprites</p>
-<p>The <code>o_actor</code> object falls back to <strong>Kris's</strong> climbing sprites
-(<code>spr_kris_climb</code>, …, <code>objects/o_actor/Create_0.gml:77</code>). A new character
-works in a climbing room, but climbs as Kris looks. This book does not cover
-custom climbing sprites yet.</p>
-</div>
-<hr />
-<h2 id="step-3-see-it-a-test-object">Step 3 — See it: a test object<a class="headerlink" href="#step-3-see-it-a-test-object" title="Permanent link">&para;</a></h2>
-<p>A sprite is easier to trust once you can see its origin and mask. We will make a
-throwaway object that draws both on top of the sprite. (It is a plain object, not
-the character; the character comes in the next chapter.)</p>
-<ol>
-<li><strong>Create → Object</strong>, name it <strong><code>o_test_berto</code></strong>.</li>
-<li>Set its <strong>Sprite</strong> to <code>spr_berto_down</code>, and its <strong>Collision Mask</strong> to
-   <code>spr_berto_down</code> too.</li>
-<li>
-<p>In the <strong>Create</strong> event:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>// objects/o_test_berto/Create_0.gml
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>image_speed = 1;    // play the 4 walking frames, so you can see all of them
+<p><code>lw_counterpart</code> is a <strong>script reference</strong>, not a string: write <code>item_w_lw_pencil</code>, not
+<code>"item_w_lw_pencil"</code>.</p>
+<p>The way back is <code>dw_counterpart</code>, on the Light World item:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>// Dark World Item definition
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>function item_w_spookysword() : item_weapon() constructor {
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>    name = ["Spookysword"];
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>    stats = { attack: 2 };
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>    // Automatically transforms into this item when entering the Light World
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>    lw_counterpart = item_w_lw_halloween_pencil;
+<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>}
+<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>
+<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>// Light World Item definition
+<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>function item_w_lw_halloween_pencil() : item_weapon() constructor {
+<a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a>    name = ["Halloween Pencil"];
+<a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a>    stats = { attack: 1 };
+<a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a>
+<a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a>    // Automatically transforms back when entering the Dark World
+<a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a>    dw_counterpart = item_w_spookysword;
+<a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a>}
 </code></pre></div>
-</li>
-<li>
-<p>In the <strong>Draw</strong> event:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>// objects/o_test_berto/Draw_0.gml
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>draw_self();
-<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>
-<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>// the collision mask, in red
-<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>draw_rectangle_color(bbox_left, bbox_top, bbox_right, bbox_bottom,
-<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>                     c_red, c_red, c_red, c_red, true);
-<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>
-<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>// the origin, as a green dot
-<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>draw_circle_color(x, y, 1, c_lime, c_lime, false);
-</code></pre></div>
-</li>
-</ol>
-<p>The object is done. To see it you need a room, which is the next step.</p>
-<h2 id="step-4-a-minimal-test-room">Step 4 — A minimal test room<a class="headerlink" href="#step-4-a-minimal-test-room" title="Permanent link">&para;</a></h2>
-<p>You do not need a finished area, only somewhere to put the object. If you have
-never made a room, this is the shortest recipe. (A complete, decorated room is
-built in <a href="../../overworld/your-first-room/">Your first room</a>.)</p>
-<ol>
-<li>In the <strong>Asset Browser</strong>, right-click your rooms folder → <strong>Create → Room</strong>.
-   Name it <strong><code>room_test_characters</code></strong>.</li>
-<li>In the room's settings, set the size to <strong>640 × 480</strong> and the grid to
-   <strong>20 × 20</strong>, as in that chapter.</li>
-<li>On the room's default <strong>Instances</strong> layer, place two objects:<ul>
-<li><strong><code>o_dev_world</code></strong>, anywhere (for example at <code>20, 20</code>);</li>
-<li><strong><code>o_dev_playermarker</code></strong>, at <code>320, 380</code>: this is where the party appears.</li>
-</ul>
-</li>
-<li>Place <strong><code>o_test_berto</code></strong> a little to the right of the marker, for example at
-   <code>400, 380</code>.</li>
-<li>Run the game (<span class="keys"><kbd class="key-f5">F5</kbd></span>), hold <span class="keys"><kbd class="key-tab">Tab</kbd></span> + <span class="keys"><kbd class="key-r">R</kbd></span> and pick <code>room_test_characters</code>.</li>
-</ol>
-<p>As in every room, do not place an <code>o_camera</code>
-(<a href="../../overworld/your-first-room/#step-1-the-two-essential-objects">why</a>).</p>
-<p>This room has no tiles, so you will see a plain background. That is enough for
-this chapter; the book's own first room was also blank at this point
-(see <a href="../../overworld/your-first-room/">Your first room</a>). I have not tested a room
-with no layers other than Instances, so if anything misbehaves, compare with
-that chapter's layer setup.</p>
-<p>You should see Berto next to Kris and company. He only plays his animation in place: <strong>he does not walk and is not in the party yet</strong>; that is the next chapter. Check that there is:</p>
-<ul>
-<li>a <strong>green dot at the feet</strong>, in the middle of the character;</li>
-<li>a <strong>small red box around the feet</strong>, not around the whole body.</li>
-</ul>
-<p>If the dot is at the head, the origin is wrong (Step 1, item 3). If the red box
-covers the whole sprite, the mask is still set to automatic (Step 1, item 5). If
-Berto is a grey square, the sprite name is wrong (Step 2).</p>
-<div class="admonition danger">
-<p class="admonition-title">Do not place <code>o_actor_&lt;your name&gt;</code> in a room yet</p>
-<p>A party actor looks its data up in the party registry when it is created
-(<code>objects/o_actor/Other_12.gml</code>). Until Berto is registered as a party member,
-which is what the next chapter does, an <code>o_actor_berto</code> would not find its
-data. That is why this chapter uses a plain test object.</p>
-</div>
 <hr />
 <h2 id="common-problems">Common problems<a class="headerlink" href="#common-problems" title="Permanent link">&para;</a></h2>
 <table>
@@ -2863,26 +2436,21 @@ data. That is why this chapter uses a plain test object.</p>
 </thead>
 <tbody>
 <tr>
-<td>The character floats above the ground</td>
-<td>The origin is not at the feet</td>
+<td>A character looks the same in the Light World</td>
+<td>The <code>_light</code> sprites do not exist or are misspelled (this is the fallback, not an error), or the room's <code>world</code> variable is not <code>WORLD_TYPE.LIGHT</code></td>
 </tr>
 <tr>
-<td>The character walks "into" walls up to the chest</td>
-<td>The collision mask covers the body instead of the feet</td>
+<td>An item vanishes in the Light World</td>
+<td>Its <code>lw_counterpart</code> is <code>undefined</code></td>
 </tr>
 <tr>
-<td>One direction is a grey 20 × 20 square</td>
-<td>That sprite's name is misspelled, or the sprite does not exist</td>
-</tr>
-<tr>
-<td>The red box is bigger than the feet</td>
-<td>The mask is still <em>Automatic</em>; set it to <em>Manual</em></td>
+<td>The big Dark World menu opens in a Light World room</td>
+<td>The room's <code>o_dev_world</code> still has <code>world</code> set to <code>WORLD_TYPE.DARK</code></td>
 </tr>
 </tbody>
 </table>
 <h2 id="next">Next<a class="headerlink" href="#next" title="Permanent link">&para;</a></h2>
-<p><a href="../first-party-member/">Your first party member</a>: turn these sprites into a
-character the engine knows about, and make it follow Kris.</p>
+<p>Part 3 starts with <a href="../../battle-system/overview/">How a fight works</a>.</p>
 
 
 
