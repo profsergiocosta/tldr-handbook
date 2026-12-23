@@ -186,6 +186,7 @@ Lumo is an `enemy()`, written like Sonso in
 3. At the bottom of `rpg_enc_enemies`, write:
 
 ```gml
+// scripts/rpg_enc_enemies: at the bottom of the script
 function rpg_enemy_lumo() : enemy() constructor {
     name = "Lumo"
     obj  = o_actor_lumo      // the actor on the map (Step 5)
@@ -240,6 +241,7 @@ The encounter says who fights, where and to what music, as in
 2. At the bottom, write:
 
 ```gml
+// scripts/rpg_enc_sets: at the bottom of the script
 function rpg_enc_set_lumo() : enc_set() constructor {
     enemies     = [ new rpg_enemy_lumo() ]   // the `new` is not optional
     enemies_pos = [ [0, 0, true] ]
@@ -285,7 +287,8 @@ slower and with nothing else.
    ([The enemy's attack, Step 8.1](../battle-system/the-enemys-attack.md#81-creating-the-object),
    including the warning about opening the parent's events by mistake).
 2. Add three events. Accept when GameMaker offers to call the parent's event, so each
-   one starts with `event_inherited()`.
+   one starts with `event_inherited()`. On a turn object, User Event 0 is *set the turn
+   up*; the full list is in [User Events in the engine](../reference/user-events.md#battles-the-turn-object).
 
 **User Event 0** (*Add Event → Other → User Events → User Event 0*):
 
@@ -322,7 +325,39 @@ event_inherited()               // Lumo goes back to its idle picture
 instance_destroy(o_enc_bullet)  // no spores left over for the next turn
 ```
 
-3. In `rpg_enemy_lumo`, change the last line to **`turn_object = o_turn_lumo`**.
+3. Go back to Lumo's sheet from [Step 2](#step-2-lumos-sheet): open the script
+   **`rpg_enc_enemies`** and find `rpg_enemy_lumo`. Change only its last line, from
+   `o_turn_default` to **`o_turn_lumo`**. The whole function then reads:
+
+    ```gml
+    // scripts/rpg_enc_enemies: rpg_enemy_lumo (from Step 2)
+    function rpg_enemy_lumo() : enemy() constructor {
+        name = "Lumo"
+        obj  = o_actor_lumo      // the actor on the map (Step 5)
+
+        hp      = 40
+        max_hp  = 40
+        attack  = 2
+        defense = 0
+        carrying_money = 5
+
+        s_idle  = spr_lumo_idle
+        s_hurt  = spr_lumo_hurt
+        s_spare = spr_lumo_spare
+
+        scared = false           // our own field: true after you wave at it
+
+        dialogue = method(self, function() {
+            if scared
+                return "* (Lumo hides under its cap.)"
+            if o_enc.turn_count == 0
+                return "* H-hello...?"
+            return choose("* Too... bright...", "* Are you... nice?")
+        })
+
+        turn_object = o_turn_lumo   // <-- changed: was o_turn_default
+    }
+    ```
 
 What each part does is explained in
 [The enemy's attack, Step 8.2](../battle-system/the-enemys-attack.md#82-the-events-one-at-a-time):
@@ -407,10 +442,13 @@ the game runs. Saving it is the job of the save point, in the
 ## Step 7 — The ACTs, and one with Berto
 
 Now the puzzle. Lumo gets three ACTs: one that tells, one that looks friendly and is
-wrong, and one that only works with Berto. In `rpg_enemy_lumo`, above the
-`turn_object` line, add:
+wrong, and one that only works with Berto. Open the script **`rpg_enc_enemies`** again
+and, inside `rpg_enemy_lumo`, add this **above the `turn_object` line** (the last line of
+the function, changed in Step 4). The whole function after this step is in the box under
+the code.
 
 ```gml
+    // scripts/rpg_enc_enemies: inside rpg_enemy_lumo, above `turn_object`
     acts = [
         {
             name: "Check",
@@ -449,6 +487,75 @@ wrong, and one that only works with Berto. In `rpg_enemy_lumo`, above the
         }
     ]
 ```
+
+??? example "The whole `rpg_enemy_lumo` after this step"
+    ```gml
+    // scripts/rpg_enc_enemies: rpg_enemy_lumo, complete
+    function rpg_enemy_lumo() : enemy() constructor {
+        name = "Lumo"
+        obj  = o_actor_lumo      // the actor on the map (Step 5)
+
+        hp      = 40
+        max_hp  = 40
+        attack  = 2
+        defense = 0
+        carrying_money = 5
+
+        s_idle  = spr_lumo_idle
+        s_hurt  = spr_lumo_hurt
+        s_spare = spr_lumo_spare
+
+        scared = false           // our own field: true after you wave at it
+
+        dialogue = method(self, function() {
+            if scared
+                return "* (Lumo hides under its cap.)"
+            if o_enc.turn_count == 0
+                return "* H-hello...?"
+            return choose("* Too... bright...", "* Are you... nice?")
+        })
+
+        acts = [
+            {
+                name: "Check",
+                desc: "Useless analysis",
+                party: [],
+                exec: function(slot, user) {
+                    encounter_scene_dialogue(
+                        "* LUMO - ATK 2 DEF 0{br}{resetx}"
+                      + "* A shy mushroom. Glows when it feels safe."
+                    )
+                }
+            },
+            {
+                name: "Wave",
+                desc: "Say hi!",
+                party: [],
+                exec: function(slot, user) {
+                    var me = o_enc.encounter_data.enemies[slot]
+                    me.scared = true
+
+                    encounter_scene_dialogue("* " + party_getname(user) + " waved hello.{br}{resetx}* Lumo hid under its cap!")
+                }
+            },
+            {
+                name: "Hum",
+                desc: "A quiet tune, together",
+                party: ["berto"],
+                exec: function(slot, user) {
+                    var me = o_enc.encounter_data.enemies[slot]
+                    me.scared = false
+
+                    enc_enemy_add_spare(slot, 100)   // the whole MERCY bar
+
+                    encounter_scene_dialogue("* " + party_getname(user) + " and Berto hummed a quiet tune.{br}{resetx}* Lumo's cap glowed softly.")
+                }
+            }
+        ]
+
+        turn_object = o_turn_lumo   // from Step 4
+    }
+    ```
 
 The rules for `exec` are in
 [Your first enemy, Step 7](../battle-system/your-first-enemy.md#three-rules-about-exec):

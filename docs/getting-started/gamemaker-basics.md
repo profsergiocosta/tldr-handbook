@@ -47,22 +47,89 @@ have twenty instances in a room, each with its own text.
 
 ### Events
 
-These are the events this book uses. In the object editor, **Add Event** creates one and
-opens its code in a new tab; the file name on disk is in brackets.
+An object does nothing until one of its events runs. Each event is a separate piece of
+code, and GameMaker decides **when** it runs: once at birth, every frame, at the start
+of a room, and so on. You never call Create or Step yourself.
 
-| Event | Runs | Used for |
-|---|---|---|
-| **Create** (`Create_0.gml`) | once, when the instance is born | setting its variables |
-| **Step** (`Step_0.gml`) | every frame | movement, timers, anything continuous |
-| **End Step** (`Step_2.gml`) | every frame, after every Step | following something that already moved |
-| **Draw** (`Draw_0.gml`) | every frame, to draw it in the room | custom drawing |
-| **Draw GUI** (`Draw_64.gml`) | every frame, on the interface layer | menus and on-screen text |
-| **Destroy** (`Destroy_0.gml`) | once, when it is destroyed | cleaning up |
-| **Room Start** (`Other_4.gml`) | when a room begins | placing things once every instance exists |
-| **Game Start** (`Other_2.gml`) | once, when the game starts | the engine's global setup, in `o_world` |
-| **User Event 0, 1, 2…** (`Other_10.gml`, `Other_11.gml`…) | only when code calls `event_user(n)` | the engine's own hooks: "interact", "the turn starts" |
+These are the events this book uses. In the object editor, **Add Event** creates one and
+opens its code in a new tab; the file name on disk is in brackets, and that is the name
+the book gives when it points at the engine's code.
+
+| Event | Add Event menu | Runs | Used for |
+|---|---|---|---|
+| **Create** (`Create_0.gml`) | Create | once, when the instance is born | setting its variables |
+| **Begin Step** (`Step_1.gml`) | Step → Begin Step | every frame, before every Step | getting ready before anything moves |
+| **Step** (`Step_0.gml`) | Step → Step | every frame | movement, timers, anything continuous |
+| **End Step** (`Step_2.gml`) | Step → End Step | every frame, after every Step | following something that already moved |
+| **Draw** (`Draw_0.gml`) | Draw → Draw | every frame, to draw it in the room | custom drawing |
+| **Draw GUI** (`Draw_64.gml`) | Draw → Draw GUI | every frame, on the interface layer, over the room | menus and on-screen text |
+| **Destroy** (`Destroy_0.gml`) | Destroy | once, when it is destroyed | cleaning up what it created |
+| **Clean Up** (`CleanUp_0.gml`) | Clean Up | once, when it is removed for any reason, also when the room ends | freeing memory |
+| **Alarm 0, 1, 2…** (`Alarm_0.gml`, `Alarm_1.gml`…) | Alarm | once, when its countdown reaches zero (below) | doing something a few frames later |
+| **Room Start** (`Other_4.gml`) | Other → Room Start | when a room begins | placing things once every instance exists |
+| **Game Start** (`Other_2.gml`) | Other → Game Start | once, when the game starts | the engine's global setup, in `o_world` |
+| **Animation End** (`Other_7.gml`) | Other → Animation End | when its sprite has played its last frame | switching to the next picture |
+| **User Event 0, 1, 2…** (`Other_10.gml`, `Other_11.gml`…) | Other → User Events | only when code calls `event_user(n)` (below) | the engine's own hooks: "interact", "the turn starts" |
 
 The game runs at 30 frames per second, so a Step event runs 30 times a second.
+
+**One frame, in order.** Every frame, GameMaker runs the **Begin Step** of every
+instance, then every **Step**, then every **End Step**, and then draws: every **Draw**,
+then every **Draw GUI**. That is why "follow what already moved" goes in End Step: by
+then, every Step of that frame has run.
+
+**Create, then the room's own code.** When a room opens, each placed instance gets its
+Variable Definitions, then its **Create** event, then its **Instance Creation Code**
+(next section). **Room Start** runs after all of them exist, so it is the place for code
+that needs the other instances.
+
+#### Alarms
+
+An alarm is a countdown in frames. `alarm[0] = 30` starts alarm 0 at 30; GameMaker
+takes one off every frame, and when it reaches zero it runs that instance's
+**Alarm 0** event, once. A value of `-1` means the alarm is off. Each instance has
+twelve, `alarm[0]` to `alarm[11]`.
+
+The engine uses them for short delays. The door warp is one: when the party walks in, it
+starts the fade and sets `alarm[0] = 8` (`objects/o_trigger_warp/Other_10.gml:10-12`),
+and eight frames later its Alarm 0 changes the room
+(`objects/o_trigger_warp/Alarm_0.gml:1`). An enemy on the map waits one frame the same
+way before looking for its chase zone (`objects/o_actor_e/Create_0.gml:36`,
+`objects/o_actor_e/Alarm_0.gml:2`).
+
+In your own code you will rarely need one: for "wait, then do", the cutscene functions
+are easier to read (`cutscene_sleep`, in
+[Cutscenes and camera](../overworld/cutscenes.md)).
+
+#### User Events
+
+A User Event runs only when some code calls `event_user(n)` on that instance, and then
+it runs at once. There are sixteen, **User Event 0** to **User Event 15**
+(`Other_10.gml` to `Other_25.gml`). GameMaker gives the number no meaning: each object
+decides what its User Events are for. The engine uses them as its hooks:
+
+- **On things you press ++z++ on** (signs, NPCs, the save point), **User Event 0** means
+  *interact*. The leader calls it when the player presses the select key in front of
+  one (`objects/o_actor/Step_0.gml:98-107`).
+- **On triggers**, **User Event 0** means *the leader walked in* and **User Event 1**
+  *walked out* (`objects/o_trigger/Step_0.gml:1-11`).
+- **On intros**, **User Event 0** plays the intro (`objects/o_intro/Create_0.gml:3-10`).
+- **On turn objects** in battle, **0** sets the turn up, **2** comes when the box exists
+  and **1** when the attack starts (`objects/o_enc/Step_0.gml:281`, `:346` and `:369`).
+
+You add one with **Add Event → Other → User Events → User Event 0**. For the first two
+kinds you rarely do: the engine's User Event calls a function that you set in the
+instance's Instance Creation Code (`interaction_code`, `trigger_code`). The full list,
+object by object, with who calls each one, is in
+**[User Events in the engine](../reference/user-events.md)**.
+
+#### No collision events
+
+GameMaker also has **Collision** events, but none of the engine's objects uses one.
+The engine checks for contact in Step instead, with `place_meeting`: a trigger looks for
+the leader that way (`objects/o_trigger/Step_0.gml:1`), and so does the soul for
+bullets (`objects/o_enc_soul/Step_0.gml:45`). Follow the same pattern and you will not
+need them either.
 
 ### Parent and `event_inherited()`
 

@@ -1,7 +1,7 @@
 # The bedroom
 
 DELTARUNE starts in Kris's bedroom, in the ordinary **Light World**, long before anything
-strange happens. My son wanted our game to start the same way: in the main character's
+strange happens. The game in this part starts the same way: in the main character's
 own room, on a normal morning.
 
 This chapter builds that room, one step at a time. It ends with the game going from the
@@ -215,7 +215,8 @@ without the cutscene.
     ```
 
 `o_ow_interactable` runs `interaction_code` when the player interacts
-(`objects/o_ow_interactable/Other_10.gml:1`). `memory_get` returns `undefined` for a
+(`objects/o_ow_interactable/Other_10.gml:1`, its User Event 0; see
+[User Events in the engine](../reference/user-events.md#things-you-press-z-on)). `memory_get` returns `undefined` for a
 flag that was never set (`scripts/memories/memories.gml:8-13`), and `if` treats that as
 false, so the first visit takes the `else`. The engine's own chest tests a memory the
 same way (`objects/o_ow_chest/Other_4.gml:1`). Memories are part of the save file
@@ -332,10 +333,13 @@ registered the chapter with `chapter_option`, and its eleventh argument,
 before the saves are read (`scripts/chapter_select/chapter_select.gml:14` and `:43`).
 Whatever it sets as a default is what a new file gets.
 
-In `o_world`'s **Game Start**, extend your chapter so it reads:
+Open **`o_world`** and its **Game Start** event, and find the `global.registered_chapters`
+block from How the game starts, just above the last line. Replace that whole block with
+this one: it is the same chapter, with three arguments added at the end. Keep only one
+block, and leave the last line, `room_goto(room_chapter_select)`, where it is.
 
 ```gml
-// objects/o_world/Other_2.gml (your chapter list)
+// objects/o_world/Other_2.gml (o_world, Game Start): replaces the block from How the game starts
 global.registered_chapters = [
     new chapter_option(
         "A Quiet Sanctuary",           // title in the list

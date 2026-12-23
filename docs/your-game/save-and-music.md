@@ -143,7 +143,7 @@ end:
 
 !!! tip "The 'LV' on the save file is the chapter"
     The save menu writes **LV** followed by `global.chapter`
-    (`objects/o_ui_save/Draw_64.gml:10`), not a level. Our game is chapter 1
+    (`objects/o_ui_save/Draw_64.gml:10`), not a level. The game in this part is chapter 1
     ([How the game starts, Step 2](how-the-game-starts.md#step-2-register-your-chapter)),
     so every file says **LV 1**.
 
@@ -344,7 +344,7 @@ Before putting our songs in, this is how music works in the engine. It is short.
   `scripts/custom/custom.gml:163-169`). Any Sound asset can be music; nothing about the
   file itself makes it one.
 
-From this, one simple rule for our game: **put an `o_dev_music` in every room**, even
+From this, one simple rule for the game in this part: **put an `o_dev_music` in every room**, even
 when the song is the same as next door. It costs nothing, because the same song does
 not restart, and the room still has music when a player loads a save there.
 
@@ -401,13 +401,46 @@ effects, which start with `snd_`.
 until the Dark World opens and then cuts to the caves. In
 [The fall, Step 2](the-fall.md#step-2-the-door-opens-onto-nothing), the front door's
 cutscene already fades the screen to black. Add one line next to that fade, so the song
-goes with it:
+goes with it.
+
+Open **`room_living_room`**, select the front door (`o_living_front_door`) and open its
+**Instance Creation Code**, the one you wrote in The fall. Add the line marked `new`,
+under the `fader_fade` line, and leave everything else as it is. The whole code then
+reads:
 
 ```gml
+// room_living_room, o_living_front_door: Instance Creation Code (from The fall, Step 2)
+interaction_code = function() {
+    if !memory_get("house", "got_key") {
+        dialogue_start("* (Locked. Grandma keeps the key.)")
+        return
+    }
+
+    cutscene_create()
+    cutscene_player_canmove(false)
+
+    cutscene_dialogue("* (You unlock the front door with Grandma's key.)")
+    cutscene_audio_play(snd_dooropen)
+    cutscene_set_variable(o_living_front_door, "sprite_index", spr_living_front_door_open)
+    cutscene_sleep(30)
+
+    cutscene_dialogue([
+        "* (There is no street outside.)",
+        "* (There is nothing outside at all.)"
+    ])
+
+    // step into the doorway
+    cutscene_actor_move(get_leader(), new actor_movement(280, 62, 20,,, DIR.UP))
+
+    // fall
     cutscene_audio_play(snd_dtrans_lw)
     cutscene_func(fader_fade, [0, 1, 30])
     cutscene_func(music_fade, [0, 0, 30])     // <-- new: slot 0 to silence in 30 frames
     cutscene_sleep(50)
+    cutscene_func(room_goto, room_dark_arrival)
+
+    cutscene_play()
+}
 ```
 
 `music_fade(slot, target_gain, time)` turns a slot's volume to `target_gain` over
@@ -425,11 +458,24 @@ which then plays on through every cave and door. Talking to Berto, his tune
 
 ## Step 7 — Music in the fight
 
-One word. In the script **`rpg_enc_sets`**, in `rpg_enc_set_lumo`, change the music
-line from [The first fight, Step 3](the-first-fight.md#step-3-the-encounter-and-staying-beaten):
+One word. Open the script **`rpg_enc_sets`** and find `rpg_enc_set_lumo`, the
+encounter you wrote in
+[The first fight, Step 3](the-first-fight.md#step-3-the-encounter-and-staying-beaten).
+Change only the `bgm` line, from `mus_battle` to `mus_lumo`. The whole function then
+reads:
 
 ```gml
-    bgm         = mus_lumo
+// scripts/rpg_enc_sets: rpg_enc_set_lumo (from The first fight, Step 3)
+function rpg_enc_set_lumo() : enc_set() constructor {
+    enemies     = [ new rpg_enemy_lumo() ]   // the `new` is not optional
+    enemies_pos = [ [0, 0, true] ]
+    flavor      = "* A shy mushroom is in the way."
+    bgm         = mus_lumo                   // <-- changed: was mus_battle
+
+    ev_win = function() {
+        memory_set("dark_world", "lumo_met", true)
+    }
+}
 ```
 
 `bgm` is the encounter's song (`scripts/enc_sets/enc_sets.gml:19`). Next to it the

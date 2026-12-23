@@ -5,7 +5,7 @@ Welcome to a practical guide to building a game with the **[tlDR Engine](https:/
 Part of the **[LambdaGeo](https://lambdageo.github.io/ebooks/)** collection of open textbooks.
 
 !!! note "A work in progress, written by a beginner"
-    I am not a game developer — I am the father of a DELTARUNE fan, learning GameMaker and writing down what I find. This book is unfinished, it changes often, and corrections are genuinely welcome. There is more about that [below](#who-is-writing-this-and-why).
+    I am not a game developer — I am a DELTARUNE fan learning GameMaker and writing down what I find, so that anyone who wants to make a game like it can follow. This book is unfinished, it changes often, and corrections are genuinely welcome. There is more about that [below](#who-is-writing-this-and-why).
 
 ---
 
@@ -33,7 +33,7 @@ If you have never played DELTARUNE or Undertale, the first chapter, **[What kind
 
 I am not a game developer. I have never shipped a game, and until recently I had never opened GameMaker.
 
-I am the **father of a DELTARUNE fan**. My kid wanted to make something in that world, so I went looking for a way in, found the tlDR Engine, and started taking notes as I worked out how it fits together. This book is those notes, cleaned up.
+I wanted to make something in the world of DELTARUNE, so I went looking for a way in, found the tlDR Engine, and started taking notes as I worked out how it fits together. This book is those notes, cleaned up, for anyone who wants to do the same.
 
 That matters for two reasons, and you should know both before you rely on anything here.
 

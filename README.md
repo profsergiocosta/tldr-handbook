@@ -17,9 +17,9 @@ on screen, plus a reference for when you forget a field name.
 I am not a game developer. I have never shipped a game, and until recently I had
 never opened GameMaker.
 
-I am the **father of a DELTARUNE fan**. My kid wanted to make something in that
-world, so I went looking for a way in, found the tlDR Engine, and started taking
-notes as I worked out how it fits together. This book is those notes, cleaned up.
+I wanted to make something in the world of DELTARUNE, so I went looking for a way
+in, found the tlDR Engine, and started taking notes as I worked out how it fits
+together. This book is those notes, cleaned up, for anyone who wants to do the same.
 
 That matters for two reasons:
 

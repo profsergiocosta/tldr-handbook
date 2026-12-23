@@ -137,3 +137,4 @@ nav:
     - "shop()":                          reference/shop-struct.md
     - "Party members":                   reference/party-member.md
     - "chapter_option":                  reference/chapter-option.md
+    - "User Events in the engine":       reference/user-events.md

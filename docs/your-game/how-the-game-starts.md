@@ -1,14 +1,14 @@
 # How the game starts
 
 Every time I pressed **Run** so far, I landed in the engine's test zone, next to the
-example rooms. That was fine while I was learning, but a game of our own should start
+example rooms. That is fine while you are learning, but your own game should start
 the way DELTARUNE does: a chapter select, a title card, a file select, a name, and then
-*our* first room.
+*your* first room.
 
-This chapter takes the engine's demo start apart and puts our own in its place. It ends
-with the game booting into a chapter select, playing a title card we made, asking for a
-name, and dropping the character into `room_bedroom`, the bedroom where our game
-begins. That room is built in the [next chapter](the-bedroom.md).
+This chapter takes the engine's demo start apart and puts yours in its place. It ends
+with the game booting into a chapter select, playing a title card you made, asking for a
+name, and dropping the character into `room_bedroom`, the bedroom where the game in
+this part begins. That room is built in the [next chapter](the-bedroom.md).
 
 The surprising part, for me, was that the engine already has the whole DELTARUNE start
 sequence built in. It just is not switched on.
@@ -237,8 +237,9 @@ room_goto(room_chapter_select)   // <-- yours: was room_goto_next()
 The end of your Game Start now reads:
 
 ```gml
-global.registered_chapters = [ ... ]   // from Step 2
-room_goto(room_chapter_select)
+// objects/o_world/Other_2.gml (o_world, Game Start): the end of the event
+global.registered_chapters = [ ... ]   // the whole block from Step 2, unchanged
+room_goto(room_chapter_select)          // the last line, changed just now
 ```
 
 **Before you test, wipe the saves** with ++tab++ + ++d++. Old test files were made with
@@ -312,7 +313,9 @@ game's title fades in, stays, and fades out. No sprite needed.
     capital letters, so accents are not a problem here. Setting the alpha and alignment back at the end matters:
     GameMaker keeps them for whatever draws next.
 
-4. **User Event 0** (Add Event → Other → User Events → User Event 0):
+4. **User Event 0** (Add Event → Other → User Events → User Event 0). On an intro,
+   User Event 0 is *play the intro*; what the User Events mean on other objects is in
+   [User Events in the engine](../reference/user-events.md):
 
     ```gml
     // objects/o_intro_sanctuary/Other_10.gml
@@ -332,14 +335,33 @@ game's title fades in, stays, and fades out. No sprite needed.
     writes it (`objects/o_ex_intro_tldr/Other_10.gml:41`); a single argument that is not
     an array is wrapped into one for you (`scripts/cutscene_events/cutscene_events.gml:116-119`).
 
-5. In Step 2's chapter, put the new object in the **first-run** slot:
+5. Go back to the chapter you registered in [Step 2](#step-2-register-your-chapter).
+   Open **`o_world`** again, its **Game Start** event, and find the
+   `global.registered_chapters` block just above the last line. Change **one line** in
+   it: the first `o_intro_none`, the one marked *intro on the first run*, becomes
+   **`o_intro_sanctuary`**. The whole block then reads:
 
     ```gml
-        room_bedroom,          // where a new file starts
-        o_intro_sanctuary,     // intro on the first run   <-- changed
-        o_intro_none,          // intro while there are saves
-        o_intro_none           // intro otherwise
+    // objects/o_world/Other_2.gml (o_world, Game Start): the block from Step 2
+    global.registered_chapters = [
+        new chapter_option(
+            "A Quiet Sanctuary",   // title in the list
+            spr_ui_chs_ch1,        // icon (the engine's, for now)
+            snd_ui_scary,          // sound when chosen
+            1,                     // chapter number
+            room_bedroom,          // where a new file starts
+            o_intro_sanctuary,     // intro on the first run   <-- changed: was o_intro_none
+            o_intro_none,          // intro while there are saves
+            o_intro_none           // intro otherwise
+        ),
+        -1,
+        -1,
+    ]
+    room_goto(room_chapter_select)   // the last line, from Step 3
     ```
+
+    Do not paste a second copy of the block: there is only one chapter list, and you are
+    editing it. If you have two, the one further down wins, because it runs last.
 
 **Test:** wipe the saves (++tab++ + ++d++), run, and choose **Yes** in the chapter
 select. The title fades in and out on black, then the save select appears. Our bedroom

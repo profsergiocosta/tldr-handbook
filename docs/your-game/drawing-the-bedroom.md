@@ -4,9 +4,9 @@ At the end of [The bedroom](the-bedroom.md) the room works, but it is made of co
 squares: a blue bed, an orange desk, a green door and a purple wall. This chapter is
 where we draw the real things and put them in place of the squares.
 
-My son draws, I place. That split worked well for us, so the chapter is written the same
-way: one part about **drawing** a sprite in GameMaker's own editor, and one part about
-**swapping** it into the room. No code changes. Everything the furniture *does* (the
+Drawing and placing are two different jobs, and they can be done by two different people.
+So the chapter is split the same way: one part about **drawing** a sprite in GameMaker's
+own editor, and one part about **swapping** it into the room. No code changes. Everything the furniture *does* (the
 text, the memory, the walls) stays exactly as the last chapter left it.
 
 !!! info "How Part 6 works"
