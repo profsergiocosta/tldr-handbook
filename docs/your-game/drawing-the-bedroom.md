@@ -32,6 +32,26 @@ origin at the top-left corner (`sprites/spr_default_alt_1/spr_default_alt_1.yy:9
 and a new sprite in GameMaker also starts with its origin at the top-left, so you do not
 need to touch the origin either.
 
+### Example drawings
+
+To show what "drawn" means at these sizes, I made one example of each piece. This is the
+bedroom from the last chapter with them in place, enlarged three times:
+
+![The bedroom with the example sprites: striped wallpaper with a star poster and a
+window, a door in the back wall, a bed with a blue blanket on the left, a desk with a
+drawing under the window, and a wooden floor](../images/bedroom/preview/room_bedroom_x3.png)
+
+They are examples, not the answer. Use them to see the size and the style, copy their
+outline and shading, or start from one and change it. They are original drawings for this
+book, not taken from DELTARUNE. The real-size files, ready to import into GameMaker, are
+[`spr_bedroom_bed.png`](../images/bedroom/spr_bedroom_bed.png),
+[`spr_bedroom_desk.png`](../images/bedroom/spr_bedroom_desk.png),
+[`spr_bedroom_door.png`](../images/bedroom/spr_bedroom_door.png),
+[`spr_bedroom_wall.png`](../images/bedroom/spr_bedroom_wall.png) and
+[`spr_bedroom_floor.png`](../images/bedroom/spr_bedroom_floor.png). Each one is exactly the
+size in the table, so the tip *Drawing somewhere else* in Step 1 works for them too:
+create the sprite and use **Import** instead of **Edit Image**.
+
 !!! warning "Do not draw over the placeholder squares"
     It is tempting to open `spr_default_alt_3` and paint the bed into it. Don't. The
     engine's own example rooms use those squares
@@ -90,6 +110,11 @@ gives their names and sizes.
     - the blanket over the remaining area, with a fold line or a pattern;
     - the bottom 4 or 5 rows a darker shade: that is the side of the bed, the part
       that faces the camera.
+
+    This is the example bed, eight times bigger so you can count the pixels:
+
+    ![Example bed sprite, 40 by 60 pixels, enlarged eight times](../images/bedroom/preview/spr_bedroom_bed_x8.png)
+
 6. Close the image editor's tab. The drawing is saved with the sprite.
 
 !!! tip "Drawing somewhere else"
@@ -158,6 +183,12 @@ Ideas for each, at these sizes:
   a tall rectangle with a frame, a handle on one side, and the bottom edge on the
   line where the floor starts.
 
+The examples, eight times bigger:
+
+![Example desk sprite, 60 by 20 pixels, with a drawing, a pencil and a book on it](../images/bedroom/preview/spr_bedroom_desk_x8.png)
+
+![Example door sprite, 40 by 40 pixels, with two panels and a yellow knob](../images/bedroom/preview/spr_bedroom_door_x8.png)
+
 **Test:** both still talk when you face them and press ++z++, and the desk still
 remembers that you looked at the drawing.
 
@@ -187,6 +218,12 @@ the two are kept apart).
 2. In `room_bedroom`, select the **`walls`** layer, delete the stretched purple square,
    and drag **`spr_bedroom_wall`** in at **`(0, 0)`**, scale **`1`** × **`1`**.
 
+The example wall, three times bigger. The door covers the plain middle, and the window
+sits above where the desk goes:
+
+![Example wall sprite, 320 by 60 pixels, with striped wallpaper, a star poster, a window
+and a dark skirting board](../images/bedroom/preview/spr_bedroom_wall_x3.png)
+
 ### The floor
 
 A floor is the same small pattern over and over, so you draw one tile and let the layer
@@ -194,7 +231,10 @@ repeat it.
 
 1. Make **`spr_bedroom_floor`**, **20 × 20**: a piece of wooden floor, or carpet. Check
    that its right edge matches its left edge and its bottom matches its top, so the
-   repeats join without a visible seam.
+   repeats join without a visible seam. In the example, eight times bigger, the planks
+   line up at the edges:
+
+    ![Example floor tile, 20 by 20 pixels, wooden planks](../images/bedroom/preview/spr_bedroom_floor_x8.png)
 2. Select the **`Background`** layer. Set its **Sprite** to `spr_bedroom_floor` and tick
    **Horizontal Tile** and **Vertical Tile**. The engine's `room_ex_infinity_room` uses
    the same settings for its background
