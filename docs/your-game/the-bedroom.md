@@ -154,7 +154,9 @@ the room editor shows it as a blue rectangle, where you can see and stretch it.
     ```
 
 5. On the **`collisions`** layer, place one more **`o_block`** at **`(40, 80)`**, scale
-   **`2`** × **`3`**, exactly over the bed, so Kris cannot walk through it.
+   **`2`** × **`3`**, exactly over the bed. The bed already stops Kris by itself (see
+   [Drawing the bedroom](drawing-the-bedroom.md#why-nothing-else-had-to-change)), but this
+   block keeps the walkable shape the same when the square becomes a drawing.
 
 Why this works, briefly: `o_ow_sign`'s interaction is `dialogue_start(text)`
 (`objects/o_ow_sign/Other_10.gml:1`), and an array of strings becomes one page each
@@ -403,9 +405,8 @@ does not match, treat it as a bug in this chapter and please tell me.
 
 ## Left for later
 
-- **Real furniture.** Replacing the coloured squares with drawn sprites only means
-  changing each object's **Sprite**. Keep the origin at the top-left, or move the
-  instances to match.
+- **Real furniture.** Replacing the coloured squares with drawn sprites is the
+  [next chapter](drawing-the-bedroom.md).
 - **Music.** The engine's Light World example places `o_dev_music` and `o_dev_ambiance`
   (`rooms/room_ex_light_world/room_ex_light_world.yy:34-35`); music of our own comes in a
   later chapter.
@@ -417,5 +418,6 @@ does not match, treat it as a bug in this chapter and please tell me.
 
 ## Next
 
-The door is waiting. The next chapter, **leaving home**, turns it into a real exit and
-builds the hallway, with someone from the family to talk to.
+[Drawing the bedroom](drawing-the-bedroom.md): the bed, the desk, the door, the wall and
+the floor, drawn by you, in place of the coloured squares. After that, **leaving home**
+turns the door into a real exit.

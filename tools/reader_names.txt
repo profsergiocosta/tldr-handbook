@@ -15,6 +15,11 @@ o_bedroom_desk
 o_bedroom_door
 room_sanctuary
 room_bedroom
+spr_bedroom_bed
+spr_bedroom_desk
+spr_bedroom_door
+spr_bedroom_wall
+spr_bedroom_floor
 room_dark_cavern
 room_my_next_area
 spr_my_enemy_attack
