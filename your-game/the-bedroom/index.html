@@ -17,7 +17,7 @@
         <link rel="prev" href="../how-the-game-starts/">
       
       
-        <link rel="next" href="../../reference/enemy-struct/">
+        <link rel="next" href="../drawing-the-bedroom/">
       
       
         
@@ -1551,6 +1551,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../drawing-the-bedroom/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 27: Drawing the Bedroom
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -2151,7 +2179,9 @@ the room editor shows it as a blue rectangle, where you can see and stretch it.<
 </li>
 <li>
 <p>On the <strong><code>collisions</code></strong> layer, place one more <strong><code>o_block</code></strong> at <strong><code>(40, 80)</code></strong>, scale
-   <strong><code>2</code></strong> × <strong><code>3</code></strong>, exactly over the bed, so Kris cannot walk through it.</p>
+   <strong><code>2</code></strong> × <strong><code>3</code></strong>, exactly over the bed. The bed already stops Kris by itself (see
+   <a href="../drawing-the-bedroom/#why-nothing-else-had-to-change">Drawing the bedroom</a>), but this
+   block keeps the walkable shape the same when the square becomes a drawing.</p>
 </li>
 </ol>
 <p>Why this works, briefly: <code>o_ow_sign</code>'s interaction is <code>dialogue_start(text)</code>
@@ -2403,9 +2433,8 @@ does not match, treat it as a bug in this chapter and please tell me.</p>
 <hr />
 <h2 id="left-for-later">Left for later<a class="headerlink" href="#left-for-later" title="Permanent link">&para;</a></h2>
 <ul>
-<li><strong>Real furniture.</strong> Replacing the coloured squares with drawn sprites only means
-  changing each object's <strong>Sprite</strong>. Keep the origin at the top-left, or move the
-  instances to match.</li>
+<li><strong>Real furniture.</strong> Replacing the coloured squares with drawn sprites is the
+  <a href="../drawing-the-bedroom/">next chapter</a>.</li>
 <li><strong>Music.</strong> The engine's Light World example places <code>o_dev_music</code> and <code>o_dev_ambiance</code>
   (<code>rooms/room_ex_light_world/room_ex_light_world.yy:34-35</code>); music of our own comes in a
   later chapter.</li>
@@ -2416,8 +2445,9 @@ does not match, treat it as a bug in this chapter and please tell me.</p>
   engine's couch test does with sitting sprites (<code>objects/o_ow_test_couch/Create_0.gml:86-97</code>).</li>
 </ul>
 <h2 id="next">Next<a class="headerlink" href="#next" title="Permanent link">&para;</a></h2>
-<p>The door is waiting. The next chapter, <strong>leaving home</strong>, turns it into a real exit and
-builds the hallway, with someone from the family to talk to.</p>
+<p><a href="../drawing-the-bedroom/">Drawing the bedroom</a>: the bed, the desk, the door, the wall and
+the floor, drawn by you, in place of the coloured squares. After that, <strong>leaving home</strong>
+turns the door into a real exit.</p>
 
 
 
