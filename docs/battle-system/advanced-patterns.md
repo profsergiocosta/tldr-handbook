@@ -1,6 +1,6 @@
 # Advanced patterns
 
-Everything here builds on [Your first enemy](your-first-enemy.md) and [The arena](the-arena.md). These are techniques rather than a walkthrough — pick the ones your fight needs.
+Everything here builds on [Your first enemy](your-first-enemy.md), [The enemy's attack](the-enemys-attack.md) and [The arena](the-arena.md). These are techniques rather than a walkthrough — pick the ones your fight needs.
 
 ---
 
@@ -312,6 +312,66 @@ Just remember the cleanup rule: **your turn object's Destroy is responsible for 
 event_inherited()
 instance_destroy(o_enc_bullet)
 instance_destroy(o_my_helper_object)
+```
+
+---
+
+## The engine's own `instance_create`
+
+The engine overrides `instance_create` (`scripts/custom/custom.gml:315`):
+
+```gml
+function instance_create(obj, xx = 0, yy = 0, dpth = 0, post_var_struct = {})
+```
+
+Two things differ from what you might expect, and both matter:
+
+1. The struct is applied **after** the Create event runs, so it overrides defaults instead of being overwritten by them.
+2. It only assigns fields that **already exist** on the instance. Inventing a new field in the struct is **silently ignored**.
+
+That second rule catches everyone once. If you need to attach your own data to an instance, either declare the variable in that object's Create event first, or assign it after creation:
+
+```gml
+var inst = instance_create(o_enc_bullet, xx, yy, depth);
+inst.my_own_field = 5;    // works; passing it in the struct would not
+```
+
+---
+
+## Recruits
+
+In DELTARUNE Chapter 2, sparing the same kind of enemy enough times recruits it to Castle Town. tlDR Engine tracks recruit progress in `scripts/recruits/recruits.gml`.
+
+### How recruits work
+
+An enemy is recruitable when its `recruit` field holds a recruit struct. The base `enemy()` sets `recruit = new enemy_recruit()`; the virovirokun overrides it with its own (`scripts/enc_enemies/enc_enemies.gml:261`). Recruit structs live in `scripts/enc_enemies_recruits/enc_enemies_recruits.gml` and inherit from `enemy_recruit()`, whose `need` field is how many spares it takes (default `2`):
+
+```gml
+// scripts/rpg_enc_recruits/rpg_enc_recruits.gml
+function enemy_recruit_sonso(data = {progress: 0}) : enemy_recruit(data) constructor {
+    need    = 3                 // spare him 3 times to recruit him
+    sprite  = spr_ex_e_tasque
+    bgcolor = c_orange
+}
+
+// inside rpg_enemy_sonso()
+recruit = new enemy_recruit_sonso()
+```
+
+Sparing advances progress with `recruit_advance(enemy)` (`scripts/recruits/recruits.gml:3`), called from the spare cutscene in `scripts/cutscene_shortcuts/cutscene_shortcuts.gml`. Defeating a recruitable enemy calls `recruit_lose`, after which it can no longer be recruited (`recruit_islost`).
+
+### Checking recruit status in scripts
+
+All the recruit functions take an **enemy struct**:
+
+```gml
+var _virovirokun = new enemy_virovirokun();
+
+if recruit_isrecruited(_virovirokun) {
+    // Spawn the NPC in your town room!
+}
+var _progress = recruit_get_progress(_virovirokun);   // how many spares so far
+var _need     = recruit_getneed(_virovirokun);        // how many it takes
 ```
 
 ---

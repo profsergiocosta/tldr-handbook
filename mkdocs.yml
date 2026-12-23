@@ -72,47 +72,59 @@ nav:
   - Introduction: index.md
 
   - Part 1 — Getting Started:
-    - "Ch 1: Installation":              getting-started/installation.md
-    - "Ch 2: Fonts and Accents":         getting-started/fonts-and-accents.md
+    - "Ch 1: What Kind of Game Is This":  getting-started/what-kind-of-game.md
+    - "Ch 2: Installation":              getting-started/installation.md
+    - "Ch 3: GameMaker in Twenty Minutes": getting-started/gamemaker-basics.md
+    - "Ch 4: Fonts and Accents":         getting-started/fonts-and-accents.md
 
   - Part 2 — The Overworld:
-    - "Ch 3: Rooms and Collision":       overworld/rooms-and-collision.md
-    - "Ch 4: NPCs and Dialogue":         overworld/npcs-and-dialogue.md
-    - "Ch 5: Tiles and Tilesets":        overworld/tiles-and-tilesets.md
-    - "Ch 6: Your First Room":           overworld/your-first-room.md
+    - "Ch 5: Your First Room":           overworld/your-first-room.md
+    - "Ch 6: NPCs and Dialogue":         overworld/npcs-and-dialogue.md
     - "Ch 7: Cutscenes and Camera":      overworld/cutscenes.md
-    - "Ch 8: Climbing and Traversal":    overworld/climbing.md
-    - "Ch 9: Hazards and Dodging":       overworld/hazards-and-chases.md
-    - "Ch 10: Shortcuts and Mechanisms": overworld/shortcuts-and-triggers.md
-    - "Ch 11: Lighting and Atmosphere":  overworld/lighting-and-atmosphere.md
 
   - Part 3 — The Battle System:
-    - "Ch 12: How a Fight Works":        battle-system/overview.md
-    - "Ch 13: Your First Enemy":         battle-system/your-first-enemy.md
-    - "Ch 14: The Arena":                battle-system/the-arena.md
-    - "Ch 15: Advanced Patterns":        battle-system/advanced-patterns.md
+    - "Ch 8: How a Fight Works":         battle-system/overview.md
+    - "Ch 9: Your First Enemy":          battle-system/your-first-enemy.md
+    - "Ch 10: The Enemy's Attack":       battle-system/the-enemys-attack.md
+    - "Ch 11: The Arena":                battle-system/the-arena.md
+    - "Ch 12: Advanced Patterns":        battle-system/advanced-patterns.md
 
-  - Part 4 — Systems and Economy:
-    - "Ch 16: Items and Equipment":      systems/items-and-equipment.md
-    - "Ch 17: Shops and Vendors":        systems/shops-and-vendors.md
-    - "Ch 18: Party and the Light World": systems/party-and-light-world.md
+  - Part 4 — Items and Shops:
+    - "Ch 13: Items and Equipment":      systems/items-and-equipment.md
+    - "Ch 14: Shops and Vendors":        systems/shops-and-vendors.md
 
   - Part 5 — Your Own Characters:
-    - "Ch 19: Character Sprites":        characters/sprites.md
-    - "Ch 20: Your First Party Member":  characters/first-party-member.md
-    - "Ch 21: Battle Sprites and Icons": characters/battle-sprites.md
-    - "Ch 22: Stats, Equipment and Spells": characters/stats-and-equipment.md
-    - "Ch 23: Light World and Dialogue":  characters/light-world-and-dialogue.md
-    - "Ch 24: Joining the Party":        characters/joining-the-party.md
+    - "Ch 15: Character Sprites":        characters/sprites.md
+    - "Ch 16: Your First Party Member":  characters/first-party-member.md
+    - "Ch 17: Battle Sprites and Icons": characters/battle-sprites.md
+    - "Ch 18: Stats, Equipment and Spells": characters/stats-and-equipment.md
+    - "Ch 19: Light World and Dialogue":  characters/light-world-and-dialogue.md
+    - "Ch 20: Joining the Party":        characters/joining-the-party.md
 
   - Part 6 — Your Own Game:
-    - "Ch 25: How the Game Starts":      your-game/how-the-game-starts.md
-    - "Ch 26: The Bedroom":              your-game/the-bedroom.md
-    - "Ch 27: Drawing the Bedroom":      your-game/drawing-the-bedroom.md
+    - "Ch 21: How the Game Starts":      your-game/how-the-game-starts.md
+    - "Ch 22: The Bedroom":              your-game/the-bedroom.md
+    - "Ch 23: Drawing the Bedroom":      your-game/drawing-the-bedroom.md
+
+  - Part 7 — More of the World (optional):
+    - "Ch 24: Climbing and Traversal":   overworld/climbing.md
+    - "Ch 25: Hazards and Dodging":      overworld/hazards-and-chases.md
+    - "Ch 26: Shortcuts and Mechanisms": overworld/shortcuts-and-triggers.md
+    - "Ch 27: Lighting and Atmosphere":  overworld/lighting-and-atmosphere.md
+
+  - Appendix:
+    - "More About Fonts":                appendix/fonts.md
 
   - Reference:
+    - "Rooms and collision":             overworld/rooms-and-collision.md
+    - "Tiles and tilesets":              overworld/tiles-and-tilesets.md
+    - "The console":                     reference/console.md
+    - "Dialogue markup":                 reference/dialogue-markup.md
+    - "Cutscene functions":              reference/cutscene-functions.md
     - "enemy()":                         reference/enemy-struct.md
     - "enc_set()":                       reference/enc-set.md
     - "turn_object":                     reference/turn-object.md
     - "item()":                          reference/item-struct.md
     - "shop()":                          reference/shop-struct.md
+    - "Party members":                   reference/party-member.md
+    - "chapter_option":                  reference/chapter-option.md

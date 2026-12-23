@@ -41,33 +41,11 @@ Open `tldr-engine.yyp` in GameMaker.
 
 ## First run
 
-Press **Run** (++f5++). You should land in the engine's demo content.
+Press **Run** (++f5++). You should land in the engine's demo content. The first build can take a few minutes; later runs are much faster.
 
-The first build can take a few minutes; later runs are much faster.
-
-Now try the debug console. It is **not** a text prompt — you never type a command. **Hold ++tab++**, and a small box reading `tab+` appears in the top-left corner. **Keep holding ++tab++ and hold a letter**; when the bar under the command name fills, the command runs (`scripts/console/console.gml`):
-
-| Hold with ++tab++ | Command | What it does |
-|---|---|---|
-| ++h++ | Help | Shows every command on screen |
-| ++r++ | Room Select | Jump to any room in the project |
-| ++e++ | Encounter Select | Start any encounter immediately |
-| ++p++ | Party Select | Choose who is in your party |
-| ++i++ | Item Select | Give yourself any item |
-| ++w++ | End an Encounter | Leave the current battle |
-| ++t++ | Max out TP | Fill the TP bar |
-| ++m++ | Toggle Mute BGM | Mute the music |
-| ++l++ | Switch Language | Cycle the language |
-| ++d++ | Wipe Save Files | Erase save data |
-| ++n++ | Open Intro Sequence | Play the intro |
-
-Inside any picker, ++up++ / ++down++ move, ++enter++ confirms and ++esc++ cancels.
-
-If ++tab++ + ++h++ shows that list, the engine is installed correctly.
+Now check the debug console. Click the game window, **hold ++tab++** and, still holding it, **hold ++h++** until the bar under the command name fills. If a list of commands appears on screen, the engine is installed correctly. How the console works is explained in [GameMaker in twenty minutes](gamemaker-basics.md#the-debug-console), and every command is in the [console reference](../reference/console.md).
 
 ## The lay of the land
-
-In the GameMaker Asset Browser you will see two groups made by the engine's authors, **`@Engine`** and **`zzz Examples`**. These are IDE groups, not folders on disk. `@Engine` holds the parts that make up the DELTARUNE mechanics; you may edit them, but every change makes updating harder, so keep such edits small. `zzz Examples` holds the test rooms and recreated DELTARUNE areas.
 
 You do not need to know all of this yet, but it helps to know where things live.
 
@@ -98,15 +76,6 @@ datafiles/loc/    translation and font-mapping JSON
 
     Keeping your code out of the `ex_` files makes it much easier to pull engine updates later.
 
-## Where to make your first changes
-
-Almost everything you will want to change globally lives in `o_world`:
-
-- **Default party** — `global.party_names` is set in the Game Start event (`objects/o_world/Other_2.gml:141`, with a comment marking the spot).
-- **Starting inventory and settings** — also in `o_world`; the Create and Game Start events are the ones that matter, the others rarely do.
-
-Everything else (enemies, encounters, items, party members) is a **constructor**, and constructors can live in any script. Make one new script per kind of constructor, for example `rpg_enc_enemies`, instead of editing the engine's own.
-
 ## Naming convention
 
 The engine suggests this scheme for your own assets:
@@ -128,26 +97,6 @@ git pull --no-rebase https://github.com/tweenko/tldr-engine.git main
 
 If an editor opens asking for a commit message, fill it in and close it. Then open GitHub Desktop, resolve any merge conflicts (an editor such as Visual Studio Code makes this easier), and push. Conflicts are most likely in files you edited inside `@Engine`, which is another reason to keep your content in your own scripts.
 
-## A custom `instance_create` you should know about
-
-The engine overrides `instance_create` (`scripts/custom/custom.gml:315`):
-
-```gml
-function instance_create(obj, xx = 0, yy = 0, dpth = 0, post_var_struct = {})
-```
-
-Two things differ from what you might expect, and both matter:
-
-1. The struct is applied **after** the Create event runs, so it overrides defaults instead of being overwritten by them.
-2. It only assigns fields that **already exist** on the instance. Inventing a new field in the struct is **silently ignored**.
-
-That second rule catches everyone once. If you need to attach your own data to an instance, either declare the variable in that object's Create event first, or assign it after creation:
-
-```gml
-var inst = instance_create(o_enc_bullet, xx, yy, depth);
-inst.my_own_field = 5;    // works; passing it in the struct would not
-```
-
 ## Next
 
-Before you write a line of game code, deal with [fonts and accents](fonts-and-accents.md) if your game is not in English. It affects every string you will ever write, and it is much less annoying to fix now than after you have written a hundred lines of dialogue.
+[GameMaker in twenty minutes](gamemaker-basics.md): the editor, events, rooms and the console, explained once, before the first chapter that uses them.

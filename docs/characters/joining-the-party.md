@@ -10,7 +10,7 @@ text below and the scenes still work.
 
 ---
 
-## The three functions
+## The functions
 
 | Function | What it does |
 |---|---|
@@ -18,9 +18,29 @@ text below and the scenes still work.
 | `party_member_kick(name)` | Removes `name` from the list, destroys his actor and repositions the party. |
 | `party_contains(name, true)` | Whether `name` is in the party. |
 
-`name` is always the **registration name** (`"berto"`). Both functions are plain
+`name` is always the **registration name** (`"berto"`). The number of members in the party right now is `party_length(true)`. Both functions are plain
 functions, not cutscene events: inside a cutscene you call them with
 `cutscene_func`, so that they run at the right moment in the queue.
+
+### Reading and changing a member's numbers
+
+Scenes often heal someone or check a stat. These also take the registration name:
+
+```gml
+// Read a character's current HP or Attack
+var kris_hp = party_getdata("kris", "hp");
+var susie_atk = party_getdata("susie", "attack");
+
+// Heal or hurt a character
+party_heal("susie", 50);
+party_hurt("kris", 20);
+
+// Heal the entire team
+party_heal_all(100);
+
+// Modify a stat directly
+party_setdata("kris", "max_hp", 120);
+```
 
 ---
 

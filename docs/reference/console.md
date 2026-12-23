@@ -1,0 +1,27 @@
+# Reference: the debug console
+
+The console is not a text prompt. **Hold ++tab++**, then keep holding it and **hold a letter** until the bar under the command name fills (`scripts/console/console.gml`). [GameMaker in twenty minutes](../getting-started/gamemaker-basics.md#the-debug-console) walks through it step by step.
+
+| Hold with ++tab++ | Command | What it does |
+|---|---|---|
+| ++h++ | Help | Shows every command on screen |
+| ++r++ | Room Select | Jump to any room in the project |
+| ++e++ | Encounter Select | Start any encounter immediately |
+| ++p++ | Party Select | Choose who is in your party |
+| ++i++ | Item Select | Give yourself any item |
+| ++w++ | End an Encounter | Leave the current battle |
+| ++t++ | Max out TP | Fill the TP bar |
+| ++m++ | Toggle Mute BGM | Mute the music |
+| ++l++ | Switch Language | Cycle the language |
+| ++d++ | Wipe Save Files | Erase save data |
+| ++n++ | Open Intro Sequence | Play the intro |
+
+Inside any picker, ++up++ / ++down++ move, ++enter++ confirms and ++esc++ cancels (`objects/o_dev_selector/Step_0.gml:157`).
+
+## Things to know
+
+- **Triggers do not fire while you hold ++tab++.** The console sets `global.console = true`, and the leader's `_checkmove()` fails while it is up ([Rooms and collision](../overworld/rooms-and-collision.md#3-the-player-must-be-in-control)).
+- **Encounter Select only lists what is in its list.** A new encounter must be added to `item_list` in `o_dev_encselect`'s Create event ([Your first enemy](../battle-system/your-first-enemy.md#step-4-register-the-encounter-in-the-console-picker)).
+- **Party Select lists every registered party member**, three at a time; a fifth character is reached with the right arrow ([Your first party member](../characters/first-party-member.md#step-4-test-add-berto-to-the-party)).
+- **Wipe Save Files** is what you want after changing a party member, because a save keeps the old values ([Stats, equipment and spells](../characters/stats-and-equipment.md)).
+- **Open Intro Sequence** lists every object tagged `TLDR_Intro` ([How the game starts](../your-game/how-the-game-starts.md#step-4-a-title-card-of-your-own)).

@@ -1,4 +1,4 @@
-# Tiles and tilesets
+# Reference: tiles and tilesets
 
 Tiles are plain GameMaker tiles — the engine adds no custom tile system. What it does add is a set of conventions about how many layers you use and what depth each one sits at, and those conventions are worth following because collision, depth sorting and the foreground effect all assume them.
 
@@ -21,25 +21,11 @@ Every tileset in the project uses **20 × 20 pixel** tiles:
 
 ## Layer conventions
 
-`room_ex_city` is the reference layout. Tile layers are interleaved with instance layers by depth:
-
-```text
--4000   t_foreground     tiles ── drawn OVER the player
-    0   collisions       instances (o_block, o_block_diag)
-  200   decor            instances
-  300   Instances        instances (NPCs, triggers, markers, o_dev_world)
-  400   area             folder
-  500   t_buildingstop   tiles
-  600   t_buildings      tiles
-  700   t_grounddecor    tiles
-  800   t_roaddecor      tiles
- 1000   t_road           tiles
- 1200   Background       background colour
-```
+The layers of `room_ex_city`, with their depths, are in [Rooms and collision](rooms-and-collision.md#layer-layout).
 
 The naming is a convention too: tile layers are prefixed `t_`, which makes them easy to pick out in the layer panel once a room has fifteen of them.
 
-### Reading that table
+### Reading the layer order
 
 **Larger depth is further back.** The background is at `1200`, the road at `1000`, buildings in front of that, and the foreground at `-4000` so it covers everything including the party.
 
@@ -49,13 +35,13 @@ The naming is a convention too: tile layers are prefixed `t_`, which makes them 
 
 ## Building a room
 
-A practical order that avoids rework:
+A practical order that avoids rework. ([Your first room](your-first-room.md) places `o_dev_world` and the player marker first, so that you can walk around from the start; either order works.)
 
 1. **Background layer** — a flat colour close to your final palette. It shows through every gap you have not filled yet, so a sensible colour makes the room readable while you work.
 2. **Ground tiles** (`t_road`, `t_grounddecor`) — the walkable surface.
 3. **Structures** (`t_buildings`, `t_buildingstop`) — split into two layers so the tops of buildings can overlap the bottoms of the ones behind.
 4. **Collisions** — only now. Stretch `o_block` over everything solid. Do this after the art so you can see what you are blocking.
-5. **Instances** — NPCs, signs, triggers, `o_dev_world`, `o_dev_playermarker`. **Not** `o_camera`: the engine creates it, and a second one turns the screen black (see [Rooms and collision](rooms-and-collision.md)).
+5. **Instances** — NPCs, signs, triggers, `o_dev_world`, `o_dev_playermarker`. **Not** `o_camera` ([why](your-first-room.md#step-1-the-two-essential-objects)).
 6. **Foreground** (`t_foreground`) — awnings, treetops, anything the player should walk behind.
 
 !!! tip "Collision does not follow tiles"
@@ -90,7 +76,3 @@ Parallax is a background layer job, not a tile layer job — put it behind every
 | Tiles have hairline gaps when the camera moves | the camera is at a fractional position, or the room size is not a multiple of the tile size |
 | A prop always draws in front of the player | it is not parented to `o_ow_depthobj` |
 | A new tileset looks blurry or doubled | tiles not 20 × 20, or the sprite was scaled when imported — match the existing tilesets |
-
-## Next
-
-Put all three overworld pieces — collision, NPCs, and tiles — together into a playable area in [Your first room](your-first-room.md).

@@ -4,28 +4,29 @@ Everything the player can talk to, read or open goes through one mechanism. Lear
 
 ## How interaction works
 
-When the player presses the confirm key, `o_actor` scans **ahead of itself**, 2 to 15 pixels in the direction it is facing, for anything interactable (`objects/o_actor/Step_0.gml:98`):
+When the player presses the confirm key (++z++ or ++enter++), the character looks **ahead of itself**, 2 to 15 pixels in the direction it is facing, for anything it can interact with (`objects/o_actor/Step_0.gml:98`). If it finds something, it runs that thing's **User Event 0**.
 
-```gml
-if InputPressed(INPUT_VERB.SELECT) {
-    for (var w = 2; w < 15; w ++) {
-        var __xw = -lengthdir_x(w, dir + 90)
-        var __yw =  lengthdir_y(w, dir + 90)
+??? note "The engine code, if you are curious"
+    ```gml
+    if InputPressed(INPUT_VERB.SELECT) {
+        for (var w = 2; w < 15; w ++) {
+            var __xw = -lengthdir_x(w, dir + 90)
+            var __yw =  lengthdir_y(w, dir + 90)
 
-        var __interactable_instances = instance_place_list_ext(x + __xw, y + __yw,
-            array_concat([o_ow_interactable, o_actor_interactable], interactable_instances), false)
+            var __interactable_instances = instance_place_list_ext(x + __xw, y + __yw,
+                array_concat([o_ow_interactable, o_actor_interactable], interactable_instances), false)
 
-        for (var i = 0; i < array_length(__interactable_instances); i ++) {
-            with __interactable_instances[i] {
-                if other._checkmove()
-                    event_user(0)
+            for (var i = 0; i < array_length(__interactable_instances); i ++) {
+                with __interactable_instances[i] {
+                    if other._checkmove()
+                        event_user(0)
+                }
             }
+            if array_length(__interactable_instances) > 0
+                break;
         }
-        if array_length(__interactable_instances) > 0
-            break;
     }
-}
-```
+    ```
 
 Three consequences worth internalising:
 
@@ -96,15 +97,7 @@ interaction_code = function() {
 }
 ```
 
-That is the whole shape of NPC scripting in this engine:
-
-| Function | What it does |
-|---|---|
-| `cutscene_create()` | begins a new cutscene |
-| `cutscene_dialogue(text)` | queues a dialogue box and waits for it |
-| `cutscene_func(fn, [args])` | queues a function call |
-| `cutscene_sleep(frames)` | queues a pause |
-| `cutscene_play()` | runs the queue |
+`cutscene_create()` starts a list of things to happen, each `cutscene_*` call adds one (a dialogue box, a function call, a pause), and `cutscene_play()` runs the list in order. [Cutscenes and camera](cutscenes.md) builds a full scene with them, and the [cutscene reference](../reference/cutscene-functions.md) lists the functions.
 
 `memory_get` / `memory_set` give you persistent flags keyed by category and id — the natural way to make an NPC remember it has met you.
 
@@ -113,80 +106,20 @@ That is the whole shape of NPC scripting in this engine:
 
 ## Dialogue markup
 
-Text is not plain — it is a small language interpreted by `o_text_typer` as it types. Tags are written in braces. The full list is in `objects/o_text_typer/Other_10.gml`; these are the ones you will actually use.
-
-### Flow
+Text is not plain: it is a small language that the text typer reads as it types. Tags are written in braces. Five are enough to start:
 
 | Tag | Effect |
 |---|---|
-| `{p}` | pause and wait for the player to press confirm |
-| `{c}` | clear the box and continue |
+| `{p}` | wait for the player to press confirm |
 | `{e}` | end the dialogue |
-| `{stop}` | stop typing, leave the text up |
-| `{s(frames)}` | sleep for N frames |
-| `{br}` | line break |
-| `{resetx}` | reset the horizontal position |
-| `{instant}` | print the rest without typing animation |
-| `{can_skip(bool)}`, `{can_superskip(bool)}` | allow or forbid skipping the typing |
-| `{auto_pauses(bool)}`, `{auto_breaks(bool)}` | turn automatic pauses / line breaks on or off |
+| `{br}{resetx}` | start a new line at the left margin |
+| `{col(y)}` … `{col(w)}` | yellow text, then back to white |
+| `{char(name, n)}` | the speaking character's face, expression `n` |
 
-`{br}{resetx}` is the pair the engine uses everywhere to start a new line at the left margin. `{p}{e}` is the standard ending for a single box.
+So `"{col(y)}* Welcome.{col(w)}{p}{e}"` is one box with a yellow line. Every tag, the colour names and how to put a comma inside an argument are in the [dialogue markup reference](../reference/dialogue-markup.md).
 
-### Appearance
-
-| Tag | Effect |
-|---|---|
-| `{col(c)}` / `{color(c)}` | text colour — see the table below |
-| `{reset_col}` | back to the previous colour |
-| `{font(name)}` | switch font |
-| `{shadow(bool)}` | drop shadow on/off |
-| `{scale(n)}`, `{xscale(n)}`, `{yscale(n)}` | size |
-| `{xspace(n)}`, `{yspace(n)}` | letter and line spacing |
-| `{spr(sprite)}` | draw a sprite inline with the text |
-| `{eff(name, …)}` | apply a per-character effect until `{eff_reset}` |
-
-### Characters and voices
-
-| Tag | Effect |
-|---|---|
-| `{char(name, expression)}` | set the speaking character's portrait and expression |
-| `{face(name, expression)}` | portrait only |
-| `{f_ex(expression)}` | change the expression mid-line |
-| `{voice(sound)}` | the blip sound while typing |
-| `{pitch(min, max)}` | voice pitch; with no arguments it resets |
-| `{sound(snd)}` / `{snd(snd)}` | play a sound effect at this point in the text |
-| `{speed(n)}` | typing speed |
-| `{mini(text, …)}` | a small secondary box |
-
-### Structure
-
-| Tag | Effect |
-|---|---|
-| `{choice(a, b, …)}` | present a choice box to the player |
-| `{preset(name)}` | apply a whole style preset: `enemy_text`, `god_text`, `light_world` |
-| `{box_pos(bool)}` | move the box to the top or bottom of the screen |
-| `{link(id)}` / `{unlink(id)}` | animate an NPC while this text types |
-
-### Text colours
-
-`{col(...)}` accepts these names (`string_to_color`, `scripts/misc/misc.gml`), plus `tired_aqua`, which the typer handles separately (`objects/o_text_typer/Other_10.gml:131`):
-
-| Name | Short | Colour |
-|---|---|---|
-| `c_red` / `red` | `r` | red |
-| `c_orange` / `orange` | — | orange |
-| `c_yellow` / `yellow` | `y` | yellow |
-| `c_lime` / `lime` | `g` | lime green |
-| `tired_aqua` | — | `#00C1F2` |
-| `c_blue` / `blue` | `b` | blue |
-| `c_black`, `c_dkgray`, `c_gray`, `c_silver` (and without `c_`) | — | black, dark gray, gray, silver |
-
-!!! warning "Unknown names silently become white"
-    Any name not in the table — including a typo, and `w` — falls through to white without an error. `{col(w)}` works only because of that. To add your own colours, extend `string_to_color`.
-
-### Commas inside arguments
-
-Arguments are split on commas, so an argument that contains a comma must be wrapped in backticks: `` {mini(`Hello, world`)} ``. Everything between the backticks is one argument. Arguments are always read as text, whatever you type.
+!!! tip "Writing with accents?"
+    If your game is in Portuguese or another language with accents, do [Fonts and accents](../getting-started/fonts-and-accents.md) before you write much dialogue: out of the box, accented letters simply vanish.
 
 !!! warning "`{preset(...)}` changes the font"
     `{preset(enemy_text)}` sets `font = loc_font("enc")` (`objects/o_text_typer/Other_10.gml:99`), which resolves to a **different font asset** from ordinary dialogue. If some text renders without accents while the rest is fine, look for a preset. See [Fonts and accents](../getting-started/fonts-and-accents.md).
@@ -199,33 +132,17 @@ Three entry points, and they behave differently:
 |---|---|---|
 | `dialogue_start(text)` | a single box from a prop | returns the instance; freezes the player unless you pass `allow_movement` |
 | `cutscene_dialogue(text)` | inside a cutscene | queued, waits for the player |
-| `encounter_scene_dialogue(text)` | **inside a battle** | wraps the text in a cutscene that pauses the fight |
+| `encounter_scene_dialogue(text)` | **inside a battle** (Part 3) | wraps the text in a cutscene that pauses the fight |
 
 Using the wrong one is a classic bug: `dialogue_start()` inside a battle opens the overworld box in the wrong place. In combat, always `encounter_scene_dialogue()`.
 
 ## Environmental text: the prophecy mural (`o_ow_prophecy`)
 
-Not all writing in the overworld appears inside a dialogue box. Murals and sacred inscriptions use **`o_ow_prophecy`** (`objects/o_ow_prophecy/`), which renders floating text directly over an illustrated mural with an animated shimmering aura.
-
-```gml
-// Variable Definitions on the o_ow_prophecy instance
-prophecy_text = "BUT LO, ON HOPES AND DREAMS THEY SEND.\nTHREE HEROES AT THE WORLD'S END."
-sprite_index  = spr_ow_prophecy_heroes
-```
-
-Key mechanics:
-
-- **Depth-sorted**: Inherits from `o_ow_depthobj`, so it sorts naturally with walls and props.
-- **Floating text**: `prophecy_text` accepts raw text with `\n` or a localization key from `datafiles/loc/text.json` (resolved via `loc()`). It is drawn in `font_prophecy` (mapped via `loc_font("prophecy")`).
-- **Autonomous shaders and surfaces**: In `Draw_0.gml`, the object manages its own surfaces, subtractive sprite masks, edge gradients (`spr_gradient`), and pulsing sine-wave auras (`spr_depth_blur_loop`).
-- **Lighting-reactive alpha**: In `Step_0.gml`, `image_alpha = o_eff_lighting_controller.lighting_alpha`. When room lighting is off (`lighting_off()`), the mural is **completely invisible** (`alpha = 0`).
-- **Activation via trigger**: It does not wait for the player to press confirm. Entering an `o_trigger` that calls `lighting_on(0xFFD042, 0xFF392A)` smoothly fades in both the room's golden darkness and the glowing prophecy.
-
-We build a complete, working prophecy altar in [Your first room](your-first-room.md).
+Murals and sacred inscriptions use **`o_ow_prophecy`**, which draws glowing text over a picture instead of in a dialogue box. It does not wait for the confirm key: it is invisible until the room's lighting is turned on with `lighting_on()`, usually from a trigger (`objects/o_ow_prophecy/Step_0.gml`). [Your first room](your-first-room.md#step-5-the-prophecy-mural) builds one, step by step.
 
 ## Chests and other props
 
-`o_ow_chest` follows the same recipe — it is an `o_ow_interactable` whose `interaction_code` gives an item and remembers it was opened. When you need a new kind of prop, the fastest route is:
+`o_ow_chest` follows the same recipe: it is an `o_ow_interactable` that gives an item and remembers it was opened ([Items and equipment](../systems/items-and-equipment.md#step-4-place-a-treasure-chest-in-your-room-o_ow_chest) places one). When you need a new kind of prop, the fastest route is:
 
 1. Create an object, parent it to **`o_ow_interactable`**.
 2. `event_inherited()` first line of Create.

@@ -270,9 +270,8 @@ built in [Your first room](../overworld/your-first-room.md).)
    `400, 380`.
 5. Run the game (++f5++), hold ++tab++ + ++r++ and pick `room_test_characters`.
 
-!!! danger "Do not place `o_camera`"
-    The engine creates the camera by itself. A second one makes the screen go
-    completely black ([Rooms and collision](../overworld/rooms-and-collision.md)).
+As in every room, do not place an `o_camera`
+([why](../overworld/your-first-room.md#step-1-the-two-essential-objects)).
 
 This room has no tiles, so you will see a plain background. That is enough for
 this chapter; the book's own first room was also blank at this point

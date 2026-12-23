@@ -1,9 +1,10 @@
 # Stats, equipment and spells
 
-Berto is registered and has his own sprites, but his numbers are still the base
-`party_m`'s: 50 HP, no weapon, no armour, and one test spell. This chapter gives him a
-description, three "power" stats for the menu, a weapon, armour and a spell of his own,
-testing after each.
+Berto is registered and has his own sprites. His numbers are the few you set in
+[Your first party member](first-party-member.md) (80 HP, attack 10, the borrowed
+`item_w_wood_blade`), and everything else is still the base `party_m`'s: no armour and
+one test spell. This chapter gives him a description, three "power" stats for the menu,
+a weapon, armour and a spell of his own, testing after each.
 
 You need the previous chapter's `party_m_berto` script. Put the new item constructors in
 **another** script of your own, for example **`rpg_items`**, so that the party data and

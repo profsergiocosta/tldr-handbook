@@ -87,12 +87,15 @@ Pushing to `main` publishes to GitHub Pages automatically
 
 | Part | |
 |---|---|
-| **Getting Started** | installing the project; getting accented characters to render |
-| **The Overworld** | rooms, collision, NPCs, dialogue, tiles, a complete worked room |
-| **The Overworld** (cont.) | cutscenes and camera, climbing, hazards and dodging, shortcuts, lighting |
-| **The Battle System** | how a fight works; a complete worked enemy; the arena; advanced patterns |
-| **Systems and Economy** | items and equipment, shops, party and the Light World |
-| **Reference** | `enemy()`, `enc_set()`, the turn object, `item()`, `shop()` |
+| **1 Getting Started** | what kind of game this is; installing the project; GameMaker in twenty minutes; accented characters |
+| **2 The Overworld** | a complete worked room; NPCs and dialogue; cutscenes and camera |
+| **3 The Battle System** | how a fight works; a worked enemy and its attack; the arena; advanced patterns |
+| **4 Items and Shops** | items and equipment; shops |
+| **5 Your Own Characters** | a party member of your own, from sprites to joining the party |
+| **6 Your Own Game** | one game built step by step: how it starts, the bedroom, drawing it |
+| **7 More of the World** (optional) | climbing, hazards and dodging, shortcuts, lighting |
+| **Appendix** | more about fonts |
+| **Reference** | rooms, tiles, the console, dialogue markup, cutscene functions, `enemy()`, `enc_set()`, the turn object, `item()`, `shop()`, party members, `chapter_option` |
 
 ## About the engine references
 

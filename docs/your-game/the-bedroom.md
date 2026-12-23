@@ -26,7 +26,7 @@ A one-screen room called **`room_bedroom`**:
 
 | Piece | Object | Explained in |
 |---|---|---|
-| The Light World switch | `o_dev_world` with `world` set to `WORLD_TYPE.LIGHT` | [Party and the Light World](../systems/party-and-light-world.md#building-a-light-world-room) |
+| The Light World switch | `o_dev_world` with `world` set to `WORLD_TYPE.LIGHT` | [Light World and dialogue](../characters/light-world-and-dialogue.md#what-makes-a-room-a-light-world-room) |
 | Where the character stands | `o_dev_playermarker` | [Your first room](../overworld/your-first-room.md#step-1-the-two-essential-objects) |
 | Walls | `o_block` | [Rooms and collision](../overworld/rooms-and-collision.md#walls) |
 | The bed | `o_bedroom_bed`, a child of `o_ow_sign` | [NPCs and dialogue](../overworld/npcs-and-dialogue.md#a-sign) |
@@ -53,6 +53,10 @@ the real furniture can come later without changing any code.
 ---
 
 ## Step 1 — An empty Light World room
+
+If you made `room_bedroom` in [How the game starts](how-the-game-starts.md#step-0-an-empty-first-room),
+check that it matches items 1 to 6 below and add the two layers of item 4; the rest is
+already done.
 
 1. In the **Asset Browser**, right-click your rooms folder → **Create → Room**, and name
    it **`room_bedroom`**.
@@ -197,7 +201,7 @@ without the cutscene.
     ```gml
     // room_bedroom, o_bedroom_desk: Instance Creation Code
     interaction_code = function() {
-        if memory_get("bedroom", "saw_drawing") == true {
+        if memory_get("bedroom", "saw_drawing") {
             dialogue_start("* (The dragon is still waiting for its tail.)")
         }
         else {
@@ -212,8 +216,9 @@ without the cutscene.
 
 `o_ow_interactable` runs `interaction_code` when the player interacts
 (`objects/o_ow_interactable/Other_10.gml:1`). `memory_get` returns `undefined` for a
-flag that was never set (`scripts/memories/memories.gml:8-13`), which is why I compare
-with `== true` instead of writing `if memory_get(...)`. Memories are part of the save file
+flag that was never set (`scripts/memories/memories.gml:8-13`), and `if` treats that as
+false, so the first visit takes the `else`. The engine's own chest tests a memory the
+same way (`objects/o_ow_chest/Other_4.gml:1`). Memories are part of the save file
 (the `MEMORIES` entry, `objects/o_world/Other_2.gml:123-126`), so once the player saves,
 the desk remembers across sessions too.
 
@@ -269,7 +274,7 @@ marker. So a trigger over the marker runs as soon as the room begins.
     ```gml
     // room_bedroom, o_trigger: Instance Creation Code
     trigger_code = function() {
-        if memory_get("bedroom", "woke_up") == true
+        if memory_get("bedroom", "woke_up")
             return
 
         memory_set("bedroom", "woke_up", true)

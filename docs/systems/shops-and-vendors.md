@@ -44,13 +44,13 @@ Let's build a custom vendor — the **Starlight Cafe** — complete with items f
 ### Step 0 — Create your shop script
 
 1. In the GameMaker **Asset Browser**, right-click `scripts` → **Create** → **Script**.
-2. Name it **`my_game_shops`**.
+2. Name it **`rpg_shops`**. It uses the items from [Items and equipment](items-and-equipment.md), so make those first.
 
 ---
 
 ### Step 1 — Define the shop struct (`shop()`)
 
-In `my_game_shops.gml`, define your shop struct:
+In `rpg_shops`, define your shop struct:
 
 ```gml
 function shop_starlight_cafe() : shop() constructor {

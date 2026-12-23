@@ -10,121 +10,140 @@ with the game booting into a chapter select, playing a title card we made, askin
 name, and dropping the character into `room_bedroom`, the bedroom where our game
 begins. That room is built in the [next chapter](the-bedroom.md).
 
-!!! note "Make the room first"
-    Everything here needs `room_bedroom` to exist, or GameMaker will not compile the
-    code that names it. Before Step 1, do
-    [Step 1 of The bedroom](the-bedroom.md#step-1-an-empty-light-world-room): a room
-    with just `o_dev_world` and `o_dev_playermarker` is enough for this chapter. You
-    furnish it in the next one.
-
 The surprising part, for me, was that the engine already has the whole DELTARUNE start
 sequence built in. It just is not switched on.
 
 ---
 
-## What happens when you press Run
+## What happens when you press Run, in short
 
-GameMaker always starts in the **first room of the Room Order**. In this engine that is
-`room_init`, an empty room holding a single instance of `o_world`
-(`rooms/room_init/room_init.yy:14`). `o_world` is persistent, so it survives every room
-change after that (`persistent: true` in `objects/o_world/o_world.yy:21`).
+1. GameMaker opens the first room of the **Room Order**, `room_init`, which holds the engine's controller, `o_world`.
+2. `o_world` sets everything up in its **Game Start** event and then goes to the *next* room on the list, `room_test_main`. That is why the game opens in the test zone.
+3. The engine also has a complete DELTARUNE start built in, just not switched on: a **chapter select**, an **intro**, a **file select** and a **naming screen**, which then sends a new file to the chapter's first room.
 
-`o_world` does all of the setting up in its **Game Start** event
-(`objects/o_world/Other_2.gml`): it creates the camera, the window, the fader and the
-console, declares the save entries, registers the party, loads the last save slot, and
-then, on its very last line, leaves:
+So the plan is short: make an empty first room, tell the chapter list about our chapter, and make `o_world` go to the chapter select instead of the next room.
 
-```gml
-// objects/o_world/Other_2.gml (last line)
-room_goto_next()
-```
+??? info "How it works inside, with the engine's code (optional)"
+    **What happens when you press Run**
 
-(`objects/o_world/Other_2.gml:173`.) `room_goto_next()` means "the next room in the Room
-Order", and in the project file the room after `room_init` is `room_test_main`
-(`tldr-engine.yyp`, lines 1747 and 1748, in the `RoomOrderNodes` list). That is the
-whole reason the game opens in the test zone: no menu, no logo, just the second room on
-a list.
+    GameMaker always starts in the **first room of the Room Order**. In this engine that is
+    `room_init`, an empty room holding a single instance of `o_world`
+    (`rooms/room_init/room_init.yy:14`). `o_world` is persistent, so it survives every room
+    change after that (`persistent: true` in `objects/o_world/o_world.yy:21`).
 
-!!! note "Leave `room_init` first"
-    `o_world` has to exist before anything else runs, and `room_init` is where it
-    lives. Whatever you change in this chapter, keep `room_init` at the top of the Room
-    Order.
+    `o_world` does all of the setting up in its **Game Start** event
+    (`objects/o_world/Other_2.gml`): it creates the camera, the window, the fader and the
+    console, declares the save entries, registers the party, loads the last save slot, and
+    then, on its very last line, leaves:
+
+    ```gml
+    // objects/o_world/Other_2.gml (last line)
+    room_goto_next()
+    ```
+
+    (`objects/o_world/Other_2.gml:173`.) `room_goto_next()` means "the next room in the Room
+    Order", and in the project file the room after `room_init` is `room_test_main`
+    (`tldr-engine.yyp`, lines 1747 and 1748, in the `RoomOrderNodes` list). That is the
+    whole reason the game opens in the test zone: no menu, no logo, just the second room on
+    a list.
+
+    !!! note "Leave `room_init` first"
+        `o_world` has to exist before anything else runs, and `room_init` is where it
+        lives. Whatever you change in this chapter, keep `room_init` at the top of the Room
+        Order.
+
+
+    **The start sequence the engine already has**
+
+    Reading the objects whose names start with `o_intro` and `o_ui_`, I found a complete
+    DELTARUNE start, wired together like this:
+
+    ```mermaid
+    flowchart TD
+        A[room_chapter_select<br/>o_ui_chapter_select] -->|player picks a chapter| B[chapter_option.exec]
+        B --> C[room_intro<br/>an intro object]
+        C -->|o_intro_legend| D[room_logo<br/>o_intro_logo]
+        C -->|o_intro_none or your own| E
+        D --> E[room_save_select<br/>o_ui_save_select]
+        E -->|file exists| F[the room saved in the file]
+        E -->|empty file| G[o_ui_naming]
+        G --> H[the chapter's first room]
+    ```
+
+    One piece at a time:
+
+    **Chapter select.** `room_chapter_select` holds `o_ui_chapter_select`. Its list of
+    chapters is not built into the object: it reads `global.registered_chapters`, an array
+    that `o_world` fills in its **Create** event
+    (`objects/o_world/Create_0.gml:142-150`). Each entry is a `chapter_option`, and an
+    entry of `-1` draws as an empty "- -" slot (`objects/o_ui_chapter_select/Draw_64.gml:109`).
+
+    **`chapter_option`.** The constructor is in `scripts/chapter_select/chapter_select.gml:14`.
+    Its arguments, in order:
+
+    | Argument | What it is |
+    |---|---|
+    | `_name` | The title shown in the list. It goes through `loc()`, so a plain string works (`scripts/loc/loc.gml:68`) |
+    | `_icon` | The icon sprite on the right of the list |
+    | `_sound` | The sound that plays when the chapter is chosen |
+    | `_target_chapter` | The chapter number. Save files are named after it (`save_ch{chapter}_{slot}`, `scripts/save/save.gml:1`) |
+    | `_default_room` | **The room a new file starts in.** This is the one we care about |
+    | `_intro_seq_firstrun` | Intro object to play when no slot has a save for this chapter. `-1` means "use the default" |
+    | `_intro_seq_midgame` | Intro object to play when there are saves but none of them is a completed chapter |
+    | `_intro_seq_default` | Intro object for every other case. If you leave it out, it is `o_intro_legend`, the DELTARUNE legend |
+    | the rest | The save-select themes, a function for chapter defaults, and an icon for completed chapters |
+
+    When the player chooses a chapter, `exec` runs
+    (`scripts/chapter_select/chapter_select.gml:30-77`). It plays the sound, and then:
+
+    1. sets `global.chapter` to the chapter number (line 39);
+    2. makes `_default_room` the default value of the `ROOM` save entry, so that a **new**
+       file starts there (`save_entry_set_default("ROOM", target_room)`, line 41);
+    3. picks one of the three intro objects, by looking for save files
+       (lines 48-59);
+    4. goes to `room_intro`, creates the intro object there, and calls its `__intro_init()`
+       (lines 61-73).
+
+    **Intro objects.** Every intro is a child of `o_intro`. `__intro_init()` sets
+    `target_room` to `room_save_select` and fires **User Event 0**
+    (`objects/o_intro/Create_0.gml:3-11`). User Event 0 is where the intro itself lives,
+    and its job is to finish with `room_goto(target_room)`. The smallest intro in the engine,
+    `o_intro_none`, does nothing else: its whole User Event 0 is that one line
+    (`objects/o_intro_none/Other_10.gml:1`). The DELTARUNE legend, `o_intro_legend`, goes
+    to `room_logo` instead and hands its `target_room` to the logo
+    (`objects/o_intro_legend/Other_10.gml:497` and `:506-507`), and the logo goes on to the
+    save select when it fades out (`objects/o_intro_logo/Step_0.gml:33-34`).
+
+    **Save select.** `room_save_select` holds `o_ui_save_select`. When the player picks a
+    slot, it either loads the file and goes to the room saved in it, or, if the slot is
+    empty, opens the naming screen (`objects/o_ui_save_select/Step_0.gml:129-145`).
+
+    **Naming.** `o_ui_naming` is the A-to-Z keyboard
+    (`objects/o_ui_naming/Create_0.gml:4-8`, up to 12 letters, line 16). When the player
+    confirms, it loads a fresh file from the **default** values, writes the name into it and
+    goes to the file's room (`objects/o_ui_naming/Alarm_0.gml:3-7`). Because `exec` changed
+    the default `ROOM` in step 2, that room is the chapter's `_default_room`.
+
+    So the plan is short: tell the chapter list about our chapter, and make `o_world` go to
+    the chapter select instead of the next room.
 
 ---
 
-## The start sequence the engine already has
+## Step 0 — An empty first room
 
-Reading the objects whose names start with `o_intro` and `o_ui_`, I found a complete
-DELTARUNE start, wired together like this:
+The code in this chapter names `room_bedroom`, and GameMaker does not compile code that
+names a room that does not exist. So make the room now; [the next chapter](the-bedroom.md)
+furnishes it.
 
-```mermaid
-flowchart TD
-    A[room_chapter_select<br/>o_ui_chapter_select] -->|player picks a chapter| B[chapter_option.exec]
-    B --> C[room_intro<br/>an intro object]
-    C -->|o_intro_legend| D[room_logo<br/>o_intro_logo]
-    C -->|o_intro_none or your own| E
-    D --> E[room_save_select<br/>o_ui_save_select]
-    E -->|file exists| F[the room saved in the file]
-    E -->|empty file| G[o_ui_naming]
-    G --> H[the chapter's first room]
-```
+1. In the **Asset Browser**, right-click your rooms folder → **Create → Room**, and name
+   it **`room_bedroom`**.
+2. In the room's settings, set **Width `320`** and **Height `240`**, and the grid to
+   **20 × 20**.
+3. On its **`Instances`** layer, place **`o_dev_world`** at `(0, 0)` and set its
+   **`world`** Variable Definition to **`WORLD_TYPE.LIGHT`**.
+4. Place **`o_dev_playermarker`** at **`(100, 140)`**.
 
-One piece at a time:
-
-**Chapter select.** `room_chapter_select` holds `o_ui_chapter_select`. Its list of
-chapters is not built into the object: it reads `global.registered_chapters`, an array
-that `o_world` fills in its **Create** event
-(`objects/o_world/Create_0.gml:142-150`). Each entry is a `chapter_option`, and an
-entry of `-1` draws as an empty "- -" slot (`objects/o_ui_chapter_select/Draw_64.gml:109`).
-
-**`chapter_option`.** The constructor is in `scripts/chapter_select/chapter_select.gml:14`.
-Its arguments, in order:
-
-| Argument | What it is |
-|---|---|
-| `_name` | The title shown in the list. It goes through `loc()`, so a plain string works (`scripts/loc/loc.gml:68`) |
-| `_icon` | The icon sprite on the right of the list |
-| `_sound` | The sound that plays when the chapter is chosen |
-| `_target_chapter` | The chapter number. Save files are named after it (`save_ch{chapter}_{slot}`, `scripts/save/save.gml:1`) |
-| `_default_room` | **The room a new file starts in.** This is the one we care about |
-| `_intro_seq_firstrun` | Intro object to play when no slot has a save for this chapter. `-1` means "use the default" |
-| `_intro_seq_midgame` | Intro object to play when there are saves but none of them is a completed chapter |
-| `_intro_seq_default` | Intro object for every other case. If you leave it out, it is `o_intro_legend`, the DELTARUNE legend |
-| the rest | The save-select themes, a function for chapter defaults, and an icon for completed chapters |
-
-When the player chooses a chapter, `exec` runs
-(`scripts/chapter_select/chapter_select.gml:30-77`). It plays the sound, and then:
-
-1. sets `global.chapter` to the chapter number (line 39);
-2. makes `_default_room` the default value of the `ROOM` save entry, so that a **new**
-   file starts there (`save_entry_set_default("ROOM", target_room)`, line 41);
-3. picks one of the three intro objects, by looking for save files
-   (lines 48-59);
-4. goes to `room_intro`, creates the intro object there, and calls its `__intro_init()`
-   (lines 61-73).
-
-**Intro objects.** Every intro is a child of `o_intro`. `__intro_init()` sets
-`target_room` to `room_save_select` and fires **User Event 0**
-(`objects/o_intro/Create_0.gml:3-11`). User Event 0 is where the intro itself lives,
-and its job is to finish with `room_goto(target_room)`. The smallest intro in the engine,
-`o_intro_none`, does nothing else: its whole User Event 0 is that one line
-(`objects/o_intro_none/Other_10.gml:1`). The DELTARUNE legend, `o_intro_legend`, goes
-to `room_logo` instead and hands its `target_room` to the logo
-(`objects/o_intro_legend/Other_10.gml:497` and `:506-507`), and the logo goes on to the
-save select when it fades out (`objects/o_intro_logo/Step_0.gml:33-34`).
-
-**Save select.** `room_save_select` holds `o_ui_save_select`. When the player picks a
-slot, it either loads the file and goes to the room saved in it, or, if the slot is
-empty, opens the naming screen (`objects/o_ui_save_select/Step_0.gml:129-145`).
-
-**Naming.** `o_ui_naming` is the A-to-Z keyboard
-(`objects/o_ui_naming/Create_0.gml:4-8`, up to 12 letters, line 16). When the player
-confirms, it loads a fresh file from the **default** values, writes the name into it and
-goes to the file's room (`objects/o_ui_naming/Alarm_0.gml:3-7`). Because `exec` changed
-the default `ROOM` in step 2, that room is the chapter's `_default_room`.
-
-So the plan is short: tell the chapter list about our chapter, and make `o_world` go to
-the chapter select instead of the next room.
+What each object does is in [Your first room](../overworld/your-first-room.md#step-1-the-two-essential-objects).
 
 ---
 
@@ -143,6 +162,9 @@ Before the full sequence, the one-line version, which I still use while building
 
 **Test:** press **Run**. The party appears at the `o_dev_playermarker` of
 `room_bedroom`, with no menu in between.
+
+Any room works the same way: while you follow Part 2, `room_goto(room_sanctuary)` starts
+the game in [your first room](../overworld/your-first-room.md).
 
 !!! warning "Good for testing, not for a game"
     This skips the save select, so the player never picks a file or a name. It also does

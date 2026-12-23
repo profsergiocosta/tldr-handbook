@@ -2,7 +2,7 @@
 
 From an empty canvas to a living overworld area, in eight steps. Every step ends with something you can **run and walk through**, bringing together collision, signs, an NPC with memory, a glowing prophecy mural with atmospheric lighting, and a doorway to the next area.
 
-If you have read [Rooms and collision](rooms-and-collision.md), [NPCs and dialogue](npcs-and-dialogue.md), and [Tiles and tilesets](tiles-and-tilesets.md), this chapter puts those pieces into one complete, playable room.
+This is the first chapter that builds something, so it explains each object as you place it. When you want every detail of one of them, the Reference has [Rooms and collision](rooms-and-collision.md) and [Tiles and tilesets](tiles-and-tilesets.md). The words *layer*, *Inspector*, *Variable Definitions* and *Instance Creation Code* are explained in [GameMaker in twenty minutes](../getting-started/gamemaker-basics.md#rooms-layers-and-instances).
 
 ---
 
@@ -33,7 +33,7 @@ The party arrives at the bottom of the room. On the left sits an introductory si
 
 ### Set up the layer hierarchy
 
-Organize your layers by depth in the Room Editor's layer panel. Follow the engine's canonical depth convention:
+A new room comes with an `Instances` layer and a `Background` layer. Add the others with the buttons at the bottom of the layer panel (there is one per layer type: Instances, Tiles, Background), and double-click a layer to rename it. Put them in this order, top to bottom, which is the order the engine's own rooms use:
 
 ```text
 Layer Name          Type        Depth      Contents
@@ -52,6 +52,8 @@ Background          Background   1200      Solid background color (#161224)
 !!! tip "Why depth order matters"
     Remember: **larger numbers are further back**. Placing `t_foreground` at `-4000` ensures it draws over the party and NPCs, while `Instances` at `300` ensures characters walk in front of the floor (`1000`) but behind the tops of walls (`500`).
 
+    The depth of each layer is shown in its properties. If yours are not exactly these numbers, the one that matters is `t_foreground`: it must have a smaller depth than the characters, or they walk over it instead of under it. I have not checked where each GameMaker version lets you type a layer's depth; compare with the layers of `room_ex_city` if yours behave differently.
+
 ---
 
 ## Step 1 — The two essential objects
@@ -62,10 +64,8 @@ Switch to the **`Instances`** layer (depth `300`) and place these two objects:
    - In its **Variables** panel, ensure `world` is set to `WORLD_TYPE.DARK` (or `WORLD_TYPE.LIGHT` if your room is in the Light World).
 2. **`o_dev_playermarker`**: Place it at `(320, 380)` where the party should spawn.
 
-!!! danger "Do NOT place `o_camera` in your room"
-    In the tlDR Engine, `o_camera` is a **persistent global singleton** created automatically on game start (`objects/o_world/Other_2.gml:6`). Placing a manual `o_camera` inside a room creates a duplicate instance with `target = noone` at `(0, 0)` that steals the view and **turns the screen completely black**.
-
-    Leave camera tracking to `o_dev_playermarker`, which automatically finds the global camera and binds it to the party leader on creation.
+!!! danger "Do not place `o_camera` in any room"
+    The engine creates the camera by itself when the game starts (`objects/o_world/Other_2.gml:6`), and `o_dev_playermarker` points it at the party leader. A second `o_camera` placed in a room steals the view and **turns the screen completely black**. This is the one place the book explains it; later chapters only link here.
 
 ### Test now
 
@@ -73,12 +73,26 @@ Press **Run** (++f5++). Hold ++tab++ + ++r++ (Room Select), and pick `room_sanct
 
 You should see Kris (and your party members) standing in the middle of a blank room, able to walk in four directions with smooth camera follow.
 
+!!! tip "Start the game in this room"
+    Picking the room with ++tab++ + ++r++ every time gets old. One line in `o_world` makes the game start here: see [the quick way](../your-game/how-the-game-starts.md#step-1-the-quick-way-start-in-your-own-room) in How the game starts.
+
 ---
 
 ## Step 2 — Laying the floor and solid walls
 
 ### 2.1 Draw the floor
-Select the **`t_ground`** layer (depth `1000`), open your tileset (e.g., `tile_ex_church` or `tile_ex_ow_city`), and paint a central hall roughly 20 tiles wide and 16 tiles high.
+
+Tiles are small 20 × 20 squares cut from a picture called a **tile set**. You paint them onto a Tiles layer like a stamp:
+
+1. Select the **`t_ground`** layer (depth `1000`).
+2. In the layer's properties, choose its **Tile Set**: `tile_ex_church` or `tile_ex_ow_city`. A tile palette with the tile set's squares appears.
+3. Click a floor tile in the palette, then click and drag in the room to paint with it. Right-click erases.
+4. Paint a central hall roughly 20 tiles wide and 16 tiles high.
+
+GameMaker also has fill and rectangle tools for tiles; the brush is enough here. If the panels are not where I describe them in your GameMaker version, look for the tile palette in the room editor's window list.
+
+!!! warning "Painting a wall does not make a wall"
+    Tiles are only pictures. What stops the player is the `o_block` you place in the next part, never a tile ([Tiles and tilesets](tiles-and-tilesets.md#building-a-room) explains why the two are kept apart).
 
 ### 2.2 Place collision blocks
 Switch to the **`collisions`** layer (depth `0`):
@@ -217,6 +231,19 @@ trigger_exit_code = function() {
 
 **Test:** Walk up to the mural. Watch the room dim, the camera tilt, and the text shimmer into view. Step backward and watch the sanctuary return to normal.
 
+### Three things about triggers
+
+Almost every "my trigger does nothing" comes from one of these, not from the code:
+
+1. **Stretch it.** `o_trigger` is an invisible 20 × 20 square until you stretch it over the whole passage.
+2. **It fires once.** Nothing in the engine sets `triggered` back to `false`; that is why `trigger_exit_code` above does it.
+3. **No trigger fires while you hold ++tab++**, because the console takes control away from the player.
+
+Put `show_debug_message(">>> TRIGGER FIRED")` as the first line of `trigger_code`: if it never appears in the **Output** tab as you walk over it, the cause is 1 or 3. The engine code behind each rule is in [Rooms and collision](rooms-and-collision.md#triggers).
+
+!!! note "Two ways to move the camera"
+    Here the camera is moved with `camera_pan`, which acts at once and is the right choice inside a trigger. Inside a cutscene you use `cutscene_camera_pan`, which waits its turn in the cutscene's queue. [Cutscenes and camera](cutscenes.md#4-camera-choreography) shows that one.
+
 ---
 
 ## Step 7 — Room exits: Corridors vs. Doors
@@ -280,7 +307,7 @@ Whichever transition style you use, the destination room **must** know where the
 ---
 
 !!! tip "What about DELTARUNE's Fast-Travel Shortcut Door?"
-    If you are looking for the iconic black door wrapped in red fire that opens a menu with multiple destination choices (`{choice(...)}`), tlDR Engine provides a specialized object: **`o_ow_shortcut_door`**. We explore this in [Chapter 10: Shortcuts and Mechanisms](shortcuts-and-triggers.md).
+    If you are looking for the iconic black door wrapped in red fire that opens a menu with multiple destination choices (`{choice(...)}`), tlDR Engine provides a specialized object: **`o_ow_shortcut_door`**. It is in [Shortcut doors and mechanisms](shortcuts-and-triggers.md), in the optional Part 7.
 
 ---
 
@@ -302,7 +329,7 @@ Play through your new room and verify each interaction:
 | Symptom | Cause |
 |---|---|
 | The room is pitch black and input does not respond | Missing `o_dev_world` on the `Instances` layer |
-| The screen is pitch black even with `o_dev_world` | You placed `o_camera` in the room — delete it (`o_camera` is a global singleton) |
+| The screen is pitch black even with `o_dev_world` | You placed `o_camera` in the room; delete it (see Step 1) |
 | The party never appears | Missing `o_dev_playermarker` |
 | The player walks through the wall | `o_block` is on an inactive layer, or its `collide` variable was set to `false` |
 | The trigger never activates | The trigger is still 20×20 px — select it and stretch its `scaleX` and `scaleY` |
@@ -315,7 +342,4 @@ Play through your new room and verify each interaction:
 
 ## What next?
 
-Now that your overworld room is built and connected, head into **Part 3** to build your battle system:
-
-- [How a fight works](../battle-system/overview.md) — The core concepts behind DELTARUNE-style combat.
-- [Your first enemy](../battle-system/your-first-enemy.md) — Build a complete, custom creature from scratch.
+The room has a sign and an NPC that speak one box at a time. [NPCs and dialogue](npcs-and-dialogue.md) is next: how interaction works, the full dialogue markup, and props of your own. Then [Cutscenes and camera](cutscenes.md) makes characters move and talk in a scripted scene.

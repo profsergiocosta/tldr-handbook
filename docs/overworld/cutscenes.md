@@ -2,7 +2,7 @@
 
 In tlDR Engine, cinematic sequences are not hardcoded timers or complex timeline assets. They are built using an asynchronous **event queue** (`scripts/cutscenes/cutscenes.gml`). You queue up a list of actions — dialogues, actor movements, sound effects, camera pans, variable changes — and the engine executes them sequentially frame-by-frame.
 
-This chapter covers how the cutscene sequencer works, followed by a step-by-step tutorial to build your first scripted cutscene from scratch, and advanced camera choreography techniques.
+This chapter covers how the cutscene queue works, then a step-by-step tutorial for your first scripted scene, and then the building blocks for bigger ones. The full lists of functions and arguments are in the [cutscene reference](../reference/cutscene-functions.md).
 
 ---
 
@@ -54,86 +54,16 @@ cutscene_play();                // 6. Launch the queue
 
 ---
 
-## Actor movement API: `actor_movement` and `actor_move`
+## Moving characters: `actor_movement`
 
-Before creating your first cutscene, it is essential to understand how characters move in tlDR Engine. Character movement is governed by two systems: the **`actor_movement` struct** (the blueprint describing the movement) and the runner functions (**`actor_move`** and **`cutscene_actor_move`**).
-
-### `actor_move` vs `cutscene_actor_move`
-
-| Function | Context | Execution | Waiting behavior |
-|---|---|---|---|
-| **`actor_move(actor, movement)`** | Low-level / Any script | Executes immediately in real time | Does not pause; returns an `o_actor_mover` instance |
-| **`cutscene_actor_move(target, movement, wait=true)`** | Cutscene queue | Queued as a cutscene event | If `wait = true` (default), pauses the queue until arrival |
-
-- **`actor_move(_actor, movement)`** (`scripts/actors_scr/actors_scr.gml:128`): The core engine function. It spawns an `o_actor_mover` helper instance that handles step-by-step path interpolation, walking animations, and sound effects. You can use it anywhere in the game, even during regular gameplay or puzzle triggers.
-- **`cutscene_actor_move(target, movement, wait = true)`** (`scripts/cutscene_events/cutscene_events.gml:353`): The cutscene wrapper. When called during `cutscene_create()`, it schedules `actor_move` to execute when its turn arrives in the queue. If `wait` is `true`, the cutscene pauses until the character reaches its destination. If `wait` is `false`, subsequent cutscene events (like dialogue or camera pans) execute concurrently while the character walks.
-
----
-
-### The `actor_movement` constructor
-
-Every movement command requires an `actor_movement` struct (`scripts/actors_scr/actors_scr.gml:98`):
+A character walks in a cutscene with `cutscene_actor_move(who, movement)`. The *movement* says where to go and how long to take, and you build it with `new actor_movement(x, y, frames)`:
 
 ```gml
-new actor_movement(_x, _y, _time, [_seed = ""], [_spd = undefined], [_char_dir = undefined], [_absolute = true], [_play_sfx = true])
+// walk to room position (240, 180) in 30 frames (one second)
+cutscene_actor_move(susie, new actor_movement(240, 180, 30))
 ```
 
-#### Parameter breakdown
-
-| Parameter | Type | Default | Description |
-|---|---|---|---|
-| **`_x`** | `real` | *(required)* | Target X position (or horizontal pixel offset if `_absolute = false`). |
-| **`_y`** | `real` | *(required)* | Target Y position (or vertical pixel offset if `_absolute = false`). |
-| **`_time`** | `real` | *(required)* | Duration of the movement in **frames** — the game runs at 30 FPS, so `30` is one second. Speed is calculated automatically if `_spd` is omitted. |
-| **`_seed`** | `string` | `""` | Behavior seed: `""` (empty string) for normal walking, `"jump"` for jump with landing, `"jump_into"` for ledge leap without landing. |
-| **`_spd`** | `real \| undefined` | `undefined` | Optional fixed speed constraint. **Leave `undefined`** (using empty commas `,,,`) so the engine calculates speed automatically based on distance and `_time`. *(Never pass strings like `"linear"` here!)* |
-| **`_char_dir`** | `enum.DIR \| undefined` | `undefined` | Direction to lock the actor's facing sprite (`DIR.UP`, `DIR.DOWN`, `DIR.LEFT`, `DIR.RIGHT`). If `undefined`, the actor turns automatically towards the angle of movement. |
-| **`_absolute`** | `bool` | `true` | If `true`, `_x` and `_y` are absolute room coordinates. If `false`, they are relative offsets from the actor's current position. |
-| **`_play_sfx`** | `bool` | `true` | Whether movement sound effects (footsteps or jump sounds) should play. |
-
-!!! tip "Skipping middle arguments with `,,,`"
-    In GML, you can keep default values for middle arguments by omitting them between commas. For example, `new actor_movement(300, 200, 30,,, DIR.RIGHT)` skips `_seed` and `_spd`, passing `DIR.RIGHT` as the 6th argument (`_char_dir`).
-
----
-
-### Common movement patterns
-
-#### 1. Absolute movement (Walk to room coordinate)
-```gml
-// Walk to room coordinate (240, 180) in 30 frames, facing down:
-cutscene_actor_move(susie, new actor_movement(240, 180, 30,,, DIR.DOWN));
-```
-
-#### 2. Relative movement (Walk an offset from current position)
-Set `_absolute = false` (7th parameter):
-```gml
-// Walk 60 pixels to the right of current position in 20 frames:
-cutscene_actor_move(susie, new actor_movement(60, 0, 20,,, DIR.RIGHT, false));
-```
-
-#### 3. Waypoint paths (Array of movements)
-Both `actor_move` and `cutscene_actor_move` accept an array of structs to execute multi-step paths sequentially:
-```gml
-// Susie walks down 40px, then turns and walks right 60px:
-cutscene_actor_move(susie, [
-    new actor_movement(0, 40, 20,,, DIR.DOWN, false),
-    new actor_movement(60, 0, 30,,, DIR.RIGHT, false)
-]);
-```
-
-#### 4. Jump constructors (`actor_movement_jump` & `actor_movement_jump_into`)
-For jumps, use the dedicated constructors:
-```gml
-new actor_movement_jump(_x, _y, _absolute = true, _time = 15, _play_sfx = true)
-new actor_movement_jump_into(_x, _y, _absolute = true, _time = 15, _play_sfx = true)
-```
-- `actor_movement_jump`: Jumps and plays the landing animation (`s_landed`).
-- `actor_movement_jump_into`: Jumps without landing animation (ideal for transitions or climbing onto ledges). Both play `snd_jump` automatically if `_play_sfx` is `true`.
-
-```gml
-// Jump to absolute (300, 240) in 20 frames:
-cutscene_actor_move(get_leader(), new actor_movement_jump_into(300, 240, true, 20));
-```
+By default the cutscene waits until the character arrives. A few more arguments can set the facing direction, make the position relative, or make it a jump; you will see `,,, DIR.RIGHT` in the tutorial, which skips two arguments and sets the direction. Every argument and the movement patterns (relative, waypoints, jumps) are in the [cutscene reference](../reference/cutscene-functions.md#actor_movement).
 
 ---
 

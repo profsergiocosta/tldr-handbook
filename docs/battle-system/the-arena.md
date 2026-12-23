@@ -1,6 +1,6 @@
 # The arena
 
-Direct continuation of [Your first enemy](your-first-enemy.md). There, Sonso became the guardian of our sanctuary. Here the battle space stops being an abstract green grid and transforms into the **Sanctuary Shrine**: the box the soul moves in, the obstacles inside it, and the atmospheric background all reflect the sacred hall we built in [Your first room](../overworld/your-first-room.md).
+Direct continuation of [Your first enemy](your-first-enemy.md) and [The enemy's attack](the-enemys-attack.md). There, Sonso became the guardian of our sanctuary. Here the battle space stops being an abstract green grid and transforms into the **Sanctuary Shrine**: the box the soul moves in, the obstacles inside it, and the atmospheric background all reflect the sacred hall we built in [Your first room](../overworld/your-first-room.md).
 
 Nine steps, each testable on its own. You can stop at any of them.
 
@@ -10,7 +10,7 @@ You need Sonso working: `rpg_enemy_sonso()`, `rpg_enc_set_sonso()` and the `o_tu
 
 ## The idea
 
-In the previous chapter, Sonso's mood changed the **bullet pattern**. Here it will also change **the size, tilt and contents of the arena**.
+In the previous chapters, Sonso's mood changed the **bullet pattern**. Here it will also change **the size, tilt and contents of the arena**.
 
 This matters because the box is the player's personal space. Shrinking it is not "raising the difficulty" — it is the cat cornering you against the sanctuary altar. Rotating it is not a pretty effect — it is you losing your footing. The player feels it before understanding it.
 
@@ -28,7 +28,7 @@ The box is the instance **`o_enc.mybox`** (object `o_enc_box`), created by the e
 
 The right place to configure it is your turn object's **User Event 2** — the event the engine describes as *"box is created"*, called right after the box and soul are born and **before** the turn starts.
 
-If you followed the first chapter, `o_turn_sonso` does not have that event yet. Add it: **Add Event → Other → User Events → User Event 2** (file `Other_12.gml`).
+If you followed [The enemy's attack](the-enemys-attack.md), `o_turn_sonso` does not have that event yet. Add it: **Add Event → Other → User Events → User Event 2** (file `Other_12.gml`).
 
 !!! warning "Call the parent in this event"
     The `o_turn` base uses User Event 2 to draw `pattern` from `pattern_pool`. Overriding it without `event_inherited()` breaks pattern selection for any enemy that uses a pool. The first line is always `event_inherited()`.
@@ -90,7 +90,7 @@ switch pattern {                    // remember: pattern IS the cat's mood
 
 `pattern` was set in User Event 0 (`pattern = enemy_struct.mood`), and User Event 2 runs after it, so it already holds the right mood.
 
-**Test:** enter the fight, use `Call`, and notice the next round's arena is visibly smaller. Use `Ignore` and it opens up. If you built the `DEBUG` ACT from the first chapter, it is faster still.
+**Test:** enter the fight, use `Call`, and notice the next round's arena is visibly smaller. Use `Ignore` and it opens up. If you built the `DEBUG` ACT from [The enemy's attack](the-enemys-attack.md#103-how-to-test-what-you-just-did), it is faster still.
 
 !!! tip "Shrinking beats speeding up"
     A 55×55 arena with the same bullets is tenser than a 75×75 arena with bullets 30% faster — and it is more legible, because the player **sees** the change before feeling it. Prefer changing space before changing speed.
@@ -115,7 +115,7 @@ if pattern == "annoyed"
 else if pattern == "curious"
     o_enc.mybox.image_angle = sine(40, 12)      // slow, wide sway
 
-// ... the bullet patterns from the first chapter continue here ...
+// ... the bullet patterns from The enemy's attack continue here ...
 
 __support_destroy_check()
 ```
@@ -125,7 +125,7 @@ __support_destroy_check()
 
     The guard works because `timer` only starts counting after User Event 1, which runs **after** the box is born. If `timer > 0`, the box certainly exists. It is the engine's own idiom — see `objects/o_turn_default_dark/Step_0.gml`.
 
-    The first chapter's code escaped this by accident: every bullet pattern sat inside conditions like `timer % 30 == 0 && timer > 0` or `timer == 10`, which already required `timer > 0`. Add any bare line to the Step and the guard becomes necessary.
+    The code in The enemy's attack escaped this by accident: every bullet pattern sat inside conditions like `timer % 30 == 0 && timer > 0` or `timer == 10`, which already required `timer > 0`. Add any bare line to the Step and the guard becomes necessary.
 
 `sine(divisor, multiplier)` is an engine function (`scripts/custom/custom.gml:567`): it returns a sine based on `o_world.frames`. Smaller divisor = faster; larger multiplier = wider.
 
@@ -520,7 +520,7 @@ That is the default — a column on the left, vertically centred according to pa
 | What you changed | Fastest way to confirm |
 |---|---|
 | arena size | enter the fight and compare against a sample encounter (++tab++ + ++e++) |
-| size **per mood** | use the `DEBUG` ACT from the first chapter to force each mood |
+| size **per mood** | use the `DEBUG` ACT from The enemy's attack to force each mood |
 | rotation / shake | exaggerate first: `sine(2, 25)`. If nothing moves, the code is in the wrong event |
 | shape (sprites) | walk into the wall in all four directions. If the soul escapes, the mask is wrong |
 | obstacles | they must be **visible**; an invisible wall is a bug, not a challenge |

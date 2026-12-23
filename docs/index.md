@@ -15,12 +15,17 @@ Part of the **[LambdaGeo](https://lambdageo.github.io/ebooks/)** collection of o
 |---|---|
 | **Who it is for** | Anyone who wants to build a DELTARUNE-style game — including people who have never opened GameMaker. Where the book assumes GameMaker or GML knowledge, it says so |
 | **Prerequisites** | GameMaker installed; no prior DELTARUNE-style battle experience assumed |
-| **Structure** | 27 chapters in 6 parts, plus 5 reference pages |
+| **Structure** | 27 chapters in 7 parts, an appendix and 12 reference pages |
 | **Status** | Work in progress — written as I learn, and still moving |
-| **Engine version** | Verified against tlDR Engine commit `73280a31`; the author's own documentation refers to v2.2.1. Reference checks were re-run in November 2026 against the then-current upstream with no broken references |
+| **Engine version** | Verified against tlDR Engine commit `73280a31`; the author's own documentation refers to v2.2.1. Reference checks were re-run in November and December 2026 against the then-current upstream (`0ae5344` in December) with no broken references |
 | **Licence** | Text under CC BY 4.0. The engine itself is MIT, © tweenko |
 
-If you have never played DELTARUNE or Undertale, start with **[How a fight works](battle-system/overview.md)**. The genre makes assumptions that are invisible from the outside, and every design decision in the battle system follows from them.
+If you have never played DELTARUNE or Undertale, the first chapter, **[What kind of game is this](getting-started/what-kind-of-game.md)**, explains the genre before any GameMaker.
+
+!!! tip "Two ways to read this book"
+    **To build a game:** read Part 1, then follow [Part 6](#part-6-your-own-game), which builds one game in the order the player meets it and links back to the chapter that explains each piece.
+
+    **To learn by topic:** read Parts 1 to 5 in order. Each part ends with something running on your screen. Part 7 and the Reference are for when you need them.
 
 ---
 
@@ -64,52 +69,46 @@ Thank you to **tweenko** and everyone who contributed to it. This book is only a
 
 ### 📘 Part 1 — Getting Started
 
-Getting the project open, getting it running, and fixing the one thing that bites every non-English speaker on day one.
+What this kind of game is, getting the project running, and the GameMaker you need before the first room.
 
-* **[Installation](getting-started/installation.md)** — requirements, first run, the console commands you will live in, and the engine's custom `instance_create`
-* **[Fonts and accents](getting-started/fonts-and-accents.md)** — why `á` renders as nothing, and the seven steps that fix it for good
+* **[What kind of game is this](getting-started/what-kind-of-game.md)** — the two worlds, fights as conversations, MERCY and ACTs, and bullet colours as rules
+* **[Installation](getting-started/installation.md)** — requirements, first run, and updating the engine
+* **[GameMaker in twenty minutes](getting-started/gamemaker-basics.md)** — the editor, scripts and objects, events, Parent, Variable Definitions versus Instance Creation Code, structs, and the debug console
+* **[Fonts and accents](getting-started/fonts-and-accents.md)** — why `á` renders as nothing, and the steps that fix it for your dialogue
 
 ### 📙 Part 2 — The Overworld
 
-Everything outside of combat: the rooms the player walks through and the things they talk to.
+The rooms the player walks through and the things they talk to.
 
-* **[Rooms and collision](overworld/rooms-and-collision.md)** — the two objects every room needs, the layer-depth convention, walls, warps and triggers
-* **[NPCs and dialogue](overworld/npcs-and-dialogue.md)** — the interaction scan, cutscenes, and the full dialogue markup language
-* **[Tiles and tilesets](overworld/tiles-and-tilesets.md)** — the 20×20 grid, layer ordering, and a practical order for building a room
-* **[Your first room](overworld/your-first-room.md)** — an eight-step walkthrough building a sanctuary with collision, signs, an NPC, a glowing prophecy mural, and transitions
-* **[Cutscenes and camera](overworld/cutscenes.md)** — the asynchronous event queue, actor movement, dialogue synchronization, camera choreography, and memory flags
-* **[Climbing and traversal](overworld/climbing.md)** — building Chapter-2-style vertical walls, auto and interactive triggers, summit landings, and ledge hopping
-* **[Hazards, chases, and dodging](overworld/hazards-and-chases.md)** — roaming overworld enemies, patrol paths, and real-time SOUL dodging zones
-* **[Shortcut doors and mechanisms](overworld/shortcuts-and-triggers.md)** — multi-destination fast travel doors, slope dust sliders, timed traffic switches, and infinite room wrapping
-* **[Lighting and atmosphere](overworld/lighting-and-atmosphere.md)** — dark lighting surfaces, torch cones, altar spotlights, water reflections, footstep soundscapes, and widescreen borders
+* **[Your first room](overworld/your-first-room.md)** — layers, walls, painting tiles, a sign, an NPC with memory, a glowing prophecy mural, triggers and a doorway
+* **[NPCs and dialogue](overworld/npcs-and-dialogue.md)** — how interaction works, the dialogue markup you need first, and props of your own
+* **[Cutscenes and camera](overworld/cutscenes.md)** — the event queue, moving characters, a first scripted scene, and camera choreography
 
 ### 📗 Part 3 — The Battle System
 
-The heart of the engine, built up from concepts to a complete, playable enemy.
+The heart of the engine, built up to a complete, playable enemy.
 
-* **[How a fight works](battle-system/overview.md)** — the design ideas first, then the objects that implement them
-* **[Your first enemy](battle-system/your-first-enemy.md)** — eleven steps from an empty file to a fight with a personality
+* **[How a fight works](battle-system/overview.md)** — the objects behind a battle and the real order of events
+* **[Your first enemy](battle-system/your-first-enemy.md)** — seven steps from an empty file to a cat with moods and ACTs
+* **[The enemy's attack](battle-system/the-enemys-attack.md)** — his own turn object, a bullet pattern per mood, polish, and putting him in a room
 * **[The arena](battle-system/the-arena.md)** — making the box, the background and the enemy count part of the performance
-* **[Advanced patterns](battle-system/advanced-patterns.md)** — custom bullets, animated paths, support enemies, and scaling difficulty
+* **[Advanced patterns](battle-system/advanced-patterns.md)** — custom bullets, animated paths, support enemies, scaling difficulty, and recruits
 
-### 🎒 Part 4 — Systems and Economy
+### 🎒 Part 4 — Items and Shops
 
-Inventory management, commercial vendors, character growth, and dual-world mechanics.
-
-* **[Items, equipment, and spells](systems/items-and-equipment.md)** — consumable items, equippable weapons and armors, magic spells, and treasure chests
-* **[Shops and vendors](systems/shops-and-vendors.md)** — full dedicated shop rooms, contextual dialogue reactions, conversational talk topics, and overworld vending machines
-* **[Party management and the Light World](systems/party-and-light-world.md)** — adding/removing companions, Light World rules, dual-world item transformations, and enemy recruits
+* **[Items and equipment](systems/items-and-equipment.md)** — consumables, weapons and treasure chests
+* **[Shops and vendors](systems/shops-and-vendors.md)** — shop rooms, shopkeeper reactions, talk topics, and vending machines
 
 ### 🧑‍🎤 Part 5 — Your Own Characters
 
 Making party members of your own, instead of using Kris, Susie, Ralsei and Noelle.
 
-* **[Character sprites](characters/sprites.md)** — sizes, origin, the feet-sized collision mask, and the naming scheme the engine searches for.
+* **[Character sprites](characters/sprites.md)** — sizes, origin, the feet-sized collision mask, the naming scheme, and an example Berto to import
 * **[Your first party member](characters/first-party-member.md)** — the actor object, the `party_m` constructor, registering with `party_m_initialize`, and adding him to the party
-* **[Battle sprites and icons](characters/battle-sprites.md)** — the `battle_sprites` struct, what each entry does, and his menu icons
+* **[Battle sprites and icons](characters/battle-sprites.md)** — the `battle_sprites` struct, an example set, and his menu icons
 * **[Stats, equipment and spells](characters/stats-and-equipment.md)** — description, power stats, a weapon, armour and a spell
-* **[Light World and dialogue](characters/light-world-and-dialogue.md)** — `_light` sprites, a face portrait and a voice
-* **[Joining the party](characters/joining-the-party.md)** — scenes where he joins and leaves, and a checklist
+* **[Light World and dialogue](characters/light-world-and-dialogue.md)** — what the Light World changes, `_light` sprites, a face portrait and a voice
+* **[Joining the party](characters/joining-the-party.md)** — the party functions, scenes where he joins and leaves, and a checklist
 
 ### 🎮 Part 6 — Your Own Game
 
@@ -128,9 +127,22 @@ Planned next, not written yet:
 * **A save point and music of your own**
 * **Game over and exporting the game** to show to friends
 
+### 🧭 Part 7 — More of the World (optional)
+
+Mechanics to add once the game has rooms, dialogue and a fight.
+
+* **[Climbing and traversal](overworld/climbing.md)** — Chapter-2-style climbing walls
+* **[Hazards, chases, and dodging](overworld/hazards-and-chases.md)** — roaming overworld enemies and real-time SOUL dodging
+* **[Shortcut doors and mechanisms](overworld/shortcuts-and-triggers.md)** — fast-travel doors, slides, switches and looping rooms
+* **[Lighting and atmosphere](overworld/lighting-and-atmosphere.md)** — dark rooms, torches, reflections, footsteps and music objects
+
+### 📎 Appendix
+
+* **[More about fonts](appendix/fonts.md)** — the battle bubble and menu fonts, and two checking tools
+
 ### 📕 Reference
 
-Field-by-field tables for the core structs: **[`enemy()`](reference/enemy-struct.md)**, **[`enc_set()`](reference/enc-set.md)**, **[turn object](reference/turn-object.md)**, **[`item()`](reference/item-struct.md)**, and **[`shop()`](reference/shop-struct.md)**.
+Tables to come back to: **[Rooms and collision](overworld/rooms-and-collision.md)**, **[Tiles and tilesets](overworld/tiles-and-tilesets.md)**, **[the console](reference/console.md)**, **[dialogue markup](reference/dialogue-markup.md)**, **[cutscene functions](reference/cutscene-functions.md)**, **[`enemy()`](reference/enemy-struct.md)**, **[`enc_set()`](reference/enc-set.md)**, **[turn object](reference/turn-object.md)**, **[`item()`](reference/item-struct.md)**, **[`shop()`](reference/shop-struct.md)**, **[party members](reference/party-member.md)** and **[`chapter_option`](reference/chapter-option.md)**.
 
 ---
 
@@ -141,9 +153,7 @@ GML structs accept any field you assign to them. Writing `maxhp` when the engine
 So: **copy from a working example rather than typing from memory**, and when something silently does nothing, suspect the field name first.
 
 !!! tip "Your fastest feedback loop"
-    The console is not a text prompt: **hold ++tab++ and then hold a letter** until the bar fills. ++tab++ + ++e++ starts any battle instantly, ++tab++ + ++r++ jumps to any room, ++tab++ + ++p++ changes your party, and ++tab++ + ++w++ ends the current encounter. The full list is in [Installation](getting-started/installation.md#first-run).
-
-    You will use ++tab++ + ++e++ more than any other tool in this book — never build a room just to test a fight.
+    The debug console ([how it works](getting-started/gamemaker-basics.md#the-debug-console)) starts any battle with ++tab++ + ++e++ and jumps to any room with ++tab++ + ++r++. You will use them more than any other tool in this book: never build a room just to test a fight.
 
 ---
 
@@ -163,7 +173,7 @@ References to engine source look like `objects/o_enc/Step_0.gml:336` — path, t
 !!! info "Verified against engine commit `73280a31`"
     Line numbers drift as the engine changes. Paths and behaviour are far more stable than the numbers — if a reference does not line up, search for the surrounding code instead.
 
-The game runs at **30 frames per second**. Every duration in this book is given in frames, and 30 frames is one second. This trips people up constantly, because most GameMaker material assumes 60.
+The game runs at **30 frames per second**, and every duration in this book is given in frames: 30 frames is one second.
 
 ---
 

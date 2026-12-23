@@ -1,5 +1,8 @@
 # Lighting and atmosphere
 
+!!! note "Optional chapter"
+    This chapter is part of *More of the world*: mechanics you can add once the game has rooms, dialogue and a fight. Nothing in Parts 1 to 6 depends on it. I checked its object, variable and function names against the engine source (tlDR Engine, November 2026), but I have not built this section in GameMaker; if a step does not behave as written, treat it as a bug in this chapter.
+
 Atmosphere in DELTARUNE is more than tiles and sprites — it is the golden spotlight illuminating a prophecy mural, the gloomy darkness of an ancient cavern pierced by lanterns, the rippling water reflections under the party's boots, and the rhythm of footsteps echoing in an empty hallway.
 
 tlDR Engine implements two distinct lighting systems:
@@ -192,6 +195,8 @@ This draws a translucent orange halo *on top of* the area already revealed by th
 ---
 
 ### Step 5 — Configure footsteps and music (`o_dev_ambiance`, `o_dev_music`)
+
+These three objects are not about light, but every finished room uses them. `o_dev_music` is how a room gets its music; the planned *save point and music* chapter of Part 6 will start from it.
 
 1. Drag **`o_dev_ambiance`** onto the `Instances` layer:
    - In Variable Definitions, set **`footsteps = true`**.

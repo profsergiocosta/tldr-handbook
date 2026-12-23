@@ -1,8 +1,8 @@
 # Items, equipment, and spells
 
-In tlDR Engine, all items — snacks, key items, swords, defensive ribbons, and magic spells — inherit from a single flexible structure: the **`item()` constructor** (`scripts/item/item.gml`). Items can be used from the overworld pause menu, selected during turn-based combat, equipped by specific party members, bought/sold in shops, or discovered inside chests.
+In tlDR Engine, all items (snacks, key items, swords, defensive ribbons and magic spells) inherit from a single structure: the **`item()` constructor** (`scripts/item/item.gml`). Each kind has its own child to start from: `item_consumable()` for snacks, `item_weapon()` and `item_armor()` for equipment, `item_spell()` for spells. Items can be used from the overworld pause menu, selected during turn-based combat, equipped by specific party members, bought/sold in shops, or discovered inside chests.
 
-This chapter covers the item architecture, followed by a step-by-step tutorial to create custom consumables, weapons, spells, and treasure chests.
+This chapter covers the item architecture, then a step-by-step tutorial to create consumables, a weapon and a treasure chest. Spells are written differently; they are in [Stats, equipment and spells](../characters/stats-and-equipment.md#step-4-a-spell).
 
 ---
 
@@ -43,22 +43,24 @@ Let's create:
 3. A custom weapon for Kris that boosts attack.
 4. An overworld treasure chest (`o_ow_chest`) in your room that awards the item when opened.
 
+(That is four things in five steps, numbered from 0.)
+
 ---
 
 ### Step 0 — Create your items script
 
 1. In the GameMaker **Asset Browser**, right-click `scripts` → **Create** → **Script**.
-2. Name it **`my_game_items`**.
+2. Name it **`rpg_items`**, the same script [Stats, equipment and spells](../characters/stats-and-equipment.md) uses later.
 3. Clear any default template code.
 
 ---
 
 ### Step 1 — Write a consumable healing item
 
-Add your consumable item constructor to `my_game_items.gml`:
+Add your consumable item constructor to `rpg_items`:
 
 ```gml
-function item_star_candy() : item() constructor {
+function item_star_candy() : item_consumable() constructor {
     // 1. Display name: [Short Name, Long Name]
     name = ["StarCandy", "Star Candy"];
     
@@ -70,7 +72,6 @@ function item_star_candy() : item() constructor {
         "A sweet star that restores 80 HP."
     ];
     
-    type = ITEM_TYPE.CONSUMABLE;
     use_type = ITEM_USE.INDIVIDUAL; // Targets one party member
     
     // 3. What happens when used in Overworld or Battle
@@ -80,7 +81,7 @@ function item_star_candy() : item() constructor {
         party_heal(target_name, 80, caller);
         
         // Remove item from inventory upon consumption
-        item_delete(item_index, ITEM_TYPE.CONSUMABLE);
+        item_delete(item_index);
     };
     
     // 4. Character reaction quotes when fed this item
@@ -95,6 +96,7 @@ function item_star_candy() : item() constructor {
     buy_price = 120;
     sell_price = 40;
 }
+item_register(item_star_candy);
 ```
 
 ---
@@ -104,19 +106,18 @@ function item_star_candy() : item() constructor {
 If an item should heal or affect the entire party simultaneously (like the Top Cake or Spin Cake), set `use_type = ITEM_USE.EVERYONE` and call `party_heal_all()`:
 
 ```gml
-function item_star_cake() : item() constructor {
+function item_star_cake() : item_consumable() constructor {
     name = ["StarCake", "Star Cake"];
     desc = [
         "A fluffy cake decorated with star icing.\nRestores 100 HP to everyone.",
         "Heals team 100HP"
     ];
     
-    type = ITEM_TYPE.CONSUMABLE;
     use_type = ITEM_USE.EVERYONE; // Targets whole team
     
     use = function(item_index, target_index, caller = -1) {
         party_heal_all(100, caller);
-        item_delete(item_index, ITEM_TYPE.CONSUMABLE);
+        item_delete(item_index);
     };
     
     reactions = {
@@ -128,13 +129,16 @@ function item_star_cake() : item() constructor {
     buy_price = 300;
     sell_price = 100;
 }
+item_register(item_star_cake);
 ```
 
 ---
 
 ### Step 3 — Write a custom weapon (`item_weapon`)
 
-Weapons inherit from `item_weapon()` (`scripts/items_weapons/items_weapons.gml`). They provide stat boosts, weapon icons, and character whitelists:
+Weapons inherit from `item_weapon()` (`scripts/items_weapons/items_weapons.gml`). They provide stat boosts, weapon icons, and character whitelists.
+
+`item_register(...)` after each constructor tags the item for the engine; every item the engine ships ends with it (`scripts/items_consumables/items_consumables.gml`), so do the same.
 
 ```gml
 function item_w_starlight_sword() : item_weapon() constructor {
@@ -175,6 +179,7 @@ function item_w_starlight_sword() : item_weapon() constructor {
     buy_price = 450;
     sell_price = 150;
 }
+item_register(item_w_starlight_sword);
 ```
 
 ---
@@ -234,23 +239,9 @@ if item_inventory_contains(item_key_cell_phone) {
 
 ---
 
-## Magic spells (`ITEM_TYPE.SPELL`)
+## Magic spells
 
-Magic spells (like Susie's Rude Buster or Ralsei's Heal Prayer) are items with `type = ITEM_TYPE.SPELL` and a `tp_cost` (`scripts/items_spells/items_spells.gml`):
-
-```gml
-function item_s_star_heal() : item() constructor {
-    name = ["StarHeal", "Star Heal"];
-    desc = ["Heal an ally with starlight magic.", "Heal Ally"];
-    type = ITEM_TYPE.SPELL;
-    tp_cost = 32; // Requires 32% TP
-    
-    use = function(item_index, target_index, caller = -1) {
-        var heal_amt = 60 + party_getdata(global.party_names[caller], "magic") * 5;
-        party_heal(global.party_names[target_index], heal_amt, caller);
-    };
-}
-```
+Spells are items too, but they inherit from `item_spell()` and their `use` function receives the caster's name instead of an inventory slot. A worked damage spell, Berto's *Zap*, is in [Stats, equipment and spells](../characters/stats-and-equipment.md#step-4-a-spell).
 
 ---
 
@@ -260,6 +251,7 @@ function item_s_star_heal() : item() constructor {
 |---|---|
 | Chest opens but no item is received | `item_inside` was written as a string instead of an expression (`new item_star_candy()`) |
 | Consumable is used but never disappears from inventory | Missing `item_delete(item_index)` inside the item's `use` function |
+| The item does not show up where the engine lists items (for example Item Select, ++tab++ + ++i++) | `item_register(...)` is missing after the constructor; Item Select lists only registered items (`objects/o_dev_itemselect/Create_0.gml:23`) |
 | Character cannot equip a weapon | Character name is missing from `weapon_whitelist` array |
 | Weapon stats do not apply to attack/defense | Misspelled stats struct fields (e.g. `att` instead of `attack`) |
 | Chest resets to closed every time you enter the room | Chest ID memory was overwritten or not saved properly |

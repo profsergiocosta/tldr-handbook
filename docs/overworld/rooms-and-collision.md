@@ -1,6 +1,8 @@
-# Rooms and collision
+# Reference: rooms and collision
 
-A tlDR room is a normal GameMaker room with a handful of conventions layered on top. This chapter covers the objects every room needs, how the layers are meant to be stacked, how walls work, and how to move the player between rooms.
+[Your first room](your-first-room.md) builds a room step by step. This page has the details behind each object it uses, for when you need them.
+
+A tlDR room is a normal GameMaker room with a handful of conventions layered on top. This reference page covers the objects every room needs, how the layers are meant to be stacked, how walls work, and how to move the player between rooms.
 
 ## The two objects every room needs
 
@@ -13,10 +15,8 @@ Drop these into any new room and it will boot:
 
 `o_dev_world` has one Variable Definition worth knowing: **`world`**, which is `WORLD_TYPE.DARK` by default. Set it to `WORLD_TYPE.LIGHT` for Light World rooms — party sprites and equipment switch accordingly (`scripts/party_scripts/party_scripts.gml:268`).
 
-!!! danger "Do NOT place `o_camera` in your rooms"
-    `o_camera` is a **persistent singleton** spawned globally by `o_world` at game startup (`objects/o_world/Other_2.gml:6`). Placing a manual instance of `o_camera` inside a room creates a second camera whose target is `noone` at `(0, 0)`, which steals `view_camera[0]` and **turns the entire screen pitch black**.
-
-    Leave the camera to the engine — `o_dev_playermarker` automatically finds the global camera and binds it to your party leader.
+!!! danger "Do not place `o_camera`"
+    The engine creates the camera itself; a second one turns the screen black. See [Your first room](your-first-room.md#step-1-the-two-essential-objects).
 
 !!! tip "Start from an example room"
     `room_ex_city`, `room_ex_church` and `room_ex_dforest` are the engine's own rooms and they are the real documentation. Duplicating one and gutting it is usually faster than building from an empty room.

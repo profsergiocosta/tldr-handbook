@@ -1,5 +1,8 @@
 # Hazards, chases, and dodging
 
+!!! note "Optional chapter"
+    This chapter is part of *More of the world*: mechanics you can add once the game has rooms, dialogue and a fight. Nothing in Parts 1 to 6 depends on it. I checked its object, variable and function names against the engine source (tlDR Engine, November 2026), but I have not built this section in GameMaker; if a step does not behave as written, treat it as a bug in this chapter.
+
 Overworld gameplay in DELTARUNE is dynamic and hazardous: enemies roam along patrol paths, spot the party with an exclamation mark, and chase you down. Furthermore, certain areas switch into a **real-time bullet-dodging mode** directly on the map — dodging speeding cars in Cyber City or dancing shadows in the Forest without opening the turn-based battle screen.
 
 tlDR Engine implements both systems:
@@ -107,7 +110,7 @@ Let's make a simple moving obstacle that crosses the road and damages the red SO
 ### Step 4 — Place a hazard spawner in the room
 
 1. In your room, place an `o_trigger` or simple controller at the right edge of the road.
-2. In its **Instance Creation Code**, spawn cars periodically:
+2. In its **Instance Creation Code**, spawn cars periodically. `time_source_create` is GameMaker's built-in timer: here it calls the function every 40 frames, forever (`-1` repetitions), until the room ends.
 
 ```gml
 // Instance Creation Code of spawner

@@ -32,3 +32,55 @@ dialogue_callback
 dialogue_text
 room_select
 party_select
+
+# Part 5: Berto, the reader's own party member, his test rooms and objects,
+# the example sprite files, a deliberate typo (spr_berto_dowm), the naming-scheme
+# example from the engine's docs, a placeholder (spr_x, o_your_object) and the
+# text of an engine error message (o_enc_fightstick_Other_11).
+o_actor_berto
+o_enc_fightstick_Other_11
+o_test_berto
+o_your_object
+room_test_characters
+room_test_light
+spr_bberto_act
+spr_bberto_actend
+spr_bberto_actready
+spr_bberto_attack
+spr_bberto_attackeff
+spr_bberto_attackready
+spr_bberto_defeat
+spr_bberto_defend
+spr_bberto_hurt
+spr_bberto_idle
+spr_bberto_item
+spr_bberto_itemready
+spr_bberto_spell
+spr_bberto_spellready
+spr_bberto_victory
+spr_berto_ball
+spr_berto_dowm
+spr_berto_down_happy
+spr_berto_down_light
+spr_berto_down_strip4
+spr_berto_down
+spr_berto_idle_down
+spr_berto_landed
+spr_berto_left_light
+spr_berto_left_strip4
+spr_berto_left
+spr_berto_right_light
+spr_berto_right_strip4
+spr_berto_right
+spr_berto_slide
+spr_berto_up_light
+spr_berto_up_strip4
+spr_berto_up
+spr_berto_walk_down
+spr_ex_berto_down
+spr_face_berto
+spr_g_rune_togore_down_happy_light
+spr_ui_berto_head
+spr_ui_berto_icon_hurt
+spr_ui_berto_icon
+spr_x
