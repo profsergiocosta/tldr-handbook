@@ -60,6 +60,8 @@ and Grandma, two frames, as
 [`spr_grandma_strip2.png`](../images/living-room/spr_grandma_strip2.png) (Step 5 says
 how to import her). They are original drawings for this book, not taken from DELTARUNE.
 
+[Download the five living-room sprites (.zip)](../downloads/leaving-home.zip){ .md-button }
+
 !!! tip "No drawings yet? Use squares"
     Every step works with the coloured placeholder squares from
     [The bedroom](the-bedroom.md#what-we-are-building), stretched to the same size:

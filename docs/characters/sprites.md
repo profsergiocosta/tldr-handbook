@@ -70,7 +70,11 @@ The files, at real size, are strips with the four frames side by side:
 [`spr_berto_down_strip4.png`](../images/berto/spr_berto_down_strip4.png),
 [`spr_berto_up_strip4.png`](../images/berto/spr_berto_up_strip4.png),
 [`spr_berto_left_strip4.png`](../images/berto/spr_berto_left_strip4.png) and
-[`spr_berto_right_strip4.png`](../images/berto/spr_berto_right_strip4.png).
+[`spr_berto_right_strip4.png`](../images/berto/spr_berto_right_strip4.png),
+or all four in one file:
+
+[Download Berto's four walking strips (.zip)](../downloads/berto-overworld.zip){ .md-button }
+
 To use one, create the sprite and choose **Import**: GameMaker cuts a file whose
 name ends in `_strip4` into 4 frames. (If your version does not, use *Image* →
 *Import Strip Image* in the sprite editor and say 4 frames. I have not tried either

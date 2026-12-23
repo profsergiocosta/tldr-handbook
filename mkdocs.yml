@@ -43,6 +43,10 @@ theme:
 plugins:
   - search
 
+# Builds the .zip downloads of the example files (tools/example_downloads.py)
+hooks:
+  - tools/example_downloads.py
+
 markdown_extensions:
   - attr_list
   - admonition

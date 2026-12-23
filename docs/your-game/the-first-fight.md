@@ -77,6 +77,8 @@ Lumo standing as
 [`spr_lumo_spare.png`](../images/lumo/spr_lumo_spare.png) (28 × 32 each). They are
 original drawings for this book, not taken from DELTARUNE.
 
+[Download the wall and Lumo's three sprites (.zip)](../downloads/the-first-fight.zip){ .md-button }
+
 !!! tip "No drawings yet? Borrow"
     The wall from [The fall](the-fall.md#example-drawings) works, with its arch in the
     middle (move the warps to match). For Lumo, the engine's spare cat works as in

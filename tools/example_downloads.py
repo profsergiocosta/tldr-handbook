@@ -1,0 +1,152 @@
+#!/usr/bin/env python3
+"""Build the .zip downloads of the example files (sprites and songs).
+
+The zips are not kept in the repository. They are made from the pages
+every time the book is built, so they can never fall behind the files the
+chapters link to.
+
+How it works:
+
+* A page asks for a zip by linking to it, for example
+  `[Download ...](../downloads/drawing-the-bedroom.zip)`.
+* That zip gets every real-size example file the same page links to under
+  `../images/` or `../audio/` (the enlarged pictures under `preview/` are
+  left out), inside a folder with the zip's name.
+* `all-example-files.zip` is special: it gets every example file of the
+  book, one folder per zip (or per page, for a page with no zip of its own).
+
+MkDocs runs this file as a hook (see `hooks:` in mkdocs.yml), so
+`mkdocs build`, `mkdocs serve` and `mkdocs gh-deploy` all include the zips
+and check the links to them. It can also run on its own:
+
+    python3 tools/example_downloads.py --list          # what goes in each zip
+    python3 tools/example_downloads.py --out dist/     # write the zips there
+
+The zips are reproducible: the same files always give the same bytes.
+"""
+import argparse
+import os
+import re
+import sys
+import tempfile
+import zipfile
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+DOCS = os.path.normpath(os.path.join(HERE, "..", "docs"))
+
+ALL = "all-example-files"
+ZIP_LINK = re.compile(r"\]\((?:\.\./)*downloads/([a-z0-9-]+)\.zip\)")
+ASSET_LINK = re.compile(r"\]\(((?:\.\./)+(?:images|audio)/[^)\s]+)\)")
+FIXED_TIME = (1980, 1, 1, 0, 0, 0)
+
+
+def plan(docs=DOCS):
+    """Return {zip name: [(path on disk, name inside the zip), ...]}."""
+    zips = {}
+    loose = {}   # pages with example files but no zip of their own
+    wanted_all = False
+    for root, _, names in os.walk(docs):
+        for name in sorted(names):
+            if not name.endswith(".md"):
+                continue
+            page = os.path.join(root, name)
+            with open(page, encoding="utf-8") as f:
+                text = f.read()
+            wanted = set(ZIP_LINK.findall(text))
+            if ALL in wanted:
+                wanted_all = True
+                wanted.discard(ALL)
+            assets = []
+            for link in ASSET_LINK.findall(text):
+                if "/preview/" in link:
+                    continue
+                path = os.path.normpath(os.path.join(root, link))
+                if path not in assets:
+                    assets.append(path)
+            rel = os.path.relpath(page, docs)
+            for path in assets:
+                if not os.path.isfile(path):
+                    raise SystemExit(f"{rel}: {os.path.relpath(path, docs)} does not exist")
+            if not wanted:
+                if assets:
+                    loose[os.path.splitext(name)[0]] = assets
+                continue
+            if not assets:
+                raise SystemExit(f"{rel} links to a zip but to no example file")
+            for zname in wanted:
+                if zname in zips:
+                    raise SystemExit(f"{zname}.zip is linked from two pages")
+                zips[zname] = [(p, f"{zname}/{os.path.basename(p)}") for p in assets]
+    if wanted_all:
+        folders = {z: [p for p, _ in e] for z, e in zips.items()}
+        for stem, assets in loose.items():
+            if stem in folders:
+                raise SystemExit(f"{stem}.md has the same name as a zip")
+            folders[stem] = assets
+        zips[ALL] = [(p, f"{ALL}/{folder}/{os.path.basename(p)}")
+                     for folder in sorted(folders) for p in folders[folder]]
+    return zips
+
+
+def write_zip(target, entries):
+    with zipfile.ZipFile(target, "w", zipfile.ZIP_DEFLATED) as z:
+        for path, inner in entries:
+            info = zipfile.ZipInfo(inner, date_time=FIXED_TIME)
+            info.compress_type = zipfile.ZIP_DEFLATED
+            info.external_attr = 0o644 << 16
+            with open(path, "rb") as f:
+                z.writestr(info, f.read())
+
+
+def write_all(out_dir, docs=DOCS):
+    os.makedirs(out_dir, exist_ok=True)
+    made = []
+    for zname, entries in sorted(plan(docs).items()):
+        target = os.path.join(out_dir, zname + ".zip")
+        write_zip(target, entries)
+        made.append(target)
+    return made
+
+
+# ---- MkDocs hook --------------------------------------------------------
+
+_tmp = None
+
+
+def on_files(files, config):
+    """Add the zips to the site as if they were files under docs/downloads/."""
+    from mkdocs.structure.files import File
+
+    global _tmp
+    _tmp = tempfile.TemporaryDirectory(prefix="tldr-downloads-")
+    out = os.path.join(_tmp.name, "downloads")
+    for target in write_all(out, config["docs_dir"]):
+        files.append(File(
+            "downloads/" + os.path.basename(target),
+            src_dir=_tmp.name,
+            dest_dir=config["site_dir"],
+            use_directory_urls=config["use_directory_urls"],
+        ))
+    return files
+
+
+# ---- Command line -------------------------------------------------------
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    parser.add_argument("--out", help="folder to write the zips to")
+    parser.add_argument("--list", action="store_true", help="print what goes in each zip")
+    args = parser.parse_args()
+    zips = plan()
+    if args.list or not args.out:
+        for zname, entries in sorted(zips.items()):
+            print(f"{zname}.zip")
+            for path, inner in entries:
+                print(f"    {inner}  ({os.path.getsize(path) // 1024 or 1} KB)")
+    if args.out:
+        for target in write_all(args.out):
+            print(f"wrote {target} ({os.path.getsize(target) // 1024 or 1} KB)")
+
+
+if __name__ == "__main__":
+    sys.exit(main())

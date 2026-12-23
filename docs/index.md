@@ -114,6 +114,8 @@ Making party members of your own, instead of using Kris, Susie, Ralsei and Noell
 
 Replacing the engine's demo with a game that is yours from the moment it starts. This part builds **one game, step by step**, in the order the player meets it. Each chapter says what to do now and links back to the earlier chapter that explains it, so nothing is explained twice.
 
+Every example drawing and song in the book, from Berto in Part 5 to the save crystal, is also in one file, one folder per chapter: [`all-example-files.zip`](downloads/all-example-files.zip).
+
 * **[How the game starts](your-game/how-the-game-starts.md)** — what happens when you press Run, the chapter select, intro, save select and naming already in the engine, your own chapter and title card, and the version trap in `game_info`
 * **[The bedroom](your-game/the-bedroom.md)** — the first room of the game, in the Light World: a bed, a desk that remembers, a door, an opening line, and waking up alone
 * **[Drawing the bedroom](your-game/drawing-the-bedroom.md)** — drawing the bed, desk, door, wall and floor in GameMaker's sprite editor, and swapping them in for the coloured squares without changing any code

@@ -55,6 +55,8 @@ The files, at their real size and ready to **Import** in the sprite editor, are
 original drawings for this book, not taken from DELTARUNE. The character's falling and
 landing pictures are not here, because the engine already has them (Step 4).
 
+[Download the three sprites of this chapter (.zip)](../downloads/the-fall.zip){ .md-button }
+
 !!! tip "No drawings yet? Use squares"
     Every step works with the placeholder squares from
     [The bedroom](the-bedroom.md#what-we-are-building): `spr_default_alt_1` stretched

@@ -62,6 +62,9 @@ The files, at their real size and ready to **Import** in the sprite editor, are
 [`spr_dark_wall_4.png`](../images/dark-world/spr_dark_wall_4.png) (320 × 60) and
 [`spr_save_crystal_strip4.png`](../images/save/spr_save_crystal_strip4.png) (four frames
 of 20 × 20). They are original drawings for this book, not taken from DELTARUNE.
+One zip has both of them and the three songs below:
+
+[Download the wall, the crystal and the three songs (.zip)](../downloads/save-and-music.zip){ .md-button }
 
 !!! tip "No drawings yet? Borrow"
     The wall from [The first fight](the-first-fight.md#example-drawings) works, with the

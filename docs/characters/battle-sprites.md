@@ -127,6 +127,8 @@ The real-size strips:
 | `spr_bberto_attack` | [strip](../images/berto/spr_bberto_attack_strip3.png) | 36 × 40 | 3 | 10 | 10, 39 |
 | `spr_bberto_attackeff` | [strip](../images/berto/spr_bberto_attackeff_strip3.png) | 32 × 32 | 3 | 15 | 16, 16 |
 
+[Download all six battle strips (.zip)](../downloads/berto-battle.zip){ .md-button }
+
 They follow the two rules of Step 2: every character sprite is **40 pixels tall** with
 the origin at **10, 39**, so his feet never move when the pose changes, and the effect
 has its origin in the centre. They are 40 tall and not 46 like Noelle's because the

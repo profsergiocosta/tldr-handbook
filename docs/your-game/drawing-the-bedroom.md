@@ -52,6 +52,8 @@ book, not taken from DELTARUNE. The real-size files, ready to import into GameMa
 size in the table, so the tip *Drawing somewhere else* in Step 1 works for them too:
 create the sprite and use **Import** instead of **Edit Image**.
 
+[Download the five bedroom sprites (.zip)](../downloads/drawing-the-bedroom.zip){ .md-button }
+
 !!! warning "Do not draw over the placeholder squares"
     It is tempting to open `spr_default_alt_3` and paint the bed into it. Don't. The
     engine's own example rooms use those squares
