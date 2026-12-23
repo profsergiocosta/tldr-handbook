@@ -2316,6 +2316,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/user-events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User Events in the engine
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -2767,7 +2795,7 @@ game:</p>
 <div class="admonition tip">
 <p class="admonition-title">The 'LV' on the save file is the chapter</p>
 <p>The save menu writes <strong>LV</strong> followed by <code>global.chapter</code>
-(<code>objects/o_ui_save/Draw_64.gml:10</code>), not a level. Our game is chapter 1
+(<code>objects/o_ui_save/Draw_64.gml:10</code>), not a level. The game in this part is chapter 1
 (<a href="../how-the-game-starts/#step-2-register-your-chapter">How the game starts, Step 2</a>),
 so every file says <strong>LV 1</strong>.</p>
 </div>
@@ -2955,7 +2983,7 @@ them (<a href="../how-the-game-starts/#step-3-boot-into-the-chapter-select">How 
   <code>scripts/custom/custom.gml:163-169</code>). Any Sound asset can be music; nothing about the
   file itself makes it one.</li>
 </ul>
-<p>From this, one simple rule for our game: <strong>put an <code>o_dev_music</code> in every room</strong>, even
+<p>From this, one simple rule for the game in this part: <strong>put an <code>o_dev_music</code> in every room</strong>, even
 when the song is the same as next door. It costs nothing, because the same song does
 not restart, and the room still has music when a player loads a save there.</p>
 <hr />
@@ -3008,11 +3036,43 @@ the first one again.</p>
 until the Dark World opens and then cuts to the caves. In
 <a href="../the-fall/#step-2-the-door-opens-onto-nothing">The fall, Step 2</a>, the front door's
 cutscene already fades the screen to black. Add one line next to that fade, so the song
-goes with it:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>    cutscene_audio_play(snd_dtrans_lw)
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>    cutscene_func(fader_fade, [0, 1, 30])
-<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>    cutscene_func(music_fade, [0, 0, 30])     // &lt;-- new: slot 0 to silence in 30 frames
-<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>    cutscene_sleep(50)
+goes with it.</p>
+<p>Open <strong><code>room_living_room</code></strong>, select the front door (<code>o_living_front_door</code>) and open its
+<strong>Instance Creation Code</strong>, the one you wrote in The fall. Add the line marked <code>new</code>,
+under the <code>fader_fade</code> line, and leave everything else as it is. The whole code then
+reads:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>// room_living_room, o_living_front_door: Instance Creation Code (from The fall, Step 2)
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>interaction_code = function() {
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>    if !memory_get("house", "got_key") {
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>        dialogue_start("* (Locked. Grandma keeps the key.)")
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>        return
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>    }
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>
+<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>    cutscene_create()
+<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>    cutscene_player_canmove(false)
+<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>
+<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>    cutscene_dialogue("* (You unlock the front door with Grandma's key.)")
+<a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a>    cutscene_audio_play(snd_dooropen)
+<a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a>    cutscene_set_variable(o_living_front_door, "sprite_index", spr_living_front_door_open)
+<a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a>    cutscene_sleep(30)
+<a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a>
+<a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a>    cutscene_dialogue([
+<a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a>        "* (There is no street outside.)",
+<a id="__codelineno-1-18" name="__codelineno-1-18" href="#__codelineno-1-18"></a>        "* (There is nothing outside at all.)"
+<a id="__codelineno-1-19" name="__codelineno-1-19" href="#__codelineno-1-19"></a>    ])
+<a id="__codelineno-1-20" name="__codelineno-1-20" href="#__codelineno-1-20"></a>
+<a id="__codelineno-1-21" name="__codelineno-1-21" href="#__codelineno-1-21"></a>    // step into the doorway
+<a id="__codelineno-1-22" name="__codelineno-1-22" href="#__codelineno-1-22"></a>    cutscene_actor_move(get_leader(), new actor_movement(280, 62, 20,,, DIR.UP))
+<a id="__codelineno-1-23" name="__codelineno-1-23" href="#__codelineno-1-23"></a>
+<a id="__codelineno-1-24" name="__codelineno-1-24" href="#__codelineno-1-24"></a>    // fall
+<a id="__codelineno-1-25" name="__codelineno-1-25" href="#__codelineno-1-25"></a>    cutscene_audio_play(snd_dtrans_lw)
+<a id="__codelineno-1-26" name="__codelineno-1-26" href="#__codelineno-1-26"></a>    cutscene_func(fader_fade, [0, 1, 30])
+<a id="__codelineno-1-27" name="__codelineno-1-27" href="#__codelineno-1-27"></a>    cutscene_func(music_fade, [0, 0, 30])     // &lt;-- new: slot 0 to silence in 30 frames
+<a id="__codelineno-1-28" name="__codelineno-1-28" href="#__codelineno-1-28"></a>    cutscene_sleep(50)
+<a id="__codelineno-1-29" name="__codelineno-1-29" href="#__codelineno-1-29"></a>    cutscene_func(room_goto, room_dark_arrival)
+<a id="__codelineno-1-30" name="__codelineno-1-30" href="#__codelineno-1-30"></a>
+<a id="__codelineno-1-31" name="__codelineno-1-31" href="#__codelineno-1-31"></a>    cutscene_play()
+<a id="__codelineno-1-32" name="__codelineno-1-32" href="#__codelineno-1-32"></a>}
 </code></pre></div>
 <p><code>music_fade(slot, target_gain, time)</code> turns a slot's volume to <code>target_gain</code> over
 <code>time</code> frames (<code>scripts/music/music.gml:107-113</code>). It does not stop the song; the cave
@@ -3025,9 +3085,22 @@ which then plays on through every cave and door. Talking to Berto, his tune
 <code>mus_charjoin</code> plays on top of it, as a sound.</p>
 <hr />
 <h2 id="step-7-music-in-the-fight">Step 7 — Music in the fight<a class="headerlink" href="#step-7-music-in-the-fight" title="Permanent link">&para;</a></h2>
-<p>One word. In the script <strong><code>rpg_enc_sets</code></strong>, in <code>rpg_enc_set_lumo</code>, change the music
-line from <a href="../the-first-fight/#step-3-the-encounter-and-staying-beaten">The first fight, Step 3</a>:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>    bgm         = mus_lumo
+<p>One word. Open the script <strong><code>rpg_enc_sets</code></strong> and find <code>rpg_enc_set_lumo</code>, the
+encounter you wrote in
+<a href="../the-first-fight/#step-3-the-encounter-and-staying-beaten">The first fight, Step 3</a>.
+Change only the <code>bgm</code> line, from <code>mus_battle</code> to <code>mus_lumo</code>. The whole function then
+reads:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>// scripts/rpg_enc_sets: rpg_enc_set_lumo (from The first fight, Step 3)
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>function rpg_enc_set_lumo() : enc_set() constructor {
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>    enemies     = [ new rpg_enemy_lumo() ]   // the `new` is not optional
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>    enemies_pos = [ [0, 0, true] ]
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>    flavor      = "* A shy mushroom is in the way."
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>    bgm         = mus_lumo                   // &lt;-- changed: was mus_battle
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>    ev_win = function() {
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>        memory_set("dark_world", "lumo_met", true)
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>    }
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>}
 </code></pre></div>
 <p><code>bgm</code> is the encounter's song (<code>scripts/enc_sets/enc_sets.gml:19</code>). Next to it the
 encounter has <strong><code>bgm_gain</code></strong> and <strong><code>bgm_pitch</code></strong> (<code>:20-21</code>), both <code>1</code>: set

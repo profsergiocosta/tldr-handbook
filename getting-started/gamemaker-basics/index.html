@@ -493,6 +493,45 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Events">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#alarms" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Alarms
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#user-events" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        User Events
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#no-collision-events" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        No collision events
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
         
           <li class="md-nav__item">
@@ -2256,6 +2295,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/user-events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User Events in the engine
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -2320,6 +2387,45 @@
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Events">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#alarms" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Alarms
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#user-events" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        User Events
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#no-collision-events" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        No collision events
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
         
@@ -2500,12 +2606,17 @@ lot of confusion:</p>
 <p>A thing placed in a room from an object is an <strong>instance</strong>. One object, <code>o_ow_sign</code>, can
 have twenty instances in a room, each with its own text.</p>
 <h3 id="events">Events<a class="headerlink" href="#events" title="Permanent link">&para;</a></h3>
+<p>An object does nothing until one of its events runs. Each event is a separate piece of
+code, and GameMaker decides <strong>when</strong> it runs: once at birth, every frame, at the start
+of a room, and so on. You never call Create or Step yourself.</p>
 <p>These are the events this book uses. In the object editor, <strong>Add Event</strong> creates one and
-opens its code in a new tab; the file name on disk is in brackets.</p>
+opens its code in a new tab; the file name on disk is in brackets, and that is the name
+the book gives when it points at the engine's code.</p>
 <table>
 <thead>
 <tr>
 <th>Event</th>
+<th>Add Event menu</th>
 <th>Runs</th>
 <th>Used for</th>
 </tr>
@@ -2513,52 +2624,133 @@ opens its code in a new tab; the file name on disk is in brackets.</p>
 <tbody>
 <tr>
 <td><strong>Create</strong> (<code>Create_0.gml</code>)</td>
+<td>Create</td>
 <td>once, when the instance is born</td>
 <td>setting its variables</td>
 </tr>
 <tr>
+<td><strong>Begin Step</strong> (<code>Step_1.gml</code>)</td>
+<td>Step → Begin Step</td>
+<td>every frame, before every Step</td>
+<td>getting ready before anything moves</td>
+</tr>
+<tr>
 <td><strong>Step</strong> (<code>Step_0.gml</code>)</td>
+<td>Step → Step</td>
 <td>every frame</td>
 <td>movement, timers, anything continuous</td>
 </tr>
 <tr>
 <td><strong>End Step</strong> (<code>Step_2.gml</code>)</td>
+<td>Step → End Step</td>
 <td>every frame, after every Step</td>
 <td>following something that already moved</td>
 </tr>
 <tr>
 <td><strong>Draw</strong> (<code>Draw_0.gml</code>)</td>
+<td>Draw → Draw</td>
 <td>every frame, to draw it in the room</td>
 <td>custom drawing</td>
 </tr>
 <tr>
 <td><strong>Draw GUI</strong> (<code>Draw_64.gml</code>)</td>
-<td>every frame, on the interface layer</td>
+<td>Draw → Draw GUI</td>
+<td>every frame, on the interface layer, over the room</td>
 <td>menus and on-screen text</td>
 </tr>
 <tr>
 <td><strong>Destroy</strong> (<code>Destroy_0.gml</code>)</td>
+<td>Destroy</td>
 <td>once, when it is destroyed</td>
-<td>cleaning up</td>
+<td>cleaning up what it created</td>
+</tr>
+<tr>
+<td><strong>Clean Up</strong> (<code>CleanUp_0.gml</code>)</td>
+<td>Clean Up</td>
+<td>once, when it is removed for any reason, also when the room ends</td>
+<td>freeing memory</td>
+</tr>
+<tr>
+<td><strong>Alarm 0, 1, 2…</strong> (<code>Alarm_0.gml</code>, <code>Alarm_1.gml</code>…)</td>
+<td>Alarm</td>
+<td>once, when its countdown reaches zero (below)</td>
+<td>doing something a few frames later</td>
 </tr>
 <tr>
 <td><strong>Room Start</strong> (<code>Other_4.gml</code>)</td>
+<td>Other → Room Start</td>
 <td>when a room begins</td>
 <td>placing things once every instance exists</td>
 </tr>
 <tr>
 <td><strong>Game Start</strong> (<code>Other_2.gml</code>)</td>
+<td>Other → Game Start</td>
 <td>once, when the game starts</td>
 <td>the engine's global setup, in <code>o_world</code></td>
 </tr>
 <tr>
+<td><strong>Animation End</strong> (<code>Other_7.gml</code>)</td>
+<td>Other → Animation End</td>
+<td>when its sprite has played its last frame</td>
+<td>switching to the next picture</td>
+</tr>
+<tr>
 <td><strong>User Event 0, 1, 2…</strong> (<code>Other_10.gml</code>, <code>Other_11.gml</code>…)</td>
-<td>only when code calls <code>event_user(n)</code></td>
+<td>Other → User Events</td>
+<td>only when code calls <code>event_user(n)</code> (below)</td>
 <td>the engine's own hooks: "interact", "the turn starts"</td>
 </tr>
 </tbody>
 </table>
 <p>The game runs at 30 frames per second, so a Step event runs 30 times a second.</p>
+<p><strong>One frame, in order.</strong> Every frame, GameMaker runs the <strong>Begin Step</strong> of every
+instance, then every <strong>Step</strong>, then every <strong>End Step</strong>, and then draws: every <strong>Draw</strong>,
+then every <strong>Draw GUI</strong>. That is why "follow what already moved" goes in End Step: by
+then, every Step of that frame has run.</p>
+<p><strong>Create, then the room's own code.</strong> When a room opens, each placed instance gets its
+Variable Definitions, then its <strong>Create</strong> event, then its <strong>Instance Creation Code</strong>
+(next section). <strong>Room Start</strong> runs after all of them exist, so it is the place for code
+that needs the other instances.</p>
+<h4 id="alarms">Alarms<a class="headerlink" href="#alarms" title="Permanent link">&para;</a></h4>
+<p>An alarm is a countdown in frames. <code>alarm[0] = 30</code> starts alarm 0 at 30; GameMaker
+takes one off every frame, and when it reaches zero it runs that instance's
+<strong>Alarm 0</strong> event, once. A value of <code>-1</code> means the alarm is off. Each instance has
+twelve, <code>alarm[0]</code> to <code>alarm[11]</code>.</p>
+<p>The engine uses them for short delays. The door warp is one: when the party walks in, it
+starts the fade and sets <code>alarm[0] = 8</code> (<code>objects/o_trigger_warp/Other_10.gml:10-12</code>),
+and eight frames later its Alarm 0 changes the room
+(<code>objects/o_trigger_warp/Alarm_0.gml:1</code>). An enemy on the map waits one frame the same
+way before looking for its chase zone (<code>objects/o_actor_e/Create_0.gml:36</code>,
+<code>objects/o_actor_e/Alarm_0.gml:2</code>).</p>
+<p>In your own code you will rarely need one: for "wait, then do", the cutscene functions
+are easier to read (<code>cutscene_sleep</code>, in
+<a href="../../overworld/cutscenes/">Cutscenes and camera</a>).</p>
+<h4 id="user-events">User Events<a class="headerlink" href="#user-events" title="Permanent link">&para;</a></h4>
+<p>A User Event runs only when some code calls <code>event_user(n)</code> on that instance, and then
+it runs at once. There are sixteen, <strong>User Event 0</strong> to <strong>User Event 15</strong>
+(<code>Other_10.gml</code> to <code>Other_25.gml</code>). GameMaker gives the number no meaning: each object
+decides what its User Events are for. The engine uses them as its hooks:</p>
+<ul>
+<li><strong>On things you press <span class="keys"><kbd class="key-z">Z</kbd></span> on</strong> (signs, NPCs, the save point), <strong>User Event 0</strong> means
+  <em>interact</em>. The leader calls it when the player presses the select key in front of
+  one (<code>objects/o_actor/Step_0.gml:98-107</code>).</li>
+<li><strong>On triggers</strong>, <strong>User Event 0</strong> means <em>the leader walked in</em> and <strong>User Event 1</strong>
+  <em>walked out</em> (<code>objects/o_trigger/Step_0.gml:1-11</code>).</li>
+<li><strong>On intros</strong>, <strong>User Event 0</strong> plays the intro (<code>objects/o_intro/Create_0.gml:3-10</code>).</li>
+<li><strong>On turn objects</strong> in battle, <strong>0</strong> sets the turn up, <strong>2</strong> comes when the box exists
+  and <strong>1</strong> when the attack starts (<code>objects/o_enc/Step_0.gml:281</code>, <code>:346</code> and <code>:369</code>).</li>
+</ul>
+<p>You add one with <strong>Add Event → Other → User Events → User Event 0</strong>. For the first two
+kinds you rarely do: the engine's User Event calls a function that you set in the
+instance's Instance Creation Code (<code>interaction_code</code>, <code>trigger_code</code>). The full list,
+object by object, with who calls each one, is in
+<strong><a href="../../reference/user-events/">User Events in the engine</a></strong>.</p>
+<h4 id="no-collision-events">No collision events<a class="headerlink" href="#no-collision-events" title="Permanent link">&para;</a></h4>
+<p>GameMaker also has <strong>Collision</strong> events, but none of the engine's objects uses one.
+The engine checks for contact in Step instead, with <code>place_meeting</code>: a trigger looks for
+the leader that way (<code>objects/o_trigger/Step_0.gml:1</code>), and so does the soul for
+bullets (<code>objects/o_enc_soul/Step_0.gml:45</code>). Follow the same pattern and you will not
+need them either.</p>
 <h3 id="parent-and-event_inherited">Parent and <code>event_inherited()</code><a class="headerlink" href="#parent-and-event_inherited" title="Permanent link">&para;</a></h3>
 <p>An object can have a <strong>Parent</strong> (a field in the object editor, under Sprite). The child
 gets everything the parent does: its variables and all of its events. This is how the

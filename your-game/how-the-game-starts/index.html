@@ -2244,6 +2244,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/user-events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User Events in the engine
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -2406,13 +2434,13 @@
 
 <h1 id="how-the-game-starts">How the game starts<a class="headerlink" href="#how-the-game-starts" title="Permanent link">&para;</a></h1>
 <p>Every time I pressed <strong>Run</strong> so far, I landed in the engine's test zone, next to the
-example rooms. That was fine while I was learning, but a game of our own should start
+example rooms. That is fine while you are learning, but your own game should start
 the way DELTARUNE does: a chapter select, a title card, a file select, a name, and then
-<em>our</em> first room.</p>
-<p>This chapter takes the engine's demo start apart and puts our own in its place. It ends
-with the game booting into a chapter select, playing a title card we made, asking for a
-name, and dropping the character into <code>room_bedroom</code>, the bedroom where our game
-begins. That room is built in the <a href="../the-bedroom/">next chapter</a>.</p>
+<em>your</em> first room.</p>
+<p>This chapter takes the engine's demo start apart and puts yours in its place. It ends
+with the game booting into a chapter select, playing a title card you made, asking for a
+name, and dropping the character into <code>room_bedroom</code>, the bedroom where the game in
+this part begins. That room is built in the <a href="../the-bedroom/">next chapter</a>.</p>
 <p>The surprising part, for me, was that the engine already has the whole DELTARUNE start
 sequence built in. It just is not switched on.</p>
 <hr />
@@ -2635,8 +2663,9 @@ later; any sprite works in that slot.</p>
 <a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>room_goto(room_chapter_select)   // &lt;-- yours: was room_goto_next()
 </code></pre></div>
 <p>The end of your Game Start now reads:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>global.registered_chapters = [ ... ]   // from Step 2
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>room_goto(room_chapter_select)
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>// objects/o_world/Other_2.gml (o_world, Game Start): the end of the event
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>global.registered_chapters = [ ... ]   // the whole block from Step 2, unchanged
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>room_goto(room_chapter_select)          // the last line, changed just now
 </code></pre></div>
 <p><strong>Before you test, wipe the saves</strong> with <span class="keys"><kbd class="key-tab">Tab</kbd></span> + <span class="keys"><kbd class="key-d">D</kbd></span>. Old test files were made with
 the engine's chapter list and remember rooms such as <code>room_test_main</code>; loading one sends
@@ -2705,7 +2734,9 @@ capital letters, so accents are not a problem here. Setting the alpha and alignm
 GameMaker keeps them for whatever draws next.</p>
 </li>
 <li>
-<p><strong>User Event 0</strong> (Add Event → Other → User Events → User Event 0):</p>
+<p><strong>User Event 0</strong> (Add Event → Other → User Events → User Event 0). On an intro,
+   User Event 0 is <em>play the intro</em>; what the User Events mean on other objects is in
+   <a href="../../reference/user-events/">User Events in the engine</a>:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>// objects/o_intro_sanctuary/Other_10.gml
 <a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>cutscene_create()
 <a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>cutscene_sleep(20)
@@ -2723,12 +2754,30 @@ writes it (<code>objects/o_ex_intro_tldr/Other_10.gml:41</code>); a single argum
 an array is wrapped into one for you (<code>scripts/cutscene_events/cutscene_events.gml:116-119</code>).</p>
 </li>
 <li>
-<p>In Step 2's chapter, put the new object in the <strong>first-run</strong> slot:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>    room_bedroom,          // where a new file starts
-<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>    o_intro_sanctuary,     // intro on the first run   &lt;-- changed
-<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>    o_intro_none,          // intro while there are saves
-<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>    o_intro_none           // intro otherwise
+<p>Go back to the chapter you registered in <a href="#step-2-register-your-chapter">Step 2</a>.
+   Open <strong><code>o_world</code></strong> again, its <strong>Game Start</strong> event, and find the
+   <code>global.registered_chapters</code> block just above the last line. Change <strong>one line</strong> in
+   it: the first <code>o_intro_none</code>, the one marked <em>intro on the first run</em>, becomes
+   <strong><code>o_intro_sanctuary</code></strong>. The whole block then reads:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>// objects/o_world/Other_2.gml (o_world, Game Start): the block from Step 2
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>global.registered_chapters = [
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>    new chapter_option(
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>        "A Quiet Sanctuary",   // title in the list
+<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>        spr_ui_chs_ch1,        // icon (the engine's, for now)
+<a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>        snd_ui_scary,          // sound when chosen
+<a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a>        1,                     // chapter number
+<a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a>        room_bedroom,          // where a new file starts
+<a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a>        o_intro_sanctuary,     // intro on the first run   &lt;-- changed: was o_intro_none
+<a id="__codelineno-8-10" name="__codelineno-8-10" href="#__codelineno-8-10"></a>        o_intro_none,          // intro while there are saves
+<a id="__codelineno-8-11" name="__codelineno-8-11" href="#__codelineno-8-11"></a>        o_intro_none           // intro otherwise
+<a id="__codelineno-8-12" name="__codelineno-8-12" href="#__codelineno-8-12"></a>    ),
+<a id="__codelineno-8-13" name="__codelineno-8-13" href="#__codelineno-8-13"></a>    -1,
+<a id="__codelineno-8-14" name="__codelineno-8-14" href="#__codelineno-8-14"></a>    -1,
+<a id="__codelineno-8-15" name="__codelineno-8-15" href="#__codelineno-8-15"></a>]
+<a id="__codelineno-8-16" name="__codelineno-8-16" href="#__codelineno-8-16"></a>room_goto(room_chapter_select)   // the last line, from Step 3
 </code></pre></div>
+<p>Do not paste a second copy of the block: there is only one chapter list, and you are
+editing it. If you have two, the one further down wins, because it runs last.</p>
 </li>
 </ol>
 <p><strong>Test:</strong> wipe the saves (<span class="keys"><kbd class="key-tab">Tab</kbd></span> + <span class="keys"><kbd class="key-d">D</kbd></span>), run, and choose <strong>Yes</strong> in the chapter

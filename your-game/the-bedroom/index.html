@@ -2266,6 +2266,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/user-events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User Events in the engine
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -2450,7 +2478,7 @@
 
 <h1 id="the-bedroom">The bedroom<a class="headerlink" href="#the-bedroom" title="Permanent link">&para;</a></h1>
 <p>DELTARUNE starts in Kris's bedroom, in the ordinary <strong>Light World</strong>, long before anything
-strange happens. My son wanted our game to start the same way: in the main character's
+strange happens. The game in this part starts the same way: in the main character's
 own room, on a normal morning.</p>
 <p>This chapter builds that room, one step at a time. It ends with the game going from the
 chapter select, through the title card and the naming screen, into a bedroom where the
@@ -2722,7 +2750,8 @@ without the cutscene.</p>
 </li>
 </ol>
 <p><code>o_ow_interactable</code> runs <code>interaction_code</code> when the player interacts
-(<code>objects/o_ow_interactable/Other_10.gml:1</code>). <code>memory_get</code> returns <code>undefined</code> for a
+(<code>objects/o_ow_interactable/Other_10.gml:1</code>, its User Event 0; see
+<a href="../../reference/user-events/#things-you-press-z-on">User Events in the engine</a>). <code>memory_get</code> returns <code>undefined</code> for a
 flag that was never set (<code>scripts/memories/memories.gml:8-13</code>), and <code>if</code> treats that as
 false, so the first visit takes the <code>else</code>. The engine's own chest tests a memory the
 same way (<code>objects/o_ow_chest/Other_4.gml:1</code>). Memories are part of the save file
@@ -2828,8 +2857,11 @@ registered the chapter with <code>chapter_option</code>, and its eleventh argume
 <code>_set_defaults_method</code>, is a function that runs when the player chooses the chapter, just
 before the saves are read (<code>scripts/chapter_select/chapter_select.gml:14</code> and <code>:43</code>).
 Whatever it sets as a default is what a new file gets.</p>
-<p>In <code>o_world</code>'s <strong>Game Start</strong>, extend your chapter so it reads:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>// objects/o_world/Other_2.gml (your chapter list)
+<p>Open <strong><code>o_world</code></strong> and its <strong>Game Start</strong> event, and find the <code>global.registered_chapters</code>
+block from How the game starts, just above the last line. Replace that whole block with
+this one: it is the same chapter, with three arguments added at the end. Keep only one
+block, and leave the last line, <code>room_goto(room_chapter_select)</code>, where it is.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>// objects/o_world/Other_2.gml (o_world, Game Start): replaces the block from How the game starts
 <a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>global.registered_chapters = [
 <a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>    new chapter_option(
 <a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>        "A Quiet Sanctuary",           // title in the list
