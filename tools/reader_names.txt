@@ -20,6 +20,16 @@ spr_bedroom_desk
 spr_bedroom_door
 spr_bedroom_wall
 spr_bedroom_floor
+o_living_couch
+o_living_front_door
+o_living_grandma
+room_living_room
+spr_living_couch
+spr_living_floor
+spr_living_front_door
+spr_living_wall
+spr_grandma
+spr_grandma_strip2
 room_dark_cavern
 room_my_next_area
 spr_my_enemy_attack

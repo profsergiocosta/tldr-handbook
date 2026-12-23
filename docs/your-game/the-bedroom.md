@@ -229,7 +229,7 @@ you get two pages about the drawing; the second time, one line.
 
 ## Step 5 — The door
 
-The door leads to the hallway, which we build in the next chapter. For now it is in the
+The door leads to the living room, which we build in [Leaving home](leaving-home.md). For now it is in the
 wall, it says where it goes, and it does not open.
 
 1. **Create → Object**, name it **`o_bedroom_door`**, **Sprite** `spr_default_alt_4`
@@ -241,7 +241,7 @@ wall, it says where it goes, and it does not open.
 
     ```gml
     // room_bedroom, o_bedroom_door: Instance Creation Code
-    text = "* (The door to the hallway. You can hear the TV downstairs.)"
+    text = "* (The door to the living room. Grandma is up already.)"
     ```
 
 The door is drawn in front of the wall because the `walls` layer is at depth 600 and
@@ -252,8 +252,8 @@ draws on top.
 The wall's block stops Kris right at the door's bottom edge, which is within the
 2-to-15-pixel scan, so the text shows.
 
-!!! note "In the next chapter"
-    Leaving home turns this door into a real exit with `o_trigger_warp`, the same object
+!!! note "Later"
+    [Leaving home](leaving-home.md) turns this door into a real exit with `o_trigger_warp`, the same object
     as in [Your first room](../overworld/your-first-room.md#option-b-doorway-with-opening-closing-sound-effects).
     Nothing you write here is thrown away except the door's text.
 
@@ -303,7 +303,7 @@ How it behaves, with the reasons:
   during that second (`scripts/cutscene_events/cutscene_events.gml:184-196`).
 - **Only once.** The trigger already fires only once per visit (it sets `triggered` and
   nothing resets it, see [Triggers](../overworld/rooms-and-collision.md#2-o_trigger-fires-once)).
-  The memory flag makes it once per *save file*: when Kris comes back from the hallway
+  The memory flag makes it once per *save file*: when Kris comes back from the living room
   in the next chapter, the room is created again, the trigger is new, and only the flag
   stops it.
 - **I set the flag first,** before queuing the cutscene, so nothing can make it run twice.
@@ -424,5 +424,5 @@ does not match, treat it as a bug in this chapter and please tell me.
 ## Next
 
 [Drawing the bedroom](drawing-the-bedroom.md): the bed, the desk, the door, the wall and
-the floor, drawn by you, in place of the coloured squares. After that, **leaving home**
+the floor, drawn by you, in place of the coloured squares. After that, [Leaving home](leaving-home.md)
 turns the door into a real exit.

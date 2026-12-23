@@ -105,12 +105,13 @@ nav:
     - "Ch 21: How the Game Starts":      your-game/how-the-game-starts.md
     - "Ch 22: The Bedroom":              your-game/the-bedroom.md
     - "Ch 23: Drawing the Bedroom":      your-game/drawing-the-bedroom.md
+    - "Ch 24: Leaving Home":             your-game/leaving-home.md
 
   - Part 7 — More of the World (optional):
-    - "Ch 24: Climbing and Traversal":   overworld/climbing.md
-    - "Ch 25: Hazards and Dodging":      overworld/hazards-and-chases.md
-    - "Ch 26: Shortcuts and Mechanisms": overworld/shortcuts-and-triggers.md
-    - "Ch 27: Lighting and Atmosphere":  overworld/lighting-and-atmosphere.md
+    - "Ch 25: Climbing and Traversal":   overworld/climbing.md
+    - "Ch 26: Hazards and Dodging":      overworld/hazards-and-chases.md
+    - "Ch 27: Shortcuts and Mechanisms": overworld/shortcuts-and-triggers.md
+    - "Ch 28: Lighting and Atmosphere":  overworld/lighting-and-atmosphere.md
 
   - Appendix:
     - "More About Fonts":                appendix/fonts.md

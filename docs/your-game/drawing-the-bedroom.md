@@ -317,5 +317,5 @@ me so I can fix the chapter.
 ## Next
 
 The room looks like a bedroom now, and the door is still waiting. The next chapter,
-**leaving home**, turns it into a real exit and builds the hallway, with someone from the
-family to talk to.
+[Leaving home](leaving-home.md), turns it into a real exit and builds the living room, with
+Grandma to talk to.
