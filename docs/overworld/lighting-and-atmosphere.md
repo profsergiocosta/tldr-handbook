@@ -196,7 +196,7 @@ This draws a translucent orange halo *on top of* the area already revealed by th
 
 ### Step 5 — Configure footsteps and music (`o_dev_ambiance`, `o_dev_music`)
 
-These three objects are not about light, but every finished room uses them. `o_dev_music` is how a room gets its music; the planned *save point and music* chapter of Part 6 will start from it.
+These three objects are not about light, but every finished room uses them. `o_dev_music` is how a room gets its music; [A save point and music of your own](../your-game/save-and-music.md) explains how it works and puts songs of your own in.
 
 1. Drag **`o_dev_ambiance`** onto the `Instances` layer:
    - In Variable Definitions, set **`footsteps = true`**.

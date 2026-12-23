@@ -397,7 +397,8 @@ says why that is enough).
 
 **Test:** fight Lumo, then walk out through the cave mouth and back in. The cave is
 empty. Close the game and run it again: Lumo is back, because memory lives only while
-the game runs. Saving it is the job of the save point, in the next chapter.
+the game runs. Saving it is the job of the save point, in the
+[next chapter](save-and-music.md).
 
 ---
 
@@ -538,11 +539,11 @@ please tell me.
   [Advanced patterns](../battle-system/advanced-patterns.md).
 - **A fight with two Lumos.** [The arena](../battle-system/the-arena.md#step-7-two-sonsos)
   shows what changes when an encounter has more than one enemy.
-- **The tunnel.** The way on is drawn on the right but blocked. A later chapter opens
-  it.
+- **The tunnel.** The way on is drawn on the right but blocked.
+  [A save point and music of your own](save-and-music.md) opens it.
 
 ## Next
 
 The character and Berto won their first fight, but the game forgets everything when it
-closes. **A save point and music of your own** come next, so that a player can stop,
+closes. **[A save point and music of your own](save-and-music.md)** come next, so that a player can stop,
 come back, and find Lumo still gone.

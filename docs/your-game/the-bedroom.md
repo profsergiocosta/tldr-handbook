@@ -413,10 +413,11 @@ does not match, treat it as a bug in this chapter and please tell me.
 - **Real furniture.** Replacing the coloured squares with drawn sprites is the
   [next chapter](drawing-the-bedroom.md).
 - **Music.** The engine's Light World example places `o_dev_music` and `o_dev_ambiance`
-  (`rooms/room_ex_light_world/room_ex_light_world.yy:34-35`); music of our own comes in a
-  later chapter.
+  (`rooms/room_ex_light_world/room_ex_light_world.yy:34-35`); music of our own comes in
+  [A save point and music of your own](save-and-music.md).
 - **A save point.** The same example room has one, `o_ow_save`
-  (`rooms/room_ex_light_world/room_ex_light_world.yy:36-38`). It gets its own chapter.
+  (`rooms/room_ex_light_world/room_ex_light_world.yy:36-38`). It gets its own chapter,
+  [A save point and music of your own](save-and-music.md).
 - **Kris in bed.** The opening could start with Kris lying in bed and getting up. That
   needs a sprite of the character lying down, and a cutscene that swaps it, like the
   engine's couch test does with sitting sprites (`objects/o_ow_test_couch/Create_0.gml:86-97`).

@@ -115,3 +115,13 @@ spr_lumo_idle
 spr_lumo_idle_strip2
 spr_lumo_hurt
 spr_lumo_spare
+
+# Part 6, Ch 28: a save point and music of your own
+room_dark_rest
+spr_dark_wall_4
+spr_save_crystal
+spr_save_crystal_strip4
+o_save_crystal
+mus_home
+mus_caves
+mus_lumo

@@ -15,7 +15,7 @@ Part of the **[LambdaGeo](https://lambdageo.github.io/ebooks/)** collection of o
 |---|---|
 | **Who it is for** | Anyone who wants to build a DELTARUNE-style game — including people who have never opened GameMaker. Where the book assumes GameMaker or GML knowledge, it says so |
 | **Prerequisites** | GameMaker installed; no prior DELTARUNE-style battle experience assumed |
-| **Structure** | 28 chapters in 7 parts, an appendix and 12 reference pages |
+| **Structure** | 32 chapters in 7 parts, an appendix and 12 reference pages |
 | **Status** | Work in progress — written as I learn, and still moving |
 | **Engine version** | Verified against tlDR Engine commit `73280a31`; the author's own documentation refers to v2.2.1. Reference checks were re-run in November and December 2026 against the then-current upstream (`0ae5344` in December) with no broken references |
 | **Licence** | Text under CC BY 4.0. The engine itself is MIT, © tweenko |
@@ -121,10 +121,10 @@ Replacing the engine's demo with a game that is yours from the moment it starts.
 * **[The fall to the Dark World](your-game/the-fall.md)** — the front door opens onto nothing, the screen goes black, and the character drops into the first Dark World room, in Dark World clothes
 * **[Berto joins the party](your-game/berto-joins.md)** — the arch opens onto a second cave, Berto stands there until you talk to him, joins with a tune, and follows the character through every door
 * **[The first fight](your-game/the-first-fight.md)** — the cave mouth opens onto a mushroom cave, a shy enemy on the map starts a fight, Berto hums along in an ACT that needs him, and the enemy stays beaten
+* **[A save point and music of your own](your-game/save-and-music.md)** — the tunnel opens onto a quiet cave with a save crystal that heals and saves, what the save file keeps and how loading it brings the party back, and songs of your own for the house, the caves and the fight
 
 Planned next, not written yet:
 
-* **A save point and music of your own**
 * **Game over and exporting the game** to show to friends
 
 ### 🧭 Part 7 — More of the World (optional)

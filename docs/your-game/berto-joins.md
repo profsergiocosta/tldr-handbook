@@ -325,7 +325,8 @@ and into the second cave again: Berto follows both times, and there is only one 
 !!! note "Until there is a save point"
     The party list, like the memory flags, lives only while the game runs. Close the
     game and run it again, and a new file starts with Kris alone and Berto back by the
-    crystals. Saving it is the job of the save point, later in this part.
+    crystals. Saving it is the job of the save point, in
+    [A save point and music of your own](save-and-music.md).
 
 ---
 
