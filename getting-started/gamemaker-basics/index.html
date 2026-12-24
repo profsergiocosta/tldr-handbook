@@ -2745,8 +2745,11 @@ changes the engine for every object that uses it.</p>
   <strong>Instances</strong> (objects), <strong>Tiles</strong> (painted with a tileset), <strong>Assets</strong> (sprites placed
   as decoration) and <strong>Background</strong> (a colour or a picture). Add one with the buttons
   under the layer list. Each layer has a <strong>depth</strong>: in GameMaker, a <strong>larger depth is
-  further back</strong>. <a href="../../overworld/rooms-and-collision/#layer-layout">Rooms and collision</a>
-  has the order the engine's own rooms use.</li>
+  further back</strong>. GameMaker sets it from the layer's place in the list (higher in the
+  list is nearer), so you usually only drag the layers into order. The characters set
+  their own depth as they move, so they are not tied to their layer.
+  <a href="../../overworld/rooms-and-collision/#layer-layout">Rooms and collision</a> has the order
+  the engine's own rooms use.</li>
 <li><strong>Placing instances.</strong> Select an Instances layer, then drag an object from the Asset
   Browser into the room. Drag its corner handles to stretch it.</li>
 <li><strong>The Inspector.</strong> Select an instance and its properties appear: position, scale, and

@@ -2540,16 +2540,20 @@ already done.</p>
 <li>Set the grid to <strong>20 × 20</strong>.</li>
 <li>
 <p>A new room comes with an <strong><code>Instances</code></strong> layer and a <strong><code>Background</code></strong> layer. Add two
-   more in the layer panel, so you have:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>Layer Name     Type         Depth   Contents
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>──────────────────────────────────────────────────────────────
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>collisions     Instances        0   o_block (invisible walls)
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>Instances      Instances      300   controller, marker, furniture, trigger
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>walls          Asset          600   the placeholder wall
-<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>Background     Background    1200   the floor colour
+   more in the layer panel (an Instances layer named <code>collisions</code> and an Asset layer
+   named <code>walls</code>), and drag them so the list reads, <strong>from top to bottom</strong>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>Layer Name     Type         Contents
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>──────────────────────────────────────────────────────────
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>collisions     Instances    o_block (invisible walls)
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>Instances      Instances    controller, marker, furniture, trigger
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>walls          Asset        the placeholder wall
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>Background     Background   the floor colour
 </code></pre></div>
-<p>This is the same convention as <a href="../../overworld/your-first-room/#set-up-the-layer-hierarchy">Your first room</a>,
-with only the layers a small room needs.</p>
+<p>The order is all you set. Do not type a depth for any of these layers: GameMaker
+numbers them by their place in the list, as in the engine's own example room
+(below, <em>Why the order is enough</em>). This is the same order as
+<a href="../../overworld/your-first-room/#set-up-the-layer-hierarchy">Your first room</a>, with
+only the layers a small room needs.</p>
 </li>
 <li>
 <p>On the <strong><code>Instances</code></strong> layer, place <strong><code>o_dev_world</code></strong> in a corner, at <code>(0, 0)</code>. Open
@@ -2568,6 +2572,23 @@ zone, that is expected for now (Step 7 deals with it). The Light World changes t
 sprites, the pause menu (<span class="keys"><kbd class="key-c">C</kbd></span>), the walking speed and the text box on its own;
 <a href="../../overworld/light-and-dark-world/#what-changes-in-the-light-world">Light World and Dark World</a>
 lists each change.</p>
+<div class="admonition note">
+<p class="admonition-title">Why the order of the layers is enough</p>
+<p>A layer's <strong>depth</strong> decides what is drawn in front: a smaller number is nearer the
+camera. GameMaker gives each layer a depth from its place in the list, unless you
+tick the layer's override and type one. The engine's own Light World room types a
+depth for only one layer, a foreground at <code>-4000</code>
+(<code>rooms/room_ex_light_world/room_ex_light_world.yy:24</code>); its <code>Instances</code>, <code>assets</code>
+and <code>Background</code> layers are numbered by GameMaker (<code>:42</code>, <code>:49</code> and <code>:50</code>).</p>
+<p>The characters do not use their layer's depth at all. Every step, the engine sets
+each one's depth to <strong><code>-2000 - y</code></strong>: the party in <code>objects/o_actor/Step_2.gml:1</code>,
+NPCs, signs and other depth-sorted objects in <code>objects/o_ow_depthobj/Step_2.gml:1</code>.
+So they are always in front of the walls and the floor, whatever numbers those
+layers have, and the one lower on the screen is in front of the other.</p>
+<p>The only layer that needs a typed number is one that must <strong>cover</strong> the party, such
+as treetops or an awning in the foreground: give it a depth below <code>-2000</code>, as the
+engine does with <code>-4000</code>. None of the rooms in this part needs one.</p>
+</div>
 <div class="admonition note">
 <p class="admonition-title">Why the order of the two objects does not matter</p>
 <p><code>o_dev_world</code> switches the world in its <strong>Create</strong> event. <code>o_dev_playermarker</code> creates

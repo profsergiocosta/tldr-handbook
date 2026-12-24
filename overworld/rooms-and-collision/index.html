@@ -2614,7 +2614,7 @@
 </tbody>
 </table>
 <p>Remember: <strong>in GameMaker, a larger depth is further back.</strong> The foreground tile layer is at <code>-4000</code> precisely so it draws in front of the party.</p>
-<p>You do not have to match this exactly, but keeping collisions at <code>0</code> and instances around <code>300</code> means you can copy code and creation snippets between rooms without surprises.</p>
+<p>You do not have to match these numbers. For the layers behind the party only the <strong>order</strong> matters, because the party, NPCs and signs set their own depth every step, <code>-2000 - y</code> (<code>objects/o_actor/Step_2.gml:1</code>, <code>objects/o_ow_depthobj/Step_2.gml:1</code>), which puts them in front of every layer above <code>-2000</code>. A layer that must cover them, like the foreground, needs a depth typed below <code>-2000</code>; the engine uses <code>-4000</code>.</p>
 <h2 id="walls">Walls<a class="headerlink" href="#walls" title="Permanent link">&para;</a></h2>
 <p>Collision is instance-based, not tile-based. Two objects do the work:</p>
 <table>

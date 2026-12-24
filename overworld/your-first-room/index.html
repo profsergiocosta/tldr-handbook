@@ -2871,13 +2871,14 @@
 <a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>Background          Background   1200      Solid background color (#161224)
 </code></pre></div>
 <div class="admonition tip">
-<p class="admonition-title">Why depth order matters</p>
-<p>Remember: <strong>larger numbers are further back</strong>. Placing <code>t_foreground</code> at <code>-4000</code> ensures it draws over the party and NPCs, while <code>Instances</code> at <code>300</code> ensures characters walk in front of the floor (<code>1000</code>) but behind the tops of walls (<code>500</code>).</p>
-<p>The depth of each layer is shown in its properties. If yours are not exactly these numbers, the one that matters is <code>t_foreground</code>: it must have a smaller depth than the characters, or they walk over it instead of under it. I have not checked where each GameMaker version lets you type a layer's depth; compare with the layers of <code>room_ex_city</code> if yours behave differently.</p>
+<p class="admonition-title">What the depth numbers do</p>
+<p><strong>Larger numbers are further back.</strong> GameMaker numbers the layers by their place in the list, so for every layer but one, putting them in this order is all you do; the numbers in the table are roughly what you will see, not values to type.</p>
+<p>The party, NPCs and signs do not use their layer's depth. Every step the engine sets each one's depth to <strong><code>-2000 - y</code></strong> (<code>objects/o_actor/Step_2.gml:1</code> for the party, <code>objects/o_ow_depthobj/Step_2.gml:1</code> for NPCs and signs). So they are drawn in front of every layer whose depth is above <code>-2000</code>, the tops of walls included, and the one lower on the screen is in front of the other.</p>
+<p>That is why <code>t_foreground</code> is the one layer with a typed depth: at <code>-4000</code> it covers the party. The engine's Light World room does the same with its foreground layer (<code>rooms/room_ex_light_world/room_ex_light_world.yy:24</code>). In the layer's properties, tick the override next to its depth and type <code>-4000</code>. I have not checked the exact label in every GameMaker version.</p>
 </div>
 <hr />
 <h2 id="step-1-the-two-essential-objects">Step 1 — The two essential objects<a class="headerlink" href="#step-1-the-two-essential-objects" title="Permanent link">&para;</a></h2>
-<p>Switch to the <strong><code>Instances</code></strong> layer (depth <code>300</code>) and place these two objects:</p>
+<p>Switch to the <strong><code>Instances</code></strong> layer and place these two objects:</p>
 <ol>
 <li><strong><code>o_dev_world</code></strong>: Drop it anywhere in the room (e.g. at <code>(20, 20)</code>).</li>
 <li>In its <strong>Variables</strong> panel, ensure <code>world</code> is set to <code>WORLD_TYPE.DARK</code> (or <code>WORLD_TYPE.LIGHT</code> if your room is in the Light World).</li>

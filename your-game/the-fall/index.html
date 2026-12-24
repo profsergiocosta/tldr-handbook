@@ -2660,12 +2660,15 @@ that names a room it cannot find. Step 3 makes it.</p>
 <hr />
 <h2 id="step-3-the-first-dark-world-room">Step 3 — The first Dark World room<a class="headerlink" href="#step-3-the-first-dark-world-room" title="Permanent link">&para;</a></h2>
 <p>This is <a href="../the-bedroom/#step-1-an-empty-light-world-room">The bedroom, Steps 1 and 2</a>
-once more, with one value different.</p>
+once more, with one value different. (You can also duplicate a room you already have,
+as in the <a href="../leaving-home/#step-1-the-living-room-empty">shortcut in Leaving home</a>; then
+delete its objects, change the pictures and set <code>o_dev_world</code> to <code>WORLD_TYPE.DARK</code>.)</p>
 <ol>
 <li><strong>Create → Room</strong>, name it <strong><code>room_dark_arrival</code></strong>. <strong>Width <code>320</code></strong>, <strong>Height <code>240</code></strong>,
    grid <strong>20 × 20</strong>.</li>
-<li>Add the same four layers: <code>collisions</code> (0), <code>Instances</code> (300), <code>walls</code> (600),
-   <code>Background</code> (1200).</li>
+<li>Add the same four layers, in <a href="../the-bedroom/#step-1-an-empty-light-world-room">the same order as the bedroom</a>, from top to bottom: <code>collisions</code>,
+   <code>Instances</code>, <code>walls</code>, <code>Background</code>. Only the order matters; leave their depths as
+   GameMaker sets them.</li>
 <li>On <strong><code>Instances</code></strong>, place <strong><code>o_dev_world</code></strong> at <code>(0, 0)</code>. Its <strong><code>world</code></strong> is already
    <strong><code>WORLD_TYPE.DARK</code></strong>, the object's default (<code>objects/o_dev_world/o_dev_world.yy:32</code>).
    Leave it. This one value is the whole difference between this room and the house.</li>
@@ -2675,8 +2678,8 @@ once more, with one value different.</p>
    drag in <code>spr_dark_wall</code> at <strong><code>(0, 0)</code></strong>. On <strong><code>Background</code></strong>, set the <strong>Sprite</strong> to
    <code>spr_dark_floor</code> and tick <strong>Horizontal Tile</strong> and <strong>Vertical Tile</strong>, as in
    <a href="../drawing-the-bedroom/#the-floor">Drawing the bedroom</a>.</li>
-<li>On <strong><code>collisions</code></strong>, the same four <code>o_block</code> walls as the bedroom: back <code>(0, 0)</code>
-   16 × 3, left <code>(0, 0)</code> 1 × 12, right <code>(300, 0)</code> 1 × 12, bottom <code>(0, 220)</code> 16 × 1. The
+<li>On <strong><code>collisions</code></strong>, four new <code>o_block</code> instances, exactly as in <a href="../the-bedroom/#step-2-floor-and-walls">the bedroom, Step 2</a> (every room needs its own):
+   back <code>(0, 0)</code> 16 × 3, left <code>(0, 0)</code> 1 × 12, right <code>(300, 0)</code> 1 × 12, bottom <code>(0, 220)</code> 16 × 1. The
    back wall covers the arch too; it stays closed until
    <a href="../berto-joins/">Berto joins the party</a>.</li>
 </ol>

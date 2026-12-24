@@ -2773,8 +2773,8 @@ again, with a new name and a new wall.</p>
 <p><strong>The room.</strong></p>
 <ol>
 <li><strong>Create → Room</strong>, name it <strong><code>room_dark_rest</code></strong>. <strong>Width <code>320</code></strong>, <strong>Height <code>240</code></strong>,
-   grid <strong>20 × 20</strong>, with the same four layers: <code>collisions</code> (0), <code>Instances</code> (300),
-   <code>walls</code> (600), <code>Background</code> (1200).</li>
+   grid <strong>20 × 20</strong>, with the same four layers in <a href="../the-bedroom/#step-1-an-empty-light-world-room">the same order as the bedroom</a>:
+   <code>collisions</code>, <code>Instances</code>, <code>walls</code>, <code>Background</code>, from top to bottom.</li>
 <li>On <strong><code>Instances</code></strong>: <strong><code>o_dev_world</code></strong> at <code>(0, 0)</code>, left on <strong><code>WORLD_TYPE.DARK</code></strong>,
    and <strong><code>o_dev_playermarker</code></strong> at <strong><code>(50, 100)</code></strong>, below the tunnel on the left.</li>
 <li><strong>Create → Sprite</strong>, <strong><code>spr_dark_wall_4</code></strong>, <strong>Import</strong>
@@ -2782,7 +2782,7 @@ again, with a new name and a new wall.</p>
    On <strong><code>walls</code></strong>, drag it in at <strong><code>(0, 0)</code></strong>.</li>
 <li>On <strong><code>Background</code></strong>, the <strong>Sprite</strong> <code>spr_dark_floor</code>, with <strong>Horizontal Tile</strong> and
    <strong>Vertical Tile</strong> ticked.</li>
-<li>On <strong><code>collisions</code></strong>, the same four <code>o_block</code> walls: back <code>(0, 0)</code> 16 × 3, left
+<li>On <strong><code>collisions</code></strong>, four new <code>o_block</code> instances, exactly as in <a href="../the-bedroom/#step-2-floor-and-walls">the bedroom, Step 2</a> (every room needs its own): back <code>(0, 0)</code> 16 × 3, left
    <code>(0, 0)</code> 1 × 12, right <code>(300, 0)</code> 1 × 12, bottom <code>(0, 220)</code> 16 × 1.</li>
 </ol>
 <p><strong>From the mushroom cave to the fourth cave.</strong> Open <strong><code>room_dark_glowcave</code></strong>.</p>

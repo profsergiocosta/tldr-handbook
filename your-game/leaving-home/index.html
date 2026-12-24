@@ -2666,11 +2666,33 @@ both: one player marker and two landing markers
 <h2 id="step-1-the-living-room-empty">Step 1 — The living room, empty<a class="headerlink" href="#step-1-the-living-room-empty" title="Permanent link">&para;</a></h2>
 <p>This is <a href="../the-bedroom/#step-1-an-empty-light-world-room">The bedroom, Steps 1 and 2</a>
 again, with a new name and new pictures.</p>
+<div class="admonition tip">
+<p class="admonition-title">A shortcut: duplicate the bedroom</p>
+<p>Instead of items 1 to 4 and 8 below, you can copy the room: in the <strong>Asset Browser</strong>,
+right-click <strong><code>room_bedroom</code></strong> → <strong>Duplicate</strong>, and rename the copy
+<strong><code>room_living_room</code></strong>. The copy has the same size, grid, four layers in the same
+order, <code>o_dev_world</code>, player marker and four <code>o_block</code> walls. Then check four things
+before you go on:</p>
+<ol>
+<li><strong>Delete what belongs only to the bedroom:</strong> the bed, the desk and the door
+   objects. Their <strong>Instance Creation Code</strong> was copied with them, so a copied door
+   would still show the bedroom's text, or, after Step 2, take you to the wrong place.</li>
+<li><strong>Change the pictures:</strong> the wall on <code>walls</code> and the floor on <code>Background</code>
+   (items 6 and 7).</li>
+<li><strong>Move the player marker</strong> to <code>(60, 100)</code> (item 4).</li>
+<li><strong>Check <code>o_dev_world</code>:</strong> <code>WORLD_TYPE.LIGHT</code> is right for the living room. When you
+   copy a house room for a Dark World room later, set it back to <code>WORLD_TYPE.DARK</code>.</li>
+</ol>
+<p>The rest of the steps are the same either way. The duplicate saves typing, not
+understanding: if something behaves oddly in the copy, it is almost always an
+instance that came along with its old code.</p>
+</div>
 <ol>
 <li><strong>Create → Room</strong>, name it <strong><code>room_living_room</code></strong>. <strong>Width <code>320</code></strong>, <strong>Height <code>240</code></strong>,
    grid <strong>20 × 20</strong>.</li>
-<li>Add the same four layers as the bedroom: <code>collisions</code> (0), <code>Instances</code> (300),
-   <code>walls</code> (600), <code>Background</code> (1200).</li>
+<li>Add the same four layers, in <a href="../the-bedroom/#step-1-an-empty-light-world-room">the same order as the bedroom</a>, from top to bottom: <code>collisions</code>,
+   <code>Instances</code>, <code>walls</code>, <code>Background</code>. Only the order matters; leave their depths as
+   GameMaker sets them.</li>
 <li>On <strong><code>Instances</code></strong>, place <strong><code>o_dev_world</code></strong> at <code>(0, 0)</code> with <strong><code>world</code></strong> set to
    <strong><code>WORLD_TYPE.LIGHT</code></strong>.</li>
 <li>On <strong><code>Instances</code></strong>, place <strong><code>o_dev_playermarker</code></strong> at <strong><code>(60, 100)</code></strong>.</li>
@@ -2683,7 +2705,9 @@ again, with a new name and new pictures.</p>
 <li>Select <strong><code>Background</code></strong>, set its <strong>Sprite</strong> to <code>spr_living_floor</code>, tick
    <strong>Horizontal Tile</strong> and <strong>Vertical Tile</strong>, and leave its <strong>Colour</strong> white
    (<a href="../drawing-the-bedroom/#the-floor">Drawing the bedroom, Step 4</a> says why).</li>
-<li>On <strong><code>collisions</code></strong>, place the same four <code>o_block</code> walls as in the bedroom: back
+<li>On <strong><code>collisions</code></strong>, place four new <code>o_block</code> instances, exactly as in
+   <a href="../the-bedroom/#step-2-floor-and-walls">the bedroom, Step 2</a>. Each room needs walls of its own: the bedroom's blocks belong to the
+   bedroom, and without these Kris walks out through the wall. The same four: back
    <code>(0, 0)</code> scaled 16 × 3, left <code>(0, 0)</code> 1 × 12, right <code>(300, 0)</code> 1 × 12, bottom
    <code>(0, 220)</code> 16 × 1.</li>
 </ol>

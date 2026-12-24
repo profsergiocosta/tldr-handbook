@@ -2390,7 +2390,7 @@
 <h3 id="reading-the-layer-order">Reading the layer order<a class="headerlink" href="#reading-the-layer-order" title="Permanent link">&para;</a></h3>
 <p><strong>Larger depth is further back.</strong> The background is at <code>1200</code>, the road at <code>1000</code>, buildings in front of that, and the foreground at <code>-4000</code> so it covers everything including the party.</p>
 <p><strong>Collisions sit at depth 0</strong>, between the foreground and the props. The depth of that layer does not affect collision — <code>o_block</code> is found by object, not by layer — but keeping it at 0 in every room means you can copy instances between rooms without them jumping in front of your buildings.</p>
-<p><strong>Instances at 300</strong> put NPCs and triggers behind the building tops but in front of the ground, which is what you want for a top-down scene.</p>
+<p><strong>Instances at 300</strong> does not decide where the party and NPCs are drawn. They set their own depth every step, <code>-2000 - y</code> (<code>objects/o_actor/Step_2.gml:1</code>, <code>objects/o_ow_depthobj/Step_2.gml:1</code>), so they are in front of every tile layer except the foreground. Anything they should walk <em>behind</em> goes on the foreground layer, or becomes a depth-sorted object (below).</p>
 <h2 id="building-a-room">Building a room<a class="headerlink" href="#building-a-room" title="Permanent link">&para;</a></h2>
 <p>A practical order that avoids rework. (<a href="../your-first-room/">Your first room</a> places <code>o_dev_world</code> and the player marker first, so that you can walk around from the start; either order works.)</p>
 <ol>
@@ -2426,8 +2426,8 @@
 </thead>
 <tbody>
 <tr>
-<td>The player walks over a building</td>
-<td>the tile layer's depth is greater than the player's; buildings belong above <code>400</code> in the table, foreground below <code>0</code></td>
+<td>The player walks in front of a roof or treetop that should cover them</td>
+<td>every layer with a depth above <code>-2000</code> is behind the party (they are at <code>-2000 - y</code>); put that part on the foreground layer, with a depth typed below <code>-2000</code>, or make it a depth-sorted object</td>
 </tr>
 <tr>
 <td>Foreground tiles draw behind the player</td>
