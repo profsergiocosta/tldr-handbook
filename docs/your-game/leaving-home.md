@@ -183,6 +183,26 @@ Open **`room_bedroom`**.
 The warp is invisible in the game (`objects/o_trigger_warp/o_trigger_warp.yy:60`);
 in the room editor it shows as a square so you can place it.
 
+!!! tip "If your door is not where the book's is"
+    The numbers above are for a door at `(140, 20)`, 40 × 40. What matters is where the
+    warp and the marker are **next to the door**, so work them out from your own door:
+
+    | | x | y | Scale |
+    |---|---|---|---|
+    | `o_trigger_warp` | the door's left edge | the door's bottom edge (where the floor starts) | X = door width ÷ 20, Y = `1` |
+    | `o_dev_marker_land` (in the other room) | the middle of that room's door | that door's bottom edge + `40` | — |
+
+    So the warp is the row of floor right under the door, exactly as wide as the door and
+    one tile tall, and Kris walks into it by walking up into the door. The marker is
+    where Kris's feet land: centred under the door and two tiles below its edge, outside
+    the warp (the warning in Step 3 says why that matters). For the book's bedroom door,
+    the left edge is `140`, the bottom edge `20 + 40 = 60` and the width 40: warp at
+    `(140, 60)`, scale 2 × 1; the marker under the living room's door picture, left edge
+    `40`, comes out at `(60, 100)`.
+
+    A warp that is too high sits inside the back wall's `o_block`, where Kris can never
+    reach it; one that is too low or to the side fires when Kris walks past the door.
+
 **Test:** go to `room_bedroom` with ++tab++ + ++r++ and walk up into the door. The door
 opens with a sound, the screen goes black, the door closes, and Kris is in the living
 room, below the bedroom door, facing down.
@@ -201,11 +221,24 @@ room, below the bedroom door, facing down.
 The same thing, in the other direction.
 
 1. In **`room_living_room`**, on **`Instances`**, place an **`o_trigger_warp`** at
-   **`(40, 60)`**, scale **`2`** × **`1`**, under the bedroom door picture. Variables:
+   **`(40, 60)`**, scale **`2`** × **`1`**, under the bedroom door picture (or by
+   [the rule in Step 2](#step-2-the-bedroom-door-becomes-an-exit), if your picture is
+   elsewhere). Variables:
    `target_room` **`room_bedroom`**, `target_marker` **`0`**, the same two sounds, and
    `exit_direction` **`DIR.DOWN`**.
 2. In **`room_bedroom`**, place an **`o_dev_marker_land`** at **`(160, 100)`**, below
-   the bedroom door, `m_id` `0`.
+   the bedroom door, `m_id` `0`: the middle of the door (`140 + 20`) and two tiles below
+   its bottom edge (`60 + 40`).
+
+!!! warning "Do not skip item 2: the bedroom needs its own landing marker"
+    `o_dev_marker_land` is an engine object, and it is **not** the `o_dev_playermarker`
+    the bedroom already has. The player marker is where the party appears when the room
+    starts; the landing marker is where a warp moves it, two frames later
+    (`objects/o_trigger_warp/Alarm_0.gml:5-6`). The warp looks for a landing marker with
+    its `target_marker` number in the new room, and if it finds none, it moves nobody
+    (`scripts/party_scripts/party_scripts.gml:71-78`). So without this marker, Kris comes
+    back from the living room standing on the bedroom's player marker, by the bed,
+    instead of at the door. The bedroom's instance list should now hold both objects.
 
 Each room has its own marker `0`, and that is fine: `marker_get` only looks in the room
 the party has just arrived in, since the other room's objects no longer exist.
@@ -223,8 +256,10 @@ the party has just arrived in, since the other room's objects no longer exist.
     marker outside.
 
 **Test, both ways:** start in the bedroom, walk out, walk around the living room, walk
-back in through the same door. Kris appears below the bedroom door, facing down. The
-opening text from [The bedroom, Step 6](the-bedroom.md#step-6-the-opening-text) does
+back in through the same door. Kris appears below the bedroom door, facing down. If Kris
+appears where the bedroom starts (on the player marker, by the bed) and not at the door,
+the bedroom has no `o_dev_marker_land`, or its `m_id` is not the warp's `target_marker`
+(both `0` here). The opening text from [The bedroom, Step 6](the-bedroom.md#step-6-the-opening-text) does
 **not** play again: when the bedroom is created again, its trigger is new, but the
 memory flag `bedroom/woke_up` is still set. The desk still remembers the drawing too.
 
@@ -305,7 +340,8 @@ This is how it looks while she talks:
    **`o_ow_npc`**.
 2. Place it on **`Instances`** at **`(240, 190)`**. With the origin at the bottom, that is
    where the armchair touches the floor.
-3. **Instance Creation Code**:
+3. **Instance Creation Code**, on the Grandma you just placed: double-click her in the
+   room and press **Creation Code**. It does not go in the object's events.
 
     ```gml
     // room_living_room, o_living_grandma: Instance Creation Code
@@ -329,6 +365,18 @@ This is how it looks while she talks:
         cutscene_play()
     }
     ```
+
+!!! danger "Give `o_living_grandma` no Create or Step event of her own"
+    Her parent, `o_ow_npc`, creates the variable `talking` in its **Create** event
+    (`objects/o_ow_npc/Create_0.gml:2`) and reads it in its **Step** event
+    (`objects/o_ow_npc/Step_0.gml:1`). An event that the child has with the same name
+    **replaces** the parent's. So if `o_living_grandma` has a Create event of her own,
+    even an empty one, `talking` is never created and the game stops with an error that
+    says `talking` was not set before reading it. Delete that event, or, if you really
+    need one, make **`event_inherited()`** its first line
+    ([Parent and `event_inherited()`](../getting-started/gamemaker-basics.md#parent-and-event_inherited)).
+    The child's event list also shows the events it inherits; opening one of those opens
+    the parent's code, so leave them alone.
 
 How the pieces fit:
 
@@ -420,11 +468,12 @@ again: you have the key. Go to the bedroom and back: the door still knows.
 
 | Symptom | Likely cause |
 |---|---|
-| The screen goes black and Kris appears at the wrong place | The new room's `o_dev_marker_land` is missing, or its `m_id` is not the warp's `target_marker` |
+| The screen goes black and Kris appears where the room starts (on its player marker), not at the door | The new room's `o_dev_marker_land` is missing (it is a separate object from `o_dev_playermarker`), or its `m_id` is not the warp's `target_marker` |
 | The screen goes black and nobody appears | The new room has no `o_dev_playermarker` (see *How a door moves the party*) |
 | Kris is sent back and forth between the rooms without stopping | A landing marker is inside a warp; move it down (Step 3) |
 | Nothing happens at the door | The warp is not under the door, or not on an instance layer, or it is too thin for Kris's feet to reach |
 | The new room is in Dark World sprites | `room_living_room`'s `o_dev_world` is missing or set to `WORLD_TYPE.DARK` |
+| The game stops with an error that `talking` was not set before reading it | `o_living_grandma` has a Create event of its own that replaces `o_ow_npc`'s; delete it or start it with `event_inherited()` (Step 5) |
 | Grandma talks without moving her mouth | `link_id = 1` is missing, the text has no `{link(1)}`, or `spr_grandma` has only one frame |
 | Grandma's mouth keeps moving after the text | Her frame 0 is the open mouth; she stops on frame 0, so put the closed mouth first |
 | Kris stops far above Grandma | Her collision mask is the whole sprite; make it manual, lower half only (Step 5) |

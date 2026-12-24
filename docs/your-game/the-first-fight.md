@@ -137,6 +137,11 @@ again, with a new name and a new wall.
    `(0, 0)` 1 × 12, right `(300, 0)` 1 × 12, bottom `(0, 220)` 16 × 1. The back wall
    also closes the tunnel on the right, for now.
 
+The numbers below are for the openings in the example walls. If yours are somewhere
+else, place each warp and marker by [the rule in Leaving home](leaving-home.md#step-2-the-bedroom-door-becomes-an-exit),
+measured from your own opening: the warp on the row of floor right under it, as wide
+as it, and the marker in the next room two tiles below that room's opening.
+
 **From the second cave to the third.** Open **`room_dark_meeting`**.
 
 6. On **`Instances`**, place an **`o_trigger_warp`** at **`(250, 60)`**, scale **`2`**

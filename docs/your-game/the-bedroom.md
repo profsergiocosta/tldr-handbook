@@ -161,7 +161,10 @@ the room editor shows it as a blue rectangle, where you can see and stretch it.
    **`o_ow_sign`**. It needs no events of its own.
 3. On the **`Instances`** layer, place it at **`(40, 80)`** with **scale X `2`** and
    **scale Y `3`**: a bed 40 pixels wide and 60 long, against the back wall.
-4. Open its **Instance Creation Code** and write:
+4. Open its **Instance Creation Code**: in the room, double-click the bed you placed and
+   press **Creation Code** in the window that opens
+   ([where it lives](../getting-started/gamemaker-basics.md#variable-definitions-and-instance-creation-code)).
+   It is not in the object editor. Write:
 
     ```gml
     // room_bedroom, o_bedroom_bed: Instance Creation Code
@@ -259,9 +262,9 @@ wall, it says where it goes, and it does not open.
     text = "* (The door to the living room. Grandma is up already.)"
     ```
 
-The door is drawn in front of the wall because the `walls` layer is at depth 600 and
-the door sorts itself near −2000 (`objects/o_ow_depthobj/Step_2.gml:1`): smaller depth
-draws on top.
+The door is drawn in front of the wall because it sets its own depth near −2000
+(`objects/o_ow_depthobj/Step_2.gml:1`), in front of the `walls` layer, whatever number
+GameMaker gave that layer: smaller depth draws on top.
 
 **Test:** walk up to the door until the wall stops you, keep facing up, and press ++z++.
 The wall's block stops Kris right at the door's bottom edge, which is within the

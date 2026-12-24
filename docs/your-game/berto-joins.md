@@ -124,6 +124,11 @@ the left, in the Dark World sprites, and cannot leave the room.
 The arch is the bedroom door from [Leaving home, Steps 2 and 3](leaving-home.md#step-2-the-bedroom-door-becomes-an-exit),
 with one difference: a passage in rock makes no door sounds.
 
+The numbers below are for the openings in the example walls. If yours are somewhere
+else, place each warp and marker by [the rule in Leaving home](leaving-home.md#step-2-the-bedroom-door-becomes-an-exit),
+measured from your own opening: the warp on the row of floor right under it, as wide
+as it, and the marker in the next room two tiles below that room's opening.
+
 **From the first cave to the second.** Open **`room_dark_arrival`**.
 
 1. On **`Instances`**, place an **`o_trigger_warp`** at **`(140, 60)`**, scale **`2`** ×

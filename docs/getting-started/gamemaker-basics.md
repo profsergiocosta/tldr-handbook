@@ -182,13 +182,19 @@ Both let you give one instance its own values. They are not the same thing:
 | | Variable Definitions | Instance Creation Code |
 |---|---|---|
 | What it is | a list of named fields the **object** declares, shown as a form | a small code window for **this instance only** |
-| Where | the Inspector, *Variables* | the Inspector, *Creation Code* |
+| Where | the Inspector, *Variables* | in the room: double-click the placed instance, then *Creation Code* |
 | You type | a value per field (`WORLD_TYPE.LIGHT`, `room_bedroom`) | GML (`text = "* Hello."`) |
 | When it runs | before the instance's Create event | right after the instance's Create event |
 | Used for | settings the engine expects: a warp's target room, the world of a room | text, and functions such as `interaction_code` and `trigger_code` |
 
 When a chapter says "open its Variable Definitions", you fill a form. When it says "open
 its Instance Creation Code", you write code.
+
+Instance Creation Code belongs to **one placed instance**, not to the object, so you will
+not find it in the object editor. Open the room, select the layer the instance is on,
+and double-click the instance (or select it and use the Inspector): the window that
+opens has a **Creation Code** button. Two copies of the same object in a room each have
+their own.
 
 !!! tip "Testing a room"
     The game starts in the engine's test zone. To go to any room, use the console's Room

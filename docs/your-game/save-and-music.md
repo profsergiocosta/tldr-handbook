@@ -169,6 +169,11 @@ again, with a new name and a new wall.
 5. On **`collisions`**, four new `o_block` instances, exactly as in [the bedroom, Step 2](the-bedroom.md#step-2-floor-and-walls) (every room needs its own): back `(0, 0)` 16 × 3, left
    `(0, 0)` 1 × 12, right `(300, 0)` 1 × 12, bottom `(0, 220)` 16 × 1.
 
+The numbers below are for the openings in the example walls. If yours are somewhere
+else, place each warp and marker by [the rule in Leaving home](leaving-home.md#step-2-the-bedroom-door-becomes-an-exit),
+measured from your own opening: the warp on the row of floor right under it, as wide
+as it, and the marker in the next room two tiles below that room's opening.
+
 **From the mushroom cave to the fourth cave.** Open **`room_dark_glowcave`**.
 
 6. On **`Instances`**, place an **`o_trigger_warp`** at **`(250, 60)`**, scale **`2`**
