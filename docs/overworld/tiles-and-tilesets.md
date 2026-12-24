@@ -31,7 +31,7 @@ The naming is a convention too: tile layers are prefixed `t_`, which makes them 
 
 **Collisions sit at depth 0**, between the foreground and the props. The depth of that layer does not affect collision — `o_block` is found by object, not by layer — but keeping it at 0 in every room means you can copy instances between rooms without them jumping in front of your buildings.
 
-**Instances at 300** put NPCs and triggers behind the building tops but in front of the ground, which is what you want for a top-down scene.
+**Instances at 300** does not decide where the party and NPCs are drawn. They set their own depth every step, `-2000 - y` (`objects/o_actor/Step_2.gml:1`, `objects/o_ow_depthobj/Step_2.gml:1`), so they are in front of every tile layer except the foreground. Anything they should walk *behind* goes on the foreground layer, or becomes a depth-sorted object (below).
 
 ## Building a room
 
@@ -70,7 +70,7 @@ Parallax is a background layer job, not a tile layer job — put it behind every
 
 | Symptom | Cause |
 |---|---|
-| The player walks over a building | the tile layer's depth is greater than the player's; buildings belong above `400` in the table, foreground below `0` |
+| The player walks in front of a roof or treetop that should cover them | every layer with a depth above `-2000` is behind the party (they are at `-2000 - y`); put that part on the foreground layer, with a depth typed below `-2000`, or make it a depth-sorted object |
 | Foreground tiles draw behind the player | the layer has a positive depth — foreground needs a negative one |
 | The player walks through a painted wall | tiles are not solid; add `o_block` |
 | Tiles have hairline gaps when the camera moves | the camera is at a fractional position, or the room size is not a multiple of the tile size |

@@ -165,8 +165,11 @@ A **room** is a level or a screen. Double-click one in the Asset Browser to open
   **Instances** (objects), **Tiles** (painted with a tileset), **Assets** (sprites placed
   as decoration) and **Background** (a colour or a picture). Add one with the buttons
   under the layer list. Each layer has a **depth**: in GameMaker, a **larger depth is
-  further back**. [Rooms and collision](../overworld/rooms-and-collision.md#layer-layout)
-  has the order the engine's own rooms use.
+  further back**. GameMaker sets it from the layer's place in the list (higher in the
+  list is nearer), so you usually only drag the layers into order. The characters set
+  their own depth as they move, so they are not tied to their layer.
+  [Rooms and collision](../overworld/rooms-and-collision.md#layer-layout) has the order
+  the engine's own rooms use.
 - **Placing instances.** Select an Instances layer, then drag an object from the Asset
   Browser into the room. Drag its corner handles to stretch it.
 - **The Inspector.** Select an instance and its properties appear: position, scale, and

@@ -98,8 +98,9 @@ new name and a new wall.
 
 1. **Create → Room**, name it **`room_dark_meeting`**. **Width `320`**, **Height `240`**,
    grid **20 × 20**.
-2. Add the same four layers: `collisions` (0), `Instances` (300), `walls` (600),
-   `Background` (1200).
+2. Add the same four layers, in [the same order as the bedroom](the-bedroom.md#step-1-an-empty-light-world-room), from top to bottom: `collisions`,
+   `Instances`, `walls`, `Background`. Only the order matters; leave their depths as
+   GameMaker sets them.
 3. On **`Instances`**, place **`o_dev_world`** at `(0, 0)` and leave its **`world`** on
    **`WORLD_TYPE.DARK`**.
 4. On **`Instances`**, place **`o_dev_playermarker`** at **`(60, 100)`**, below the
@@ -109,7 +110,7 @@ new name and a new wall.
    On **`walls`**, drag it in at **`(0, 0)`**.
 6. On **`Background`**, set the **Sprite** to `spr_dark_floor` and tick **Horizontal
    Tile** and **Vertical Tile**, as in the first cave.
-7. On **`collisions`**, the same four `o_block` walls: back `(0, 0)` 16 × 3, left
+7. On **`collisions`**, four new `o_block` instances, exactly as in [the bedroom, Step 2](the-bedroom.md#step-2-floor-and-walls) (every room needs its own): back `(0, 0)` 16 × 3, left
    `(0, 0)` 1 × 12, right `(300, 0)` 1 × 12, bottom `(0, 220)` 16 × 1. The back wall
    covers the arch and the cave mouth; you walk *into* the arch, not through it (Step 2).
 

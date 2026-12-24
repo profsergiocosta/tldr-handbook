@@ -41,7 +41,7 @@ Rooms are organised by depth, and the engine's own rooms follow a consistent ord
 
 Remember: **in GameMaker, a larger depth is further back.** The foreground tile layer is at `-4000` precisely so it draws in front of the party.
 
-You do not have to match this exactly, but keeping collisions at `0` and instances around `300` means you can copy code and creation snippets between rooms without surprises.
+You do not have to match these numbers. For the layers behind the party only the **order** matters, because the party, NPCs and signs set their own depth every step, `-2000 - y` (`objects/o_actor/Step_2.gml:1`, `objects/o_ow_depthobj/Step_2.gml:1`), which puts them in front of every layer above `-2000`. A layer that must cover them, like the foreground, needs a depth typed below `-2000`; the engine uses `-4000`.
 
 ## Walls
 

@@ -15,7 +15,7 @@ already have shown in the Light World.
 
 To make any room a Light World room:
 
-1. Place **`o_dev_world`** on the `Instances` layer (depth `300`).
+1. Place **`o_dev_world`** on the `Instances` layer.
 2. Open its **Variable Definitions** in the Inspector.
 3. Set **`world`** to **`WORLD_TYPE.LIGHT`**.
 

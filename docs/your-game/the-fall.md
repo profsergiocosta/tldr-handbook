@@ -182,12 +182,15 @@ that names a room it cannot find. Step 3 makes it.
 ## Step 3 — The first Dark World room
 
 This is [The bedroom, Steps 1 and 2](the-bedroom.md#step-1-an-empty-light-world-room)
-once more, with one value different.
+once more, with one value different. (You can also duplicate a room you already have,
+as in the [shortcut in Leaving home](leaving-home.md#step-1-the-living-room-empty); then
+delete its objects, change the pictures and set `o_dev_world` to `WORLD_TYPE.DARK`.)
 
 1. **Create → Room**, name it **`room_dark_arrival`**. **Width `320`**, **Height `240`**,
    grid **20 × 20**.
-2. Add the same four layers: `collisions` (0), `Instances` (300), `walls` (600),
-   `Background` (1200).
+2. Add the same four layers, in [the same order as the bedroom](the-bedroom.md#step-1-an-empty-light-world-room), from top to bottom: `collisions`,
+   `Instances`, `walls`, `Background`. Only the order matters; leave their depths as
+   GameMaker sets them.
 3. On **`Instances`**, place **`o_dev_world`** at `(0, 0)`. Its **`world`** is already
    **`WORLD_TYPE.DARK`**, the object's default (`objects/o_dev_world/o_dev_world.yy:32`).
    Leave it. This one value is the whole difference between this room and the house.
@@ -197,8 +200,8 @@ once more, with one value different.
    drag in `spr_dark_wall` at **`(0, 0)`**. On **`Background`**, set the **Sprite** to
    `spr_dark_floor` and tick **Horizontal Tile** and **Vertical Tile**, as in
    [Drawing the bedroom](drawing-the-bedroom.md#the-floor).
-6. On **`collisions`**, the same four `o_block` walls as the bedroom: back `(0, 0)`
-   16 × 3, left `(0, 0)` 1 × 12, right `(300, 0)` 1 × 12, bottom `(0, 220)` 16 × 1. The
+6. On **`collisions`**, four new `o_block` instances, exactly as in [the bedroom, Step 2](the-bedroom.md#step-2-floor-and-walls) (every room needs its own):
+   back `(0, 0)` 16 × 3, left `(0, 0)` 1 × 12, right `(300, 0)` 1 × 12, bottom `(0, 220)` 16 × 1. The
    back wall covers the arch too; it stays closed until
    [Berto joins the party](berto-joins.md).
 

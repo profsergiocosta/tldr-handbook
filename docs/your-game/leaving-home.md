@@ -108,10 +108,31 @@ both: one player marker and two landing markers
 This is [The bedroom, Steps 1 and 2](the-bedroom.md#step-1-an-empty-light-world-room)
 again, with a new name and new pictures.
 
+!!! tip "A shortcut: duplicate the bedroom"
+    Instead of items 1 to 4 and 8 below, you can copy the room: in the **Asset Browser**,
+    right-click **`room_bedroom`** → **Duplicate**, and rename the copy
+    **`room_living_room`**. The copy has the same size, grid, four layers in the same
+    order, `o_dev_world`, player marker and four `o_block` walls. Then check four things
+    before you go on:
+
+    1. **Delete what belongs only to the bedroom:** the bed, the desk and the door
+       objects. Their **Instance Creation Code** was copied with them, so a copied door
+       would still show the bedroom's text, or, after Step 2, take you to the wrong place.
+    2. **Change the pictures:** the wall on `walls` and the floor on `Background`
+       (items 6 and 7).
+    3. **Move the player marker** to `(60, 100)` (item 4).
+    4. **Check `o_dev_world`:** `WORLD_TYPE.LIGHT` is right for the living room. When you
+       copy a house room for a Dark World room later, set it back to `WORLD_TYPE.DARK`.
+
+    The rest of the steps are the same either way. The duplicate saves typing, not
+    understanding: if something behaves oddly in the copy, it is almost always an
+    instance that came along with its old code.
+
 1. **Create → Room**, name it **`room_living_room`**. **Width `320`**, **Height `240`**,
    grid **20 × 20**.
-2. Add the same four layers as the bedroom: `collisions` (0), `Instances` (300),
-   `walls` (600), `Background` (1200).
+2. Add the same four layers, in [the same order as the bedroom](the-bedroom.md#step-1-an-empty-light-world-room), from top to bottom: `collisions`,
+   `Instances`, `walls`, `Background`. Only the order matters; leave their depths as
+   GameMaker sets them.
 3. On **`Instances`**, place **`o_dev_world`** at `(0, 0)` with **`world`** set to
    **`WORLD_TYPE.LIGHT`**.
 4. On **`Instances`**, place **`o_dev_playermarker`** at **`(60, 100)`**.
@@ -124,7 +145,9 @@ again, with a new name and new pictures.
 7. Select **`Background`**, set its **Sprite** to `spr_living_floor`, tick
    **Horizontal Tile** and **Vertical Tile**, and leave its **Colour** white
    ([Drawing the bedroom, Step 4](drawing-the-bedroom.md#the-floor) says why).
-8. On **`collisions`**, place the same four `o_block` walls as in the bedroom: back
+8. On **`collisions`**, place four new `o_block` instances, exactly as in
+   [the bedroom, Step 2](the-bedroom.md#step-2-floor-and-walls). Each room needs walls of its own: the bedroom's blocks belong to the
+   bedroom, and without these Kris walks out through the wall. The same four: back
    `(0, 0)` scaled 16 × 3, left `(0, 0)` 1 × 12, right `(300, 0)` 1 × 12, bottom
    `(0, 220)` 16 × 1.
 

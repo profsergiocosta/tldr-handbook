@@ -124,8 +124,8 @@ again, with a new name and a new wall.
 **The room.**
 
 1. **Create → Room**, name it **`room_dark_glowcave`**. **Width `320`**, **Height
-   `240`**, grid **20 × 20**, with the same four layers: `collisions` (0), `Instances`
-   (300), `walls` (600), `Background` (1200).
+   `240`**, grid **20 × 20**, with the same four layers in [the same order as the bedroom](the-bedroom.md#step-1-an-empty-light-world-room):
+   `collisions`, `Instances`, `walls`, `Background`, from top to bottom.
 2. On **`Instances`**: **`o_dev_world`** at `(0, 0)`, left on **`WORLD_TYPE.DARK`**,
    and **`o_dev_playermarker`** at **`(50, 100)`**, below the cave mouth on the left.
 3. **Create → Sprite**, **`spr_dark_wall_3`**, **Import**
@@ -133,7 +133,7 @@ again, with a new name and a new wall.
    On **`walls`**, drag it in at **`(0, 0)`**.
 4. On **`Background`**, the **Sprite** `spr_dark_floor`, with **Horizontal Tile** and
    **Vertical Tile** ticked.
-5. On **`collisions`**, the same four `o_block` walls: back `(0, 0)` 16 × 3, left
+5. On **`collisions`**, four new `o_block` instances, exactly as in [the bedroom, Step 2](the-bedroom.md#step-2-floor-and-walls) (every room needs its own): back `(0, 0)` 16 × 3, left
    `(0, 0)` 1 × 12, right `(300, 0)` 1 × 12, bottom `(0, 220)` 16 × 1. The back wall
    also closes the tunnel on the right, for now.
 

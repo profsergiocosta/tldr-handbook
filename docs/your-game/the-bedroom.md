@@ -66,19 +66,23 @@ already done.
    not need to scroll.
 3. Set the grid to **20 × 20**.
 4. A new room comes with an **`Instances`** layer and a **`Background`** layer. Add two
-   more in the layer panel, so you have:
+   more in the layer panel (an Instances layer named `collisions` and an Asset layer
+   named `walls`), and drag them so the list reads, **from top to bottom**:
 
     ```text
-    Layer Name     Type         Depth   Contents
-    ──────────────────────────────────────────────────────────────
-    collisions     Instances        0   o_block (invisible walls)
-    Instances      Instances      300   controller, marker, furniture, trigger
-    walls          Asset          600   the placeholder wall
-    Background     Background    1200   the floor colour
+    Layer Name     Type         Contents
+    ──────────────────────────────────────────────────────────
+    collisions     Instances    o_block (invisible walls)
+    Instances      Instances    controller, marker, furniture, trigger
+    walls          Asset        the placeholder wall
+    Background     Background   the floor colour
     ```
 
-    This is the same convention as [Your first room](../overworld/your-first-room.md#set-up-the-layer-hierarchy),
-    with only the layers a small room needs.
+    The order is all you set. Do not type a depth for any of these layers: GameMaker
+    numbers them by their place in the list, as in the engine's own example room
+    (below, *Why the order is enough*). This is the same order as
+    [Your first room](../overworld/your-first-room.md#set-up-the-layer-hierarchy), with
+    only the layers a small room needs.
 
 5. On the **`Instances`** layer, place **`o_dev_world`** in a corner, at `(0, 0)`. Open
    its **Variable Definitions** in the Inspector and set **`world`** to
@@ -95,6 +99,24 @@ zone, that is expected for now (Step 7 deals with it). The Light World changes t
 sprites, the pause menu (++c++), the walking speed and the text box on its own;
 [Light World and Dark World](../overworld/light-and-dark-world.md#what-changes-in-the-light-world)
 lists each change.
+
+!!! note "Why the order of the layers is enough"
+    A layer's **depth** decides what is drawn in front: a smaller number is nearer the
+    camera. GameMaker gives each layer a depth from its place in the list, unless you
+    tick the layer's override and type one. The engine's own Light World room types a
+    depth for only one layer, a foreground at `-4000`
+    (`rooms/room_ex_light_world/room_ex_light_world.yy:24`); its `Instances`, `assets`
+    and `Background` layers are numbered by GameMaker (`:42`, `:49` and `:50`).
+
+    The characters do not use their layer's depth at all. Every step, the engine sets
+    each one's depth to **`-2000 - y`**: the party in `objects/o_actor/Step_2.gml:1`,
+    NPCs, signs and other depth-sorted objects in `objects/o_ow_depthobj/Step_2.gml:1`.
+    So they are always in front of the walls and the floor, whatever numbers those
+    layers have, and the one lower on the screen is in front of the other.
+
+    The only layer that needs a typed number is one that must **cover** the party, such
+    as treetops or an awning in the foreground: give it a depth below `-2000`, as the
+    engine does with `-4000`. None of the rooms in this part needs one.
 
 !!! note "Why the order of the two objects does not matter"
     `o_dev_world` switches the world in its **Create** event. `o_dev_playermarker` creates

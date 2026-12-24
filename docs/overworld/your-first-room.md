@@ -49,16 +49,18 @@ t_ground            Tiles        1000      Walkable floor tiles
 Background          Background   1200      Solid background color (#161224)
 ```
 
-!!! tip "Why depth order matters"
-    Remember: **larger numbers are further back**. Placing `t_foreground` at `-4000` ensures it draws over the party and NPCs, while `Instances` at `300` ensures characters walk in front of the floor (`1000`) but behind the tops of walls (`500`).
+!!! tip "What the depth numbers do"
+    **Larger numbers are further back.** GameMaker numbers the layers by their place in the list, so for every layer but one, putting them in this order is all you do; the numbers in the table are roughly what you will see, not values to type.
 
-    The depth of each layer is shown in its properties. If yours are not exactly these numbers, the one that matters is `t_foreground`: it must have a smaller depth than the characters, or they walk over it instead of under it. I have not checked where each GameMaker version lets you type a layer's depth; compare with the layers of `room_ex_city` if yours behave differently.
+    The party, NPCs and signs do not use their layer's depth. Every step the engine sets each one's depth to **`-2000 - y`** (`objects/o_actor/Step_2.gml:1` for the party, `objects/o_ow_depthobj/Step_2.gml:1` for NPCs and signs). So they are drawn in front of every layer whose depth is above `-2000`, the tops of walls included, and the one lower on the screen is in front of the other.
+
+    That is why `t_foreground` is the one layer with a typed depth: at `-4000` it covers the party. The engine's Light World room does the same with its foreground layer (`rooms/room_ex_light_world/room_ex_light_world.yy:24`). In the layer's properties, tick the override next to its depth and type `-4000`. I have not checked the exact label in every GameMaker version.
 
 ---
 
 ## Step 1 — The two essential objects
 
-Switch to the **`Instances`** layer (depth `300`) and place these two objects:
+Switch to the **`Instances`** layer and place these two objects:
 
 1. **`o_dev_world`**: Drop it anywhere in the room (e.g. at `(20, 20)`).
    - In its **Variables** panel, ensure `world` is set to `WORLD_TYPE.DARK` (or `WORLD_TYPE.LIGHT` if your room is in the Light World).
