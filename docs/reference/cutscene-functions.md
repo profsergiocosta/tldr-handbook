@@ -22,6 +22,8 @@ A cutscene is a queue: `cutscene_create()` starts it, each `cutscene_*` call add
 | `cutscene_actor_move(who, movement, [wait])` | queues a walk; see below |
 | `cutscene_actor_override(inst, bool)` | lets you set an actor's sprite by hand |
 | `cutscene_camera_pan(x, y, frames, [wait], [ease])` | queues a camera move |
+| `cutscene_instance_create(obj, x, y, depth, [struct])` | queues an `instance_create` (`scripts/cutscene_events/cutscene_events.gml:82`) |
+| `cutscene_enc_wait(bool)` | in a battle, holds (`true`) or releases (`false`) the battle's own flow while a scene such as a spell plays; it sets `o_enc.waiting` (`scripts/cutscene_shortcuts/cutscene_shortcuts.gml:77-79`) |
 
 ## `actor_movement`
 

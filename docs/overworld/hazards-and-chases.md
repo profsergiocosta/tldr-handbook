@@ -109,21 +109,32 @@ Let's make a simple moving obstacle that crosses the road and damages the red SO
 
 ### Step 4 — Place a hazard spawner in the room
 
-1. In your room, place an `o_trigger` or simple controller at the right edge of the road.
-2. In its **Instance Creation Code**, spawn cars periodically. `time_source_create` is GameMaker's built-in timer: here it calls the function every 40 frames, forever (`-1` repetitions), until the room ends.
+The spawner is a small object of its own that uses an **alarm** to make a car every 40
+frames ([Alarms](../getting-started/gamemaker-basics.md#alarms) explains them). An alarm
+belongs to its instance, so it stops by itself when the room ends and the spawner goes
+with it.
 
-```gml
-// Instance Creation Code of spawner
-trigger_code = function() {
-    // Spawns a hazard car moving left every 40 frames
-    time_source = time_source_create(time_source_game, 40, time_source_units_frames, function() {
-        if instance_exists(o_dodge_controller) && o_dodge_controller.dodge_mode {
-            instance_create(o_hazard_car, x, y, depth, {});
-        }
-    }, [], -1);
-    time_source_start(time_source);
-};
-```
+1. Create an Object named **`o_hazard_spawner`**, with no sprite and no parent.
+2. Add a **Create Event**:
+   ```gml
+   alarm[0] = 40      // the first car in 40 frames
+   ```
+3. Add an **Alarm 0** event (*Add Event → Alarm → Alarm 0*):
+   ```gml
+   // make a car only while the dodge zone is on
+   if instance_exists(o_dodge_controller) && o_dodge_controller.dodge_mode
+       instance_create(o_hazard_car, x, y, depth)
+
+   alarm[0] = 40      // and count down again for the next one
+   ```
+4. Place one **`o_hazard_spawner`** on the `Instances` layer at the right edge of the road,
+   where the cars should come in.
+
+!!! warning "Why not `time_source_create`"
+    GameMaker's time sources are not tied to a room or an instance: one started here keeps
+    firing after the player leaves, and then reads the `x` and `y` of a spawner that no
+    longer exists. The engine stops its own time sources by hand when a room ends
+    (`objects/o_intro_legend/Other_5.gml`). An alarm needs none of that.
 
 ---
 
@@ -177,3 +188,7 @@ function dodge_gameover() {
 | Red SOUL does not appear in hazard zone | Missing `o_trigger_dodge` or `o_dodge_controller` in the room |
 | Dodging remains stuck on after leaving the area | `o_trigger_dodge` was deleted or did not execute `trigger_exit_code` |
 | Overworld bullets do not deal damage | The bullet object was not parented to `o_dodge_bullet` |
+
+## Next
+
+[Shortcut doors and mechanisms](shortcuts-and-triggers.md): fast-travel doors, slides, switches and looping rooms.

@@ -122,7 +122,7 @@ So `"{col(y)}* Welcome.{col(w)}{p}{e}"` is one box with a yellow line. Every tag
     If your game is in Portuguese or another language with accents, do [Fonts and accents](../getting-started/fonts-and-accents.md) before you write much dialogue: out of the box, accented letters simply vanish.
 
 !!! warning "`{preset(...)}` changes the font"
-    `{preset(enemy_text)}` sets `font = loc_font("enc")` (`objects/o_text_typer/Other_10.gml:99`), which resolves to a **different font asset** from ordinary dialogue. If some text renders without accents while the rest is fine, look for a preset. See [Fonts and accents](../getting-started/fonts-and-accents.md).
+    `{preset(enemy_text)}` sets `font = loc_font("enc")` (`objects/o_text_typer/Other_10.gml:99`), which resolves to a **different font asset** from ordinary dialogue. If some text renders without accents while the rest is fine, look for a preset. [More about fonts](../appendix/fonts.md#font_dotumche-the-enemy-bubble) fixes that font.
 
 ## Which function starts the text?
 
@@ -160,7 +160,7 @@ If the prop should also block movement or animate like a character, parent it to
 | The NPC does not animate while talking | `talking` is never set — give the NPC a `link_id` and put the matching `{link(...)}` tag in the text ([Leaving home](../your-game/leaving-home.md#her-object) does it step by step) |
 | The text prints the tags literally | a typo in the tag name; unknown commands are not errors |
 | The NPC forgets it met you | `memory_set` was never called, or it ran outside the cutscene queue |
-| Accents missing only in battle bubbles | `{preset(enemy_text)}` uses a different font — see [Fonts and accents](../getting-started/fonts-and-accents.md) |
+| Accents missing only in battle bubbles | `{preset(enemy_text)}` uses a different font — see [More about fonts](../appendix/fonts.md#font_dotumche-the-enemy-bubble) |
 
 ## Next
 

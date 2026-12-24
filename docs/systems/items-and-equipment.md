@@ -1,4 +1,4 @@
-# Items, equipment, and spells
+# Items and equipment
 
 In tlDR Engine, all items (snacks, key items, swords, defensive ribbons and magic spells) inherit from a single structure: the **`item()` constructor** (`scripts/item/item.gml`). Each kind has its own child to start from: `item_consumable()` for snacks, `item_weapon()` and `item_armor()` for equipment, `item_spell()` for spells. Items can be used from the overworld pause menu, selected during turn-based combat, equipped by specific party members, bought/sold in shops, or discovered inside chests.
 
@@ -43,7 +43,7 @@ Let's create:
 3. A custom weapon for Kris that boosts attack.
 4. An overworld treasure chest (`o_ow_chest`) in your room that awards the item when opened.
 
-(That is four things in five steps, numbered from 0.)
+(Step 0 makes the script, Steps 1 to 4 make the four things, and Step 5 tests them.)
 
 ---
 

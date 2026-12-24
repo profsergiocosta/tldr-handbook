@@ -230,7 +230,7 @@ Without the `{link(...)}` in `flavor_prefix`, `talking` never becomes `true` and
 
 | Symptom | Cause |
 |---|---|
-| Exiting the shop spawns Kris at `(0, 0)` | Missing `o_dev_marker_land` with matching `m_id` in the return room |
+| Exiting the shop puts Kris on the room's `o_dev_playermarker`, not at the counter | Missing `o_dev_marker_land` with matching `m_id` in the return room |
 | Shop items show cost 0 | `buy_price` was omitted or set to 0 in the item struct definition |
 | Shop crashes on talk option | Topic dialogue array was not formatted as string array or string |
 | Vending machine crashes | Used `shop_start()` instead of `shop_ow_start()` without setting return room |

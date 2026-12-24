@@ -414,7 +414,7 @@ function rpg_enemy_sonso() : enemy() constructor {
 
 ### What an ACT is
 
-In the battle menu, **ACT** is the middle button — the one that hurts nobody.
+In the battle menu, **ACT** is the second of the five buttons, right after FIGHT — the one that hurts nobody.
 While `FIGHT` removes HP and `ITEM` uses inventory, ACT opens a submenu of
 **actions written specifically for that creature**: Check, Call, Ignore,
 Compliment, Dance, whatever the scene needs.

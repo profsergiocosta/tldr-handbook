@@ -92,7 +92,7 @@ Anywhere you can run code:
 room_goto(room_my_next_area);
 ```
 
-Fine for prototyping, but the party will spawn at that room's `o_dev_playermarker`, which is rarely where you want them to arrive. With neither a player marker nor a landing marker, they appear at `(0, 0)`.
+Fine for prototyping, but the party will spawn at that room's `o_dev_playermarker`, which is rarely where you want them to arrive. A room with no player marker creates nobody at all (`objects/o_dev_playermarker/Other_4.gml:1-4`).
 
 ### The proper way: warp triggers
 

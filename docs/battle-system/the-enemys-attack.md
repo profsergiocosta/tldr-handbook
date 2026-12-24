@@ -388,16 +388,24 @@ enemy finished.**
 
 #### Testing `ev_hurt`
 
-The trigger is HP ≤ 40% — with `hp = 60`, below 24. Rather than grinding down to
-it, lower the health temporarily:
+The trigger is HP ≤ 40% — with `hp = 60`, below 24. Two things make that hard to see
+in a real fight: the hook reads the HP from **before** the hit, and one FIGHT from Kris
+takes far more than 24. His damage is his attack times the timing accuracy, divided by
+20, minus three times the enemy's defence (`objects/o_enc_fightstick/Other_11.gml:31-33`):
+about 67 for an ordinary hit on Sonso, up to about 100 for a perfect one. So at 60 HP
+the cat is usually gone before the hook ever sees a low number.
+
+For the test, start him **already below the line** and with enough HP to survive a hit:
 
 ```gml
-    hp     = 10
-    max_hp = 10
+    hp     = 120
+    max_hp = 400
 ```
 
-One FIGHT crosses the line. What to watch for **the following round** (remember,
-the hook reads pre-damage HP, so the effect lags a turn):
+120 is below 40% of 400, so the very first FIGHT runs the hook with a low HP, and no
+single hit from Kris takes 120. Let **only Kris** use FIGHT that round (the others
+DEFEND, or take them out of the party with ++tab++ + ++p++), because two hits can.
+What to watch for **after that hit**:
 
 | Signal | Where to look |
 |---|---|
@@ -537,7 +545,7 @@ fight (`scripts/enc_scripts/enc_scripts.gml:157`).
 | The console does nothing when you type | it is not a text prompt — **hold** ++tab++ and **hold** the letter |
 | The fight crashes the moment it opens | `new` missing in `enemies = [ new rpg_enemy_sonso() ]` |
 | Accents do not appear | fonts ship with range 32–127 — see [Fonts and accents](../getting-started/fonts-and-accents.md) |
-| Fixed a font and the enemy bubble is still wrong | the bubble uses `font_dotumche`, not the one you fixed |
+| Fixed a font and the enemy bubble is still wrong | the bubble uses `font_dotumche`, not the one you fixed — see [More about fonts](../appendix/fonts.md#font_dotumche-the-enemy-bubble) |
 | The battle freezes and never leaves the turn | missing `event_inherited()` in the turn object's Step |
 | You edited `o_turn` by accident and every fight broke | you were in the parent's tab — check the tab title says `o_turn_sonso` |
 | Bullets from the last round appear in the next | missing `instance_destroy(o_enc_bullet)` in Destroy |

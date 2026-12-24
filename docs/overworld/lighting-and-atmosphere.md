@@ -164,12 +164,18 @@ Now, as Kris explores the room, a circle of warm lantern light moves with them s
 
 #### Step 3.5 (optional) — Give the lantern an actual orange tint
 
-Since `image_blend` alone doesn't tint the revealed area (see the warning above), add a second, additively-blended draw pass on top of the cutout to get a real warm glow:
+Since `image_blend` alone doesn't tint the revealed area (see the warning above), add a second, additively-blended draw pass to get a real warm glow.
+
+First, make the torch visible. `o_lb_dl_light_source` is **invisible** (`"visible": false` in `objects/o_lb_dl_light_source/o_lb_dl_light_source.yy:42`) and has no Draw event of its own: the cutout is drawn by `o_lb_dl_controller`, which goes through every light source in its own Draw event (`objects/o_lb_dl_controller/Draw_0.gml`). GameMaker never runs the Draw event of an invisible instance, so a Draw event on the torch does nothing until you add this line at the end of its **Create** event:
+
+```gml
+visible = true;   // so that the Draw event below runs
+```
+
+Then add the **Draw** event. The halo is drawn under the darkness layer, and shows through the hole that the controller cuts:
 
 ```gml
 // Draw Event of o_player_torch
-event_inherited(); // let the darkness cutout (bm_subtract) happen as usual
-
 gpu_set_blendmode(bm_add);
 draw_sprite_ext(
     spr_player_torch_light,
@@ -183,7 +189,7 @@ draw_sprite_ext(
 gpu_set_blendmode(bm_normal);
 ```
 
-This draws a translucent orange halo *on top of* the area already revealed by the subtract cutout — giving the warm firelight tone without interfering with the `bm_subtract` mask that makes the cutout itself work.
+This draws a translucent orange halo where the light is; the controller's darkness layer, drawn later at depth `-4000`, has a hole in the same place, so the halo shows through it and nowhere else. The cutout itself is not affected: the controller draws it from the torch's sprite, position and scale whether the torch is visible or not.
 
 ---
 
@@ -267,3 +273,7 @@ Run your game (`F5`) and test the atmosphere:
 | Moving torch lags behind player | Position was updated in `Step` instead of `End Step` or after camera update |
 | Reflections do not appear on water | `o_reflection_manager` is missing from the room, or distance between actor and manager exceeds 20 px |
 | Footsteps do not play when walking | `o_dev_ambiance` missing or `footsteps` variable definition is set to `false` |
+
+## Next
+
+This is the last chapter. The two appendices, [More about fonts](../appendix/fonts.md) and [A quick course in pixel art](../appendix/pixel-art.md), and the Reference pages are for when you need them.

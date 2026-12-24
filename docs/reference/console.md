@@ -16,7 +16,7 @@ The console is not a text prompt. **Hold ++tab++**, then keep holding it and **h
 | ++d++ | Wipe Save Files | Erase save data |
 | ++n++ | Open Intro Sequence | Play the intro |
 
-Inside any picker, ++up++ / ++down++ move, ++enter++ confirms and ++esc++ cancels (`objects/o_dev_selector/Step_0.gml:157`).
+In the Room, Encounter, Item and Intro pickers, ++up++ / ++down++ move, ++left++ / ++right++ switch between the categories at the top, typing a letter starts a search, ++enter++ confirms and ++esc++ cancels (`objects/o_dev_selector/Step_0.gml:23-104` and `:157`). **Party Select** is a different screen: ++left++ / ++right++ move between the characters (`objects/o_dev_partyselect/Step_0.gml:3-6`), ++enter++ adds or removes one, and ++esc++ closes it.
 
 ## Things to know
 

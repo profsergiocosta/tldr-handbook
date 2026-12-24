@@ -124,7 +124,7 @@ The engine calls it as `method_call(act.exec, array_concat([target, acting_membe
     If you need the index, use `self.slot`, which the engine fills in (`objects/o_enc_anim/Alarm_1.gml:69`). To read your own fields from inside, define it with `method(self, function() { ... })`.
 
 !!! info "The bubble uses a different font"
-    It is rendered with `{preset(enemy_text)}`, which switches the font to `loc_font("enc")` — a **different asset** from ordinary dialogue. See [Fonts and accents](../getting-started/fonts-and-accents.md).
+    It is rendered with `{preset(enemy_text)}`, which switches the font to `loc_font("enc")` — a **different asset** from ordinary dialogue. [More about fonts](../appendix/fonts.md#font_dotumche-the-enemy-bubble) fixes it.
 
 ## Sprites
 

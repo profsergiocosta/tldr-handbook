@@ -1,7 +1,7 @@
 # Berto joins the party
 
-At the end of the last chapter the character stood alone in a purple cave, with a dark
-arch in the back wall that did not open. In this chapter it opens. On the other side is
+At the end of [The fall to the Dark World](the-fall.md) the character stood alone in a
+purple cave, with a dark arch in the back wall that did not open. In this chapter it opens. On the other side is
 a second cave, and someone is already there: **Berto**, the character you drew and
 registered in the last two chapters, who fell into the Dark World before you did. The
 character talks to him, he asks to come along, and from then on he walks behind the
@@ -44,7 +44,7 @@ example Berto from [A new character](berto-sprites.md#an-example-berto). This
 is the room with him in it, enlarged three times:
 
 ![The second Dark World room: the same purple rock with cyan crystals, a dark arch on
-the left, a rough cave mouth on the right, and Berto in his orange shirt standing on
+the left, a rough cave mouth on the right, and Berto in his orange hoodie standing on
 the indigo floor, facing down](../images/dark-world/preview/room_dark_meeting_x3.png)
 
 The wall, at its real size and ready to **Import** in the sprite editor, is

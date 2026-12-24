@@ -271,7 +271,8 @@ own main character is a bigger job, and it has its own chapters later in this pa
   character, so that its name can go into that `["kris"]` list.
 
 Unlike the furniture, a character's origin goes at the **feet**, not the top-left
-corner. The furniture does not need that because the character never walks behind it.
+corner. The furniture can keep the top-left because the character never walks all the
+way around it (see *Who is in front* in Step 2); a character walks around everything.
 
 ---
 

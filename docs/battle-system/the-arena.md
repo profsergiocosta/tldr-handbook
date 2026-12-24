@@ -125,7 +125,7 @@ __support_destroy_check()
 
     The guard works because `timer` only starts counting after User Event 1, which runs **after** the box is born. If `timer > 0`, the box certainly exists. It is the engine's own idiom — see `objects/o_turn_default_dark/Step_0.gml`.
 
-    The code in The enemy's attack escaped this by accident: every bullet pattern sat inside conditions like `timer % 30 == 0 && timer > 0` or `timer == 10`, which already required `timer > 0`. Add any bare line to the Step and the guard becomes necessary.
+    The Step from The enemy's attack already starts with this guard; keep it above every line that touches the box. It matters even for the bullet patterns: the Swipes' `timer % 30 == 0` is also true when `timer` is 0, so without the guard the first swipe would try to spawn before the box exists.
 
 `sine(divisor, multiplier)` is an engine function (`scripts/custom/custom.gml:567`): it returns a sine based on `o_world.frames`. Smaller divisor = faster; larger multiplier = wider.
 
@@ -465,7 +465,7 @@ That is the same trick `o_turn_default_dark` uses.
 
 By default the fight ends when every enemy has left the field. But `win_condition` is your function — you can end it for any reason.
 
-A Sonso who just wants to be left alone: survive three rounds without attacking him and he leaves on his own.
+A Sonso who just wants to be left alone: survive three rounds and he leaves on his own. (The code below does not check whether you attacked him; that would need a flag set in your FIGHT handling, for example in `ev_hurt`.)
 
 ```gml
 // in enc_set()

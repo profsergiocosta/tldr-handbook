@@ -214,9 +214,11 @@ is a child of `o_actor_e`
    [`spr_save_crystal_strip4.png`](../images/save/spr_save_crystal_strip4.png):
    GameMaker cuts a file whose name ends in `_strip4` into 4 frames, as for Berto's walk
    ([A new character](berto-sprites.md#an-example-berto)).
-2. Set the **origin** to **Bottom Centre** (`10, 19`) and **Fps** to **6**. That is
-   what the engine's own save point uses: origin `10, 19` and 6 frames per second
-   (`sprites/spr_ow_save/spr_ow_save.yy:31`, `:67`, `:88-89`).
+2. Set the **origin** to **`10, 19`**, the middle of the bottom row (the **Bottom
+   Centre** preset, then one pixel up if it shows `20`), and **Fps** to **6**. The
+   engine's own save point uses the same origin and speed, `10, 19` and 6 frames per
+   second (`sprites/spr_ow_save/spr_ow_save.yy:31`, `:67`, `:88-89`); its sprite is
+   20 × 19, one row shorter than the crystal, so there the preset alone gives `10, 19`.
 3. Set the **collision mask** to *Manual*, type *Rectangle*, from **left `0`, top `9`**
    to **right `19`, bottom `18`**: the bottom half of the picture. These are the
    numbers of the engine's save point (`sprites/spr_ow_save/spr_ow_save.yy:4-9`). The
@@ -300,9 +302,9 @@ Lumo is not there.
 **Where exactly do you appear?** At the room's **`o_dev_playermarker`**, not in front
 of the crystal. The file keeps the room, not the position (the `ROOM` entry, above), and
 when a room opens with no door to arrive through, the player marker creates the party
-on itself (`objects/o_dev_playermarker/Other_4.gml:1-4`). That is why Step 1 put the
-marker near the crystal, below the tunnel. If you want to appear right in front of the
-crystal, move the marker to `(160, 140)`.
+on itself (`objects/o_dev_playermarker/Other_4.gml:1-4`). Step 1 put the marker below
+the tunnel, so that is where you appear, a few steps from the crystal. If you want to
+appear right in front of the crystal, move the marker to `(160, 140)`.
 
 !!! tip "Wiping the saves while you test"
     Old test files can send you to a room that has changed since. ++tab++ + ++d++ wipes

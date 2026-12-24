@@ -253,8 +253,9 @@ The ones you will use most:
 | ++d++ | Wipe the save files |
 | ++h++ | Show every command |
 
-Inside any picker, ++up++ / ++down++ move, ++enter++ confirms and ++esc++ cancels. The
-full list is in the [console reference](../reference/console.md).
+Inside a picker, ++up++ / ++down++ move, ++enter++ confirms and ++esc++ cancels, and
+typing a letter searches the list. Party Select is the exception: there ++left++ /
+++right++ move. The full list is in the [console reference](../reference/console.md).
 
 !!! warning "The console blocks the game while it is open"
     Holding ++tab++ sets `global.console = true`, and much of the engine, triggers

@@ -137,3 +137,5 @@ spr_px_walker_left_strip4
 spr_px_walker_right_strip4
 spr_px_bwalker_idle_strip2
 spr_px_blob_idle_strip4
+o_hazard_spawner
+o_gate_switch

@@ -233,10 +233,10 @@ Battle bubbles and menus are drawn with the other two fonts, so they can still l
 
 ```bash
 git checkout -- fonts/
-rm -f fonts/*/*.old.png fonts/*/*.old.yy
+git clean -f fonts/
 ```
 
-The `rm` clears the backups GameMaker makes when it regenerates. Then **close and reopen the project** so the IDE rereads the bitmaps from disk.
+The first line puts back every font file Git knows, including the `.old.png` and `.old.yy` backups that the engine itself ships (they are part of the repository, so do not delete them by hand). The second removes only files Git does not know, such as new backups GameMaker made while regenerating. Then **close and reopen the project** so the IDE rereads the bitmaps from disk.
 
 ---
 

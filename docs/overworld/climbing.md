@@ -159,3 +159,7 @@ climb_stop_nearest();
 | Player gets stuck at the top ledge and cannot walk | `o_dev_climb_catcher` is missing or does not overlap the top `o_dev_climb_tile` |
 | Followers remain invisible after climbing | `climb_stop_nearest()` was bypassed or `party_fade_in()` was not called |
 | Player cannot jump across a gap | Gap between `o_dev_climb_tile` instances exceeds `jump_reach_max` (50 pixels) |
+
+## Next
+
+[Hazards, chases, and dodging](hazards-and-chases.md): enemies that patrol and chase on the map, and dodging with the soul outside a battle.

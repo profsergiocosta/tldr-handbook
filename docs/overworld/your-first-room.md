@@ -336,7 +336,7 @@ Play through your new room and verify each interaction:
 | The trigger fires once and never again | Missing `triggered = false` inside `trigger_exit_code` |
 | The prophecy mural is always black/invisible | The trigger did not call `lighting_on()` or `o_eff_lighting_controller` was disabled |
 | The NPC does not turn or speak | The instance is not parented to `o_ow_npc` or `o_ow_interactable` |
-| Warping lands the player at the origin `(0, 0)` | The target room is missing an `o_dev_marker_land` with matching `m_id` |
+| Warping lands the party on the target room's `o_dev_playermarker`, not at the door | The target room is missing an `o_dev_marker_land` with matching `m_id`; without one, the warp leaves the party where the player marker made it (`scripts/party_scripts/party_scripts.gml:67-88`) |
 
 ---
 

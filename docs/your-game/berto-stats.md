@@ -102,7 +102,10 @@ stats.
 ## Step 2 — A weapon
 
 A weapon is a constructor that inherits `item_weapon()`. Make it in your `rpg_items`
-script:
+script. If you did not make that script in
+[Items and equipment](../systems/items-and-equipment.md#step-0-create-your-items-script),
+make it now: **Create → Script**, name it **`rpg_items`**, and delete the code GameMaker
+writes in it.
 
 ```gml
 // scripts/rpg_items/rpg_items.gml

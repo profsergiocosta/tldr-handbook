@@ -85,8 +85,8 @@ For the warp to position Kris properly:
 Let's place a switch that unlocks a passage by removing collision:
 
 1. Select the **`collisions`** layer and place an `o_block` across an archway. Double-click the instance and change its **name** at the top of the instance window to `inst_iron_gate` — that name is what the code below refers to.
-2. Select the **`Instances`** layer and place an `o_ow_npc` (or sign/switch). Set its sprite to `spr_ex_ow_church_switch`.
-3. In its **Instance Creation Code**, write:
+2. Create an Object named **`o_gate_switch`**, **Sprite** `spr_ex_ow_church_switch` (two frames, off and on, that do not play by themselves: its speed is 0), **Parent** **`o_ow_interactable`**. That is how the engine's own switch is made (`o_ex_ow_church_switch`). Do not use `o_ow_npc` here: an NPC goes back to frame 0 whenever it is not talking (`objects/o_ow_npc/Step_0.gml:4-8`), so the switch would flip back at once.
+3. Select the **`Instances`** layer, place an **`o_gate_switch`**, and in its **Instance Creation Code** write:
 
 ```gml
 interaction_code = function() {
@@ -161,3 +161,7 @@ To create an infinite wrapping room where walking off the right edge wraps smoot
 | Party members desync after sliding | `party_member_interpolate()` was interrupted or followers lacked `s_slide` sprite |
 | Infinite room wrap causes visual jitter | Camera was not transposed by the exact same `(dx, dy)` as party members |
 | Switch opens gate, but player cannot walk through | `inst_iron_gate` was not found or `collide = false` was called on the wrong instance |
+
+## Next
+
+[Lighting and atmosphere](lighting-and-atmosphere.md): dark rooms, torches, reflections, footsteps and music.
