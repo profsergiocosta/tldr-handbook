@@ -2733,7 +2733,7 @@ that pose:</p>
 </tr>
 </tbody>
 </table>
-<p><a class="md-button" href="../../downloads/berto-battle.zip">Download all six battle strips (.zip)</a></p>
+<p><a class="md-button" href="../../downloads/berto-battle.zip">Download the six battle strips and the three icons (.zip)</a></p>
 <p>They follow the two rules of Step 2: every character sprite is <strong>40 pixels tall</strong> with
 the origin at <strong>10, 39</strong>, so his feet never move when the pose changes, and the effect
 has its origin in the centre. They are 40 tall and not 46 like Noelle's because the
@@ -3041,7 +3041,20 @@ placeholders (<code>spr_ui_default_icon</code> and <code>spr_ui_default_head</co
 </table>
 <p>For icons, the origin is the <strong>top-left</strong>, the opposite of the character sprites.</p>
 <p>Create <code>spr_ui_berto_icon</code> (35 × 24), <code>spr_ui_berto_head</code> (25 × 20) and
-<code>spr_ui_berto_icon_hurt</code> (35 × 24). Then add the two lines marked <code>new</code> at the end of
+<code>spr_ui_berto_icon_hurt</code> (35 × 24). Here are example ones, enlarged eight times. The two
+battle-box icons follow the engine's style, the head in one colour (his <code>iconcolor</code>) on
+black; the hurt one has the eyes squeezed shut and a drop of sweat. The overworld head is
+in his normal colours on a transparent background:</p>
+<p><img alt="Three icons: the battle icon, an orange outline of Berto's head on black; the same with
+the eyes shut and a drop of sweat; and a small head in colour, brown hair and an orange
+hoodie" src="../../images/berto/preview/icons_x8.png" /></p>
+<p>The files, one frame each:
+<a href="../../images/berto/spr_ui_berto_icon.png"><code>spr_ui_berto_icon.png</code></a>,
+<a href="../../images/berto/spr_ui_berto_icon_hurt.png"><code>spr_ui_berto_icon_hurt.png</code></a> and
+<a href="../../images/berto/spr_ui_berto_head.png"><code>spr_ui_berto_head.png</code></a>. Leave the origin at
+<strong>Top Left</strong> (0, 0), GameMaker's default. They are also in the
+<a href="#an-example-set-to-start-from">zip of the battle strips</a>, which now has all nine files.</p>
+<p>Then add the two lines marked <code>new</code> at the end of
 <code>party_m_berto</code>. The whole constructor then reads:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>// scripts/rpg_party/rpg_party.gml: party_m_berto
 <a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>function party_m_berto(_initialized_name) : party_m(_initialized_name) constructor {

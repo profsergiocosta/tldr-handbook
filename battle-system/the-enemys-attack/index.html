@@ -3161,18 +3161,22 @@ over and over is the slow way.</p>
 check all three bullet patterns from step 9. <strong>Delete it before you call the
 enemy finished.</strong></p>
 <h4 id="testing-ev_hurt">Testing <code>ev_hurt</code><a class="headerlink" href="#testing-ev_hurt" title="Permanent link">&para;</a></h4>
-<p>The trigger is HP ≤ 40% — with <code>hp = 60</code>, below 24. Two things make that hard to see
-in a real fight: the hook reads the HP from <strong>before</strong> the hit, and one FIGHT from Kris
-takes far more than 24. His damage is his attack times the timing accuracy, divided by
+<p>The trigger is HP ≤ 40% — with <code>max_hp = 400</code>, 160 or less. The hook reads the HP from
+<strong>before</strong> the hit, so the mood changes on the first hit that starts at 160 or below,
+and you see it the round after, if Sonso is still standing. That is why he has 400 HP and
+not a smaller number. Kris's damage is his attack times the timing accuracy, divided by
 20, minus three times the enemy's defence (<code>objects/o_enc_fightstick/Other_11.gml:31-33</code>):
-about 67 for an ordinary hit on Sonso, up to about 100 for a perfect one. So at 60 HP
-the cat is usually gone before the hook ever sees a low number.</p>
-<p>For the test, start him <strong>already below the line</strong> and with enough HP to survive a hit:</p>
+about 67 for an ordinary hit on Sonso, up to about 100 for a perfect one. With 60 HP, say,
+the cat would fall to the first or second hit, before the hook ever saw a low number;
+with 400, Kris alone needs about five FIGHTs to get him there, and he survives the hit
+that turns him.</p>
+<p>Five rounds is slow for a test, so start him <strong>already below the line</strong>, and keep
+<code>max_hp</code> as it is:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>    hp     = 120
 <a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>    max_hp = 400
 </code></pre></div>
 <p>120 is below 40% of 400, so the very first FIGHT runs the hook with a low HP, and no
-single hit from Kris takes 120. Let <strong>only Kris</strong> use FIGHT that round (the others
+single hit from Kris takes 120. Put <code>hp = 400</code> back after the test. Let <strong>only Kris</strong> use FIGHT that round (the others
 DEFEND, or take them out of the party with <span class="keys"><kbd class="key-tab">Tab</kbd></span> + <span class="keys"><kbd class="key-p">P</kbd></span>), because two hits can.
 What to watch for <strong>after that hit</strong>:</p>
 <table>

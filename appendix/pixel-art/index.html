@@ -2720,8 +2720,9 @@ finished one with light and dark shades" src="../../images/pixel-art/preview/wal
 <code>sprites/spr_kris_down/spr_kris_down.yy:15-18</code>, speed at <code>:65</code>). Here are the example's four
 sprites, one per row (down, up, right, left), frames 0 to 3:</p>
 <p><img alt="The character walking in four directions, four frames each. In the front and back views
-one foot is raised in frames 1 and 3; in the side views the legs stride apart in frames 1
-and 3" src="../../images/pixel-art/preview/walker_all_x6.png" /></p>
+one foot is raised in frames 1 and 3 and the arms are of different lengths; in the side
+views the legs stride apart in frames 1 and 3 and the arm swings back, then
+forward" src="../../images/pixel-art/preview/walker_all_x6.png" /></p>
 <p>And moving, eight times bigger:</p>
 <p><img alt="The character walking towards the camera" src="../../images/pixel-art/preview/walker_down_x8.gif" />
 <img alt="The character walking to the right" src="../../images/pixel-art/preview/walker_right_x8.gif" /></p>
@@ -2729,11 +2730,19 @@ and 3" src="../../images/pixel-art/preview/walker_all_x6.png" /></p>
 <ul>
 <li><strong>Frame 0 is standing,</strong> and <strong>frame 2 is a copy of frame 0.</strong> The engine shows frame 0
   when the character stops.</li>
-<li><strong>Only the legs move</strong> in the front and back views. Frame 1 raises the left foot two
-  pixels; frame 3 raises the right one.</li>
+<li><strong>The arms swing against the legs.</strong> When one leg steps out, the arm on that side goes
+  back and the other comes forward, as people do when they walk. It is a small change,
+  one to three pixels, but without it the character looks stiff.</li>
+<li><strong>Front and back views:</strong> frame 1 raises the left foot two pixels; frame 3 raises the
+  right one. The arm on the side of the raised foot gets one pixel longer, and the other
+  two pixels shorter: an arm that swings towards the camera looks shorter. Only the
+  hands move; the shoulders stay where they are.</li>
 <li><strong>Up is down with the face covered by hair,</strong> and the coat buttons removed.</li>
 <li><strong>Right</strong> strides the legs apart in frames 1 and 3. The leg further from the camera is a
-  shade darker, and frame 3 swaps the two legs' colours, so the other leg looks in front.</li>
+  shade darker, and frame 3 swaps the two legs' colours, so the other leg looks in front.
+  The near arm swings from the shoulder: each row moves a little more than the one above,
+  so the hand ends two pixels back in frame 1 and two pixels forward in frame 3. Where the
+  arm was, paint the coat again.</li>
 <li><strong>Left is right mirrored</strong> (in GameMaker's image editor, <em>Image</em> → <em>Mirror</em>). Mirroring
   also moves the light to the other side, which almost nobody notices at this size; fix the
   hair highlight by hand if it bothers you. On a 20-pixel-wide sprite the origin moves from
@@ -2748,7 +2757,8 @@ and 3" src="../../images/pixel-art/preview/walker_all_x6.png" /></p>
 <p class="admonition-title">Check a walk without the engine</p>
 <p>Most pixel editors have an animation preview. Set it to 4 frames per second and watch
 it small, at real size. If a frame jumps, it is usually because the body moved by
-accident between frames: copy the body from frame 0 and change only the legs.</p>
+accident between frames: copy the body from frame 0 and change only the legs and the
+arms.</p>
 </div>
 <hr />
 <h2 id="7-the-battle-sprite">7. The battle sprite<a class="headerlink" href="#7-the-battle-sprite" title="Permanent link">&para;</a></h2>
@@ -2936,7 +2946,7 @@ the colours you click are the book's colours.</p>
 <li><strong>A recolour</strong> (section 2): take the example character and give it a coat from
    another ramp. If it still looks right, your palette works.</li>
 <li><strong>A character standing</strong> (section 5): your own, 20 × 40, front view, silhouette first.</li>
-<li><strong>Its walk</strong> (section 6): the four directions, legs only.</li>
+<li><strong>Its walk</strong> (section 6): the four directions, legs first, then the arms swinging against them.</li>
 <li><strong>A blob or a ghost</strong> (section 9): four frames of squash and stretch, or a two-frame
    float of one pixel up and down.</li>
 </ol>
@@ -2950,7 +2960,7 @@ the colours you click are the book's colours.</p>
 <li>[ ] Light from the top left on every sprite.</li>
 <li>[ ] Lines without L corners; no lone pixels.</li>
 <li>[ ] Characters about 20 × 40, origin at the feet; furniture origin at the top-left.</li>
-<li>[ ] Walks: 4 frames, frame 2 = frame 0, 4 frames per second.</li>
+<li>[ ] Walks: 4 frames, frame 2 = frame 0, arms swinging against the legs, 4 frames per second.</li>
 <li>[ ] Floor tiles 20 × 20, tested 3 × 3, without a border.</li>
 <li>[ ] Saved as PNG with a transparent background; strips named <code>_stripN</code>.</li>
 </ul>
