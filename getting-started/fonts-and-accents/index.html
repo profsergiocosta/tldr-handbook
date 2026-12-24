@@ -2881,9 +2881,9 @@
 </table>
 <h3 id="undoing-everything">Undoing everything<a class="headerlink" href="#undoing-everything" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>git<span class="w"> </span>checkout<span class="w"> </span>--<span class="w"> </span>fonts/
-<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>rm<span class="w"> </span>-f<span class="w"> </span>fonts/*/*.old.png<span class="w"> </span>fonts/*/*.old.yy
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>git<span class="w"> </span>clean<span class="w"> </span>-f<span class="w"> </span>fonts/
 </code></pre></div>
-<p>The <code>rm</code> clears the backups GameMaker makes when it regenerates. Then <strong>close and reopen the project</strong> so the IDE rereads the bitmaps from disk.</p>
+<p>The first line puts back every font file Git knows, including the <code>.old.png</code> and <code>.old.yy</code> backups that the engine itself ships (they are part of the repository, so do not delete them by hand). The second removes only files Git does not know, such as new backups GameMaker made while regenerating. Then <strong>close and reopen the project</strong> so the IDE rereads the bitmaps from disk.</p>
 <hr />
 <h2 id="quick-reference">Quick reference<a class="headerlink" href="#quick-reference" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>Accent range:        192–255       (or 160–255 to include º ª « » ¿)

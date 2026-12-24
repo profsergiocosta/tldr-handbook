@@ -1649,6 +1649,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#next" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Next
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -2416,6 +2427,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#next" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Next
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -2550,21 +2572,32 @@
 </ol>
 <hr />
 <h3 id="step-4-place-a-hazard-spawner-in-the-room">Step 4 — Place a hazard spawner in the room<a class="headerlink" href="#step-4-place-a-hazard-spawner-in-the-room" title="Permanent link">&para;</a></h3>
+<p>The spawner is a small object of its own that uses an <strong>alarm</strong> to make a car every 40
+frames (<a href="../../getting-started/gamemaker-basics/#alarms">Alarms</a> explains them). An alarm
+belongs to its instance, so it stops by itself when the room ends and the spawner goes
+with it.</p>
 <ol>
-<li>In your room, place an <code>o_trigger</code> or simple controller at the right edge of the road.</li>
-<li>In its <strong>Instance Creation Code</strong>, spawn cars periodically. <code>time_source_create</code> is GameMaker's built-in timer: here it calls the function every 40 frames, forever (<code>-1</code> repetitions), until the room ends.</li>
+<li>Create an Object named <strong><code>o_hazard_spawner</code></strong>, with no sprite and no parent.</li>
+<li>Add a <strong>Create Event</strong>:
+   <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>alarm[0] = 40      // the first car in 40 frames
+</code></pre></div></li>
+<li>Add an <strong>Alarm 0</strong> event (<em>Add Event → Alarm → Alarm 0</em>):
+   <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>// make a car only while the dodge zone is on
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>if instance_exists(o_dodge_controller) &amp;&amp; o_dodge_controller.dodge_mode
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>    instance_create(o_hazard_car, x, y, depth)
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>alarm[0] = 40      // and count down again for the next one
+</code></pre></div></li>
+<li>Place one <strong><code>o_hazard_spawner</code></strong> on the <code>Instances</code> layer at the right edge of the road,
+   where the cars should come in.</li>
 </ol>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>// Instance Creation Code of spawner
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>trigger_code = function() {
-<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>    // Spawns a hazard car moving left every 40 frames
-<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>    time_source = time_source_create(time_source_game, 40, time_source_units_frames, function() {
-<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>        if instance_exists(o_dodge_controller) &amp;&amp; o_dodge_controller.dodge_mode {
-<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>            instance_create(o_hazard_car, x, y, depth, {});
-<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>        }
-<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>    }, [], -1);
-<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>    time_source_start(time_source);
-<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>};
-</code></pre></div>
+<div class="admonition warning">
+<p class="admonition-title">Why not <code>time_source_create</code></p>
+<p>GameMaker's time sources are not tied to a room or an instance: one started here keeps
+firing after the player leaves, and then reads the <code>x</code> and <code>y</code> of a spawner that no
+longer exists. The engine stops its own time sources by hand when a room ends
+(<code>objects/o_intro_legend/Other_5.gml</code>). An alarm needs none of that.</p>
+</div>
 <hr />
 <h3 id="step-5-test-and-verify-checklist">Step 5 — Test and verify checklist<a class="headerlink" href="#step-5-test-and-verify-checklist" title="Permanent link">&para;</a></h3>
 <p>Run your game (<code>F5</code>) and test both mechanics:</p>
@@ -2580,19 +2613,19 @@
 <hr />
 <h2 id="darkening-background-props-dodge_darken_self">Darkening background props (<code>dodge_darken_self</code>)<a class="headerlink" href="#darkening-background-props-dodge_darken_self" title="Permanent link">&para;</a></h2>
 <p>To make trees, signs, and background buildings visually react to the overworld dodge mode (dimming when the battle zone activates, just like in Cyber City), call <code>dodge_darken_self()</code> in their <strong>Draw Event</strong>:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>// Draw Event of your custom prop or sign
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>draw_self();
-<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>dodge_darken_self(); // Applies the overworld combat dark shader overlay
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>// Draw Event of your custom prop or sign
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>draw_self();
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>dodge_darken_self(); // Applies the overworld combat dark shader overlay
 </code></pre></div>
 <hr />
 <h2 id="overworld-game-over-dodge_gameover">Overworld Game Over (<code>dodge_gameover</code>)<a class="headerlink" href="#overworld-game-over-dodge_gameover" title="Permanent link">&para;</a></h2>
 <p>If party HP reaches zero during overworld dodging, the engine executes <code>dodge_gameover()</code> (<code>scripts/dodge/dodge.gml:34</code>):</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>function dodge_gameover() {
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>    // 1. Captures application_surface as a frozen screenshot
-<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>    // 2. Plays snd_hurt and cuts all music
-<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>    // 3. Spawns the soul shatter particle effect
-<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>    // 4. Transitions directly to room_gameover
-<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>}
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>function dodge_gameover() {
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>    // 1. Captures application_surface as a frozen screenshot
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>    // 2. Plays snd_hurt and cuts all music
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>    // 3. Spawns the soul shatter particle effect
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>    // 4. Transitions directly to room_gameover
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>}
 </code></pre></div>
 <hr />
 <h2 id="common-problems">Common problems<a class="headerlink" href="#common-problems" title="Permanent link">&para;</a></h2>
@@ -2626,6 +2659,8 @@
 </tr>
 </tbody>
 </table>
+<h2 id="next">Next<a class="headerlink" href="#next" title="Permanent link">&para;</a></h2>
+<p><a href="../shortcuts-and-triggers/">Shortcut doors and mechanisms</a>: fast-travel doors, slides, switches and looping rooms.</p>
 
 
 

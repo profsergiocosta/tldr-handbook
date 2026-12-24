@@ -1666,6 +1666,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#next" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Next
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -2394,6 +2405,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#next" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Next
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -2507,8 +2529,8 @@
 <p>Let's place a switch that unlocks a passage by removing collision:</p>
 <ol>
 <li>Select the <strong><code>collisions</code></strong> layer and place an <code>o_block</code> across an archway. Double-click the instance and change its <strong>name</strong> at the top of the instance window to <code>inst_iron_gate</code> — that name is what the code below refers to.</li>
-<li>Select the <strong><code>Instances</code></strong> layer and place an <code>o_ow_npc</code> (or sign/switch). Set its sprite to <code>spr_ex_ow_church_switch</code>.</li>
-<li>In its <strong>Instance Creation Code</strong>, write:</li>
+<li>Create an Object named <strong><code>o_gate_switch</code></strong>, <strong>Sprite</strong> <code>spr_ex_ow_church_switch</code> (two frames, off and on, that do not play by themselves: its speed is 0), <strong>Parent</strong> <strong><code>o_ow_interactable</code></strong>. That is how the engine's own switch is made (<code>o_ex_ow_church_switch</code>). Do not use <code>o_ow_npc</code> here: an NPC goes back to frame 0 whenever it is not talking (<code>objects/o_ow_npc/Step_0.gml:4-8</code>), so the switch would flip back at once.</li>
+<li>Select the <strong><code>Instances</code></strong> layer, place an <strong><code>o_gate_switch</code></strong>, and in its <strong>Instance Creation Code</strong> write:</li>
 </ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>interaction_code = function() {
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    // Flip switch sprite frame
@@ -2599,6 +2621,8 @@
 </tr>
 </tbody>
 </table>
+<h2 id="next">Next<a class="headerlink" href="#next" title="Permanent link">&para;</a></h2>
+<p><a href="../lighting-and-atmosphere/">Lighting and atmosphere</a>: dark rooms, torches, reflections, footsteps and music.</p>
 
 
 

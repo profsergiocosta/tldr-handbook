@@ -2860,7 +2860,7 @@
 <p class="admonition-title"><code>if timer == 0 exit</code> is not decoration</p>
 <p>The <code>turn_object</code> is <strong>born before the box</strong>: it is created during <code>DIALOGUE</code>, and <code>o_enc.mybox</code> only exists once the state turns <code>TURN</code> (<code>objects/o_enc/Step_0.gml:336</code>). Since <code>mybox</code> is not even initialised in <code>o_enc</code>'s Create, reading it early does not return <code>noone</code> — it raises a <strong>variable not set error</strong> and the game stops.</p>
 <p>The guard works because <code>timer</code> only starts counting after User Event 1, which runs <strong>after</strong> the box is born. If <code>timer &gt; 0</code>, the box certainly exists. It is the engine's own idiom — see <code>objects/o_turn_default_dark/Step_0.gml</code>.</p>
-<p>The code in The enemy's attack escaped this by accident: every bullet pattern sat inside conditions like <code>timer % 30 == 0 &amp;&amp; timer &gt; 0</code> or <code>timer == 10</code>, which already required <code>timer &gt; 0</code>. Add any bare line to the Step and the guard becomes necessary.</p>
+<p>The Step from The enemy's attack already starts with this guard; keep it above every line that touches the box. It matters even for the bullet patterns: the Swipes' <code>timer % 30 == 0</code> is also true when <code>timer</code> is 0, so without the guard the first swipe would try to spawn before the box exists.</p>
 </div>
 <p><code>sine(divisor, multiplier)</code> is an engine function (<code>scripts/custom/custom.gml:567</code>): it returns a sine based on <code>o_world.frames</code>. Smaller divisor = faster; larger multiplier = wider.</p>
 <div class="admonition info">
@@ -3212,7 +3212,7 @@
 <hr />
 <h2 id="step-8-your-own-win-condition">Step 8 — Your own win condition<a class="headerlink" href="#step-8-your-own-win-condition" title="Permanent link">&para;</a></h2>
 <p>By default the fight ends when every enemy has left the field. But <code>win_condition</code> is your function — you can end it for any reason.</p>
-<p>A Sonso who just wants to be left alone: survive three rounds without attacking him and he leaves on his own.</p>
+<p>A Sonso who just wants to be left alone: survive three rounds and he leaves on his own. (The code below does not check whether you attacked him; that would need a flag set in your FIGHT handling, for example in <code>ev_hurt</code>.)</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>// in enc_set()
 <a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a>    win_condition = function() {
 <a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a>        if o_enc.turn_count &gt;= 3

@@ -3161,13 +3161,20 @@ over and over is the slow way.</p>
 check all three bullet patterns from step 9. <strong>Delete it before you call the
 enemy finished.</strong></p>
 <h4 id="testing-ev_hurt">Testing <code>ev_hurt</code><a class="headerlink" href="#testing-ev_hurt" title="Permanent link">&para;</a></h4>
-<p>The trigger is HP ≤ 40% — with <code>hp = 60</code>, below 24. Rather than grinding down to
-it, lower the health temporarily:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>    hp     = 10
-<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>    max_hp = 10
+<p>The trigger is HP ≤ 40% — with <code>hp = 60</code>, below 24. Two things make that hard to see
+in a real fight: the hook reads the HP from <strong>before</strong> the hit, and one FIGHT from Kris
+takes far more than 24. His damage is his attack times the timing accuracy, divided by
+20, minus three times the enemy's defence (<code>objects/o_enc_fightstick/Other_11.gml:31-33</code>):
+about 67 for an ordinary hit on Sonso, up to about 100 for a perfect one. So at 60 HP
+the cat is usually gone before the hook ever sees a low number.</p>
+<p>For the test, start him <strong>already below the line</strong> and with enough HP to survive a hit:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>    hp     = 120
+<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>    max_hp = 400
 </code></pre></div>
-<p>One FIGHT crosses the line. What to watch for <strong>the following round</strong> (remember,
-the hook reads pre-damage HP, so the effect lags a turn):</p>
+<p>120 is below 40% of 400, so the very first FIGHT runs the hook with a low HP, and no
+single hit from Kris takes 120. Let <strong>only Kris</strong> use FIGHT that round (the others
+DEFEND, or take them out of the party with <span class="keys"><kbd class="key-tab">Tab</kbd></span> + <span class="keys"><kbd class="key-p">P</kbd></span>), because two hits can.
+What to watch for <strong>after that hit</strong>:</p>
 <table>
 <thead>
 <tr>
@@ -3367,7 +3374,7 @@ jump straight into the fight to test a change, without walking to the altar.</p>
 </tr>
 <tr>
 <td>Fixed a font and the enemy bubble is still wrong</td>
-<td>the bubble uses <code>font_dotumche</code>, not the one you fixed</td>
+<td>the bubble uses <code>font_dotumche</code>, not the one you fixed — see <a href="../../appendix/fonts/#font_dotumche-the-enemy-bubble">More about fonts</a></td>
 </tr>
 <tr>
 <td>The battle freezes and never leaves the turn</td>

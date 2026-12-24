@@ -2535,7 +2535,7 @@
 </div>
 <div class="admonition warning">
 <p class="admonition-title"><code>{preset(...)}</code> changes the font</p>
-<p><code>{preset(enemy_text)}</code> sets <code>font = loc_font("enc")</code> (<code>objects/o_text_typer/Other_10.gml:99</code>), which resolves to a <strong>different font asset</strong> from ordinary dialogue. If some text renders without accents while the rest is fine, look for a preset. See <a href="../../getting-started/fonts-and-accents/">Fonts and accents</a>.</p>
+<p><code>{preset(enemy_text)}</code> sets <code>font = loc_font("enc")</code> (<code>objects/o_text_typer/Other_10.gml:99</code>), which resolves to a <strong>different font asset</strong> from ordinary dialogue. If some text renders without accents while the rest is fine, look for a preset. <a href="../../appendix/fonts/#font_dotumche-the-enemy-bubble">More about fonts</a> fixes that font.</p>
 </div>
 <h2 id="which-function-starts-the-text">Which function starts the text?<a class="headerlink" href="#which-function-starts-the-text" title="Permanent link">&para;</a></h2>
 <p>Three entry points, and they behave differently:</p>
@@ -2611,7 +2611,7 @@
 </tr>
 <tr>
 <td>Accents missing only in battle bubbles</td>
-<td><code>{preset(enemy_text)}</code> uses a different font — see <a href="../../getting-started/fonts-and-accents/">Fonts and accents</a></td>
+<td><code>{preset(enemy_text)}</code> uses a different font — see <a href="../../appendix/fonts/#font_dotumche-the-enemy-bubble">More about fonts</a></td>
 </tr>
 </tbody>
 </table>

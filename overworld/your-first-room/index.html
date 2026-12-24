@@ -3175,8 +3175,8 @@
 <td>The instance is not parented to <code>o_ow_npc</code> or <code>o_ow_interactable</code></td>
 </tr>
 <tr>
-<td>Warping lands the player at the origin <code>(0, 0)</code></td>
-<td>The target room is missing an <code>o_dev_marker_land</code> with matching <code>m_id</code></td>
+<td>Warping lands the party on the target room's <code>o_dev_playermarker</code>, not at the door</td>
+<td>The target room is missing an <code>o_dev_marker_land</code> with matching <code>m_id</code>; without one, the warp leaves the party where the player marker made it (<code>scripts/party_scripts/party_scripts.gml:67-88</code>)</td>
 </tr>
 </tbody>
 </table>

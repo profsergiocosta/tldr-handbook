@@ -1811,6 +1811,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#next" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Next
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -2628,6 +2639,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#next" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Next
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -2798,23 +2820,25 @@ The manual <code>sin</code>/<code>cos</code> conversion above avoids it.</p>
 <p><code>_offset = 40</code> is a starting point; increase it if the light still looks glued to Kris's back, or decrease it if it drifts too far ahead when they turn a corner.</p>
 </div>
 <h4 id="step-35-optional-give-the-lantern-an-actual-orange-tint">Step 3.5 (optional) — Give the lantern an actual orange tint<a class="headerlink" href="#step-35-optional-give-the-lantern-an-actual-orange-tint" title="Permanent link">&para;</a></h4>
-<p>Since <code>image_blend</code> alone doesn't tint the revealed area (see the warning above), add a second, additively-blended draw pass on top of the cutout to get a real warm glow:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>// Draw Event of o_player_torch
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>event_inherited(); // let the darkness cutout (bm_subtract) happen as usual
-<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>
-<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>gpu_set_blendmode(bm_add);
-<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>draw_sprite_ext(
-<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>    spr_player_torch_light,
-<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>    image_index,
-<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>    x, y,
-<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>    image_xscale * 0.6, image_yscale * 0.6, // a bit smaller than the hole
-<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>    0,
-<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>    c_orange,
-<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>    0.25 // low opacity, or it blows out to white
-<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>);
-<a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a>gpu_set_blendmode(bm_normal);
+<p>Since <code>image_blend</code> alone doesn't tint the revealed area (see the warning above), add a second, additively-blended draw pass to get a real warm glow.</p>
+<p>First, make the torch visible. <code>o_lb_dl_light_source</code> is <strong>invisible</strong> (<code>"visible": false</code> in <code>objects/o_lb_dl_light_source/o_lb_dl_light_source.yy:42</code>) and has no Draw event of its own: the cutout is drawn by <code>o_lb_dl_controller</code>, which goes through every light source in its own Draw event (<code>objects/o_lb_dl_controller/Draw_0.gml</code>). GameMaker never runs the Draw event of an invisible instance, so a Draw event on the torch does nothing until you add this line at the end of its <strong>Create</strong> event:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>visible = true;   // so that the Draw event below runs
 </code></pre></div>
-<p>This draws a translucent orange halo <em>on top of</em> the area already revealed by the subtract cutout — giving the warm firelight tone without interfering with the <code>bm_subtract</code> mask that makes the cutout itself work.</p>
+<p>Then add the <strong>Draw</strong> event. The halo is drawn under the darkness layer, and shows through the hole that the controller cuts:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>// Draw Event of o_player_torch
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>gpu_set_blendmode(bm_add);
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>draw_sprite_ext(
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>    spr_player_torch_light,
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>    image_index,
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>    x, y,
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>    image_xscale * 0.6, image_yscale * 0.6, // a bit smaller than the hole
+<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>    0,
+<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>    c_orange,
+<a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a>    0.25 // low opacity, or it blows out to white
+<a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a>);
+<a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a>gpu_set_blendmode(bm_normal);
+</code></pre></div>
+<p>This draws a translucent orange halo where the light is; the controller's darkness layer, drawn later at depth <code>-4000</code>, has a hole in the same place, so the halo shows through it and nowhere else. The cutout itself is not affected: the controller draws it from the torch's sprite, position and scale whether the torch is visible or not.</p>
 <hr />
 <h3 id="step-4-add-water-puddles-with-reflections-o_reflection_manager">Step 4 — Add water puddles with reflections (<code>o_reflection_manager</code>)<a class="headerlink" href="#step-4-add-water-puddles-with-reflections-o_reflection_manager" title="Permanent link">&para;</a></h3>
 <ol>
@@ -2840,19 +2864,19 @@ The manual <code>sin</code>/<code>cos</code> conversion above avoids it.</p>
 <li>Place a prop or altar sign (<code>o_ow_sign</code>) at the end of the hall.</li>
 <li>Place an <strong><code>o_trigger</code></strong> in front of the altar.</li>
 <li>In its <strong>Instance Creation Code</strong>:
-   <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>trigger_code = function() {
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>    // Wash the room in golden light with deep navy shadows
-<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>    lighting_on(c_yellow, c_navy);
-<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>
-<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>    cutscene_create();
-<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>    cutscene_dialogue("* A soothing starlight radiates from the ancient shrine.");
-<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>    cutscene_play();
-<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>};
-<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>
-<a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a>trigger_exit_code = function() {
-<a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a>    // Restore normal dark cavern lighting when stepping away
-<a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a>    lighting_off();
-<a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a>};
+   <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>trigger_code = function() {
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>    // Wash the room in golden light with deep navy shadows
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>    lighting_on(c_yellow, c_navy);
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>    cutscene_create();
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>    cutscene_dialogue("* A soothing starlight radiates from the ancient shrine.");
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>    cutscene_play();
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>};
+<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>
+<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a>trigger_exit_code = function() {
+<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a>    // Restore normal dark cavern lighting when stepping away
+<a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a>    lighting_off();
+<a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a>};
 </code></pre></div></li>
 </ol>
 <hr />
@@ -2931,6 +2955,8 @@ The manual <code>sin</code>/<code>cos</code> conversion above avoids it.</p>
 </tr>
 </tbody>
 </table>
+<h2 id="next">Next<a class="headerlink" href="#next" title="Permanent link">&para;</a></h2>
+<p>This is the last chapter. The two appendices, <a href="../../appendix/fonts/">More about fonts</a> and <a href="../../appendix/pixel-art/">A quick course in pixel art</a>, and the Reference pages are for when you need them.</p>
 
 
 

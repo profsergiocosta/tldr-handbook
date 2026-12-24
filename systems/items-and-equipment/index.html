@@ -75,7 +75,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#items-equipment-and-spells" class="md-skip">
+        <a href="#items-and-equipment" class="md-skip">
           Skip to content
         </a>
       
@@ -2489,7 +2489,7 @@
 
 
 
-<h1 id="items-equipment-and-spells">Items, equipment, and spells<a class="headerlink" href="#items-equipment-and-spells" title="Permanent link">&para;</a></h1>
+<h1 id="items-and-equipment">Items and equipment<a class="headerlink" href="#items-and-equipment" title="Permanent link">&para;</a></h1>
 <p>In tlDR Engine, all items (snacks, key items, swords, defensive ribbons and magic spells) inherit from a single structure: the <strong><code>item()</code> constructor</strong> (<code>scripts/item/item.gml</code>). Each kind has its own child to start from: <code>item_consumable()</code> for snacks, <code>item_weapon()</code> and <code>item_armor()</code> for equipment, <code>item_spell()</code> for spells. Items can be used from the overworld pause menu, selected during turn-based combat, equipped by specific party members, bought/sold in shops, or discovered inside chests.</p>
 <p>This chapter covers the item architecture, then a step-by-step tutorial to create consumables, a weapon and a treasure chest. Spells are written differently; they are in <a href="../../your-game/berto-stats/#step-4-a-spell">Berto's stats, equipment and spell</a>.</p>
 <hr />
@@ -2565,7 +2565,7 @@
 2. A party-wide feast item that heals the entire team.
 3. A custom weapon for Kris that boosts attack.
 4. An overworld treasure chest (<code>o_ow_chest</code>) in your room that awards the item when opened.</p>
-<p>(That is four things in five steps, numbered from 0.)</p>
+<p>(Step 0 makes the script, Steps 1 to 4 make the four things, and Step 5 tests them.)</p>
 <hr />
 <h3 id="step-0-create-your-items-script">Step 0 — Create your items script<a class="headerlink" href="#step-0-create-your-items-script" title="Permanent link">&para;</a></h3>
 <ol>

@@ -2826,9 +2826,11 @@ is a child of <code>o_actor_e</code>
    <a href="../../images/save/spr_save_crystal_strip4.png"><code>spr_save_crystal_strip4.png</code></a>:
    GameMaker cuts a file whose name ends in <code>_strip4</code> into 4 frames, as for Berto's walk
    (<a href="../berto-sprites/#an-example-berto">A new character</a>).</li>
-<li>Set the <strong>origin</strong> to <strong>Bottom Centre</strong> (<code>10, 19</code>) and <strong>Fps</strong> to <strong>6</strong>. That is
-   what the engine's own save point uses: origin <code>10, 19</code> and 6 frames per second
-   (<code>sprites/spr_ow_save/spr_ow_save.yy:31</code>, <code>:67</code>, <code>:88-89</code>).</li>
+<li>Set the <strong>origin</strong> to <strong><code>10, 19</code></strong>, the middle of the bottom row (the <strong>Bottom
+   Centre</strong> preset, then one pixel up if it shows <code>20</code>), and <strong>Fps</strong> to <strong>6</strong>. The
+   engine's own save point uses the same origin and speed, <code>10, 19</code> and 6 frames per
+   second (<code>sprites/spr_ow_save/spr_ow_save.yy:31</code>, <code>:67</code>, <code>:88-89</code>); its sprite is
+   20 × 19, one row shorter than the crystal, so there the preset alone gives <code>10, 19</code>.</li>
 <li>Set the <strong>collision mask</strong> to <em>Manual</em>, type <em>Rectangle</em>, from <strong>left <code>0</code>, top <code>9</code></strong>
    to <strong>right <code>19</code>, bottom <code>18</code></strong>: the bottom half of the picture. These are the
    numbers of the engine's save point (<code>sprites/spr_ow_save/spr_ow_save.yy:4-9</code>). The
@@ -2908,9 +2910,9 @@ Lumo is not there.</p>
 <p><strong>Where exactly do you appear?</strong> At the room's <strong><code>o_dev_playermarker</code></strong>, not in front
 of the crystal. The file keeps the room, not the position (the <code>ROOM</code> entry, above), and
 when a room opens with no door to arrive through, the player marker creates the party
-on itself (<code>objects/o_dev_playermarker/Other_4.gml:1-4</code>). That is why Step 1 put the
-marker near the crystal, below the tunnel. If you want to appear right in front of the
-crystal, move the marker to <code>(160, 140)</code>.</p>
+on itself (<code>objects/o_dev_playermarker/Other_4.gml:1-4</code>). Step 1 put the marker below
+the tunnel, so that is where you appear, a few steps from the crystal. If you want to
+appear right in front of the crystal, move the marker to <code>(160, 140)</code>.</p>
 <div class="admonition tip">
 <p class="admonition-title">Wiping the saves while you test</p>
 <p>Old test files can send you to a room that has changed since. <span class="keys"><kbd class="key-tab">Tab</kbd></span> + <span class="keys"><kbd class="key-d">D</kbd></span> wipes

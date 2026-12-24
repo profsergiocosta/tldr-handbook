@@ -2498,6 +2498,14 @@
 <td><code>cutscene_camera_pan(x, y, frames, [wait], [ease])</code></td>
 <td>queues a camera move</td>
 </tr>
+<tr>
+<td><code>cutscene_instance_create(obj, x, y, depth, [struct])</code></td>
+<td>queues an <code>instance_create</code> (<code>scripts/cutscene_events/cutscene_events.gml:82</code>)</td>
+</tr>
+<tr>
+<td><code>cutscene_enc_wait(bool)</code></td>
+<td>in a battle, holds (<code>true</code>) or releases (<code>false</code>) the battle's own flow while a scene such as a spell plays; it sets <code>o_enc.waiting</code> (<code>scripts/cutscene_shortcuts/cutscene_shortcuts.gml:77-79</code>)</td>
+</tr>
 </tbody>
 </table>
 <h2 id="actor_movement"><code>actor_movement</code><a class="headerlink" href="#actor_movement" title="Permanent link">&para;</a></h2>

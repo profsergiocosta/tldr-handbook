@@ -2407,7 +2407,10 @@ stats.</p>
 <hr />
 <h2 id="step-2-a-weapon">Step 2 — A weapon<a class="headerlink" href="#step-2-a-weapon" title="Permanent link">&para;</a></h2>
 <p>A weapon is a constructor that inherits <code>item_weapon()</code>. Make it in your <code>rpg_items</code>
-script:</p>
+script. If you did not make that script in
+<a href="../../systems/items-and-equipment/#step-0-create-your-items-script">Items and equipment</a>,
+make it now: <strong>Create → Script</strong>, name it <strong><code>rpg_items</code></strong>, and delete the code GameMaker
+writes in it.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>// scripts/rpg_items/rpg_items.gml
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>function item_w_berto_staff() : item_weapon() constructor {
 <a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>    name = ["Berto's Staff"]
