@@ -2645,7 +2645,7 @@ front.</p>
 Two pages of text appear in the Light World box.</p>
 <div class="admonition warning">
 <p class="admonition-title">Facing matters, standing next to it does not</p>
-<p>The player scans 2 to 15 pixels <strong>in front</strong> for something to interact with
+<p>The player scans 2 to 14 pixels <strong>in front</strong> for something to interact with
 (<code>objects/o_actor/Step_0.gml:98-110</code>). If nothing happens, check that Kris is facing
 the bed, not just touching it.</p>
 </div>
@@ -2711,7 +2711,7 @@ the door sorts itself near −2000 (<code>objects/o_ow_depthobj/Step_2.gml:1</co
 draws on top.</p>
 <p><strong>Test:</strong> walk up to the door until the wall stops you, keep facing up, and press <span class="keys"><kbd class="key-z">Z</kbd></span>.
 The wall's block stops Kris right at the door's bottom edge, which is within the
-2-to-15-pixel scan, so the text shows.</p>
+2-to-14-pixel scan, so the text shows.</p>
 <div class="admonition note">
 <p class="admonition-title">Later</p>
 <p><a href="../leaving-home/">Leaving home</a> turns this door into a real exit with <code>o_trigger_warp</code>, the same object

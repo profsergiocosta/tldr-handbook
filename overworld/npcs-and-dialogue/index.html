@@ -2374,7 +2374,7 @@
 <h1 id="npcs-and-dialogue">NPCs and dialogue<a class="headerlink" href="#npcs-and-dialogue" title="Permanent link">&para;</a></h1>
 <p>Everything the player can talk to, read or open goes through one mechanism. Learn it once and signs, NPCs, chests and examinable scenery all work the same way.</p>
 <h2 id="how-interaction-works">How interaction works<a class="headerlink" href="#how-interaction-works" title="Permanent link">&para;</a></h2>
-<p>When the player presses the confirm key (<span class="keys"><kbd class="key-z">Z</kbd></span> or <span class="keys"><kbd class="key-enter">Enter</kbd></span>), the character looks <strong>ahead of itself</strong>, 2 to 15 pixels in the direction it is facing, for anything it can interact with (<code>objects/o_actor/Step_0.gml:98</code>). If it finds something, it runs that thing's <strong>User Event 0</strong>.</p>
+<p>When the player presses the confirm key (<span class="keys"><kbd class="key-z">Z</kbd></span> or <span class="keys"><kbd class="key-enter">Enter</kbd></span>), the character looks <strong>ahead of itself</strong>, 2 to 14 pixels in the direction it is facing, for anything it can interact with (<code>objects/o_actor/Step_0.gml:98</code>). If it finds something, it runs that thing's <strong>User Event 0</strong>.</p>
 <details class="note">
 <summary>The engine code, if you are curious</summary>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>if InputPressed(INPUT_VERB.SELECT) {
