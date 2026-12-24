@@ -1,0 +1,3070 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="A practical guide to building a DELTARUNE-style game with the tlDR Engine: the overworld, the battle system, and a field reference.
+">
+      
+      
+        <meta name="author" content="Sergio Souza Costa">
+      
+      
+      
+        <link rel="prev" href="../fonts/">
+      
+      
+        <link rel="next" href="../../overworld/rooms-and-collision/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>A Quick Course in Pixel Art - The tlDR Engine Handbook</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/lambdageo.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#a-quick-course-in-pixel-art" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="The tlDR Engine Handbook" class="md-header__button md-logo" aria-label="The tlDR Engine Handbook" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            The tlDR Engine Handbook
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              A Quick Course in Pixel Art
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+          <a href="javascript:void(0)" class="md-search__icon md-icon" title="Share" aria-label="Share" data-clipboard data-clipboard-text="" data-md-component="search-share" tabindex="-1">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"/></svg>
+          </a>
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="The tlDR Engine Handbook" class="md-nav__button md-logo" aria-label="The tlDR Engine Handbook" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    The tlDR Engine Handbook
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://lambdageo.github.io/ebooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⇦ Coleção LambdaGeo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introduction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 1 — Getting Started
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Part 1 — Getting Started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/what-kind-of-game/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 1: What Kind of Game Is This
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 2: Installation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/gamemaker-basics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 3: GameMaker in Twenty Minutes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/fonts-and-accents/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 4: Fonts and Accents
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 2 — The Overworld
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Part 2 — The Overworld
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../overworld/your-first-room/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 5: Your First Room
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../overworld/npcs-and-dialogue/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 6: NPCs and Dialogue
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../overworld/cutscenes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 7: Cutscenes and Camera
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../overworld/light-and-dark-world/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 8: Light World and Dark World
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 3 — The Battle System
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Part 3 — The Battle System
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../battle-system/overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 9: How a Fight Works
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../battle-system/your-first-enemy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 10: Your First Enemy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../battle-system/the-enemys-attack/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 11: The Enemy's Attack
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../battle-system/the-arena/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 12: The Arena
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../battle-system/advanced-patterns/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 13: Advanced Patterns
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 4 — Items and Shops
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Part 4 — Items and Shops
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../systems/items-and-equipment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 14: Items and Equipment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../systems/shops-and-vendors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 15: Shops and Vendors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 5 — Your Own Game
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Part 5 — Your Own Game
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../your-game/how-the-game-starts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 16: How the Game Starts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../your-game/the-bedroom/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 17: The Bedroom
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../your-game/drawing-the-bedroom/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 18: Drawing the Bedroom
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../your-game/leaving-home/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 19: Leaving Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../your-game/the-fall/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 20: The Fall to the Dark World
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../your-game/berto-sprites/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 21: A New Character: Berto's Sprites
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../your-game/berto-party-member/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 22: Making Berto a Party Member
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../your-game/berto-joins/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 23: Berto Joins the Party
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../your-game/berto-battle-sprites/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 24: Berto's Battle Sprites
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../your-game/berto-stats/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 25: Berto's Stats, Equipment and Spell
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../your-game/the-first-fight/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 26: The First Fight
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../your-game/save-and-music/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 27: A Save Point and Music
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../your-game/game-over-and-export/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 28: Game Over and Exporting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 6 — More of the World (optional)
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Part 6 — More of the World (optional)
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../overworld/climbing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 29: Climbing and Traversal
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../overworld/hazards-and-chases/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 30: Hazards and Dodging
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../overworld/shortcuts-and-triggers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 31: Shortcuts and Mechanisms
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../overworld/lighting-and-atmosphere/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 32: Lighting and Atmosphere
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Appendix
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Appendix
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fonts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    More About Fonts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    A Quick Course in Pixel Art
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    A Quick Course in Pixel Art
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-how-big-is-a-pixel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. How big is a pixel?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-a-small-palette" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. A small palette
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-outline-light-and-shadow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Outline, light and shadow
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-clean-lines" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Clean lines
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-a-character" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. A character
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-making-it-walk" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Making it walk
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-the-battle-sprite" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. The battle sprite
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-floors-and-walls-that-repeat" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Floors and walls that repeat
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-simple-animation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Simple animation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-exporting-and-importing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Exporting and importing
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-free-tools" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Free tools
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#practice" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Practice
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#checklist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Checklist
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#common-problems" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Common problems
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#back-to-the-game" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Back to the game
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_10" >
+        
+          
+          <label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../overworld/rooms-and-collision/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rooms and collision
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../overworld/tiles-and-tilesets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tiles and tilesets
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/console/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The console
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/dialogue-markup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dialogue markup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/cutscene-functions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cutscene functions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/enemy-struct/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    enemy()
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/enc-set/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    enc_set()
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/turn-object/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    turn_object
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/item-struct/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    item()
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/shop-struct/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    shop()
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/party-member/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Party members
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/chapter-option/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    chapter_option
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/user-events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User Events in the engine
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-how-big-is-a-pixel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. How big is a pixel?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-a-small-palette" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. A small palette
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-outline-light-and-shadow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Outline, light and shadow
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-clean-lines" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Clean lines
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-a-character" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. A character
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-making-it-walk" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Making it walk
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-the-battle-sprite" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. The battle sprite
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-floors-and-walls-that-repeat" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Floors and walls that repeat
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-simple-animation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Simple animation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-exporting-and-importing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Exporting and importing
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-free-tools" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Free tools
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#practice" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Practice
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#checklist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Checklist
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#common-problems" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Common problems
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#back-to-the-game" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Back to the game
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="a-quick-course-in-pixel-art">A quick course in pixel art<a class="headerlink" href="#a-quick-course-in-pixel-art" title="Permanent link">&para;</a></h1>
+<p>Part 5 asks you to draw a bedroom, a character, an enemy and a save point. This appendix
+is the short course to read before (or while) you do that. It covers only what this kind
+of game needs: small sprites seen from above, a few colours, a dark outline, walking in
+four frames, and a battle pose. It will not make you an artist, but it will make your
+drawings fit the engine and look like they belong in the same game.</p>
+<p>Every picture here is an original example made for this book, not taken from DELTARUNE or
+any other game. The real-size files are linked in each section, ready to import into
+GameMaker, and you can download all of them at once:</p>
+<p><a class="md-button" href="../../downloads/pixel-art.zip">Download the pixel art examples (.zip)</a></p>
+<div class="admonition info">
+<p class="admonition-title">How to use this appendix</p>
+<p>Each section is one idea with one example. Read it in order the first time; after
+that, the <a href="#checklist">checklist</a> at the end is enough. The sections point to the
+chapters where you use each idea.</p>
+</div>
+<hr />
+<h2 id="1-how-big-is-a-pixel">1. How big is a pixel?<a class="headerlink" href="#1-how-big-is-a-pixel" title="Permanent link">&para;</a></h2>
+<p>The game draws a screen of <strong>320 × 240 pixels</strong> (<code>GAME_W</code> and <code>GAME_H</code>,
+<code>scripts/game_info/game_info.gml:5-6</code>) and scales the whole screen up to fit the window.
+So <strong>one pixel you draw is one pixel of the game screen</strong>, and you draw everything at the
+size it appears, never bigger.</p>
+<p>The scaling keeps pixels sharp, because "interpolate colours between pixels" is off
+(<code>options/windows/options_windows.yy:20</code>). That decides the style for you: hard edges,
+flat colours, no soft brushes. A blurred edge turns into a row of muddy in-between
+colours.</p>
+<p>These are the sizes to plan with, all read from the engine's own sprites:</p>
+<table>
+<thead>
+<tr>
+<th>What</th>
+<th>Size in the engine</th>
+<th>Where it comes from</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The screen</td>
+<td>320 × 240</td>
+<td><code>scripts/game_info/game_info.gml:5-6</code></td>
+</tr>
+<tr>
+<td>A floor or wall tile</td>
+<td>20 × 20</td>
+<td><code>tilesets/tile_ex_ow_city/tile_ex_ow_city.yy:31</code> and <code>:34</code></td>
+</tr>
+<tr>
+<td>A character walking (Kris)</td>
+<td>19 × 38</td>
+<td><code>sprites/spr_kris_down/spr_kris_down.yy:103</code> and <code>:22</code></td>
+</tr>
+<tr>
+<td>A character in battle (Kris standing)</td>
+<td>36 × 38</td>
+<td><code>sprites/spr_bkris_idle/spr_bkris_idle.yy:99</code> and <code>:24</code></td>
+</tr>
+<tr>
+<td>An enemy (Virovirokun)</td>
+<td>48 × 58</td>
+<td><code>sprites/spr_e_virovirokun_idle/spr_e_virovirokun_idle.yy:99</code> and <code>:24</code></td>
+</tr>
+<tr>
+<td>A save point</td>
+<td>20 × 19</td>
+<td><code>sprites/spr_ow_save/spr_ow_save.yy:99</code> and <code>:24</code></td>
+</tr>
+<tr>
+<td>A sign</td>
+<td>20 × 20</td>
+<td><code>sprites/spr_ow_sign/spr_ow_sign.yy:89</code> and <code>:19</code></td>
+</tr>
+<tr>
+<td>The party icon in battle</td>
+<td>35 × 24</td>
+<td><code>sprites/spr_ui_kris_icon/spr_ui_kris_icon.yy:89</code> and <code>:19</code></td>
+</tr>
+</tbody>
+</table>
+<p>Two things to notice:</p>
+<ul>
+<li><strong>A character is about two tiles tall and one tile wide.</strong> That is the scale of the
+  whole world: a door is two tiles tall, a bed two tiles wide and three long (see
+  <a href="../../your-game/drawing-the-bedroom/#what-we-are-replacing">Drawing the bedroom</a>).</li>
+<li><strong>Faces in the text box are drawn at the same pixel size.</strong> The interface works on a
+  640 × 480 canvas (<code>scripts/game_info/game_info.gml:7</code>), twice the screen, but the text
+  box draws faces at scale 2 (<code>objects/o_text_typer/Create_0.gml:17</code> and <code>:117</code>,
+  <code>objects/o_text_face/Draw_64.gml:4-6</code>). So a face is drawn at 1 × too, with pixels the
+  same size as everything else.</li>
+</ul>
+<div class="admonition tip">
+<p class="admonition-title">Turn the grid on</p>
+<p>Whatever editor you use, show a pixel grid and zoom to 800 % or more. You should be
+clicking single squares, not painting strokes.</p>
+</div>
+<hr />
+<h2 id="2-a-small-palette">2. A small palette<a class="headerlink" href="#2-a-small-palette" title="Permanent link">&para;</a></h2>
+<p>A <strong>palette</strong> is the fixed set of colours you allow yourself. Few colours, chosen once and
+reused everywhere, is the single thing that makes drawings by different people look like
+one game.</p>
+<p>This is the palette of the examples in this appendix: <strong>16 colours</strong>.</p>
+<p><img alt="The example palette in six rows: outline and white; two skin tones; three yellows; three
+teals; three greens; three browns" src="../../images/pixel-art/preview/palette_ramps.png" /></p>
+<p>It is built from <strong>ramps</strong>: each material gets three shades, light, mid and dark.</p>
+<ul>
+<li><strong>The mid shade</strong> is the colour of the thing.</li>
+<li><strong>The dark shade</strong> is the side away from the light, and shadows.</li>
+<li><strong>The light shade</strong> is the side facing the light, and highlights.</li>
+<li><strong>The outline</strong> is not pure black but a very dark purple. Pure black looks harsher
+  and hides the dark shades next to it.</li>
+</ul>
+<p>The one trick that makes a ramp look alive is <strong>hue shifting</strong>. Do not only make the
+colour darker: move the dark shade a little towards blue or purple, and the light shade a
+little towards yellow. Compare the two yellow ramps below. The top one only gets darker
+and goes muddy brown; the bottom one is the palette's ramp, and its dark shade reads as
+orange in shadow:</p>
+<p><img alt="Two yellow ramps: on top, the same yellow made darker, ending in a dull brown; below,
+the palette's ramp, from pale yellow to yellow to a reddish orange" src="../../images/pixel-art/preview/hue_shift.png" /></p>
+<p>The palette as files: <a href="../../images/pixel-art/handbook_palette.png"><code>handbook_palette.png</code></a>
+(one pixel per colour, 16 × 1) and
+<a href="../../images/pixel-art/handbook_palette.gpl"><code>handbook_palette.gpl</code></a> (a GIMP palette, which
+most pixel editors can load; see <a href="#11-free-tools">section 11</a>).</p>
+<div class="admonition tip">
+<p class="admonition-title">Rules of thumb</p>
+<ul>
+<li><strong>Three to five colours per object</strong>, plus the outline.</li>
+<li><strong>Reuse ramps across objects.</strong> The brown of the wooden crate can be the hair of a
+  character; the green of the grass can be an enemy. That is what ties a scene together.</li>
+<li><strong>Add a colour only when you need a new material,</strong> and then add its whole ramp.</li>
+</ul>
+</div>
+<hr />
+<h2 id="3-outline-light-and-shadow">3. Outline, light and shadow<a class="headerlink" href="#3-outline-light-and-shadow" title="Permanent link">&para;</a></h2>
+<p>Every object in this kind of game is drawn the same way, in four steps. Here is a crate,
+20 × 20 (one tile), eight times bigger:</p>
+<p><img alt="A crate drawn in four steps: a flat brown square; the same square with a dark outline
+and a line between the top and the front; the top in light brown with a seam, the front
+in brown with dark plank lines and a dark bottom; the final crate with pale nail heads in
+the corners and a light left edge" src="../../images/pixel-art/preview/crate_steps_x8.png" /></p>
+<ol>
+<li><strong>The shape,</strong> in one flat colour. If the shape does not read as a crate now, no
+   amount of shading will fix it.</li>
+<li><strong>The outline,</strong> one pixel wide, in the outline colour. Here it also separates the top
+   of the crate from its front.</li>
+<li><strong>Light and shadow.</strong> The light comes from the <strong>top left</strong>, always, for every sprite
+   in the game. So the top face is the light shade, the front face is the mid shade, and
+   the bottom rows and the plank seams are the dark shade.</li>
+<li><strong>Details last:</strong> a few highlight pixels (the nails) and a light edge on the side that
+   faces the light.</li>
+</ol>
+<p>The view matters too. Rooms are seen <strong>from above and a little in front</strong>: you see the top
+of a thing and a strip of its front. The top is the lighter face, the front the darker one.
+The <a href="../../your-game/drawing-the-bedroom/#step-1-draw-the-bed">bedroom's bed and desk</a> are
+drawn this way.</p>
+<p>The crate as a file: <a href="../../images/pixel-art/spr_px_crate.png"><code>spr_px_crate.png</code></a>.</p>
+<div class="admonition warning">
+<p class="admonition-title">Avoid pillow shading</p>
+<p>Shading every shape darker around its edges and lighter in the middle, whatever the
+light, is called <em>pillow shading</em>. It makes things look puffy and flat at the same time.
+Pick the light's direction and shade by it.</p>
+</div>
+<hr />
+<h2 id="4-clean-lines">4. Clean lines<a class="headerlink" href="#4-clean-lines" title="Permanent link">&para;</a></h2>
+<p>At this size a line is a row of single pixels, and small mistakes show. Two lines, eight
+times bigger: the same curve, clean on the left and jagged on the right.</p>
+<p><img alt="Two curves made of single pixels. The left one steps smoothly: runs of 4, 3, 2, 1
+pixels and then down. The right one has corners where two pixels touch in an L shape,
+and runs of uneven length" src="../../images/pixel-art/preview/lines_x8.png" /></p>
+<p>What makes the left one clean:</p>
+<ul>
+<li><strong>Runs get shorter (or longer) steadily:</strong> 4, 3, 2, 1, 1, then 2, 3, 4 downwards. Jumps
+  such as 4, 1, 3 look like steps.</li>
+<li><strong>Pixels touch at corners, not along sides.</strong> Wherever a run ends, the next one starts
+  one pixel diagonally away. An extra pixel tucked into the corner (an <strong>L shape</strong>) makes
+  the line look thicker at that point.</li>
+<li><strong>No lone pixels</strong> sticking out of a shape. A single pixel reads as a mistake, not as
+  roundness. Look at the widest row of a circle or an oval: that is where they appear.</li>
+</ul>
+<hr />
+<h2 id="5-a-character">5. A character<a class="headerlink" href="#5-a-character" title="Permanent link">&para;</a></h2>
+<p>A walking character is the hardest thing in Part 5, so it gets three sections. The
+example is a character in a yellow raincoat, 20 × 40, the same frame as Kris. Here it is
+in three stages, six times bigger:</p>
+<p><img alt="The character in three stages: a dark blue silhouette; the same with an outline and
+flat colours (brown hair, skin, a yellow raincoat, teal trousers, brown boots); and the
+finished one with light and dark shades" src="../../images/pixel-art/preview/walker_stages_x6.png" /></p>
+<ol>
+<li><strong>Silhouette first.</strong> Fill the shape in one colour and look at it small. A big head,
+   about a third of the height, reads as a character from far away and leaves room for a
+   face. Arms close to the body are easier to animate.</li>
+<li><strong>Outline and flat colours.</strong> One mid colour per part: hair, skin, coat, trousers,
+   boots. The eyes are two pixels of the outline colour; at this size that is a face.</li>
+<li><strong>Shading.</strong> The light shade on the left of each part, the dark one on the right and
+   under the hair and the chin, as in section 3.</li>
+</ol>
+<p>Two rules the engine adds:</p>
+<ul>
+<li><strong>The origin goes at the feet,</strong> horizontally centred on the bottom row: <code>10, 39</code> on a
+  20 × 40 sprite. Kris's is <code>10, 37</code> on 19 × 38
+  (<code>sprites/spr_kris_down/spr_kris_down.yy:92-93</code>). <a href="../../your-game/berto-sprites/#do-all-characters-need-the-same-size">A new
+  character</a> explains
+  why, and how the collision box is set.</li>
+<li><strong>Leave the top row empty</strong> or keep the hair inside the frame: everything outside the
+  canvas is cut.</li>
+</ul>
+<hr />
+<h2 id="6-making-it-walk">6. Making it walk<a class="headerlink" href="#6-making-it-walk" title="Permanent link">&para;</a></h2>
+<p>A walking sprite has <strong>4 frames</strong>, and the engine plays the base game's walks at
+<strong>4 frames per second</strong> (Kris: four frames at
+<code>sprites/spr_kris_down/spr_kris_down.yy:15-18</code>, speed at <code>:65</code>). Here are the example's four
+sprites, one per row (down, up, right, left), frames 0 to 3:</p>
+<p><img alt="The character walking in four directions, four frames each. In the front and back views
+one foot is raised in frames 1 and 3; in the side views the legs stride apart in frames 1
+and 3" src="../../images/pixel-art/preview/walker_all_x6.png" /></p>
+<p>And moving, eight times bigger:</p>
+<p><img alt="The character walking towards the camera" src="../../images/pixel-art/preview/walker_down_x8.gif" />
+<img alt="The character walking to the right" src="../../images/pixel-art/preview/walker_right_x8.gif" /></p>
+<p>Sixteen frames sounds like a lot, but most of them are copies:</p>
+<ul>
+<li><strong>Frame 0 is standing,</strong> and <strong>frame 2 is a copy of frame 0.</strong> The engine shows frame 0
+  when the character stops.</li>
+<li><strong>Only the legs move</strong> in the front and back views. Frame 1 raises the left foot two
+  pixels; frame 3 raises the right one.</li>
+<li><strong>Up is down with the face covered by hair,</strong> and the coat buttons removed.</li>
+<li><strong>Right</strong> strides the legs apart in frames 1 and 3. The leg further from the camera is a
+  shade darker, and frame 3 swaps the two legs' colours, so the other leg looks in front.</li>
+<li><strong>Left is right mirrored</strong> (in GameMaker's image editor, <em>Image</em> → <em>Mirror</em>). Mirroring
+  also moves the light to the other side, which almost nobody notices at this size; fix the
+  hair highlight by hand if it bothers you. On a 20-pixel-wide sprite the origin moves from
+  <code>x = 10</code> to <code>x = 9</code>.</li>
+</ul>
+<p>The files are strips of four frames:
+<a href="../../images/pixel-art/spr_px_walker_down_strip4.png"><code>spr_px_walker_down_strip4.png</code></a>,
+<a href="../../images/pixel-art/spr_px_walker_up_strip4.png"><code>spr_px_walker_up_strip4.png</code></a>,
+<a href="../../images/pixel-art/spr_px_walker_right_strip4.png"><code>spr_px_walker_right_strip4.png</code></a> and
+<a href="../../images/pixel-art/spr_px_walker_left_strip4.png"><code>spr_px_walker_left_strip4.png</code></a>.</p>
+<div class="admonition tip">
+<p class="admonition-title">Check a walk without the engine</p>
+<p>Most pixel editors have an animation preview. Set it to 4 frames per second and watch
+it small, at real size. If a frame jumps, it is usually because the body moved by
+accident between frames: copy the body from frame 0 and change only the legs.</p>
+</div>
+<hr />
+<h2 id="7-the-battle-sprite">7. The battle sprite<a class="headerlink" href="#7-the-battle-sprite" title="Permanent link">&para;</a></h2>
+<p>In a battle the party stands on the left and faces <strong>right</strong>, so a battle sprite starts
+from the right-facing standing pose. The engine's are bigger than the walking ones (Kris:
+36 × 38 against 19 × 38) because a battle pose spreads out: a weapon, a wide stance, a
+cape. Give your canvas room for that. The example is 24 × 40, with four free columns in
+front for a weapon.</p>
+<p>The idle animation is <strong>two frames</strong>: the second is the first with the upper body one
+pixel lower, so the character seems to breathe. The engine plays Kris's idle at 6 frames
+per second (<code>sprites/spr_bkris_idle/spr_bkris_idle.yy:67</code>).</p>
+<p><img alt="The character's battle idle, two frames side by side: the second has the head and coat
+one pixel lower" src="../../images/pixel-art/preview/bwalker_idle_x8.png" />
+<img alt="The character breathing in battle" src="../../images/pixel-art/preview/bwalker_idle_x8.gif" /></p>
+<p>The file: <a href="../../images/pixel-art/spr_px_bwalker_idle_strip2.png"><code>spr_px_bwalker_idle_strip2.png</code></a>,
+origin <code>10, 39</code>. Hurt, defeat and the attack are built the same way, by moving parts of
+this pose; <a href="../../your-game/berto-battle-sprites/#an-example-set-to-start-from">Berto's battle sprites</a>
+walks through all of them.</p>
+<hr />
+<h2 id="8-floors-and-walls-that-repeat">8. Floors and walls that repeat<a class="headerlink" href="#8-floors-and-walls-that-repeat" title="Permanent link">&para;</a></h2>
+<p>A floor is one 20 × 20 tile repeated across the room, so its edges have to meet: the right
+edge must continue into the left edge, and the bottom into the top. Here is a grass tile,
+and the same grass repeated 3 × 3, twice. On the left the tile was drawn to wrap; on the
+right it was drawn with a darker border and with tufts cut at the edge, and the grid shows:</p>
+<p><img alt="Two areas of grass, each nine tiles. The left one looks like one lawn. The right one
+shows dark lines between the tiles and tufts cut in half" src="../../images/pixel-art/preview/grass_tiled_x4.png" /></p>
+<p>How to draw a tile that wraps:</p>
+<ul>
+<li><strong>Never draw a frame around it.</strong> A floor has no edges; the room's walls do.</li>
+<li><strong>When a detail crosses an edge, finish it on the opposite edge.</strong> A tuft that leaves the
+  right side comes back in on the left, at the same height.</li>
+<li><strong>Spread the details unevenly</strong> inside the tile. A detail in the same place in every tile
+  makes a pattern of rows you notice at once.</li>
+<li><strong>Test it repeated,</strong> at least 3 × 3, before you use it. Most editors have a tile
+  preview mode; if yours does not, paste it nine times on a bigger canvas.</li>
+</ul>
+<p>The tile, eight times bigger, and as a file:
+<a href="../../images/pixel-art/spr_px_grass.png"><code>spr_px_grass.png</code></a>.</p>
+<p><img alt="The grass tile, 20 by 20, with light green tufts, dark shadows under them and two white
+flowers" src="../../images/pixel-art/preview/grass_x8.png" /></p>
+<p>Walls are the same idea in one direction only: a wall strip repeats sideways, so only its
+left and right edges must meet. The bottom few rows of a wall should be a darker strip
+(the skirting board, or the foot of a cave wall), so the eye sees where the floor starts.
+<a href="../../your-game/drawing-the-bedroom/#step-4-the-wall-and-the-floor">Drawing the bedroom</a>
+places a floor tile and a wall in a room.</p>
+<hr />
+<h2 id="9-simple-animation">9. Simple animation<a class="headerlink" href="#9-simple-animation" title="Permanent link">&para;</a></h2>
+<p>Most of the life in this kind of game comes from tiny loops of two to four frames: a
+character breathing, a save point shining, an enemy bobbing. The engine's speeds are a
+good guide:</p>
+<table>
+<thead>
+<tr>
+<th>Sprite</th>
+<th>Frames per second</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Walking (Kris)</td>
+<td>4</td>
+<td><code>sprites/spr_kris_down/spr_kris_down.yy:65</code></td>
+</tr>
+<tr>
+<td>Battle idle (Kris)</td>
+<td>6</td>
+<td><code>sprites/spr_bkris_idle/spr_bkris_idle.yy:67</code></td>
+</tr>
+<tr>
+<td>Enemy idle (Virovirokun)</td>
+<td>6</td>
+<td><code>sprites/spr_e_virovirokun_idle/spr_e_virovirokun_idle.yy:67</code></td>
+</tr>
+<tr>
+<td>Save point</td>
+<td>6</td>
+<td><code>sprites/spr_ow_save/spr_ow_save.yy:67</code></td>
+</tr>
+<tr>
+<td>Battle attack (Kris)</td>
+<td>10</td>
+<td><code>sprites/spr_bkris_attack/spr_bkris_attack.yy:68</code></td>
+</tr>
+<tr>
+<td>A sign (does not move)</td>
+<td>0</td>
+<td><code>sprites/spr_ow_sign/spr_ow_sign.yy:62</code></td>
+</tr>
+</tbody>
+</table>
+<p>A good first animation for an enemy is <strong>squash and stretch</strong>: four frames of a blob,
+32 × 24, at 6 frames per second.</p>
+<p><img alt="A green blob in four frames: normal, squashed flat and wide, normal, and stretched tall
+and narrow" src="../../images/pixel-art/preview/blob_idle_x8.png" />
+<img alt="The blob bouncing in place" src="../../images/pixel-art/preview/blob_idle_x8.gif" /></p>
+<p>What makes it work:</p>
+<ul>
+<li><strong>The bottom stays on the ground.</strong> Every frame touches the same bottom row, so the blob
+  bounces in place instead of floating. Put the origin there too: <code>16, 22</code>.</li>
+<li><strong>It keeps its size.</strong> Wider means shorter, taller means narrower. If it only grows, it
+  looks like it is inflating.</li>
+<li><strong>Frames 0 and 2 are the same,</strong> like the walk: the loop goes normal, squash, normal,
+  stretch.</li>
+<li><strong>The face moves with the body</strong> but keeps its shape: the eyes are the same two pixels
+  in every frame, just higher or lower.</li>
+</ul>
+<p>The file: <a href="../../images/pixel-art/spr_px_blob_idle_strip4.png"><code>spr_px_blob_idle_strip4.png</code></a>.
+<a href="../../your-game/the-first-fight/">The first fight</a> shows how an enemy's idle, hurt and
+spare sprites are wired in.</p>
+<div class="admonition tip">
+<p class="admonition-title">Other two-frame loops worth trying</p>
+<p>A blink (the eyes closed for one frame, shown rarely), a flame or a screen that
+flickers between two shades, a glint that moves across a crystal in four frames.</p>
+</div>
+<hr />
+<h2 id="10-exporting-and-importing">10. Exporting and importing<a class="headerlink" href="#10-exporting-and-importing" title="Permanent link">&para;</a></h2>
+<p>When the drawing is finished, it has to reach GameMaker unchanged.</p>
+<ol>
+<li><strong>Save as PNG.</strong> Never JPG: JPG blurs the edges and adds colours that are not in your
+   palette.</li>
+<li><strong>Keep the background transparent.</strong> A white background becomes a white box around the
+   sprite in the game.</li>
+<li><strong>Export at real size, 1 ×.</strong> Many editors offer to scale on export; leave it at 100 %.
+   A sprite exported at 2 × is twice as big in the game, and scaling it back down in
+   GameMaker blurs it.</li>
+<li><strong>Animations as a strip.</strong> Put the frames side by side, same size each, and name the
+   file with <code>_strip</code> and the number of frames, as in <code>spr_px_walker_down_strip4.png</code>.</li>
+<li><strong>In GameMaker:</strong> create the sprite (<strong>Create → Sprite</strong>), click <strong>Import</strong> and pick the
+   file. GameMaker cuts a file whose name ends in <code>_strip4</code> into 4 frames; if your version
+   does not, use <em>Image</em> → <em>Import Strip Image</em> in the sprite editor and say 4 frames.</li>
+<li><strong>Set the origin and the speed</strong> in the sprite editor: the origin as each chapter says
+   (top-left for furniture, the feet for characters), and the frames per second from the
+   table in section 9. GameMaker stores the speed in the sprite's file, as
+   <code>playbackSpeed</code> (<code>sprites/spr_kris_down/spr_kris_down.yy:65</code>).</li>
+</ol>
+<p>I have not imported these particular files into GameMaker myself; if a step's button is
+not where I describe it, look for the same option nearby.</p>
+<hr />
+<h2 id="11-free-tools">11. Free tools<a class="headerlink" href="#11-free-tools" title="Permanent link">&para;</a></h2>
+<p>GameMaker's own image editor is enough for everything in this book, and it saves straight
+into the project. If you prefer a separate program, these are free:</p>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Where it runs</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GameMaker's image editor</td>
+<td>inside GameMaker</td>
+<td>No exporting at all; layers and a mirror command</td>
+</tr>
+<tr>
+<td><a href="https://www.piskelapp.com">Piskel</a></td>
+<td>in the browser</td>
+<td>Nothing to install; good animation preview; exports strips</td>
+</tr>
+<tr>
+<td><a href="https://github.com/LibreSprite/LibreSprite">LibreSprite</a></td>
+<td>Windows, macOS, Linux</td>
+<td>Layers, animation timeline, loads <code>.gpl</code> palettes</td>
+</tr>
+<tr>
+<td><a href="https://github.com/Orama-Interactive/Pixelorama">Pixelorama</a></td>
+<td>Windows, macOS, Linux, browser</td>
+<td>Layers, animation, a tile mode to test repeating tiles</td>
+</tr>
+</tbody>
+</table>
+<p><a href="https://github.com/aseprite/aseprite">Aseprite</a> is the most used pixel art editor and is
+worth knowing about, but it is paid when you download it ready to run.</p>
+<p>Whichever you pick, load the palette from <a href="#2-a-small-palette">section 2</a> first, so that
+the colours you click are the book's colours.</p>
+<hr />
+<h2 id="practice">Practice<a class="headerlink" href="#practice" title="Permanent link">&para;</a></h2>
+<p>Short exercises, each about half an hour, in the order of Part 5:</p>
+<ol>
+<li><strong>A crate of your own</strong> (section 3): 20 × 20, light from the top left, one material.
+   Then the same crate as a metal box, changing only the ramp.</li>
+<li><strong>A floor tile</strong> (section 8): stone, carpet or wood. Test it 3 × 3.</li>
+<li><strong>A recolour</strong> (section 2): take the example character and give it a coat from
+   another ramp. If it still looks right, your palette works.</li>
+<li><strong>A character standing</strong> (section 5): your own, 20 × 40, front view, silhouette first.</li>
+<li><strong>Its walk</strong> (section 6): the four directions, legs only.</li>
+<li><strong>A blob or a ghost</strong> (section 9): four frames of squash and stretch, or a two-frame
+   float of one pixel up and down.</li>
+</ol>
+<hr />
+<h2 id="checklist">Checklist<a class="headerlink" href="#checklist" title="Permanent link">&para;</a></h2>
+<ul>
+<li>[ ] Drawn at real size, with the grid on; nothing scaled.</li>
+<li>[ ] Colours from one palette; three to five per object plus the outline.</li>
+<li>[ ] Ramps shift hue: dark shades lean blue or purple, light shades lean yellow.</li>
+<li>[ ] A one-pixel outline in a very dark colour, not pure black.</li>
+<li>[ ] Light from the top left on every sprite.</li>
+<li>[ ] Lines without L corners; no lone pixels.</li>
+<li>[ ] Characters about 20 × 40, origin at the feet; furniture origin at the top-left.</li>
+<li>[ ] Walks: 4 frames, frame 2 = frame 0, 4 frames per second.</li>
+<li>[ ] Floor tiles 20 × 20, tested 3 × 3, without a border.</li>
+<li>[ ] Saved as PNG with a transparent background; strips named <code>_stripN</code>.</li>
+</ul>
+<hr />
+<h2 id="common-problems">Common problems<a class="headerlink" href="#common-problems" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Likely cause</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The sprite looks blurry in the game</td>
+<td>It was exported scaled and shrunk again, or saved as JPG</td>
+</tr>
+<tr>
+<td>A white box around the sprite</td>
+<td>The background was not transparent when it was saved</td>
+</tr>
+<tr>
+<td>The character slides or sinks while walking</td>
+<td>The origin is not on the same feet row in every frame, or the body moved between frames</td>
+</tr>
+<tr>
+<td>The walk stutters</td>
+<td>The strip was cut into the wrong number of frames, or frame 2 is not a copy of frame 0</td>
+</tr>
+<tr>
+<td>The floor shows lines between tiles</td>
+<td>The tile has a border, or a detail stops at one edge without coming back on the other</td>
+</tr>
+<tr>
+<td>Everything looks muddy</td>
+<td>Too many colours, or dark shades made only darker (no hue shift)</td>
+</tr>
+<tr>
+<td>Two sprites look like they come from different games</td>
+<td>Different palettes, outline colours or light directions</td>
+</tr>
+</tbody>
+</table>
+<h2 id="back-to-the-game">Back to the game<a class="headerlink" href="#back-to-the-game" title="Permanent link">&para;</a></h2>
+<p>The places in the book where you draw:</p>
+<ul>
+<li><a href="../../your-game/drawing-the-bedroom/">Drawing the bedroom</a>: furniture, a wall and a floor tile.</li>
+<li><a href="../../your-game/berto-sprites/">A new character: Berto's sprites</a>: walking in four directions.</li>
+<li><a href="../../your-game/berto-battle-sprites/">Berto's battle sprites</a>: the battle poses and the attack.</li>
+<li><a href="../../your-game/the-first-fight/">The first fight</a>: an enemy and its animations.</li>
+<li><a href="../../your-game/save-and-music/">A save point and music</a>: an animated save crystal.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.tracking", "navigation.sections", "navigation.expand", "navigation.top", "search.highlight", "search.share", "content.code.annotate", "content.code.copy", "content.tabs.link", "content.tooltips", "toc.follow"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
