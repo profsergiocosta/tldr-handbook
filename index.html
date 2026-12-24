@@ -2522,9 +2522,9 @@
 <h1 id="the-tldr-engine-handbook">The tlDR Engine Handbook<a class="headerlink" href="#the-tldr-engine-handbook" title="Permanent link">&para;</a></h1>
 <p>Welcome to a practical guide to building a game with the <strong><a href="https://github.com/tweenko/tldr-engine">tlDR Engine</a></strong> — an independent, 1:1 DELTARUNE engine written in GameMaker. This book is not a feature list: it is a set of walkthroughs that each end with something <strong>running on your screen</strong>, followed by a reference you can come back to when you forget a field name.</p>
 <p>Part of the <strong><a href="https://lambdageo.github.io/ebooks/">LambdaGeo</a></strong> collection of open textbooks.</p>
-<div class="admonition note">
-<p class="admonition-title">A work in progress, written by a beginner</p>
-<p>I am not a game developer — I am a DELTARUNE fan learning GameMaker and writing down what I find, so that anyone who wants to make a game like it can follow. This book is unfinished, it changes often, and corrections are genuinely welcome. There is more about that <a href="#who-is-writing-this-and-why">below</a>.</p>
+<div class="admonition warning">
+<p class="admonition-title">A work in progress, built with the help of AI</p>
+<p>This book is being built with the help of <strong>artificial intelligence</strong>: Claude, an AI assistant made by Anthropic, reads the engine's source code and helps write the tutorials, because a complete step-by-step tutorial for the tlDR Engine does not exist yet. The engine has its own <a href="https://docs.google.com/document/d/14SpnU32P-_HLdNS17gwaIe8Z2mO8AG1KUUGMe_hNdzM/edit?tab=t.0">official documentation</a>; this book is a slower, more detailed path for people who have never used GameMaker. I review the chapters and follow them in GameMaker, but the book is unfinished and may contain mistakes: when something matters, check the line of engine code it cites. Corrections are genuinely welcome. There is more about how it is written <a href="#who-is-writing-this-and-why">below</a>.</p>
 </div>
 <hr />
 <h2 id="about-this-book">📋 About this book<a class="headerlink" href="#about-this-book" title="Permanent link">&para;</a></h2>
@@ -2575,7 +2575,7 @@
 <p>That matters for two reasons, and you should know both before you rely on anything here.</p>
 <p><strong>The first is that I ask beginner questions.</strong> Why does my accent not show up? Where exactly does this code go? Why does my trigger do nothing? Those are not interesting questions to someone who already knows the engine, which is precisely why they are rarely written down — and why every one of them cost me an afternoon. They are answered here.</p>
 <p><strong>The second is that I cannot trust my instincts</strong>, because I have none yet. So I check everything. Every claim in this book was traced back to a specific line of engine source, which is why you keep seeing references like <code>objects/o_enc/Step_0.gml:336</code>. When something surprised me, I went and read the code instead of guessing — and several times the guess would have been wrong.</p>
-<p>That verification work was done with the help of <strong>Claude</strong>, an AI assistant, reading the engine source alongside me. The writing, the structure, the decisions about what deserves a chapter, and every mistake that survived, are mine.</p>
+<p>The book is built with <strong>Claude</strong>, an AI assistant made by Anthropic. Claude reads the engine's source code, traces each claim to the line that supports it, and drafts the chapters and the example drawings. I decide what the book should cover, follow the steps in GameMaker, and bring back every step that did not work or did not make sense, and the chapter is rewritten until it does. Reading the code is the part an AI does well and a beginner cannot; trying the steps as someone who does not know GameMaker yet is the part I can do. Mistakes that survive are still possible, which is why every claim points to the code you can check.</p>
 <div class="admonition warning">
 <p class="admonition-title">This book is under construction</p>
 <p>Chapters are written as I learn, in the order I needed them. Some parts are thorough because I got stuck there for days; others are thin because I have not needed them yet. Things will move, get rewritten, and occasionally be wrong.</p>
@@ -2592,7 +2592,7 @@
 <li><strong>Examples are separated from the engine.</strong> Everything demonstrative is prefixed <code>ex_</code>, leaving your own scripts clean and engine updates easy to pull.</li>
 <li><strong>There is real tooling.</strong> The in-game console — hold <span class="keys"><kbd class="key-tab">Tab</kbd></span> plus a letter to pick an encounter, jump to a room or change the party — turns a twenty-minute test cycle into a five-second one. Someone thought hard about the experience of <em>building</em> with this, not just playing it.</li>
 </ul>
-<p>Thank you to <strong>tweenko</strong> and everyone who contributed to it. This book is only an attempt to lower the first step for the next person who arrives the way I did.</p>
+<p>Congratulations and thank you to <strong>tweenko</strong> and everyone who contributed to the <a href="https://github.com/tweenko/tldr-engine">tlDR Engine</a>. Its <strong><a href="https://docs.google.com/document/d/14SpnU32P-_HLdNS17gwaIe8Z2mO8AG1KUUGMe_hNdzM/edit?tab=t.0">official documentation</a></strong> is the first place to look, and the engine's <a href="https://discord.gg/x3t8JTyC2p">Discord</a> is where to ask. This book does not replace either: it is a more detailed walkthrough for people who do not know GameMaker yet, written by reading the engine's code with the help of Claude. It is only an attempt to lower the first step for the next person who arrives the way I did.</p>
 <hr />
 <h2 id="structure">🎯 Structure<a class="headerlink" href="#structure" title="Permanent link">&para;</a></h2>
 <h3 id="part-1-getting-started">📘 Part 1 — Getting Started<a class="headerlink" href="#part-1-getting-started" title="Permanent link">&para;</a></h3>
