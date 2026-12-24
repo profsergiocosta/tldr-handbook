@@ -4,8 +4,8 @@ Welcome to a practical guide to building a game with the **[tlDR Engine](https:/
 
 Part of the **[LambdaGeo](https://lambdageo.github.io/ebooks/)** collection of open textbooks.
 
-!!! note "A work in progress, written by a beginner"
-    I am not a game developer — I am a DELTARUNE fan learning GameMaker and writing down what I find, so that anyone who wants to make a game like it can follow. This book is unfinished, it changes often, and corrections are genuinely welcome. There is more about that [below](#who-is-writing-this-and-why).
+!!! warning "A work in progress, built with the help of AI"
+    This book is being built with the help of **artificial intelligence**: Claude, an AI assistant made by Anthropic, reads the engine's source code and helps write the tutorials, because a complete step-by-step tutorial for the tlDR Engine does not exist yet. The engine has its own [official documentation](https://docs.google.com/document/d/14SpnU32P-_HLdNS17gwaIe8Z2mO8AG1KUUGMe_hNdzM/edit?tab=t.0); this book is a slower, more detailed path for people who have never used GameMaker. I review the chapters and follow them in GameMaker, but the book is unfinished and may contain mistakes: when something matters, check the line of engine code it cites. Corrections are genuinely welcome. There is more about how it is written [below](#who-is-writing-this-and-why).
 
 ---
 
@@ -41,7 +41,7 @@ That matters for two reasons, and you should know both before you rely on anythi
 
 **The second is that I cannot trust my instincts**, because I have none yet. So I check everything. Every claim in this book was traced back to a specific line of engine source, which is why you keep seeing references like `objects/o_enc/Step_0.gml:336`. When something surprised me, I went and read the code instead of guessing — and several times the guess would have been wrong.
 
-That verification work was done with the help of **Claude**, an AI assistant, reading the engine source alongside me. The writing, the structure, the decisions about what deserves a chapter, and every mistake that survived, are mine.
+The book is built with **Claude**, an AI assistant made by Anthropic. Claude reads the engine's source code, traces each claim to the line that supports it, and drafts the chapters and the example drawings. I decide what the book should cover, follow the steps in GameMaker, and bring back every step that did not work or did not make sense, and the chapter is rewritten until it does. Reading the code is the part an AI does well and a beginner cannot; trying the steps as someone who does not know GameMaker yet is the part I can do. Mistakes that survive are still possible, which is why every claim points to the code you can check.
 
 !!! warning "This book is under construction"
     Chapters are written as I learn, in the order I needed them. Some parts are thorough because I got stuck there for days; others are thin because I have not needed them yet. Things will move, get rewritten, and occasionally be wrong.
@@ -61,7 +61,7 @@ None of this would be worth writing about if the engine were not so carefully bu
 * **Examples are separated from the engine.** Everything demonstrative is prefixed `ex_`, leaving your own scripts clean and engine updates easy to pull.
 * **There is real tooling.** The in-game console — hold ++tab++ plus a letter to pick an encounter, jump to a room or change the party — turns a twenty-minute test cycle into a five-second one. Someone thought hard about the experience of *building* with this, not just playing it.
 
-Thank you to **tweenko** and everyone who contributed to it. This book is only an attempt to lower the first step for the next person who arrives the way I did.
+Congratulations and thank you to **tweenko** and everyone who contributed to the [tlDR Engine](https://github.com/tweenko/tldr-engine). Its **[official documentation](https://docs.google.com/document/d/14SpnU32P-_HLdNS17gwaIe8Z2mO8AG1KUUGMe_hNdzM/edit?tab=t.0)** is the first place to look, and the engine's [Discord](https://discord.gg/x3t8JTyC2p) is where to ask. This book does not replace either: it is a more detailed walkthrough for people who do not know GameMaker yet, written by reading the engine's code with the help of Claude. It is only an attempt to lower the first step for the next person who arrives the way I did.
 
 ---
 

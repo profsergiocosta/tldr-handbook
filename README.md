@@ -9,8 +9,12 @@ open textbooks.
 Not a feature list — a set of walkthroughs that each end with something running
 on screen, plus a reference for when you forget a field name.
 
-> **This book is under construction, and written by a beginner.**
-> Please read the section below before relying on it.
+> **This book is under construction, and built with the help of AI.** Claude, an AI
+> assistant made by Anthropic, reads the engine's source code and helps write the
+> tutorials, because a complete step-by-step tutorial for the tlDR Engine does not
+> exist yet. The engine's [official documentation](https://docs.google.com/document/d/14SpnU32P-_HLdNS17gwaIe8Z2mO8AG1KUUGMe_hNdzM/edit?tab=t.0) comes first; this book is a
+> more detailed path for people who have never used GameMaker. It is reviewed by the
+> author and may contain mistakes: check the engine code each claim cites.
 
 ## Who is writing this, and why
 
@@ -35,9 +39,12 @@ text is full of references like `objects/o_enc/Step_0.gml:336`. When something
 surprised me I went and read the code instead of guessing, and several times the
 guess would have been wrong.
 
-That verification work was done with the help of **Claude**, an AI assistant,
-reading the engine source alongside me. The writing, the structure, the decisions
-about what deserves a chapter, and every mistake that survived, are mine.
+The book is built with **Claude**, an AI assistant made by Anthropic. Claude reads
+the engine's source code, traces each claim to the line that supports it, and drafts
+the chapters and the example drawings. I decide what the book should cover, follow
+the steps in GameMaker, and bring back every step that did not work or did not make
+sense, and the chapter is rewritten until it does. Mistakes that survive are still
+possible, which is why every claim points to the code you can check.
 
 Chapters are written as I learn, in the order I needed them. Some are thorough
 because I got stuck there for days; others are thin because I have not needed
@@ -67,7 +74,11 @@ me most was how much of the design is genuinely *good architecture*:
   into a five-second one. Someone thought hard about the experience of *building*
   with this, not just playing it.
 
-Thank you to **tweenko** and everyone who contributed. This book is only an
+Congratulations and thank you to **tweenko** and everyone who contributed to the
+[tlDR Engine](https://github.com/tweenko/tldr-engine). Its
+[official documentation](https://docs.google.com/document/d/14SpnU32P-_HLdNS17gwaIe8Z2mO8AG1KUUGMe_hNdzM/edit?tab=t.0) is the first place to look. This book does not
+replace it: it is a more detailed walkthrough for people who do not know GameMaker
+yet, written by reading the engine's code with the help of Claude. It is only an
 attempt to lower the first step for the next person who arrives the way I did.
 
 ## Reading it locally
