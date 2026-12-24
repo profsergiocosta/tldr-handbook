@@ -127,8 +127,8 @@ function rpg_enemy_sonso() : enemy() constructor {
     obj  = o_actor_sonso      // our custom actor with spr_ex_e_tasque assigned
 
     // stats
-    hp      = 60
-    max_hp  = 60              // mind the underscore: maxhp does NOT exist
+    hp      = 400
+    max_hp  = 400             // mind the underscore: maxhp does NOT exist
     attack  = 4
     defense = 1
     carrying_money = 12
@@ -387,8 +387,8 @@ function rpg_enemy_sonso() : enemy() constructor {
     name = "Sonso"
     obj  = o_actor_sonso
 
-    hp      = 60
-    max_hp  = 60
+    hp      = 400
+    max_hp  = 400
     attack  = 4
     defense = 1
     carrying_money = 12
@@ -430,7 +430,7 @@ MERCY at 100 lights up **SPARE**.
 ```gml
 function rpg_enemy_sonso() : enemy() constructor {
     name = "Sonso"
-    hp   = 60
+    hp   = 400
     // ... everything else you already wrote ...
 
     acts = [        // ←— HERE, still inside the constructor's braces

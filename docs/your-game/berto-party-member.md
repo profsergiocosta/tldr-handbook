@@ -244,6 +244,21 @@ frame 0 is the default face, frame 1 the next expression, and so on. The engine'
 Frame numbers are what you write in `{char(berto, N)}`. The next chapter uses frames 0
 and 1, so draw at least two expressions; you can add more later.
 
+If you want to start from a drawing, here is an example face with the two expressions,
+enlarged six times: frame 0 calm, frame 1 happy. Like the engine's faces, it is white
+lines on black. It is an original drawing for this book.
+
+![The example Berto face in two frames, white lines on black: on the left a calm face
+with a small smile, on the right the same face laughing with the eyes shut. He has messy
+hair and a hoodie](../images/berto/preview/face_x6.png)
+
+The file is a strip of the two frames,
+[`spr_face_berto_strip2.png`](../images/berto/spr_face_berto_strip2.png): create
+`spr_face_berto`, choose **Import**, and GameMaker cuts it into 2 frames of 54 × 62. Set
+the origin to **Middle Centre** (27, 31).
+
+[Download the example face (.zip)](../downloads/berto-face.zip){ .md-button }
+
 ### The typer character
 
 In **your own script** `rpg_party`, under `party_m_berto`, add:

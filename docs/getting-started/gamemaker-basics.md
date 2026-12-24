@@ -203,7 +203,7 @@ of named fields. Every one starts like this:
 // scripts/rpg_enc_enemies/rpg_enc_enemies.gml
 function rpg_enemy_sonso() : enemy() constructor {
     name = "Sonso"
-    max_hp = 60
+    max_hp = 400
 }
 ```
 

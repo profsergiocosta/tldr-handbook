@@ -139,3 +139,4 @@ spr_px_bwalker_idle_strip2
 spr_px_blob_idle_strip4
 o_hazard_spawner
 o_gate_switch
+spr_face_berto_strip2

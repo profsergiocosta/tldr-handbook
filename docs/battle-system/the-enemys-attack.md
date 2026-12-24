@@ -388,14 +388,18 @@ enemy finished.**
 
 #### Testing `ev_hurt`
 
-The trigger is HP ≤ 40% — with `hp = 60`, below 24. Two things make that hard to see
-in a real fight: the hook reads the HP from **before** the hit, and one FIGHT from Kris
-takes far more than 24. His damage is his attack times the timing accuracy, divided by
+The trigger is HP ≤ 40% — with `max_hp = 400`, 160 or less. The hook reads the HP from
+**before** the hit, so the mood changes on the first hit that starts at 160 or below,
+and you see it the round after, if Sonso is still standing. That is why he has 400 HP and
+not a smaller number. Kris's damage is his attack times the timing accuracy, divided by
 20, minus three times the enemy's defence (`objects/o_enc_fightstick/Other_11.gml:31-33`):
-about 67 for an ordinary hit on Sonso, up to about 100 for a perfect one. So at 60 HP
-the cat is usually gone before the hook ever sees a low number.
+about 67 for an ordinary hit on Sonso, up to about 100 for a perfect one. With 60 HP, say,
+the cat would fall to the first or second hit, before the hook ever saw a low number;
+with 400, Kris alone needs about five FIGHTs to get him there, and he survives the hit
+that turns him.
 
-For the test, start him **already below the line** and with enough HP to survive a hit:
+Five rounds is slow for a test, so start him **already below the line**, and keep
+`max_hp` as it is:
 
 ```gml
     hp     = 120
@@ -403,7 +407,7 @@ For the test, start him **already below the line** and with enough HP to survive
 ```
 
 120 is below 40% of 400, so the very first FIGHT runs the hook with a low HP, and no
-single hit from Kris takes 120. Let **only Kris** use FIGHT that round (the others
+single hit from Kris takes 120. Put `hp = 400` back after the test. Let **only Kris** use FIGHT that round (the others
 DEFEND, or take them out of the party with ++tab++ + ++p++), because two hits can.
 What to watch for **after that hit**:
 

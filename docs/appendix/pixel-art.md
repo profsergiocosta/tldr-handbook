@@ -195,8 +195,9 @@ A walking sprite has **4 frames**, and the engine plays the base game's walks at
 sprites, one per row (down, up, right, left), frames 0 to 3:
 
 ![The character walking in four directions, four frames each. In the front and back views
-one foot is raised in frames 1 and 3; in the side views the legs stride apart in frames 1
-and 3](../images/pixel-art/preview/walker_all_x6.png)
+one foot is raised in frames 1 and 3 and the arms are of different lengths; in the side
+views the legs stride apart in frames 1 and 3 and the arm swings back, then
+forward](../images/pixel-art/preview/walker_all_x6.png)
 
 And moving, eight times bigger:
 
@@ -207,11 +208,19 @@ Sixteen frames sounds like a lot, but most of them are copies:
 
 - **Frame 0 is standing,** and **frame 2 is a copy of frame 0.** The engine shows frame 0
   when the character stops.
-- **Only the legs move** in the front and back views. Frame 1 raises the left foot two
-  pixels; frame 3 raises the right one.
+- **The arms swing against the legs.** When one leg steps out, the arm on that side goes
+  back and the other comes forward, as people do when they walk. It is a small change,
+  one to three pixels, but without it the character looks stiff.
+- **Front and back views:** frame 1 raises the left foot two pixels; frame 3 raises the
+  right one. The arm on the side of the raised foot gets one pixel longer, and the other
+  two pixels shorter: an arm that swings towards the camera looks shorter. Only the
+  hands move; the shoulders stay where they are.
 - **Up is down with the face covered by hair,** and the coat buttons removed.
 - **Right** strides the legs apart in frames 1 and 3. The leg further from the camera is a
   shade darker, and frame 3 swaps the two legs' colours, so the other leg looks in front.
+  The near arm swings from the shoulder: each row moves a little more than the one above,
+  so the hand ends two pixels back in frame 1 and two pixels forward in frame 3. Where the
+  arm was, paint the coat again.
 - **Left is right mirrored** (in GameMaker's image editor, *Image* → *Mirror*). Mirroring
   also moves the light to the other side, which almost nobody notices at this size; fix the
   hair highlight by hand if it bothers you. On a 20-pixel-wide sprite the origin moves from
@@ -226,7 +235,8 @@ The files are strips of four frames:
 !!! tip "Check a walk without the engine"
     Most pixel editors have an animation preview. Set it to 4 frames per second and watch
     it small, at real size. If a frame jumps, it is usually because the body moved by
-    accident between frames: copy the body from frame 0 and change only the legs.
+    accident between frames: copy the body from frame 0 and change only the legs and the
+    arms.
 
 ---
 
@@ -386,7 +396,7 @@ Short exercises, each about half an hour, in the order of Part 5:
 3. **A recolour** (section 2): take the example character and give it a coat from
    another ramp. If it still looks right, your palette works.
 4. **A character standing** (section 5): your own, 20 × 40, front view, silhouette first.
-5. **Its walk** (section 6): the four directions, legs only.
+5. **Its walk** (section 6): the four directions, legs first, then the arms swinging against them.
 6. **A blob or a ghost** (section 9): four frames of squash and stretch, or a two-frame
    float of one pixel up and down.
 
@@ -401,7 +411,7 @@ Short exercises, each about half an hour, in the order of Part 5:
 - [ ] Light from the top left on every sprite.
 - [ ] Lines without L corners; no lone pixels.
 - [ ] Characters about 20 × 40, origin at the feet; furniture origin at the top-left.
-- [ ] Walks: 4 frames, frame 2 = frame 0, 4 frames per second.
+- [ ] Walks: 4 frames, frame 2 = frame 0, arms swinging against the legs, 4 frames per second.
 - [ ] Floor tiles 20 × 20, tested 3 × 3, without a border.
 - [ ] Saved as PNG with a transparent background; strips named `_stripN`.
 

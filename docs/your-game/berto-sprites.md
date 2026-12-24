@@ -57,24 +57,29 @@ for this book (an orange hoodie, because orange is his colour in
 sprites, enlarged six times. Each row is one sprite, frames 0 to 3 from left to right:
 
 ![The example Berto in four rows: walking down, up, left and right, four frames each.
-He has brown hair, an orange hoodie, blue trousers and brown boots](../images/berto/preview/map_x6.png)
+He has brown hair, an orange hoodie, blue trousers and brown boots, and his arms swing
+as he walks](../images/berto/preview/map_x6.png)
 
 And walking, at the speed the engine plays it:
 
 ![The example Berto walking in the four directions](../images/berto/preview/walk_x8.gif)
 
-The 16 frames are only **5 real drawings**. The rest are copies:
+The 16 frames are only **7 real drawings**. The rest are copies:
 
 - **Frame 2 is a copy of frame 0** in every direction: the standing pose shows twice
   in the walk.
-- **Down:** only the legs change. Frame 1 lifts one foot; frame 3 is frame 1 with the
-  legs mirrored.
-- **Up:** the same body and legs as *down*, with hair where the face was.
+- **The arms swing against the legs,** as people do when they walk: when one leg steps
+  out, the arm on that side goes back and the other arm comes forward.
+- **Down:** frame 1 lifts one foot, and the arms swing: the arm on the side of the
+  raised foot is one pixel longer, the other one two pixels shorter (an arm that comes
+  towards you looks shorter). Frame 3 is frame 1 mirrored.
+- **Up:** the same body, legs and arms as *down*, with hair where the face was.
+- **Right:** frames 1 and 3 stride the legs apart. In frame 1 the near leg is in front,
+  so the near arm swings back over the hoodie; frame 3 swaps the colours of the two legs,
+  so the other leg looks in front, and the arm swings forward, past the hoodie.
 - **Left:** the whole *right* sprite, mirrored (in the sprite editor, *Image* →
   *Mirror*). Mirroring moves the origin too: on a 20-pixel-wide sprite, an origin at
   `x = 10` becomes `x = 9`.
-- **Right:** frame 3 is frame 1 with the colours of the two legs swapped, so the
-  other leg looks in front.
 
 The files, at real size, are strips with the four frames side by side:
 [`spr_berto_down_strip4.png`](../images/berto/spr_berto_down_strip4.png),

@@ -133,7 +133,7 @@ The real-size strips:
 | `spr_bberto_attack` | [strip](../images/berto/spr_bberto_attack_strip3.png) | 36 × 40 | 3 | 10 | 10, 39 |
 | `spr_bberto_attackeff` | [strip](../images/berto/spr_bberto_attackeff_strip3.png) | 32 × 32 | 3 | 15 | 16, 16 |
 
-[Download all six battle strips (.zip)](../downloads/berto-battle.zip){ .md-button }
+[Download the six battle strips and the three icons (.zip)](../downloads/berto-battle.zip){ .md-button }
 
 They follow the two rules of Step 2: every character sprite is **40 pixels tall** with
 the origin at **10, 39**, so his feet never move when the pose changes, and the effect
@@ -362,7 +362,23 @@ placeholders (`spr_ui_default_icon` and `spr_ui_default_head`).
 For icons, the origin is the **top-left**, the opposite of the character sprites.
 
 Create `spr_ui_berto_icon` (35 × 24), `spr_ui_berto_head` (25 × 20) and
-`spr_ui_berto_icon_hurt` (35 × 24). Then add the two lines marked `new` at the end of
+`spr_ui_berto_icon_hurt` (35 × 24). Here are example ones, enlarged eight times. The two
+battle-box icons follow the engine's style, the head in one colour (his `iconcolor`) on
+black; the hurt one has the eyes squeezed shut and a drop of sweat. The overworld head is
+in his normal colours on a transparent background:
+
+![Three icons: the battle icon, an orange outline of Berto's head on black; the same with
+the eyes shut and a drop of sweat; and a small head in colour, brown hair and an orange
+hoodie](../images/berto/preview/icons_x8.png)
+
+The files, one frame each:
+[`spr_ui_berto_icon.png`](../images/berto/spr_ui_berto_icon.png),
+[`spr_ui_berto_icon_hurt.png`](../images/berto/spr_ui_berto_icon_hurt.png) and
+[`spr_ui_berto_head.png`](../images/berto/spr_ui_berto_head.png). Leave the origin at
+**Top Left** (0, 0), GameMaker's default. They are also in the
+[zip of the battle strips](#an-example-set-to-start-from), which now has all nine files.
+
+Then add the two lines marked `new` at the end of
 `party_m_berto`. The whole constructor then reads:
 
 ```gml

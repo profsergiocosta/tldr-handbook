@@ -24,7 +24,7 @@ jobs:
       - name: Checkout engine
         uses: actions/checkout@v4
         with:
-          repository: profsergiocosta/tldr-engine
+          repository: tweenko/tldr-engine   # the official engine, the one the book links to
           path: tldr-engine
 
       - name: Set up Python

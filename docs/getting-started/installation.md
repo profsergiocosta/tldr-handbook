@@ -30,7 +30,7 @@ The engine's author asks you **not** to just download or clone the repository. C
 Open `tldr-engine.yyp` in GameMaker.
 
 !!! note "About the repository this book links to"
-    The official engine is [`tweenko/tldr-engine`](https://github.com/tweenko/tldr-engine). Some line references in this book were checked against a fork, `profsergiocosta/tldr-engine`; behaviour is the same, but when in doubt, treat the official repository as the source of truth. The engine's own [documentation](https://docs.google.com/document/d/14SpnU32P-_HLdNS17gwaIe8Z2mO8AG1KUUGMe_hNdzM/edit?tab=t.0) and [Discord](https://discord.gg/x3t8JTyC2p) are the places to ask when this book is silent.
+    Every engine link and line reference in this book points to the official engine, [`tweenko/tldr-engine`](https://github.com/tweenko/tldr-engine), and a weekly check runs them against its latest version. If a line number has drifted after an engine update, search the file for the name in the text: the code is usually a few lines away. The engine's own [documentation](https://docs.google.com/document/d/14SpnU32P-_HLdNS17gwaIe8Z2mO8AG1KUUGMe_hNdzM/edit?tab=t.0) and [Discord](https://discord.gg/x3t8JTyC2p) are the places to ask when this book is silent.
 
 !!! tip "Work on a branch"
     Before you change anything, branch. You will be regenerating font assets and editing rooms, and both produce diffs that are hard to read and easy to get wrong.
