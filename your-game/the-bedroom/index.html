@@ -2665,7 +2665,10 @@ the room editor shows it as a blue rectangle, where you can see and stretch it.<
 <li>On the <strong><code>Instances</code></strong> layer, place it at <strong><code>(40, 80)</code></strong> with <strong>scale X <code>2</code></strong> and
    <strong>scale Y <code>3</code></strong>: a bed 40 pixels wide and 60 long, against the back wall.</li>
 <li>
-<p>Open its <strong>Instance Creation Code</strong> and write:</p>
+<p>Open its <strong>Instance Creation Code</strong>: in the room, double-click the bed you placed and
+   press <strong>Creation Code</strong> in the window that opens
+   (<a href="../../getting-started/gamemaker-basics/#variable-definitions-and-instance-creation-code">where it lives</a>).
+   It is not in the object editor. Write:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>// room_bedroom, o_bedroom_bed: Instance Creation Code
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>text = [
 <a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>    "* (Your bed.)",
@@ -2755,9 +2758,9 @@ wall, it says where it goes, and it does not open.</p>
 </code></pre></div>
 </li>
 </ol>
-<p>The door is drawn in front of the wall because the <code>walls</code> layer is at depth 600 and
-the door sorts itself near −2000 (<code>objects/o_ow_depthobj/Step_2.gml:1</code>): smaller depth
-draws on top.</p>
+<p>The door is drawn in front of the wall because it sets its own depth near −2000
+(<code>objects/o_ow_depthobj/Step_2.gml:1</code>), in front of the <code>walls</code> layer, whatever number
+GameMaker gave that layer: smaller depth draws on top.</p>
 <p><strong>Test:</strong> walk up to the door until the wall stops you, keep facing up, and press <span class="keys"><kbd class="key-z">Z</kbd></span>.
 The wall's block stops Kris right at the door's bottom edge, which is within the
 2-to-14-pixel scan, so the text shows.</p>
