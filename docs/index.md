@@ -15,7 +15,7 @@ Part of the **[LambdaGeo](https://lambdageo.github.io/ebooks/)** collection of o
 |---|---|
 | **Who it is for** | Anyone who wants to build a DELTARUNE-style game — including people who have never opened GameMaker. Where the book assumes GameMaker or GML knowledge, it says so |
 | **Prerequisites** | GameMaker installed; no prior DELTARUNE-style battle experience assumed |
-| **Structure** | 32 chapters in 6 parts, an appendix and 13 reference pages |
+| **Structure** | 32 chapters in 6 parts, two appendices and 13 reference pages |
 | **Status** | Work in progress — written as I learn, and still moving |
 | **Engine version** | Verified against tlDR Engine commit `73280a31`; the author's own documentation refers to v2.2.1. Reference checks were re-run in November and December 2026 against the then-current upstream (`0ae5344` in December) with no broken references |
 | **Licence** | Text under CC BY 4.0. The engine itself is MIT, © tweenko |
@@ -129,9 +129,10 @@ Mechanics to add once the game has rooms, dialogue and a fight.
 * **[Shortcut doors and mechanisms](overworld/shortcuts-and-triggers.md)** — fast-travel doors, slides, switches and looping rooms
 * **[Lighting and atmosphere](overworld/lighting-and-atmosphere.md)** — dark rooms, torches, reflections, footsteps and music objects
 
-### 📎 Appendix
+### 📎 Appendices
 
 * **[More about fonts](appendix/fonts.md)** — the battle bubble and menu fonts, and two checking tools
+* **[A quick course in pixel art](appendix/pixel-art.md)** — sizes, a small palette, outline and shading, walking and battle sprites, tiles that repeat, simple animation, and free tools
 
 ### 📕 Reference
 

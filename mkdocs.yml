@@ -121,6 +121,7 @@ nav:
 
   - Appendix:
     - "More About Fonts":                appendix/fonts.md
+    - "A Quick Course in Pixel Art":     appendix/pixel-art.md
 
   - Reference:
     - "Rooms and collision":             overworld/rooms-and-collision.md

@@ -85,7 +85,7 @@ Pushing to `main` publishes to GitHub Pages automatically
 
 ## Contents
 
-32 chapters in 6 parts, an appendix and 13 reference pages.
+32 chapters in 6 parts, two appendices and 13 reference pages.
 
 | Part | |
 |---|---|
@@ -95,7 +95,7 @@ Pushing to `main` publishes to GitHub Pages automatically
 | **4 Items and Shops** | items and equipment; shops and vendors |
 | **5 Your Own Game** | one game built step by step: how it starts, the bedroom, leaving home, the fall to the Dark World, a character of your own (Berto) who joins the party, the first fight, a save point and music, game over and exporting |
 | **6 More of the World** (optional) | climbing, hazards and dodging, shortcuts, lighting |
-| **Appendix** | more about fonts |
+| **Appendices** | more about fonts; a quick course in pixel art |
 | **Reference** | rooms, tiles, the console, dialogue markup, cutscene functions, `enemy()`, `enc_set()`, the turn object, `item()`, `shop()`, party members, `chapter_option`, User Events |
 
 ## About the engine references

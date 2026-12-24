@@ -128,3 +128,12 @@ mus_lumo
 
 # Part 5: game over and exporting
 mus_gameover
+# the example files of the pixel art appendix
+spr_px_crate
+spr_px_grass
+spr_px_walker_down_strip4
+spr_px_walker_up_strip4
+spr_px_walker_left_strip4
+spr_px_walker_right_strip4
+spr_px_bwalker_idle_strip2
+spr_px_blob_idle_strip4
