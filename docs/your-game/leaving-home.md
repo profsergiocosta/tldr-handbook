@@ -176,7 +176,8 @@ Open **`room_bedroom`**.
     | `exit_direction` | `DIR.DOWN` |
 
 3. Open **`room_living_room`** and, on **`Instances`**, place an **`o_dev_marker_land`**
-   at **`(60, 100)`**, the same spot as the player marker. Its **`m_id`** is already
+   at **`(60, 100)`**, below the bedroom door picture: the middle of that door (`40 + 20`)
+   and two tiles below its bottom edge (`60 + 40`). Its **`m_id`** is already
    `0`, which is what the warp asks for
    (`objects/o_dev_marker/o_dev_marker.yy:30`), so there is nothing to change.
 
