@@ -170,7 +170,7 @@ front.
 Two pages of text appear in the Light World box.
 
 !!! warning "Facing matters, standing next to it does not"
-    The player scans 2 to 15 pixels **in front** for something to interact with
+    The player scans 2 to 14 pixels **in front** for something to interact with
     (`objects/o_actor/Step_0.gml:98-110`). If nothing happens, check that Kris is facing
     the bed, not just touching it.
 
@@ -243,7 +243,7 @@ draws on top.
 
 **Test:** walk up to the door until the wall stops you, keep facing up, and press ++z++.
 The wall's block stops Kris right at the door's bottom edge, which is within the
-2-to-15-pixel scan, so the text shows.
+2-to-14-pixel scan, so the text shows.
 
 !!! note "Later"
     [Leaving home](leaving-home.md) turns this door into a real exit with `o_trigger_warp`, the same object

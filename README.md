@@ -1,7 +1,7 @@
 # The tlDR Engine Handbook
 
 A practical guide to building a DELTARUNE-style game with the
-[tlDR Engine](https://github.com/profsergiocosta/tldr-engine).
+[tlDR Engine](https://github.com/tweenko/tldr-engine).
 
 Part of the **[LambdaGeo](https://lambdageo.github.io/ebooks/)** collection of
 open textbooks.
@@ -85,17 +85,18 @@ Pushing to `main` publishes to GitHub Pages automatically
 
 ## Contents
 
+32 chapters in 6 parts, an appendix and 13 reference pages.
+
 | Part | |
 |---|---|
-| **1 Getting Started** | what kind of game this is; installing the project; GameMaker in twenty minutes; accented characters |
-| **2 The Overworld** | a complete worked room; NPCs and dialogue; cutscenes and camera |
-| **3 The Battle System** | how a fight works; a worked enemy and its attack; the arena; advanced patterns |
-| **4 Items and Shops** | items and equipment; shops |
-| **5 Your Own Characters** | a party member of your own, from sprites to joining the party |
-| **6 Your Own Game** | one game built step by step: how it starts, the bedroom, drawing it, leaving home, the fall to the Dark World |
-| **7 More of the World** (optional) | climbing, hazards and dodging, shortcuts, lighting |
+| **1 Getting Started** | what kind of game this is; installing the project; GameMaker in twenty minutes; fonts and accents |
+| **2 The Overworld** | your first room; NPCs and dialogue; cutscenes and camera; Light World and Dark World |
+| **3 The Battle System** | how a fight works; your first enemy and its attack; the arena; advanced patterns |
+| **4 Items and Shops** | items and equipment; shops and vendors |
+| **5 Your Own Game** | one game built step by step: how it starts, the bedroom, leaving home, the fall to the Dark World, a character of your own (Berto) who joins the party, the first fight, a save point and music, game over and exporting |
+| **6 More of the World** (optional) | climbing, hazards and dodging, shortcuts, lighting |
 | **Appendix** | more about fonts |
-| **Reference** | rooms, tiles, the console, dialogue markup, cutscene functions, `enemy()`, `enc_set()`, the turn object, `item()`, `shop()`, party members, `chapter_option` |
+| **Reference** | rooms, tiles, the console, dialogue markup, cutscene functions, `enemy()`, `enc_set()`, the turn object, `item()`, `shop()`, party members, `chapter_option`, User Events |
 
 ## About the engine references
 
@@ -109,7 +110,7 @@ open an issue.
 against a local engine checkout.
 
 ```bash
-git clone https://github.com/profsergiocosta/tldr-engine ../tldr-engine
+git clone https://github.com/tweenko/tldr-engine ../tldr-engine
 python3 tools/check_engine_refs.py --engine ../tldr-engine
 ```
 

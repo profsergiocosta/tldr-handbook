@@ -10,6 +10,11 @@ You need the `party_m_berto` script from [Making Berto a party member](berto-par
 **another** script of your own, for example **`rpg_items`**, so that the party data and
 the items stay separate.
 
+!!! info "How Part 5 works"
+    Each chapter adds one piece to the same game. What a step relies on is explained in
+    the chapter it links to. The plan for the whole part is in the
+    [Introduction](../index.md#part-5-your-own-game).
+
 !!! danger "Wipe your save while you iterate"
     Party data is part of the save: when a save file exists, the game **loads Berto's
     stats and equipment from it**, not from your constructor (`save_load` in

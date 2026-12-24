@@ -25,3 +25,4 @@ Inside any picker, ++up++ / ++down++ move, ++enter++ confirms and ++esc++ cancel
 - **Party Select lists every registered party member**, three at a time; a fifth character is reached with the right arrow ([Making Berto a party member](../your-game/berto-party-member.md#step-4-test-add-berto-to-the-party)).
 - **Wipe Save Files** is what you want after changing a party member, because a save keeps the old values ([Berto's stats, equipment and spell](../your-game/berto-stats.md)).
 - **Open Intro Sequence** lists every object tagged `TLDR_Intro` ([How the game starts](../your-game/how-the-game-starts.md#step-4-a-title-card-of-your-own)).
+- **The console is on in every build** unless you change it: `o_world` sets `global.console_enabled = true` (`objects/o_world/Create_0.gml:31`). [Game over, and exporting the game, Step 6](../your-game/game-over-and-export.md#step-6-the-console-only-while-you-build) keeps it for **Run** and turns it off in an exported game.

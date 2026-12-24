@@ -150,8 +150,8 @@ again, in another room. The crystal object `o_save_crystal` already exists.
 Two save points one room apart is normal before a fight: the player saves, tries, and
 if it goes wrong, tries again from right here.
 
-**Test:** ++tab++ + ++r++ to `room_dark_glowcave`. The crystal floats below the cave
-mouth, and the save menu it opens says **Mushroom Cave**.
+**Test:** ++tab++ + ++r++ to `room_dark_glowcave`. The crystal floats below and to the right of
+the cave mouth, and the save menu it opens says **Mushroom Cave**.
 
 ---
 

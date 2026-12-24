@@ -10,6 +10,11 @@ It is the biggest art job in this part, so it is done **one piece at a time**: f
 see him fight with the borrowed sprites, then you replace them in the order the battle
 needs them, testing after each.
 
+!!! info "How Part 5 works"
+    Each chapter adds one piece to the same game. What a step relies on is explained in
+    the chapter it links to. The plan for the whole part is in the
+    [Introduction](../index.md#part-5-your-own-game).
+
 ---
 
 ## How the engine finds a battle sprite

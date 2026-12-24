@@ -4,7 +4,7 @@ Everything the player can talk to, read or open goes through one mechanism. Lear
 
 ## How interaction works
 
-When the player presses the confirm key (++z++ or ++enter++), the character looks **ahead of itself**, 2 to 15 pixels in the direction it is facing, for anything it can interact with (`objects/o_actor/Step_0.gml:98`). If it finds something, it runs that thing's **User Event 0**.
+When the player presses the confirm key (++z++ or ++enter++), the character looks **ahead of itself**, 2 to 14 pixels in the direction it is facing, for anything it can interact with (`objects/o_actor/Step_0.gml:98`). If it finds something, it runs that thing's **User Event 0**.
 
 ??? note "The engine code, if you are curious"
     ```gml

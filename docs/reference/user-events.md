@@ -141,6 +141,7 @@ to call or change them.
 | `o_dev_musiccontrol` | **0** | starts the song a slot should be playing, if it is a different song (`objects/o_dev_musiccontrol/Other_10.gml:1-8`) | by `music_update()` (`scripts/music/music.gml:1-3`) |
 | `o_enc` | **1** | resets the battle menu for a new round (`objects/o_enc/Other_11.gml:1-31`) | after the enemies' attack, before the next round (`objects/o_enc/Step_0.gml:414`), and at the win (`:448`) |
 | `o_actor_mover` | **0** | works out the next part of a scripted walk (`objects/o_actor_mover/Other_10.gml:1-9`) | by `actor_move` (`scripts/actors_scr/actors_scr.gml:188`), which `cutscene_actor_move` uses |
+| `o_gameover` | **0** | **CONTINUE**: stops the music, loads the save slot and goes to the room saved in it (`objects/o_gameover/Other_10.gml:3-8`) | when CONTINUE has faded to white (`objects/o_gameover/Step_0.gml:93-94`), or when ++z++ is pressed five times while the soul breaks (`:42-43`). [Game over, and exporting the game](../your-game/game-over-and-export.md#how-game-over-works) follows it |
 
 ---
 

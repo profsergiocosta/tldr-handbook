@@ -377,7 +377,8 @@ treat it as a bug in this chapter and please tell me.
   [Berto joins the party](berto-joins.md#step-2-the-arch-both-ways) puts someone on the
   other side and opens it, with an `o_trigger_warp` as in
   [Leaving home](leaving-home.md#step-2-the-bedroom-door-becomes-an-exit).
-- **Music for the Dark World.** Music has its own chapter later in this part.
+- **Music for the Dark World.** Music has its own chapter later in this part,
+  [A save point and music of your own](save-and-music.md).
 - **Kris falling in the house too.** Here Kris walks into the doorway and the screen
   goes black. Making the character drop out of sight in the living room is another
   `yoff` or `image_alpha` animation before the fade.

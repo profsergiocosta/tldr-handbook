@@ -15,7 +15,7 @@ Part of the **[LambdaGeo](https://lambdageo.github.io/ebooks/)** collection of o
 |---|---|
 | **Who it is for** | Anyone who wants to build a DELTARUNE-style game — including people who have never opened GameMaker. Where the book assumes GameMaker or GML knowledge, it says so |
 | **Prerequisites** | GameMaker installed; no prior DELTARUNE-style battle experience assumed |
-| **Structure** | 32 chapters in 6 parts, an appendix and 12 reference pages |
+| **Structure** | 32 chapters in 6 parts, an appendix and 13 reference pages |
 | **Status** | Work in progress — written as I learn, and still moving |
 | **Engine version** | Verified against tlDR Engine commit `73280a31`; the author's own documentation refers to v2.2.1. Reference checks were re-run in November and December 2026 against the then-current upstream (`0ae5344` in December) with no broken references |
 | **Licence** | Text under CC BY 4.0. The engine itself is MIT, © tweenko |
@@ -135,7 +135,7 @@ Mechanics to add once the game has rooms, dialogue and a fight.
 
 ### 📕 Reference
 
-Tables to come back to: **[Rooms and collision](overworld/rooms-and-collision.md)**, **[Tiles and tilesets](overworld/tiles-and-tilesets.md)**, **[the console](reference/console.md)**, **[dialogue markup](reference/dialogue-markup.md)**, **[cutscene functions](reference/cutscene-functions.md)**, **[`enemy()`](reference/enemy-struct.md)**, **[`enc_set()`](reference/enc-set.md)**, **[turn object](reference/turn-object.md)**, **[`item()`](reference/item-struct.md)**, **[`shop()`](reference/shop-struct.md)**, **[party members](reference/party-member.md)** and **[`chapter_option`](reference/chapter-option.md)**.
+Tables to come back to: **[Rooms and collision](overworld/rooms-and-collision.md)**, **[Tiles and tilesets](overworld/tiles-and-tilesets.md)**, **[the console](reference/console.md)**, **[dialogue markup](reference/dialogue-markup.md)**, **[cutscene functions](reference/cutscene-functions.md)**, **[`enemy()`](reference/enemy-struct.md)**, **[`enc_set()`](reference/enc-set.md)**, **[turn object](reference/turn-object.md)**, **[`item()`](reference/item-struct.md)**, **[`shop()`](reference/shop-struct.md)**, **[party members](reference/party-member.md)**, **[`chapter_option`](reference/chapter-option.md)** and **[User Events in the engine](reference/user-events.md)**.
 
 ---
 

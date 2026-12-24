@@ -160,7 +160,7 @@ All default to `-1` (disabled). Assign a function to activate.
 | `ev_turn` | during the turn |
 | `ev_turn_start` | as the defence phase begins |
 | `ev_post_turn` | after the turn — **`turn_count` has already been incremented** |
-| `ev_win` | on victory |
+| `ev_win` | on victory, but only for an enemy still fighting at that moment, so not for one that was spared or beaten (`objects/o_enc/Create_0.gml:333-340`). For "the fight was won", use the encounter's `ev_win` ([The first fight, Step 3](../your-game/the-first-fight.md#step-3-the-encounter-and-staying-beaten)) |
 | `ev_hurt` | when the enemy is hurt |
 
 !!! warning "`ev_hurt` runs before the damage is applied"
