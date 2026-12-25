@@ -1,0 +1,9 @@
+{% extends "main.html" %}
+{% block content %}
+  <h1>Page not found</h1>
+  <p>The address you opened does not exist in this book. The page may have moved after a chapter was reorganised.</p>
+  <p>
+    <a href="{{ config.site_url }}">Go to the start of the book</a>,
+    or use the menu and the search to find the chapter.
+  </p>
+{% endblock %}

@@ -3,12 +3,16 @@ site_description: >
   A practical guide to building a DELTARUNE-style game with the tlDR Engine:
   the overworld, the battle system, and a field reference.
 site_author: "Sergio Souza Costa"
+# Needed for the 404 page: without it, GitHub Pages serves 404.html with links
+# from the domain root (/assets/...), and the page loads without its styles.
+site_url: https://profsergiocosta.github.io/tldr-handbook/
 
 docs_dir: docs
 site_dir: site
 
 theme:
   name: material
+  custom_dir: overrides
   language: en
   font: false
   features:
