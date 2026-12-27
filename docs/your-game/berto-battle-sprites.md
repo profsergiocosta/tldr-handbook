@@ -4,7 +4,8 @@ Berto has joined the party, and the next cave holds the first fight. Right now h
 fight **as Susie**: you registered him in
 [Making Berto a party member](berto-party-member.md), and everything you did not set in
 `party_m_berto` came from the base `party_m`, which holds Susie's battle sprites. This
-chapter gives him his own, plus his own menu icons.
+chapter gives him a complete set of his own battle poses and menu icons, so using MAGIC,
+ACT, ITEM, SPARE or DEFEND no longer switches him to an inherited character.
 
 It is the biggest art job in this part, so it is done **one piece at a time**: first you
 see him fight with the borrowed sprites, then you replace them in the order the battle
@@ -64,8 +65,13 @@ The keys, and when the battle asks for each:
 
 ### What happens if an entry is missing
 
-For most keys, nothing bad: when the battle asks for a sprite the party member does not
-have, the actor **keeps whatever it was showing**
+**An inherited entry is not a missing entry.** The base `party_m` already supplies
+Susie's sprites, including `spellready` and `spell`. Setting only idle and attack
+leaves the others pointing to Susie. Replace the whole struct in Step 3, then wire in
+the dedicated poses in Step 4.
+
+For most genuinely missing keys, the engine does not crash: when the battle asks for
+a sprite the party member does not have, the actor **keeps whatever it was showing**
 (`enc_party_set_battle_sprite`, `scripts/enc_scripts/enc_scripts.gml`). So a character
 without an `act` sprite simply does not change pose when you ACT.
 
@@ -98,8 +104,8 @@ Leave it at `1`. That way you need neither `intro` nor `introb`.
 ## An example set to start from
 
 [A new character](berto-sprites.md#an-example-berto) has an example Berto for the
-overworld. Here is the same Berto for the steps below: the six sprites this chapter
-treats as required, enlarged six times. Each row is one sprite:
+overworld. Here is the same Berto for the steps below: the six core sprites for Steps 2 and 3, enlarged six times. The remaining poses are in
+[Step 4](#step-4-the-rest). Each row is one sprite:
 
 ![The example Berto's battle sprites, one per row: idle (two frames), hurt, defeat
 (sitting on the floor), attackready (staff raised), attack (three frames of a swing)
@@ -133,7 +139,7 @@ The real-size strips:
 | `spr_bberto_attack` | [strip](../images/berto/spr_bberto_attack_strip3.png) | 36 × 40 | 3 | 10 | 10, 39 |
 | `spr_bberto_attackeff` | [strip](../images/berto/spr_bberto_attackeff_strip3.png) | 32 × 32 | 3 | 15 | 16, 16 |
 
-[Download the six battle strips and the three icons (.zip)](../downloads/berto-battle.zip){ .md-button }
+[Download the complete battle set and three icons (.zip)](../downloads/berto-battle.zip){ .md-button }
 
 They follow the two rules of Step 2: every character sprite is **40 pixels tall** with
 the origin at **10, 39**, so his feet never move when the pose changes, and the effect
@@ -251,8 +257,11 @@ and **`attack_eff`** (the slash on the enemy).
 `attack_eff` is the exception to the feet rule: it is an **effect**, so its origin is its
 **centre** (22, 22 on a 44 × 45 sprite), because it is drawn on top of the enemy.
 
-In `party_m_berto`, add three lines under the other `battle_sprites` lines, the ones
-marked `new`. The whole constructor then reads:
+In `party_m_berto`, replace the three individual battle-sprite assignments from Step 2
+with a **complete struct** using the six imported sprites. Until Step 4, reuse our
+existing poses for the other actions. This ensures that Berto remains Berto even if
+you select MAGIC, ITEM, DEFEND or SPARE before drawing their dedicated poses. The whole
+constructor then reads:
 
 ```gml
 // scripts/rpg_party/rpg_party.gml: party_m_berto
@@ -281,12 +290,26 @@ function party_m_berto(_initialized_name) : party_m(_initialized_name) construct
 
     // battle
     s_battle_intro = 1
-    battle_sprites.idle   = spr_bberto_idle
-    battle_sprites.hurt   = spr_bberto_hurt
-    battle_sprites.defeat = spr_bberto_defeat
-    battle_sprites.attackready = spr_bberto_attackready    // <-- new
-    battle_sprites.attack      = [spr_bberto_attack, true]    // <-- new
-    battle_sprites.attack_eff  = spr_bberto_attackeff    // <-- new
+    battle_sprites = {
+        act:         [spr_bberto_idle, true],
+        actready:    spr_bberto_idle,
+        actend:      [spr_bberto_idle, "idle", 1],
+        attack:      [spr_bberto_attack, true],
+        attackready: spr_bberto_attackready,
+        defeat:      spr_bberto_defeat,
+        defend:      spr_bberto_attackready,
+        hurt:        spr_bberto_hurt,
+        idle:        spr_bberto_idle,
+        intro:       spr_bberto_idle,
+        introb:      spr_bberto_idle,
+        itemuse:     [spr_bberto_idle, "idle", 1],
+        itemready:   spr_bberto_idle,
+        spell:       [spr_bberto_attack, "idle", 1],
+        spellready:  spr_bberto_attackready,
+        victory:     spr_bberto_idle,
+        spare:       [spr_bberto_idle, "idle", 1],
+        attack_eff:  spr_bberto_attackeff,
+    }
 }
 ```
 
@@ -299,52 +322,106 @@ Test: in a fight, choose FIGHT for Berto (he takes his ready pose) and attack.
 
 ## Step 4 — The rest
 
-These are optional (see *What happens if an entry is missing*), and each can be added
-later, one at a time. A character without them just does not change pose for that
-action.
+The fallback poses in Step 3 make the battle safe to test, but a character should
+show what action they are doing. Here are Berto's dedicated poses for magic, ACT,
+items, defending, sparing and victory.
 
-| Entry | Suggested shape |
-|---|---|
-| `act` | `[spr_bberto_act, true]` |
-| `actready` | `spr_bberto_actready` |
-| `actend` | `[spr_bberto_actend, "idle", 1]` |
-| `spell` / `spellready` | `[spr_bberto_spell, "idle", 1]` / `spr_bberto_spellready` |
-| `itemuse` / `itemready` | `[spr_bberto_item, "idle", 1]` / `spr_bberto_itemready` |
-| `defend` | `[spr_bberto_defend, true]` |
-| `spare` | `[spr_bberto_act, "idle", 1]` (Noelle and Susie reuse their `act`) |
-| `victory` | `[spr_bberto_victory, true]` |
+![Berto's remaining battle poses: left column from top to bottom, magic ready, magic cast, ACT ready, ACT and ACT end; right column, item ready, item use, defend, spare and victory](../images/berto/preview/actions_x6.png)
 
-These shapes come from Noelle's and Susie's structs. `defend` is a plain sprite for
-Noelle and `[sprite, true]` for Susie; either works.
+![Berto preparing and casting magic, then returning to idle](../images/berto/preview/spell_x8.gif)
 
-When you have everything, you can stop patching the base struct and **write the whole
-struct** in the constructor instead, in place of the `battle_sprites.…` lines, so that
-nothing of Susie's is left:
+### Import the remaining sprites
+
+Every character frame in this set is **36 × 40**, with origin **10, 39** (the
+same ground reference as the original battle poses). Choose **Bottom Centre**
+and then adjust X and Y manually; the centre of a 36-pixel canvas is not the
+character's anchor because it has extra room for the staff on the right.
+
+| Sprite asset | File | Frame size | Frames | Fps | Purpose |
+|---|---|---|---|---|---|
+| `spr_bberto_spellready` | [strip](../images/berto/spr_bberto_spellready_strip1.png) | 36 × 40 | 1 | 0 | Magic selected; prepare the staff. |
+| `spr_bberto_spell` | [strip](../images/berto/spr_bberto_spell_strip3.png) | 36 × 40 | 3 | 8 | Charge, cast and recover. |
+| `spr_bberto_actready` | [strip](../images/berto/spr_bberto_actready_strip1.png) | 36 × 40 | 1 | 0 | Prepare to interact. |
+| `spr_bberto_act` | [strip](../images/berto/spr_bberto_act_strip2.png) | 36 × 40 | 2 | 6 | Make an expressive gesture. |
+| `spr_bberto_actend` | [strip](../images/berto/spr_bberto_actend_strip2.png) | 36 × 40 | 2 | 6 | Return to the standing pose. |
+| `spr_bberto_itemready` | [strip](../images/berto/spr_bberto_itemready_strip1.png) | 36 × 40 | 1 | 0 | Prepare an item. |
+| `spr_bberto_item` | [strip](../images/berto/spr_bberto_item_strip2.png) | 36 × 40 | 2 | 6 | Use an item. The bottle is a visual shorthand. |
+| `spr_bberto_defend` | [strip](../images/berto/spr_bberto_defend_strip1.png) | 36 × 40 | 1 | 0 | Brace the staff across the body. |
+| `spr_bberto_spare` | [strip](../images/berto/spr_bberto_spare_strip2.png) | 36 × 40 | 2 | 6 | Peaceful gesture, then return. |
+| `spr_bberto_victory` | [strip](../images/berto/spr_bberto_victory_strip2.png) | 36 × 40 | 2 | 6 | Celebrate a win. |
+
+They are included in the [complete ZIP](#an-example-set-to-start-from). Import each
+strip into its own sprite asset. The `_stripN` suffix belongs to the filename only,
+not to the GameMaker asset name in the first column.
+
+### Give Berto a complete battle-sprite struct
+
+Create this helper function in your existing `rpg_party` script, **outside** the
+`party_m_berto` constructor. It returns a new struct each time the constructor calls
+it. No sprite in this struct belongs to Susie or another party member.
 
 ```gml
-battle_sprites = {
-    act:         [spr_bberto_act, true],
-    actready:    spr_bberto_actready,
-    actend:      [spr_bberto_actend, "idle", 1],
-    attack:      [spr_bberto_attack, true],
-    attackready: spr_bberto_attackready,
-    defeat:      spr_bberto_defeat,
-    defend:      [spr_bberto_defend, true],
-    hurt:        spr_bberto_hurt,
-    idle:        spr_bberto_idle,
-    intro:       spr_bberto_idle,   // unused while s_battle_intro = 1
-    introb:      spr_bberto_idle,   // unused while s_battle_intro = 1
-    itemuse:     [spr_bberto_item, "idle", 1],
-    itemready:   spr_bberto_itemready,
-    spell:       [spr_bberto_spell, "idle", 1],
-    spellready:  spr_bberto_spellready,
-    victory:     [spr_bberto_victory, true],
-    spare:       [spr_bberto_act, "idle", 1],
-    attack_eff:  spr_bberto_attackeff,
+function berto_battle_sprites() {
+    return {
+        act:         [spr_bberto_act, true],
+        actready:    spr_bberto_actready,
+        actend:      [spr_bberto_actend, "idle", 1],
+        attack:      [spr_bberto_attack, true],
+        attackready: spr_bberto_attackready,
+        defeat:      spr_bberto_defeat,
+        defend:      spr_bberto_defend,
+        hurt:        spr_bberto_hurt,
+        idle:        spr_bberto_idle,
+        intro:       spr_bberto_idle,
+        introb:      spr_bberto_idle,
+        itemuse:     [spr_bberto_item, "idle", 1],
+        itemready:   spr_bberto_itemready,
+        spell:       [spr_bberto_spell, "idle", 1],
+        spellready:  spr_bberto_spellready,
+        victory:     [spr_bberto_victory, true],
+        spare:       [spr_bberto_spare, "idle", 1],
+        attack_eff:  spr_bberto_attackeff,
+    }
 }
 ```
 
-Remember: every sprite named there must already exist.
+Inside `party_m_berto`, replace the **whole** battle-sprite struct from Step 3
+(or the individual assignments from an older version of this chapter) with these
+two lines:
+
+```gml
+s_battle_intro = 1
+battle_sprites = berto_battle_sprites()
+```
+
+The two intro entries deliberately reuse Berto's idle because `s_battle_intro = 1`
+uses the attack pose for the intro. `spellready` is chosen when the spell is queued
+(`scripts/enc_buttons/enc_buttons.gml:235`); `spell` is chosen when it is cast
+(`scripts/enc_actions/enc_actions.gml:194`). The array form returns to idle after
+the casting animation finishes, through `objects/o_actor/Other_7.gml`.
+
+!!! tip "If Berto turns into Susie when using MAGIC"
+    A previous version of this chapter replaced only six battle-sprite entries.
+    Use the complete struct above. If you have not imported the new poses yet, the
+    quick fix inside the constructor is:
+
+    ```gml
+    battle_sprites.spellready = spr_bberto_attackready
+    battle_sprites.spell = [spr_bberto_attack, "idle", 1]
+    ```
+
+    This fixes MAGIC using the existing art. The complete fallback in Step 3 also
+    covers all the other actions.
+
+!!! warning "Test with freshly initialised party data"
+    The engine saves party data in `PARTY_DATA`. Back up any save you want to keep,
+    then start a fresh test game after changing the constructor. Old development
+    saves may still carry the inherited sprite references.
+
+**Test:** add Berto and start a battle. Select MAGIC and confirm that the ready pose
+belongs to Berto. When you have created Zap in the next chapter, cast it and verify
+the casting pose and return to idle. Test ITEM, DEFEND, SPARE, any ACT involving him,
+taking damage and winning a battle. The character should stay Berto for every action.
 
 ---
 
@@ -363,20 +440,18 @@ For icons, the origin is the **top-left**, the opposite of the character sprites
 
 Create `spr_ui_berto_icon` (35 × 24), `spr_ui_berto_head` (25 × 20) and
 `spr_ui_berto_icon_hurt` (35 × 24). Here are example ones, enlarged eight times. The two
-battle-box icons follow the engine's style, the head in one colour (his `iconcolor`) on
-black; the hurt one has the eyes squeezed shut and a drop of sweat. The overworld head is
+battle-box icons use a coloured outline on black; the hurt one has the eyes squeezed shut and a drop of sweat. The overworld head is
 in his normal colours on a transparent background:
 
-![Three icons: the battle icon, an orange outline of Berto's head on black; the same with
-the eyes shut and a drop of sweat; and a small head in colour, brown hair and an orange
-hoodie](../images/berto/preview/icons_x8.png)
+![Three icons: Berto's outlined head on black, the hurt expression, and his small
+full-colour overworld head](../images/berto/preview/icons_x8.png)
 
 The files, one frame each:
 [`spr_ui_berto_icon.png`](../images/berto/spr_ui_berto_icon.png),
 [`spr_ui_berto_icon_hurt.png`](../images/berto/spr_ui_berto_icon_hurt.png) and
 [`spr_ui_berto_head.png`](../images/berto/spr_ui_berto_head.png). Leave the origin at
 **Top Left** (0, 0), GameMaker's default. They are also in the
-[zip of the battle strips](#an-example-set-to-start-from), which now has all nine files.
+[zip of the battle strips](#an-example-set-to-start-from), which now has all nineteen files (sixteen battle strips and three icons).
 
 Then add the two lines marked `new` at the end of
 `party_m_berto`. The whole constructor then reads:
@@ -408,12 +483,7 @@ function party_m_berto(_initialized_name) : party_m(_initialized_name) construct
 
     // battle
     s_battle_intro = 1
-    battle_sprites.idle   = spr_bberto_idle
-    battle_sprites.hurt   = spr_bberto_hurt
-    battle_sprites.defeat = spr_bberto_defeat
-    battle_sprites.attackready = spr_bberto_attackready
-    battle_sprites.attack      = [spr_bberto_attack, true]
-    battle_sprites.attack_eff  = spr_bberto_attackeff
+    battle_sprites = berto_battle_sprites()
 
     // icons
     s_icon    = spr_ui_berto_icon    // <-- new
@@ -440,7 +510,8 @@ For `s_icon_weapon`, the engine ships a few weapon icons (`spr_ui_menu_weapon_sw
 | The game fails when a fight starts | A sprite named in `battle_sprites` does not exist, or is misspelled |
 | Berto jumps sideways or up when the pose changes | The origins of his battle sprites do not match |
 | He floats above or sinks into the ground | The battle sprite's origin is not at the feet |
-| He shows Susie's pose for an action | That entry is not replaced yet (Step 4), or it is misspelled |
+| He shows Susie's pose for an action, especially MAGIC | Use the complete struct in Step 3 or the Step 4 helper; check that a saved party struct is not overriding it |
+| He prepares MAGIC correctly but changes character when casting | The `spellready` entry was replaced but `spell` still points to the inherited sprite |
 | The slash effect appears off-centre | `attack_eff`'s origin is not its centre |
 | The battle box shows a grey placeholder icon | `s_icon` is not set, or the sprite is missing |
 

@@ -6,7 +6,9 @@ Berto is in the party and has his own battle sprites. His numbers are the few yo
 one test spell. This chapter gives him a description, three "power" stats for the menu,
 a weapon, armour and a spell of his own, testing after each.
 
-You need the `party_m_berto` script from [Making Berto a party member](berto-party-member.md#step-2-the-data-struct). Put the new item constructors in
+You need the `party_m_berto` script from [Making Berto a party member](berto-party-member.md#step-2-the-data-struct)
+and the `berto_battle_sprites()` helper from [Berto's battle sprites, Step 4](berto-battle-sprites.md#step-4-the-rest).
+Keep that helper: the full set includes the MAGIC ready and casting poses. Put the new item constructors in
 **another** script of your own, for example **`rpg_items`**, so that the party data and
 the items stay separate.
 
@@ -68,12 +70,7 @@ function party_m_berto(_initialized_name) : party_m(_initialized_name) construct
 
     // battle
     s_battle_intro = 1
-    battle_sprites.idle   = spr_bberto_idle
-    battle_sprites.hurt   = spr_bberto_hurt
-    battle_sprites.defeat = spr_bberto_defeat
-    battle_sprites.attackready = spr_bberto_attackready
-    battle_sprites.attack      = [spr_bberto_attack, true]
-    battle_sprites.attack_eff  = spr_bberto_attackeff
+    battle_sprites = berto_battle_sprites()
 
     // icons
     s_icon    = spr_ui_berto_icon
@@ -183,12 +180,7 @@ function party_m_berto(_initialized_name) : party_m(_initialized_name) construct
 
     // battle
     s_battle_intro = 1
-    battle_sprites.idle   = spr_bberto_idle
-    battle_sprites.hurt   = spr_bberto_hurt
-    battle_sprites.defeat = spr_bberto_defeat
-    battle_sprites.attackready = spr_bberto_attackready
-    battle_sprites.attack      = [spr_bberto_attack, true]
-    battle_sprites.attack_eff  = spr_bberto_attackeff
+    battle_sprites = berto_battle_sprites()
 
     // icons
     s_icon    = spr_ui_berto_icon
@@ -267,12 +259,7 @@ function party_m_berto(_initialized_name) : party_m(_initialized_name) construct
 
     // battle
     s_battle_intro = 1
-    battle_sprites.idle   = spr_bberto_idle
-    battle_sprites.hurt   = spr_bberto_hurt
-    battle_sprites.defeat = spr_bberto_defeat
-    battle_sprites.attackready = spr_bberto_attackready
-    battle_sprites.attack      = [spr_bberto_attack, true]
-    battle_sprites.attack_eff  = spr_bberto_attackeff
+    battle_sprites = berto_battle_sprites()
 
     // icons
     s_icon    = spr_ui_berto_icon
@@ -382,12 +369,7 @@ function party_m_berto(_initialized_name) : party_m(_initialized_name) construct
 
     // battle
     s_battle_intro = 1
-    battle_sprites.idle   = spr_bberto_idle
-    battle_sprites.hurt   = spr_bberto_hurt
-    battle_sprites.defeat = spr_bberto_defeat
-    battle_sprites.attackready = spr_bberto_attackready
-    battle_sprites.attack      = [spr_bberto_attack, true]
-    battle_sprites.attack_eff  = spr_bberto_attackeff
+    battle_sprites = berto_battle_sprites()
 
     // icons
     s_icon    = spr_ui_berto_icon
@@ -397,7 +379,9 @@ function party_m_berto(_initialized_name) : party_m(_initialized_name) construct
 
 **Test:** wipe the save, add Berto, and start a fight (++tab++ + ++e++). Fill the TP bar
 with ++tab++ + ++t++, open Berto's magic menu, cast **Zap** on an enemy, and watch the
-damage.
+damage. Berto should prepare and cast the spell using his own sprites, then return to
+idle. If he becomes Susie, check the two spell entries in the battle-sprite helper
+and test with fresh party data.
 
 ---
 
@@ -405,6 +389,7 @@ damage.
 
 | Symptom | Likely cause |
 |---|---|
+| Berto looks like Susie when using MAGIC | Keep `battle_sprites = berto_battle_sprites()` in the constructor and test with fresh party data |
 | The stats do not change after editing | An old save is loading the old data; wipe it (the warning at the top) |
 | The game fails at startup with an unknown constructor | The script holding `item_w_berto_staff`, `item_a_berto_charm` or `item_s_berto_zap` is missing or misspelled in `party_m_berto` |
 | He cannot equip his own weapon | `weapon_whitelist` does not contain the exact registration name `"berto"` |

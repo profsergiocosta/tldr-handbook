@@ -65,6 +65,7 @@ spr_bberto_hurt
 spr_bberto_idle
 spr_bberto_item
 spr_bberto_itemready
+spr_bberto_spare
 spr_bberto_spell
 spr_bberto_spellready
 spr_bberto_victory
