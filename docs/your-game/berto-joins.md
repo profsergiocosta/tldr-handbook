@@ -160,9 +160,17 @@ as it, and the marker in the next room two tiles below that room's opening.
 5. In **`room_dark_arrival`**, place an **`o_dev_marker_land`** at **`(160, 100)`**,
    below the middle arch.
 
-If you used the first wall in this room (the tip under *Example drawings*), its arch is
-in the middle: put this warp at `(140, 60)` and the player marker and the landing marker
-at `(160, 100)` instead.
+If you used the first wall in **`room_dark_meeting`** (the tip under *Example
+drawings*), its opening is in the middle: move the warp in that room to
+`(140, 60)`, and its player marker and landing marker to `(160, 100)`.
+The warp and marker in `room_dark_arrival` stay where they are.
+
+!!! important "A landing marker is where you arrive, not where you leave"
+    Both rooms currently have one entrance, so both landing markers can use
+    `m_id = 0`. The warp's `target_marker` refers to the marker in its
+    `target_room`. When we open the second cave's right-hand passage, we will add
+    a second landing marker there with `m_id = 1`. See the
+    [two-door diagram in The first fight](the-first-fight.md#step-1-the-third-cave-and-the-way-in).
 
 !!! note "What about the landing scene?"
     Coming back to the first cave, the party lands at `(160, 100)`, above the trigger

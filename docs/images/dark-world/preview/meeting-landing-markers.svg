@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="614" viewBox="0 0 720 614" role="img" aria-labelledby="title desc">
+  <title id="title">Two entrances to room_dark_meeting</title>
+  <desc id="desc">A schematic of the 320 by 240 cave on a 20-pixel grid. The gold exit warps occupy the tiles at 40,60 and 250,60. The teal landing markers at 60,100 and 270,100 receive the party from the first and third caves, with IDs 0 and 1 respectively.</desc>
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#8399bf" stroke-opacity=".22" stroke-width="1"/>
+    </pattern>
+    <pattern id="warp" width="16" height="16" patternUnits="userSpaceOnUse">
+      <rect width="16" height="16" fill="#a48b49" fill-opacity=".74"/>
+      <path d="M0 0H8V8H0ZM8 8H16V16H8Z" fill="#e3cd82" fill-opacity=".7"/>
+    </pattern>
+    <g id="land">
+      <rect x="-13" y="-13" width="26" height="26" rx="2" fill="#165b56" stroke="#84e1c3" stroke-width="2"/>
+      <path d="M-8 0H8M0-8V8" stroke="#ebfffb" stroke-width="3"/>
+      <circle r="3" fill="#ebfffb"/>
+    </g>
+    <style>
+      text { font-family: system-ui, sans-serif; }
+      .mono { font-family: "DejaVu Sans Mono", monospace; }
+    </style>
+  </defs>
+
+  <rect width="720" height="614" rx="12" fill="#11172a"/>
+  <text x="360" y="36" text-anchor="middle" fill="#f1f5ff" font-size="23" font-weight="700" class="mono">room_dark_meeting</text>
+
+  <!-- Scaled schematic: 2 display units per room pixel. -->
+  <g transform="translate(40 58)">
+    <rect width="640" height="480" fill="#211e39"/>
+    <rect width="640" height="120" fill="#245b80"/>
+    <path d="M0 120H40V480H0ZM600 120H640V480H600ZM40 440H600V480H40Z" fill="#245b80"/>
+    <path d="M80 120V84A40 40 0 0 1 160 84V120Z M500 120V84A40 40 0 0 1 580 84V120Z" fill="#101e34" stroke="#79a7bb" stroke-width="5"/>
+    <rect width="640" height="480" fill="url(#grid)"/>
+    <rect width="640" height="480" fill="none" stroke="#6280a3" stroke-width="1.5"/>
+
+    <text x="120" y="27" text-anchor="middle" font-size="20" fill="#f1f5ff" font-weight="650">To arrival</text>
+    <text x="540" y="27" text-anchor="middle" font-size="20" fill="#f1f5ff" font-weight="650">To glowcave</text>
+    <rect x="80" y="120" width="80" height="40" fill="url(#warp)" stroke="#f3d78b" stroke-width="2"/>
+    <rect x="500" y="120" width="80" height="40" fill="url(#warp)" stroke="#f3d78b" stroke-width="2"/>
+    <rect x="85" y="131" width="70" height="19" rx="3" fill="#292435" fill-opacity=".95"/>
+    <rect x="505" y="131" width="70" height="19" rx="3" fill="#292435" fill-opacity=".95"/>
+    <text x="120" y="145" text-anchor="middle" font-size="12.5" fill="#fff5d8" class="mono">(40,60)</text>
+    <text x="540" y="145" text-anchor="middle" font-size="12.5" fill="#fff5d8" class="mono">(250,60)</text>
+
+    <!-- These are landing points, not additional warps. -->
+    <use href="#land" x="120" y="200"/>
+    <use href="#land" x="540" y="200"/>
+
+    <text x="120" y="239" text-anchor="middle" font-size="22" fill="#9cead1" font-weight="bold" class="mono">m_id = 0</text>
+    <text x="540" y="239" text-anchor="middle" font-size="22" fill="#9cead1" font-weight="bold" class="mono">m_id = 1</text>
+    <text x="120" y="265" text-anchor="middle" font-size="17" fill="#e4e9f5" class="mono">(60, 100)</text>
+    <text x="540" y="265" text-anchor="middle" font-size="17" fill="#e4e9f5" class="mono">(270, 100)</text>
+
+    <rect x="12" y="290" width="216" height="100" rx="8" fill="#172839" stroke="#6bbba9" stroke-width="1.5"/>
+    <rect x="412" y="290" width="216" height="100" rx="8" fill="#172839" stroke="#6bbba9" stroke-width="1.5"/>
+    <text x="120" y="317" text-anchor="middle" font-size="17" fill="#cbd8e8">Arrive from</text>
+    <text x="520" y="317" text-anchor="middle" font-size="17" fill="#cbd8e8">Arrive from</text>
+    <text x="120" y="343" text-anchor="middle" font-size="16" fill="#fff" class="mono">room_dark_arrival</text>
+    <text x="520" y="343" text-anchor="middle" font-size="16" fill="#fff" class="mono">room_dark_glowcave</text>
+    <text x="120" y="369" text-anchor="middle" font-size="17" fill="#9cead1" font-weight="bold" class="mono">target_marker = 0</text>
+    <text x="520" y="369" text-anchor="middle" font-size="17" fill="#9cead1" font-weight="bold" class="mono">target_marker = 1</text>
+    <path d="M120 281V274M540 281V274" stroke="#9cead1" stroke-width="2"/>
+  </g>
+  <rect x="49" y="559" width="24" height="24" fill="url(#warp)" stroke="#f3d78b" stroke-width="1.5"/>
+  <text x="83" y="577" fill="#f3e5b8" font-size="19" class="mono">o_trigger_warp</text>
+  <use href="#land" x="392" y="571"/>
+  <text x="414" y="577" fill="#b4ebda" font-size="19" class="mono">o_dev_marker_land</text>
+  <text x="360" y="602" text-anchor="middle" fill="#aab8d0" font-size="14">Schematic · 320 × 240 room · 20-pixel grid</text>
+</svg>

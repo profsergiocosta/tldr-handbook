@@ -95,10 +95,14 @@ player walks into a door, because it explains why both rooms need the objects th
    (`scripts/party_scripts/party_scripts.gml:67-88`). Then the screen fades back in
    (`objects/o_trigger_warp/Alarm_0.gml:18-20`).
 
-So every room you can walk **into** needs two objects: an **`o_dev_playermarker`**
-(or there is nobody to move) and an **`o_dev_marker_land`** with the right `m_id` (or
-the party stays wherever the player marker is). The engine's own `room_test_main` has
-both: one player marker and two landing markers
+So every room you can walk **into** needs one **`o_dev_playermarker`**
+(or there is nobody to move) and an **`o_dev_marker_land`** for each distinct
+arrival point, with a unique `m_id` among its landing markers (or the party stays
+wherever the player marker is if the requested marker is missing). A room with
+two doors can have two landing markers, such as `0` and `1`; incoming warps choose
+between them with `target_marker`. See the
+[two-door diagram in The first fight](the-first-fight.md#step-1-the-third-cave-and-the-way-in).
+The engine's own `room_test_main` has both: one player marker and two landing markers
 (`rooms/room_test_main/room_test_main.yy:51`, `:81` and `:84`).
 
 ---

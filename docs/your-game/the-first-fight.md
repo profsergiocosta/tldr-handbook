@@ -142,6 +142,16 @@ else, place each warp and marker by [the rule in Leaving home](leaving-home.md#s
 measured from your own opening: the warp on the row of floor right under it, as wide
 as it, and the marker in the next room two tiles below that room's opening.
 
+!!! important "Two doors, two landing markers"
+    `room_dark_meeting` now has two entrances. Keep the existing
+    **`o_dev_marker_land` with `m_id = 0`** below the left arch. Add a second one
+    with **`m_id = 1`** below the right cave mouth (Step 9).
+
+    A warp's **`target_marker`** selects a landing marker in its **destination
+    room**, not in the room the party is leaving. Select each `o_dev_marker_land`
+    instance in the Room Editor and open its **Variables** panel to set `m_id`.
+    Do not change the object asset's default, or the overlapping player marker.
+
 **From the second cave to the third.** Open **`room_dark_meeting`**.
 
 6. On **`Instances`**, place an **`o_trigger_warp`** at **`(250, 60)`**, scale **`2`**
@@ -159,10 +169,28 @@ as it, and the marker in the next room two tiles below that room's opening.
 9. In **`room_dark_meeting`**, place an **`o_dev_marker_land`** at **`(270, 100)`**,
    below the cave mouth, and set its **`m_id`** to **`1`**.
 
-The second cave now has two ways in, so it has two landing markers: `0` below the arch
-(from the first cave) and `1` below the cave mouth (from the third). A warp lands on
-the marker whose `m_id` is its `target_marker`
-([Leaving home](leaving-home.md#how-a-door-moves-the-party)).
+**Check the room in the editor.** In the example layout, the second cave should
+look like this. The gold rectangles are the exit warps; the teal crosses are the
+landing markers. The left marker is also where the room's single
+`o_dev_playermarker` stands.
+
+![Diagram of room_dark_meeting, with the left warp at (40, 60), right warp at (250, 60), landing marker 0 at (60, 100) and landing marker 1 at (270, 100). The left marker receives the party from room_dark_arrival and the right marker from room_dark_glowcave.](../images/dark-world/preview/meeting-landing-markers.svg)
+
+All four warps follow the same rule: **`target_room`** chooses the destination room,
+and **`target_marker`** chooses the `o_dev_marker_land` whose `m_id` matches it in
+that room.
+
+| Warp in | Opening | `target_room` | `target_marker` |
+|---|---|---|---|
+| `room_dark_arrival` | Middle | `room_dark_meeting` | `0` |
+| `room_dark_meeting` | Left | `room_dark_arrival` | `0` |
+| `room_dark_meeting` | Right | `room_dark_glowcave` | `0` |
+| `room_dark_glowcave` | Left | `room_dark_meeting` | `1` |
+
+Marker IDs need to be distinct among landing markers **within the same room**.
+It is fine to reuse `0` in different rooms. Keep one `o_dev_playermarker` per room:
+it creates the party; landing markers choose where the party appears after a warp.
+See [Leaving home](leaving-home.md#how-a-door-moves-the-party) for what the engine does.
 
 **Test:** ++tab++ + ++r++ to `room_dark_meeting` (with Berto added by ++tab++ + ++p++,
 or by talking to him). Walk up into the cave mouth on the right: Kris and Berto are in
@@ -176,23 +204,37 @@ second cave, below the cave mouth, not below the arch.
 Lumo is an `enemy()`, written like Sonso in
 [Your first enemy, Steps 1 and 2](../battle-system/your-first-enemy.md#step-1-where-the-four-pieces-live).
 
-1. If you did Part 3, open the script **`rpg_enc_enemies`**. If not, create it as in
-   [Step 1 of that chapter](../battle-system/your-first-enemy.md#create-the-first-script-rpg_enc_enemies):
-   **Create → Script**, name **`rpg_enc_enemies`**, and delete the code GameMaker
-   writes in it.
-2. Import Lumo's three sprites: **`spr_lumo_idle`** from
+Create the sprites and the actor object **before** writing the enemy sheet. That
+way the asset names in the code already exist, and you can compile after this step.
+
+1. Import Lumo's three sprites: **`spr_lumo_idle`** from
    [`spr_lumo_idle_strip2.png`](../images/lumo/spr_lumo_idle_strip2.png) (two frames),
    **`spr_lumo_hurt`** and **`spr_lumo_spare`**. For all three, set the **origin** to
    **Bottom Centre**, so Lumo stands on its feet. For `spr_lumo_idle`, set **Fps** to
    **4**, as for Berto's walk in
    [A new character](berto-sprites.md#step-1-the-down-sprite-size-origin-and-collision-mask).
-3. At the bottom of `rpg_enc_enemies`, write:
+2. **Create → Object**, name it **`o_actor_lumo`**, set its **Sprite** to
+   **`spr_lumo_idle`** and its **Parent** to **`o_actor_e`**.
+   **Add Event → Create**:
+
+    ```gml
+    event_inherited()
+
+    s_intro = spr_lumo_hurt     // the startled picture when the party touches it
+    ```
+
+    Do not place the actor in a room or set its `encounter` yet (Step 5).
+3. If you did Part 3, open the script **`rpg_enc_enemies`**. If not, create it as in
+   [Step 1 of that chapter](../battle-system/your-first-enemy.md#create-the-first-script-rpg_enc_enemies):
+   **Create → Script**, name **`rpg_enc_enemies`**, and delete the code GameMaker
+   writes in it.
+4. At the bottom of `rpg_enc_enemies`, write:
 
 ```gml
 // scripts/rpg_enc_enemies: at the bottom of the script
 function rpg_enemy_lumo() : enemy() constructor {
     name = "Lumo"
-    obj  = o_actor_lumo      // the actor on the map (Step 5)
+    obj  = o_actor_lumo      // the actor created in Step 2
 
     hp      = 40
     max_hp  = 40
@@ -229,8 +271,13 @@ Line by line, everything is from Part 3:
 - **`dialogue`** is a function bound with `method(self, ...)`, so it can read
   `scared`. It is called with no arguments, before each attack (Step 6 of the same
   chapter has the line that calls it).
-- **`obj = o_actor_lumo`** does not exist yet. Step 5 creates it, so the game will not
-  run until then. That is fine: Steps 2 to 5 are tested together.
+- **`obj = o_actor_lumo`** points to the actor object you just created. The
+  built-in `o_turn_default` is available now; Step 4 replaces it with Lumo's own
+  attack, after that object has been created.
+
+**Test:** save and press ++f5++ to check that the enemy sheet compiles. Lumo is
+not in the room yet. If GameMaker reports errors for unrelated engine files even
+with an empty script, first try **Build → Clean** and run again.
 
 ---
 
@@ -336,7 +383,7 @@ instance_destroy(o_enc_bullet)  // no spores left over for the next turn
     // scripts/rpg_enc_enemies: rpg_enemy_lumo (from Step 2)
     function rpg_enemy_lumo() : enemy() constructor {
         name = "Lumo"
-        obj  = o_actor_lumo      // the actor on the map (Step 5)
+        obj  = o_actor_lumo      // the actor created in Step 2
 
         hp      = 40
         max_hp  = 40
@@ -380,19 +427,12 @@ second to cross it, which is easy to read.
 
 ## Step 5 — Lumo on the map
 
-1. **Create → Object**, **`o_actor_lumo`**, **Sprite** **`spr_lumo_idle`**, **Parent**
-   **`o_actor_e`**.
-2. **Add Event → Create**:
+The actor object was created in Step 2. Now that its sheet, encounter and attack
+are ready, you can place it in the cave.
 
-    ```gml
-    event_inherited()
-
-    s_intro = spr_lumo_hurt     // the startled picture when the party touches it
-    ```
-
-3. Open **`room_dark_glowcave`** and place an **`o_actor_lumo`** on **`Instances`** at
+1. Open **`room_dark_glowcave`** and place an **`o_actor_lumo`** on **`Instances`** at
    **`(250, 130)`**, between the party and the tunnel.
-4. In its **Variable Definitions**, set **`encounter`** to
+2. In the actor instance's **Variables** panel, set **`encounter`** to
    **`new rpg_enc_set_lumo()`**. Leave the rest as it is.
 
 Leaving the rest is a choice. `enable_chasing` is on by default
@@ -496,7 +536,7 @@ the code.
     // scripts/rpg_enc_enemies: rpg_enemy_lumo, complete
     function rpg_enemy_lumo() : enemy() constructor {
         name = "Lumo"
-        obj  = o_actor_lumo      // the actor on the map (Step 5)
+        obj  = o_actor_lumo      // the actor created in Step 2
 
         hp      = 40
         max_hp  = 40
@@ -618,10 +658,11 @@ and the cave stays empty when you come back.
 
 | Symptom | Likely cause |
 |---|---|
-| The game does not start: `o_actor_lumo` or `o_turn_lumo` not found | Steps 2 to 5 go together; finish Step 5 before running |
+| Returning from the third cave puts the party below the left arch | In `room_dark_meeting`, check the right landing marker's `m_id = 1`. In `room_dark_glowcave`, the return warp must use `target_room = room_dark_meeting` and `target_marker = 1` (Step 1) |
+| The game does not start: `o_actor_lumo` or `o_turn_lumo` not found | Create the actor in Step 2 before writing the sheet, and create the turn in Step 4 before referring to it |
 | The battle crashes as soon as it opens | `enemies = [ rpg_enemy_lumo() ]` without `new` (Step 3) |
 | Touching Lumo does nothing | Its `encounter` Variable Definition was not set, or its parent is not `o_actor_e` (Step 5) |
-| The battle opens with the virus monster's startled face | The Create event of `o_actor_lumo` is missing `s_intro = spr_lumo_hurt` (Step 5) |
+| The battle opens with the virus monster's startled face | The Create event of `o_actor_lumo` is missing `s_intro = spr_lumo_hurt` (Step 2) |
 | A second Lumo appears in the battle, and the one on the map stays | The sheet's `obj` is not `o_actor_lumo` (Step 2), so the battle did not find the actor and made a new one |
 | Lumo floats above the floor or sinks into it | The sprites' origin is not Bottom Centre (Step 2) |
 | The battle never leaves Lumo's attack | `event_inherited()` is missing at the top of `o_turn_lumo`'s Step (Step 4) |
