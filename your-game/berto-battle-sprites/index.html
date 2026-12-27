@@ -1415,6 +1415,34 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Step 4 — The rest">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#import-the-remaining-sprites" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Import the remaining sprites
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#give-berto-a-complete-battle-sprite-struct" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Give Berto a complete battle-sprite struct
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -2439,6 +2467,34 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Step 4 — The rest">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#import-the-remaining-sprites" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Import the remaining sprites
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#give-berto-a-complete-battle-sprite-struct" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Give Berto a complete battle-sprite struct
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -2496,7 +2552,8 @@
 fight <strong>as Susie</strong>: you registered him in
 <a href="../berto-party-member/">Making Berto a party member</a>, and everything you did not set in
 <code>party_m_berto</code> came from the base <code>party_m</code>, which holds Susie's battle sprites. This
-chapter gives him his own, plus his own menu icons.</p>
+chapter gives him a complete set of his own battle poses and menu icons, so using MAGIC,
+ACT, ITEM, SPARE or DEFEND no longer switches him to an inherited character.</p>
 <p>It is the biggest art job in this part, so it is done <strong>one piece at a time</strong>: first you
 see him fight with the borrowed sprites, then you replace them in the order the battle
 needs them, testing after each.</p>
@@ -2608,8 +2665,12 @@ party member. Here is Noelle's, trimmed (<code>scripts/party_init/party_init.gml
 </tbody>
 </table>
 <h3 id="what-happens-if-an-entry-is-missing">What happens if an entry is missing<a class="headerlink" href="#what-happens-if-an-entry-is-missing" title="Permanent link">&para;</a></h3>
-<p>For most keys, nothing bad: when the battle asks for a sprite the party member does not
-have, the actor <strong>keeps whatever it was showing</strong>
+<p><strong>An inherited entry is not a missing entry.</strong> The base <code>party_m</code> already supplies
+Susie's sprites, including <code>spellready</code> and <code>spell</code>. Setting only idle and attack
+leaves the others pointing to Susie. Replace the whole struct in Step 3, then wire in
+the dedicated poses in Step 4.</p>
+<p>For most genuinely missing keys, the engine does not crash: when the battle asks for
+a sprite the party member does not have, the actor <strong>keeps whatever it was showing</strong>
 (<code>enc_party_set_battle_sprite</code>, <code>scripts/enc_scripts/enc_scripts.gml</code>). So a character
 without an <code>act</code> sprite simply does not change pose when you ACT.</p>
 <p>Three keys are different, because the engine reads them directly: <strong><code>idle</code></strong>,
@@ -2652,8 +2713,8 @@ struct.</p>
 <hr />
 <h2 id="an-example-set-to-start-from">An example set to start from<a class="headerlink" href="#an-example-set-to-start-from" title="Permanent link">&para;</a></h2>
 <p><a href="../berto-sprites/#an-example-berto">A new character</a> has an example Berto for the
-overworld. Here is the same Berto for the steps below: the six sprites this chapter
-treats as required, enlarged six times. Each row is one sprite:</p>
+overworld. Here is the same Berto for the steps below: the six core sprites for Steps 2 and 3, enlarged six times. The remaining poses are in
+<a href="#step-4-the-rest">Step 4</a>. Each row is one sprite:</p>
 <p><img alt="The example Berto's battle sprites, one per row: idle (two frames), hurt, defeat
 (sitting on the floor), attackready (staff raised), attack (three frames of a swing)
 and the attack effect (a star burst in three frames)" src="../../images/berto/preview/battle_x6.png" /></p>
@@ -2735,7 +2796,7 @@ that pose:</p>
 </tr>
 </tbody>
 </table>
-<p><a class="md-button" href="../../downloads/berto-battle.zip">Download the six battle strips and the three icons (.zip)</a></p>
+<p><a class="md-button" href="../../downloads/berto-battle.zip">Download the complete battle set and three icons (.zip)</a></p>
 <p>They follow the two rules of Step 2: every character sprite is <strong>40 pixels tall</strong> with
 the origin at <strong>10, 39</strong>, so his feet never move when the pose changes, and the effect
 has its origin in the centre. They are 40 tall and not 46 like Noelle's because the
@@ -2894,8 +2955,11 @@ and <strong><code>attack_eff</code></strong> (the slash on the enemy).</p>
 </table>
 <p><code>attack_eff</code> is the exception to the feet rule: it is an <strong>effect</strong>, so its origin is its
 <strong>centre</strong> (22, 22 on a 44 × 45 sprite), because it is drawn on top of the enemy.</p>
-<p>In <code>party_m_berto</code>, add three lines under the other <code>battle_sprites</code> lines, the ones
-marked <code>new</code>. The whole constructor then reads:</p>
+<p>In <code>party_m_berto</code>, replace the three individual battle-sprite assignments from Step 2
+with a <strong>complete struct</strong> using the six imported sprites. Until Step 4, reuse our
+existing poses for the other actions. This ensures that Berto remains Berto even if
+you select MAGIC, ITEM, DEFEND or SPARE before drawing their dedicated poses. The whole
+constructor then reads:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>// scripts/rpg_party/rpg_party.gml: party_m_berto
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>function party_m_berto(_initialized_name) : party_m(_initialized_name) constructor {
 <a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>    name = "Berto"
@@ -2922,91 +2986,199 @@ marked <code>new</code>. The whole constructor then reads:</p>
 <a id="__codelineno-2-24" name="__codelineno-2-24" href="#__codelineno-2-24"></a>
 <a id="__codelineno-2-25" name="__codelineno-2-25" href="#__codelineno-2-25"></a>    // battle
 <a id="__codelineno-2-26" name="__codelineno-2-26" href="#__codelineno-2-26"></a>    s_battle_intro = 1
-<a id="__codelineno-2-27" name="__codelineno-2-27" href="#__codelineno-2-27"></a>    battle_sprites.idle   = spr_bberto_idle
-<a id="__codelineno-2-28" name="__codelineno-2-28" href="#__codelineno-2-28"></a>    battle_sprites.hurt   = spr_bberto_hurt
-<a id="__codelineno-2-29" name="__codelineno-2-29" href="#__codelineno-2-29"></a>    battle_sprites.defeat = spr_bberto_defeat
-<a id="__codelineno-2-30" name="__codelineno-2-30" href="#__codelineno-2-30"></a>    battle_sprites.attackready = spr_bberto_attackready    // &lt;-- new
-<a id="__codelineno-2-31" name="__codelineno-2-31" href="#__codelineno-2-31"></a>    battle_sprites.attack      = [spr_bberto_attack, true]    // &lt;-- new
-<a id="__codelineno-2-32" name="__codelineno-2-32" href="#__codelineno-2-32"></a>    battle_sprites.attack_eff  = spr_bberto_attackeff    // &lt;-- new
-<a id="__codelineno-2-33" name="__codelineno-2-33" href="#__codelineno-2-33"></a>}
+<a id="__codelineno-2-27" name="__codelineno-2-27" href="#__codelineno-2-27"></a>    battle_sprites = {
+<a id="__codelineno-2-28" name="__codelineno-2-28" href="#__codelineno-2-28"></a>        act:         [spr_bberto_idle, true],
+<a id="__codelineno-2-29" name="__codelineno-2-29" href="#__codelineno-2-29"></a>        actready:    spr_bberto_idle,
+<a id="__codelineno-2-30" name="__codelineno-2-30" href="#__codelineno-2-30"></a>        actend:      [spr_bberto_idle, "idle", 1],
+<a id="__codelineno-2-31" name="__codelineno-2-31" href="#__codelineno-2-31"></a>        attack:      [spr_bberto_attack, true],
+<a id="__codelineno-2-32" name="__codelineno-2-32" href="#__codelineno-2-32"></a>        attackready: spr_bberto_attackready,
+<a id="__codelineno-2-33" name="__codelineno-2-33" href="#__codelineno-2-33"></a>        defeat:      spr_bberto_defeat,
+<a id="__codelineno-2-34" name="__codelineno-2-34" href="#__codelineno-2-34"></a>        defend:      spr_bberto_attackready,
+<a id="__codelineno-2-35" name="__codelineno-2-35" href="#__codelineno-2-35"></a>        hurt:        spr_bberto_hurt,
+<a id="__codelineno-2-36" name="__codelineno-2-36" href="#__codelineno-2-36"></a>        idle:        spr_bberto_idle,
+<a id="__codelineno-2-37" name="__codelineno-2-37" href="#__codelineno-2-37"></a>        intro:       spr_bberto_idle,
+<a id="__codelineno-2-38" name="__codelineno-2-38" href="#__codelineno-2-38"></a>        introb:      spr_bberto_idle,
+<a id="__codelineno-2-39" name="__codelineno-2-39" href="#__codelineno-2-39"></a>        itemuse:     [spr_bberto_idle, "idle", 1],
+<a id="__codelineno-2-40" name="__codelineno-2-40" href="#__codelineno-2-40"></a>        itemready:   spr_bberto_idle,
+<a id="__codelineno-2-41" name="__codelineno-2-41" href="#__codelineno-2-41"></a>        spell:       [spr_bberto_attack, "idle", 1],
+<a id="__codelineno-2-42" name="__codelineno-2-42" href="#__codelineno-2-42"></a>        spellready:  spr_bberto_attackready,
+<a id="__codelineno-2-43" name="__codelineno-2-43" href="#__codelineno-2-43"></a>        victory:     spr_bberto_idle,
+<a id="__codelineno-2-44" name="__codelineno-2-44" href="#__codelineno-2-44"></a>        spare:       [spr_bberto_idle, "idle", 1],
+<a id="__codelineno-2-45" name="__codelineno-2-45" href="#__codelineno-2-45"></a>        attack_eff:  spr_bberto_attackeff,
+<a id="__codelineno-2-46" name="__codelineno-2-46" href="#__codelineno-2-46"></a>    }
+<a id="__codelineno-2-47" name="__codelineno-2-47" href="#__codelineno-2-47"></a>}
 </code></pre></div>
 <p><code>attack</code> is <code>[sprite, true]</code>: it plays once and <strong>freezes on its last frame</strong>, which is
 how the engine holds the pose at the end of the swing.</p>
 <p>Test: in a fight, choose FIGHT for Berto (he takes his ready pose) and attack.</p>
 <hr />
 <h2 id="step-4-the-rest">Step 4 — The rest<a class="headerlink" href="#step-4-the-rest" title="Permanent link">&para;</a></h2>
-<p>These are optional (see <em>What happens if an entry is missing</em>), and each can be added
-later, one at a time. A character without them just does not change pose for that
-action.</p>
+<p>The fallback poses in Step 3 make the battle safe to test, but a character should
+show what action they are doing. Here are Berto's dedicated poses for magic, ACT,
+items, defending, sparing and victory.</p>
+<p><img alt="Berto's remaining battle poses: left column from top to bottom, magic ready, magic cast, ACT ready, ACT and ACT end; right column, item ready, item use, defend, spare and victory" src="../../images/berto/preview/actions_x6.png" /></p>
+<p><img alt="Berto preparing and casting magic, then returning to idle" src="../../images/berto/preview/spell_x8.gif" /></p>
+<h3 id="import-the-remaining-sprites">Import the remaining sprites<a class="headerlink" href="#import-the-remaining-sprites" title="Permanent link">&para;</a></h3>
+<p>Every character frame in this set is <strong>36 × 40</strong>, with origin <strong>10, 39</strong> (the
+same ground reference as the original battle poses). Choose <strong>Bottom Centre</strong>
+and then adjust X and Y manually; the centre of a 36-pixel canvas is not the
+character's anchor because it has extra room for the staff on the right.</p>
 <table>
 <thead>
 <tr>
-<th>Entry</th>
-<th>Suggested shape</th>
+<th>Sprite asset</th>
+<th>File</th>
+<th>Frame size</th>
+<th>Frames</th>
+<th>Fps</th>
+<th>Purpose</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>act</code></td>
-<td><code>[spr_bberto_act, true]</code></td>
+<td><code>spr_bberto_spellready</code></td>
+<td><a href="../../images/berto/spr_bberto_spellready_strip1.png">strip</a></td>
+<td>36 × 40</td>
+<td>1</td>
+<td>0</td>
+<td>Magic selected; prepare the staff.</td>
 </tr>
 <tr>
-<td><code>actready</code></td>
+<td><code>spr_bberto_spell</code></td>
+<td><a href="../../images/berto/spr_bberto_spell_strip3.png">strip</a></td>
+<td>36 × 40</td>
+<td>3</td>
+<td>8</td>
+<td>Charge, cast and recover.</td>
+</tr>
+<tr>
 <td><code>spr_bberto_actready</code></td>
+<td><a href="../../images/berto/spr_bberto_actready_strip1.png">strip</a></td>
+<td>36 × 40</td>
+<td>1</td>
+<td>0</td>
+<td>Prepare to interact.</td>
 </tr>
 <tr>
-<td><code>actend</code></td>
-<td><code>[spr_bberto_actend, "idle", 1]</code></td>
+<td><code>spr_bberto_act</code></td>
+<td><a href="../../images/berto/spr_bberto_act_strip2.png">strip</a></td>
+<td>36 × 40</td>
+<td>2</td>
+<td>6</td>
+<td>Make an expressive gesture.</td>
 </tr>
 <tr>
-<td><code>spell</code> / <code>spellready</code></td>
-<td><code>[spr_bberto_spell, "idle", 1]</code> / <code>spr_bberto_spellready</code></td>
+<td><code>spr_bberto_actend</code></td>
+<td><a href="../../images/berto/spr_bberto_actend_strip2.png">strip</a></td>
+<td>36 × 40</td>
+<td>2</td>
+<td>6</td>
+<td>Return to the standing pose.</td>
 </tr>
 <tr>
-<td><code>itemuse</code> / <code>itemready</code></td>
-<td><code>[spr_bberto_item, "idle", 1]</code> / <code>spr_bberto_itemready</code></td>
+<td><code>spr_bberto_itemready</code></td>
+<td><a href="../../images/berto/spr_bberto_itemready_strip1.png">strip</a></td>
+<td>36 × 40</td>
+<td>1</td>
+<td>0</td>
+<td>Prepare an item.</td>
 </tr>
 <tr>
-<td><code>defend</code></td>
-<td><code>[spr_bberto_defend, true]</code></td>
+<td><code>spr_bberto_item</code></td>
+<td><a href="../../images/berto/spr_bberto_item_strip2.png">strip</a></td>
+<td>36 × 40</td>
+<td>2</td>
+<td>6</td>
+<td>Use an item. The bottle is a visual shorthand.</td>
 </tr>
 <tr>
-<td><code>spare</code></td>
-<td><code>[spr_bberto_act, "idle", 1]</code> (Noelle and Susie reuse their <code>act</code>)</td>
+<td><code>spr_bberto_defend</code></td>
+<td><a href="../../images/berto/spr_bberto_defend_strip1.png">strip</a></td>
+<td>36 × 40</td>
+<td>1</td>
+<td>0</td>
+<td>Brace the staff across the body.</td>
 </tr>
 <tr>
-<td><code>victory</code></td>
-<td><code>[spr_bberto_victory, true]</code></td>
+<td><code>spr_bberto_spare</code></td>
+<td><a href="../../images/berto/spr_bberto_spare_strip2.png">strip</a></td>
+<td>36 × 40</td>
+<td>2</td>
+<td>6</td>
+<td>Peaceful gesture, then return.</td>
+</tr>
+<tr>
+<td><code>spr_bberto_victory</code></td>
+<td><a href="../../images/berto/spr_bberto_victory_strip2.png">strip</a></td>
+<td>36 × 40</td>
+<td>2</td>
+<td>6</td>
+<td>Celebrate a win.</td>
 </tr>
 </tbody>
 </table>
-<p>These shapes come from Noelle's and Susie's structs. <code>defend</code> is a plain sprite for
-Noelle and <code>[sprite, true]</code> for Susie; either works.</p>
-<p>When you have everything, you can stop patching the base struct and <strong>write the whole
-struct</strong> in the constructor instead, in place of the <code>battle_sprites.…</code> lines, so that
-nothing of Susie's is left:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>battle_sprites = {
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>    act:         [spr_bberto_act, true],
-<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>    actready:    spr_bberto_actready,
-<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>    actend:      [spr_bberto_actend, "idle", 1],
-<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>    attack:      [spr_bberto_attack, true],
-<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>    attackready: spr_bberto_attackready,
-<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>    defeat:      spr_bberto_defeat,
-<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>    defend:      [spr_bberto_defend, true],
-<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>    hurt:        spr_bberto_hurt,
-<a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a>    idle:        spr_bberto_idle,
-<a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a>    intro:       spr_bberto_idle,   // unused while s_battle_intro = 1
-<a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a>    introb:      spr_bberto_idle,   // unused while s_battle_intro = 1
-<a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a>    itemuse:     [spr_bberto_item, "idle", 1],
-<a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a>    itemready:   spr_bberto_itemready,
-<a id="__codelineno-3-15" name="__codelineno-3-15" href="#__codelineno-3-15"></a>    spell:       [spr_bberto_spell, "idle", 1],
-<a id="__codelineno-3-16" name="__codelineno-3-16" href="#__codelineno-3-16"></a>    spellready:  spr_bberto_spellready,
-<a id="__codelineno-3-17" name="__codelineno-3-17" href="#__codelineno-3-17"></a>    victory:     [spr_bberto_victory, true],
-<a id="__codelineno-3-18" name="__codelineno-3-18" href="#__codelineno-3-18"></a>    spare:       [spr_bberto_act, "idle", 1],
-<a id="__codelineno-3-19" name="__codelineno-3-19" href="#__codelineno-3-19"></a>    attack_eff:  spr_bberto_attackeff,
-<a id="__codelineno-3-20" name="__codelineno-3-20" href="#__codelineno-3-20"></a>}
+<p>They are included in the <a href="#an-example-set-to-start-from">complete ZIP</a>. Import each
+strip into its own sprite asset. The <code>_stripN</code> suffix belongs to the filename only,
+not to the GameMaker asset name in the first column.</p>
+<h3 id="give-berto-a-complete-battle-sprite-struct">Give Berto a complete battle-sprite struct<a class="headerlink" href="#give-berto-a-complete-battle-sprite-struct" title="Permanent link">&para;</a></h3>
+<p>Create this helper function in your existing <code>rpg_party</code> script, <strong>outside</strong> the
+<code>party_m_berto</code> constructor. It returns a new struct each time the constructor calls
+it. No sprite in this struct belongs to Susie or another party member.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>function berto_battle_sprites() {
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>    return {
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>        act:         [spr_bberto_act, true],
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>        actready:    spr_bberto_actready,
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>        actend:      [spr_bberto_actend, "idle", 1],
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>        attack:      [spr_bberto_attack, true],
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>        attackready: spr_bberto_attackready,
+<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>        defeat:      spr_bberto_defeat,
+<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>        defend:      spr_bberto_defend,
+<a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a>        hurt:        spr_bberto_hurt,
+<a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a>        idle:        spr_bberto_idle,
+<a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a>        intro:       spr_bberto_idle,
+<a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a>        introb:      spr_bberto_idle,
+<a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a>        itemuse:     [spr_bberto_item, "idle", 1],
+<a id="__codelineno-3-15" name="__codelineno-3-15" href="#__codelineno-3-15"></a>        itemready:   spr_bberto_itemready,
+<a id="__codelineno-3-16" name="__codelineno-3-16" href="#__codelineno-3-16"></a>        spell:       [spr_bberto_spell, "idle", 1],
+<a id="__codelineno-3-17" name="__codelineno-3-17" href="#__codelineno-3-17"></a>        spellready:  spr_bberto_spellready,
+<a id="__codelineno-3-18" name="__codelineno-3-18" href="#__codelineno-3-18"></a>        victory:     [spr_bberto_victory, true],
+<a id="__codelineno-3-19" name="__codelineno-3-19" href="#__codelineno-3-19"></a>        spare:       [spr_bberto_spare, "idle", 1],
+<a id="__codelineno-3-20" name="__codelineno-3-20" href="#__codelineno-3-20"></a>        attack_eff:  spr_bberto_attackeff,
+<a id="__codelineno-3-21" name="__codelineno-3-21" href="#__codelineno-3-21"></a>    }
+<a id="__codelineno-3-22" name="__codelineno-3-22" href="#__codelineno-3-22"></a>}
 </code></pre></div>
-<p>Remember: every sprite named there must already exist.</p>
+<p>Inside <code>party_m_berto</code>, replace the <strong>whole</strong> battle-sprite struct from Step 3
+(or the individual assignments from an older version of this chapter) with these
+two lines:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>s_battle_intro = 1
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>battle_sprites = berto_battle_sprites()
+</code></pre></div>
+<p>The two intro entries deliberately reuse Berto's idle because <code>s_battle_intro = 1</code>
+uses the attack pose for the intro. <code>spellready</code> is chosen when the spell is queued
+(<code>scripts/enc_buttons/enc_buttons.gml:235</code>); <code>spell</code> is chosen when it is cast
+(<code>scripts/enc_actions/enc_actions.gml:194</code>). The array form returns to idle after
+the casting animation finishes, through <code>objects/o_actor/Other_7.gml</code>.</p>
+<div class="admonition tip">
+<p class="admonition-title">If Berto turns into Susie when using MAGIC</p>
+<p>A previous version of this chapter replaced only six battle-sprite entries.
+Use the complete struct above. If you have not imported the new poses yet, the
+quick fix inside the constructor is:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>battle_sprites.spellready = spr_bberto_attackready
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>battle_sprites.spell = [spr_bberto_attack, "idle", 1]
+</code></pre></div>
+<p>This fixes MAGIC using the existing art. The complete fallback in Step 3 also
+covers all the other actions.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Test with freshly initialised party data</p>
+<p>The engine saves party data in <code>PARTY_DATA</code>. Back up any save you want to keep,
+then start a fresh test game after changing the constructor. Old development
+saves may still carry the inherited sprite references.</p>
+</div>
+<p><strong>Test:</strong> add Berto and start a battle. Select MAGIC and confirm that the ready pose
+belongs to Berto. When you have created Zap in the next chapter, cast it and verify
+the casting pose and return to idle. Test ITEM, DEFEND, SPARE, any ACT involving him,
+taking damage and winning a battle. The character should stay Berto for every action.</p>
 <hr />
 <h2 id="step-5-icons">Step 5 — Icons<a class="headerlink" href="#step-5-icons" title="Permanent link">&para;</a></h2>
 <p>Three small sprites represent him in the menus. Berto currently uses the engine's
@@ -3044,57 +3216,50 @@ placeholders (<code>spr_ui_default_icon</code> and <code>spr_ui_default_head</co
 <p>For icons, the origin is the <strong>top-left</strong>, the opposite of the character sprites.</p>
 <p>Create <code>spr_ui_berto_icon</code> (35 × 24), <code>spr_ui_berto_head</code> (25 × 20) and
 <code>spr_ui_berto_icon_hurt</code> (35 × 24). Here are example ones, enlarged eight times. The two
-battle-box icons follow the engine's style, the head in one colour (his <code>iconcolor</code>) on
-black; the hurt one has the eyes squeezed shut and a drop of sweat. The overworld head is
+battle-box icons use a coloured outline on black; the hurt one has the eyes squeezed shut and a drop of sweat. The overworld head is
 in his normal colours on a transparent background:</p>
-<p><img alt="Three icons: the battle icon, an orange outline of Berto's head on black; the same with
-the eyes shut and a drop of sweat; and a small head in colour, brown hair and an orange
-hoodie" src="../../images/berto/preview/icons_x8.png" /></p>
+<p><img alt="Three icons: Berto's outlined head on black, the hurt expression, and his small
+full-colour overworld head" src="../../images/berto/preview/icons_x8.png" /></p>
 <p>The files, one frame each:
 <a href="../../images/berto/spr_ui_berto_icon.png"><code>spr_ui_berto_icon.png</code></a>,
 <a href="../../images/berto/spr_ui_berto_icon_hurt.png"><code>spr_ui_berto_icon_hurt.png</code></a> and
 <a href="../../images/berto/spr_ui_berto_head.png"><code>spr_ui_berto_head.png</code></a>. Leave the origin at
 <strong>Top Left</strong> (0, 0), GameMaker's default. They are also in the
-<a href="#an-example-set-to-start-from">zip of the battle strips</a>, which now has all nine files.</p>
+<a href="#an-example-set-to-start-from">zip of the battle strips</a>, which now has all nineteen files (sixteen battle strips and three icons).</p>
 <p>Then add the two lines marked <code>new</code> at the end of
 <code>party_m_berto</code>. The whole constructor then reads:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>// scripts/rpg_party/rpg_party.gml: party_m_berto
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>function party_m_berto(_initialized_name) : party_m(_initialized_name) constructor {
-<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>    name = "Berto"
-<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>    action_letter = "B"
-<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>    obj = o_actor_berto
-<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>
-<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>    // colours (used by the menu, the battle UI and the light effects)
-<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>    color     = c_orange
-<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>    darkcolor = c_maroon
-<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a>    iconcolor = #FFA040
-<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a>
-<a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a>    // stats
-<a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a>    max_hp  = 80
-<a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a>    hp      = max_hp
-<a id="__codelineno-4-15" name="__codelineno-4-15" href="#__codelineno-4-15"></a>    attack  = 10
-<a id="__codelineno-4-16" name="__codelineno-4-16" href="#__codelineno-4-16"></a>    defense = 2
-<a id="__codelineno-4-17" name="__codelineno-4-17" href="#__codelineno-4-17"></a>    magic   = 1
-<a id="__codelineno-4-18" name="__codelineno-4-18" href="#__codelineno-4-18"></a>
-<a id="__codelineno-4-19" name="__codelineno-4-19" href="#__codelineno-4-19"></a>    // every fighter needs a weapon
-<a id="__codelineno-4-20" name="__codelineno-4-20" href="#__codelineno-4-20"></a>    weapon = new item_w_wood_blade()
-<a id="__codelineno-4-21" name="__codelineno-4-21" href="#__codelineno-4-21"></a>
-<a id="__codelineno-4-22" name="__codelineno-4-22" href="#__codelineno-4-22"></a>    // sprites: the name the engine uses to build every sprite name
-<a id="__codelineno-4-23" name="__codelineno-4-23" href="#__codelineno-4-23"></a>    s_name = "berto"
-<a id="__codelineno-4-24" name="__codelineno-4-24" href="#__codelineno-4-24"></a>
-<a id="__codelineno-4-25" name="__codelineno-4-25" href="#__codelineno-4-25"></a>    // battle
-<a id="__codelineno-4-26" name="__codelineno-4-26" href="#__codelineno-4-26"></a>    s_battle_intro = 1
-<a id="__codelineno-4-27" name="__codelineno-4-27" href="#__codelineno-4-27"></a>    battle_sprites.idle   = spr_bberto_idle
-<a id="__codelineno-4-28" name="__codelineno-4-28" href="#__codelineno-4-28"></a>    battle_sprites.hurt   = spr_bberto_hurt
-<a id="__codelineno-4-29" name="__codelineno-4-29" href="#__codelineno-4-29"></a>    battle_sprites.defeat = spr_bberto_defeat
-<a id="__codelineno-4-30" name="__codelineno-4-30" href="#__codelineno-4-30"></a>    battle_sprites.attackready = spr_bberto_attackready
-<a id="__codelineno-4-31" name="__codelineno-4-31" href="#__codelineno-4-31"></a>    battle_sprites.attack      = [spr_bberto_attack, true]
-<a id="__codelineno-4-32" name="__codelineno-4-32" href="#__codelineno-4-32"></a>    battle_sprites.attack_eff  = spr_bberto_attackeff
-<a id="__codelineno-4-33" name="__codelineno-4-33" href="#__codelineno-4-33"></a>
-<a id="__codelineno-4-34" name="__codelineno-4-34" href="#__codelineno-4-34"></a>    // icons
-<a id="__codelineno-4-35" name="__codelineno-4-35" href="#__codelineno-4-35"></a>    s_icon    = spr_ui_berto_icon    // &lt;-- new
-<a id="__codelineno-4-36" name="__codelineno-4-36" href="#__codelineno-4-36"></a>    s_icon_ow = spr_ui_berto_head    // &lt;-- new
-<a id="__codelineno-4-37" name="__codelineno-4-37" href="#__codelineno-4-37"></a>}
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>// scripts/rpg_party/rpg_party.gml: party_m_berto
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>function party_m_berto(_initialized_name) : party_m(_initialized_name) constructor {
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>    name = "Berto"
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>    action_letter = "B"
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>    obj = o_actor_berto
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>
+<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>    // colours (used by the menu, the battle UI and the light effects)
+<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>    color     = c_orange
+<a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a>    darkcolor = c_maroon
+<a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a>    iconcolor = #FFA040
+<a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a>
+<a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a>    // stats
+<a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a>    max_hp  = 80
+<a id="__codelineno-6-14" name="__codelineno-6-14" href="#__codelineno-6-14"></a>    hp      = max_hp
+<a id="__codelineno-6-15" name="__codelineno-6-15" href="#__codelineno-6-15"></a>    attack  = 10
+<a id="__codelineno-6-16" name="__codelineno-6-16" href="#__codelineno-6-16"></a>    defense = 2
+<a id="__codelineno-6-17" name="__codelineno-6-17" href="#__codelineno-6-17"></a>    magic   = 1
+<a id="__codelineno-6-18" name="__codelineno-6-18" href="#__codelineno-6-18"></a>
+<a id="__codelineno-6-19" name="__codelineno-6-19" href="#__codelineno-6-19"></a>    // every fighter needs a weapon
+<a id="__codelineno-6-20" name="__codelineno-6-20" href="#__codelineno-6-20"></a>    weapon = new item_w_wood_blade()
+<a id="__codelineno-6-21" name="__codelineno-6-21" href="#__codelineno-6-21"></a>
+<a id="__codelineno-6-22" name="__codelineno-6-22" href="#__codelineno-6-22"></a>    // sprites: the name the engine uses to build every sprite name
+<a id="__codelineno-6-23" name="__codelineno-6-23" href="#__codelineno-6-23"></a>    s_name = "berto"
+<a id="__codelineno-6-24" name="__codelineno-6-24" href="#__codelineno-6-24"></a>
+<a id="__codelineno-6-25" name="__codelineno-6-25" href="#__codelineno-6-25"></a>    // battle
+<a id="__codelineno-6-26" name="__codelineno-6-26" href="#__codelineno-6-26"></a>    s_battle_intro = 1
+<a id="__codelineno-6-27" name="__codelineno-6-27" href="#__codelineno-6-27"></a>    battle_sprites = berto_battle_sprites()
+<a id="__codelineno-6-28" name="__codelineno-6-28" href="#__codelineno-6-28"></a>
+<a id="__codelineno-6-29" name="__codelineno-6-29" href="#__codelineno-6-29"></a>    // icons
+<a id="__codelineno-6-30" name="__codelineno-6-30" href="#__codelineno-6-30"></a>    s_icon    = spr_ui_berto_icon    // &lt;-- new
+<a id="__codelineno-6-31" name="__codelineno-6-31" href="#__codelineno-6-31"></a>    s_icon_ow = spr_ui_berto_head    // &lt;-- new
+<a id="__codelineno-6-32" name="__codelineno-6-32" href="#__codelineno-6-32"></a>}
 </code></pre></div>
 <p>Notice the third sprite: when a party member is hurt, the battle box swaps the icon
 for the one <strong>named after it plus <code>_hurt</code></strong> (<code>party_get_icon_hurt</code>,
@@ -3127,8 +3292,12 @@ tested what happens when it is missing, so create it.</p>
 <td>The battle sprite's origin is not at the feet</td>
 </tr>
 <tr>
-<td>He shows Susie's pose for an action</td>
-<td>That entry is not replaced yet (Step 4), or it is misspelled</td>
+<td>He shows Susie's pose for an action, especially MAGIC</td>
+<td>Use the complete struct in Step 3 or the Step 4 helper; check that a saved party struct is not overriding it</td>
+</tr>
+<tr>
+<td>He prepares MAGIC correctly but changes character when casting</td>
+<td>The <code>spellready</code> entry was replaced but <code>spell</code> still points to the inherited sprite</td>
 </tr>
 <tr>
 <td>The slash effect appears off-centre</td>
