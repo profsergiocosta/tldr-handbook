@@ -52,10 +52,14 @@ The files, at their real size and ready to **Import** in the sprite editor, are
 [`spr_living_front_door_open.png`](../images/dark-world/spr_living_front_door_open.png) (40 × 40),
 [`spr_dark_wall.png`](../images/dark-world/spr_dark_wall.png) (320 × 60) and
 [`spr_dark_floor.png`](../images/dark-world/spr_dark_floor.png) (20 × 20). They are
-original drawings for this book, not taken from DELTARUNE. The character's falling and
-landing pictures are not here, because the engine already has them (Step 4).
+original drawings for this book, not taken from DELTARUNE.
 
-[Download the three sprites of this chapter (.zip)](../downloads/the-fall.zip){ .md-button }
+The tutorial still starts with Kris, whose falling and landing sprites the engine
+already provides. If you are using Berto as your own protagonist, the ZIP also
+contains two original character strips for the optional setup in
+[Step 4](#a-custom-protagonist-optional).
+
+[Download the five sprites of this chapter (.zip)](../downloads/the-fall.zip){ .md-button }
 
 !!! tip "No drawings yet? Use squares"
     Every step works with the placeholder squares from
@@ -243,38 +247,39 @@ bedroom's opening text again: a trigger over the player marker, with a memory fl
         }
         memory_set("dark_world", "landed", true)
 
-        var kris = get_leader()
+        var lead_actor = get_leader()
 
         cutscene_create()
         cutscene_player_canmove(false)
 
         // up in the air, rolled into a ball
-        cutscene_actor_override(kris, true)
-        cutscene_set_variable(kris, "sprite_index", kris.s_ball)
-        cutscene_set_variable(kris, "image_speed", 1)
-        cutscene_set_variable(kris, "yoff", -200)
+        cutscene_actor_override(lead_actor, true)
+        cutscene_set_variable(lead_actor, "sprite_index", lead_actor.s_ball)
+        cutscene_set_variable(lead_actor, "image_speed", 1)
+        cutscene_set_variable(lead_actor, "image_index", 0)
+        cutscene_set_variable(lead_actor, "yoff", -200)
 
         // the room appears, then the fall
         cutscene_func(fader_fade, [1, 0, 20])
         cutscene_sleep(30)
-        cutscene_animate(-200, 0, 30, anime_curve.quad_in, kris, "yoff")
+        cutscene_animate(-200, 0, 30, anime_curve.quad_in, lead_actor, "yoff")
         cutscene_sleep(30)
 
         // the landing
         cutscene_audio_play(snd_noise)
-        cutscene_set_variable(kris, "sprite_index", kris.s_landed)
-        cutscene_set_variable(kris, "image_speed", 0)
-        cutscene_set_variable(kris, "image_index", 0)
-        cutscene_animate(4, 0, 15, anime_curve.linear, kris, "shake")
+        cutscene_set_variable(lead_actor, "sprite_index", lead_actor.s_landed)
+        cutscene_set_variable(lead_actor, "image_speed", 0)
+        cutscene_set_variable(lead_actor, "image_index", 0)
+        cutscene_animate(4, 0, 15, anime_curve.linear, lead_actor, "shake")
         cutscene_sleep(40)
 
         // getting up
-        cutscene_set_variable(kris, "image_index", 1)
+        cutscene_set_variable(lead_actor, "image_index", 1)
         cutscene_sleep(8)
-        cutscene_set_variable(kris, "image_index", 2)
+        cutscene_set_variable(lead_actor, "image_index", 2)
         cutscene_sleep(20)
-        cutscene_actor_override(kris, false)
-        cutscene_set_variable(kris, "dir", DIR.DOWN)
+        cutscene_actor_override(lead_actor, false)
+        cutscene_set_variable(lead_actor, "dir", DIR.DOWN)
 
         cutscene_dialogue([
             "* (You fell for a long time.)",
@@ -290,32 +295,33 @@ How the fall is drawn:
 
 - **`yoff` moves the picture, not the character.** An actor is drawn at `y + yoff`
   (`objects/o_actor/Draw_0.gml:17`), and `yoff` starts at 0
-  (`objects/o_actor/Create_0.gml:122`). With `yoff` at -200, Kris is still standing on
+  (`objects/o_actor/Create_0.gml:122`). With `yoff` at -200, the leader is still standing on
   the marker, but drawn 200 pixels higher, above the top of the screen. Sliding `yoff`
   back to 0 is the fall. The engine's own jump does the same thing with a smaller number
   (`objects/o_actor_mover/Other_10.gml:45`). The camera follows `x` and `y`, not
   `yoff`, so the screen does not move with the fall.
 - **`quad_in`** starts slow and speeds up, like something falling. The curves are listed
   in `scripts/anime_functions/anime_functions.gml:269-289`.
-- **`s_ball` and `s_landed`** are pictures every party member already has: Kris rolled
-  into a ball, and Kris crouched after a landing, in three frames from crouching to
-  standing (`objects/o_actor/Create_0.gml:71-72`, and for party members they are looked
-  up by name, `objects/o_actor/Other_12.gml:12-13`). The engine uses the ball for jumps
+- **`s_ball` and `s_landed`** are the leader's falling and landing sprites. Kris already
+  has them: a looping ball and three poses from crouching to standing. For party members
+  they are looked up by name (`objects/o_actor/Other_12.gml:12-13`), so a custom leader
+  needs its own matching assets. The engine uses the ball for jumps
   (`objects/o_actor_mover/Other_10.gml:50-54`) and the landing at the bottom of a climbing
   wall (`objects/o_dev_climb_catcher/Create_0.gml:12-22`). The landing above is copied
   from that climbing one: the `snd_noise` thud, the landing picture, the shake. Since
-  Kris was created in the Dark World, these are the Dark World pictures.
-- **`cutscene_actor_override(kris, true)`** tells the actor to leave its picture alone.
+  the leader was created in the Dark World, these are the Dark World pictures.
+- **`cutscene_actor_override(lead_actor, true)`** tells the actor to leave its picture alone.
   Without it, the actor's Step event would put the standing sprite back on every frame
   (`objects/o_actor/Step_0.gml:288` and `:307`). Turning it off at the end gives the
-  picture back to the actor, which shows Kris standing, facing down.
+  picture back to the actor, which shows the leader standing, facing down.
 - **`cutscene_animate` does not wait**
   (`scripts/cutscene_events/cutscene_events.gml:156`), which is why each one is
   followed by a `cutscene_sleep` of the same length or more.
-- **`var kris = get_leader()`** is read once, when the trigger fires. The trigger only
+- **`var lead_actor = get_leader()`** is read once, when the trigger fires. The trigger only
   fires once the character exists and could move
-  (`objects/o_trigger/Step_0.gml:4`), so `kris` is never empty. The screen is black for
-  those first frames, so the player never sees Kris standing before the fall.
+  (`objects/o_trigger/Step_0.gml:4`), so `lead_actor` is never empty. The screen is black for
+  those first frames, so the player never sees the leader standing before the fall.
+  The local variable does not select a particular character: `get_leader()` does.
 
 And the first lines:
 
@@ -329,15 +335,64 @@ And the first lines:
   the house.
 
 **Test:** start in the bedroom, get the key, open the front door. After the black, the
-purple room appears, empty. Then Kris drops in from the top as a spinning ball, lands
+purple room appears, empty. Then the leader drops in from the top as a spinning ball, lands
 with a thud and a shake, crouches, stands up, and the three lines play in the Dark World
-text box. When they close, Kris walks, slower than in the house.
+text box. When they close, the leader can walk, using the Dark World movement speed.
 
 !!! tip "Testing the landing alone"
     You do not have to go through the house every time. ++tab++ + ++r++ straight to
     `room_dark_arrival` plays the fall too, as long as the flag is not set: the screen
     is not black, so it only flickers before the fade. Closing and running the game
     again clears the flag, as in [The bedroom](the-bedroom.md#step-6-the-opening-text).
+
+
+### A custom protagonist (optional)
+
+Kris is still the default leader in this part of the book. If you have already created
+and registered Berto and chosen him as the protagonist of your own game, he needs
+two additional overworld sprites. They do not belong to the battle-sprite struct.
+
+![Berto curled into a ball in four orientations, followed by landing, rising and standing](../images/berto/preview/fall_x6.png)
+
+![Berto's fall animation and his three-step landing](../images/berto/preview/fall_x8.gif)
+
+Import these two strips into GameMaker. The first column is the asset name to use
+inside the Asset Browser; the suffix on the PNG tells the sprite importer the number
+of frames.
+
+| Asset | File | Frame size | Frames | Fps | Origin |
+|---|---|---|---|---|---|
+| `spr_berto_ball` | [strip](../images/berto/spr_berto_ball_strip4.png) | 24 × 22 | 4 | 10 | 12, 21 |
+| `spr_berto_landed` | [strip](../images/berto/spr_berto_landed_strip3.png) | 29 × 40 | 3 | 0 | 14, 39 |
+
+- **Ball:** four native-size frames of the same tucked pose, rotated by a quarter turn
+  per frame. The engine repeats them while the cutscene animates `yoff`.
+- **Landed:** frame 0 is the crouch, frame 1 is halfway up, frame 2 is the standing pose.
+  The cutscene sets the frame numbers explicitly, so leave playback speed at 0.
+  The last frame has the same ground anchor and artwork as Berto's down-facing
+  standing pose; the transition back to ordinary walking should not jump.
+
+Choose **Bottom Centre** in the sprite editor and adjust the origin to the exact
+coordinates in the table. Use the PNG strips, not the enlarged illustration.
+
+The lookup uses the party member's `s_name`, as explained in
+[Making Berto a party member](berto-party-member.md#step-2-the-data-struct).
+With `s_name = "berto"`, the engine finds `spr_berto_ball` and `spr_berto_landed`
+automatically when the actor is created in the Dark World
+(`scripts/party_scripts/party_scripts.gml:278-286`). The landing code above works
+unchanged because `get_leader()` returns the current leader. If you reskinned an
+existing actor instead, use the asset names that correspond to that actor's own
+`s_name`. The absence of the `_light` suffix is intentional: the landing occurs
+after the scene has switched to the Dark World.
+
+You do not need these optional assets if you are following the book with Kris as
+the protagonist and Berto meeting him in the next cave. If you choose Berto as the
+protagonist, also adapt that later story encounter so he is not introduced to himself.
+
+!!! tip "Test the fall again"
+    The scene uses the `dark_world/landed` memory flag and normally plays once. Back
+    up the save you want to keep and use a fresh test game when checking the new
+    animations.
 
 ---
 
@@ -362,10 +417,12 @@ text box. When they close, Kris walks, slower than in the house.
 | The screen stays black after the door | The trigger is not over the player marker, or its code has no `fader_fade(1, 0, ...)` (Step 4) |
 | Kris appears standing, then jumps away and falls back | The `yoff` and the fade are in the wrong order; Kris must be moved up before the fade starts |
 | Kris lands in the Light World sweater | `room_dark_arrival`'s `o_dev_world` is set to `WORLD_TYPE.LIGHT`, or missing |
-| Kris stays crouched, or stays a ball, and cannot walk | `cutscene_actor_override(kris, false)` is missing at the end |
-| Kris falls, then snaps back to standing in the air | `cutscene_actor_override(kris, true)` is missing at the start |
+| The leader stays crouched, or stays a ball, and cannot walk | `cutscene_actor_override(lead_actor, false)` is missing at the end |
+| The leader falls, then snaps back to standing in the air | `cutscene_actor_override(lead_actor, true)` is missing at the start |
 | Nothing after the door's `room_goto` happens | That is how local cutscenes work; put what comes next in the new room (*How the fall works*) |
 | Susie and Ralsei stand on the marker and do not fall | You came with ++tab++ + ++r++ from the test zone; a new file starts with Kris alone ([The bedroom, Step 7](the-bedroom.md#step-7-wake-up-alone)) |
+| A custom leader shows a placeholder or the wrong character during the fall | Check the actor’s `s_name` and matching `ball` / `landed` asset names; see the optional setup in Step 4 |
+| Berto jumps when switching from landing to standing | Use the specified origins and the final standing pose aligned to the same ground anchor |
 | The door still says "You have the key" | The old Instance Creation Code is still there; replace all of it (Step 2) |
 
 I checked every step against the engine's source, but I have not built these rooms in
