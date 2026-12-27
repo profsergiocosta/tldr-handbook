@@ -2651,9 +2651,18 @@ That is the <strong>open corridor</strong> kind of exit from
 <li>In <strong><code>room_dark_arrival</code></strong>, place an <strong><code>o_dev_marker_land</code></strong> at <strong><code>(160, 100)</code></strong>,
    below the middle arch.</li>
 </ol>
-<p>If you used the first wall in this room (the tip under <em>Example drawings</em>), its arch is
-in the middle: put this warp at <code>(140, 60)</code> and the player marker and the landing marker
-at <code>(160, 100)</code> instead.</p>
+<p>If you used the first wall in <strong><code>room_dark_meeting</code></strong> (the tip under <em>Example
+drawings</em>), its opening is in the middle: move the warp in that room to
+<code>(140, 60)</code>, and its player marker and landing marker to <code>(160, 100)</code>.
+The warp and marker in <code>room_dark_arrival</code> stay where they are.</p>
+<div class="admonition important">
+<p class="admonition-title">A landing marker is where you arrive, not where you leave</p>
+<p>Both rooms currently have one entrance, so both landing markers can use
+<code>m_id = 0</code>. The warp's <code>target_marker</code> refers to the marker in its
+<code>target_room</code>. When we open the second cave's right-hand passage, we will add
+a second landing marker there with <code>m_id = 1</code>. See the
+<a href="../the-first-fight/#step-1-the-third-cave-and-the-way-in">two-door diagram in The first fight</a>.</p>
+</div>
 <div class="admonition note">
 <p class="admonition-title">What about the landing scene?</p>
 <p>Coming back to the first cave, the party lands at <code>(160, 100)</code>, above the trigger

@@ -2659,10 +2659,14 @@ player walks into a door, because it explains why both rooms need the objects th
    (<code>scripts/party_scripts/party_scripts.gml:67-88</code>). Then the screen fades back in
    (<code>objects/o_trigger_warp/Alarm_0.gml:18-20</code>).</li>
 </ol>
-<p>So every room you can walk <strong>into</strong> needs two objects: an <strong><code>o_dev_playermarker</code></strong>
-(or there is nobody to move) and an <strong><code>o_dev_marker_land</code></strong> with the right <code>m_id</code> (or
-the party stays wherever the player marker is). The engine's own <code>room_test_main</code> has
-both: one player marker and two landing markers
+<p>So every room you can walk <strong>into</strong> needs one <strong><code>o_dev_playermarker</code></strong>
+(or there is nobody to move) and an <strong><code>o_dev_marker_land</code></strong> for each distinct
+arrival point, with a unique <code>m_id</code> among its landing markers (or the party stays
+wherever the player marker is if the requested marker is missing). A room with
+two doors can have two landing markers, such as <code>0</code> and <code>1</code>; incoming warps choose
+between them with <code>target_marker</code>. See the
+<a href="../the-first-fight/#step-1-the-third-cave-and-the-way-in">two-door diagram in The first fight</a>.
+The engine's own <code>room_test_main</code> has both: one player marker and two landing markers
 (<code>rooms/room_test_main/room_test_main.yy:51</code>, <code>:81</code> and <code>:84</code>).</p>
 <hr />
 <h2 id="step-1-the-living-room-empty">Step 1 — The living room, empty<a class="headerlink" href="#step-1-the-living-room-empty" title="Permanent link">&para;</a></h2>

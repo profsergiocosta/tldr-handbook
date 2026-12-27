@@ -2668,6 +2668,16 @@ again, with a new name and a new wall.</p>
 else, place each warp and marker by <a href="../leaving-home/#step-2-the-bedroom-door-becomes-an-exit">the rule in Leaving home</a>,
 measured from your own opening: the warp on the row of floor right under it, as wide
 as it, and the marker in the next room two tiles below that room's opening.</p>
+<div class="admonition important">
+<p class="admonition-title">Two doors, two landing markers</p>
+<p><code>room_dark_meeting</code> now has two entrances. Keep the existing
+<strong><code>o_dev_marker_land</code> with <code>m_id = 0</code></strong> below the left arch. Add a second one
+with <strong><code>m_id = 1</code></strong> below the right cave mouth (Step 9).</p>
+<p>A warp's <strong><code>target_marker</code></strong> selects a landing marker in its <strong>destination
+room</strong>, not in the room the party is leaving. Select each <code>o_dev_marker_land</code>
+instance in the Room Editor and open its <strong>Variables</strong> panel to set <code>m_id</code>.
+Do not change the object asset's default, or the overlapping player marker.</p>
+</div>
 <p><strong>From the second cave to the third.</strong> Open <strong><code>room_dark_meeting</code></strong>.</p>
 <ol>
 <li>On <strong><code>Instances</code></strong>, place an <strong><code>o_trigger_warp</code></strong> at <strong><code>(250, 60)</code></strong>, scale <strong><code>2</code></strong>
@@ -2685,10 +2695,54 @@ as it, and the marker in the next room two tiles below that room's opening.</p>
 <li>In <strong><code>room_dark_meeting</code></strong>, place an <strong><code>o_dev_marker_land</code></strong> at <strong><code>(270, 100)</code></strong>,
    below the cave mouth, and set its <strong><code>m_id</code></strong> to <strong><code>1</code></strong>.</li>
 </ol>
-<p>The second cave now has two ways in, so it has two landing markers: <code>0</code> below the arch
-(from the first cave) and <code>1</code> below the cave mouth (from the third). A warp lands on
-the marker whose <code>m_id</code> is its <code>target_marker</code>
-(<a href="../leaving-home/#how-a-door-moves-the-party">Leaving home</a>).</p>
+<p><strong>Check the room in the editor.</strong> In the example layout, the second cave should
+look like this. The gold rectangles are the exit warps; the teal crosses are the
+landing markers. The left marker is also where the room's single
+<code>o_dev_playermarker</code> stands.</p>
+<p><img alt="Diagram of room_dark_meeting, with the left warp at (40, 60), right warp at (250, 60), landing marker 0 at (60, 100) and landing marker 1 at (270, 100). The left marker receives the party from room_dark_arrival and the right marker from room_dark_glowcave." src="../../images/dark-world/preview/meeting-landing-markers.svg" /></p>
+<p>All four warps follow the same rule: <strong><code>target_room</code></strong> chooses the destination room,
+and <strong><code>target_marker</code></strong> chooses the <code>o_dev_marker_land</code> whose <code>m_id</code> matches it in
+that room.</p>
+<table>
+<thead>
+<tr>
+<th>Warp in</th>
+<th>Opening</th>
+<th><code>target_room</code></th>
+<th><code>target_marker</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>room_dark_arrival</code></td>
+<td>Middle</td>
+<td><code>room_dark_meeting</code></td>
+<td><code>0</code></td>
+</tr>
+<tr>
+<td><code>room_dark_meeting</code></td>
+<td>Left</td>
+<td><code>room_dark_arrival</code></td>
+<td><code>0</code></td>
+</tr>
+<tr>
+<td><code>room_dark_meeting</code></td>
+<td>Right</td>
+<td><code>room_dark_glowcave</code></td>
+<td><code>0</code></td>
+</tr>
+<tr>
+<td><code>room_dark_glowcave</code></td>
+<td>Left</td>
+<td><code>room_dark_meeting</code></td>
+<td><code>1</code></td>
+</tr>
+</tbody>
+</table>
+<p>Marker IDs need to be distinct among landing markers <strong>within the same room</strong>.
+It is fine to reuse <code>0</code> in different rooms. Keep one <code>o_dev_playermarker</code> per room:
+it creates the party; landing markers choose where the party appears after a warp.
+See <a href="../leaving-home/#how-a-door-moves-the-party">Leaving home</a> for what the engine does.</p>
 <p><strong>Test:</strong> <span class="keys"><kbd class="key-tab">Tab</kbd></span> + <span class="keys"><kbd class="key-r">R</kbd></span> to <code>room_dark_meeting</code> (with Berto added by <span class="keys"><kbd class="key-tab">Tab</kbd></span> + <span class="keys"><kbd class="key-p">P</kbd></span>,
 or by talking to him). Walk up into the cave mouth on the right: Kris and Berto are in
 the mushroom cave, below the cave mouth on the left. Walk up into it: back in the
@@ -2697,46 +2751,58 @@ second cave, below the cave mouth, not below the arch.</p>
 <h2 id="step-2-lumos-sheet">Step 2 — Lumo's sheet<a class="headerlink" href="#step-2-lumos-sheet" title="Permanent link">&para;</a></h2>
 <p>Lumo is an <code>enemy()</code>, written like Sonso in
 <a href="../../battle-system/your-first-enemy/#step-1-where-the-four-pieces-live">Your first enemy, Steps 1 and 2</a>.</p>
+<p>Create the sprites and the actor object <strong>before</strong> writing the enemy sheet. That
+way the asset names in the code already exist, and you can compile after this step.</p>
 <ol>
-<li>If you did Part 3, open the script <strong><code>rpg_enc_enemies</code></strong>. If not, create it as in
-   <a href="../../battle-system/your-first-enemy/#create-the-first-script-rpg_enc_enemies">Step 1 of that chapter</a>:
-   <strong>Create → Script</strong>, name <strong><code>rpg_enc_enemies</code></strong>, and delete the code GameMaker
-   writes in it.</li>
 <li>Import Lumo's three sprites: <strong><code>spr_lumo_idle</code></strong> from
    <a href="../../images/lumo/spr_lumo_idle_strip2.png"><code>spr_lumo_idle_strip2.png</code></a> (two frames),
    <strong><code>spr_lumo_hurt</code></strong> and <strong><code>spr_lumo_spare</code></strong>. For all three, set the <strong>origin</strong> to
    <strong>Bottom Centre</strong>, so Lumo stands on its feet. For <code>spr_lumo_idle</code>, set <strong>Fps</strong> to
    <strong>4</strong>, as for Berto's walk in
    <a href="../berto-sprites/#step-1-the-down-sprite-size-origin-and-collision-mask">A new character</a>.</li>
-<li>At the bottom of <code>rpg_enc_enemies</code>, write:</li>
+<li>
+<p><strong>Create → Object</strong>, name it <strong><code>o_actor_lumo</code></strong>, set its <strong>Sprite</strong> to
+   <strong><code>spr_lumo_idle</code></strong> and its <strong>Parent</strong> to <strong><code>o_actor_e</code></strong>.
+   <strong>Add Event → Create</strong>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>event_inherited()
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>s_intro = spr_lumo_hurt     // the startled picture when the party touches it
+</code></pre></div>
+<p>Do not place the actor in a room or set its <code>encounter</code> yet (Step 5).
+3. If you did Part 3, open the script <strong><code>rpg_enc_enemies</code></strong>. If not, create it as in
+   <a href="../../battle-system/your-first-enemy/#create-the-first-script-rpg_enc_enemies">Step 1 of that chapter</a>:
+   <strong>Create → Script</strong>, name <strong><code>rpg_enc_enemies</code></strong>, and delete the code GameMaker
+   writes in it.
+4. At the bottom of <code>rpg_enc_enemies</code>, write:</p>
+</li>
 </ol>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>// scripts/rpg_enc_enemies: at the bottom of the script
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>function rpg_enemy_lumo() : enemy() constructor {
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>    name = "Lumo"
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    obj  = o_actor_lumo      // the actor on the map (Step 5)
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>
-<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    hp      = 40
-<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    max_hp  = 40
-<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>    attack  = 2
-<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>    defense = 0
-<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>    carrying_money = 5
-<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>
-<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>    s_idle  = spr_lumo_idle
-<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>    s_hurt  = spr_lumo_hurt
-<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>    s_spare = spr_lumo_spare
-<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>
-<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>    scared = false           // our own field: true after you wave at it
-<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>
-<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>    dialogue = method(self, function() {
-<a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>        if scared
-<a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>            return "* (Lumo hides under its cap.)"
-<a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a>        if o_enc.turn_count == 0
-<a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a>            return "* H-hello...?"
-<a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a>        return choose("* Too... bright...", "* Are you... nice?")
-<a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a>    })
-<a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a>
-<a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a>    turn_object = o_turn_default   // for now; Step 4 gives it its own attack
-<a id="__codelineno-0-27" name="__codelineno-0-27" href="#__codelineno-0-27"></a>}
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>// scripts/rpg_enc_enemies: at the bottom of the script
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>function rpg_enemy_lumo() : enemy() constructor {
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>    name = "Lumo"
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>    obj  = o_actor_lumo      // the actor created in Step 2
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>    hp      = 40
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>    max_hp  = 40
+<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>    attack  = 2
+<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>    defense = 0
+<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>    carrying_money = 5
+<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>
+<a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a>    s_idle  = spr_lumo_idle
+<a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a>    s_hurt  = spr_lumo_hurt
+<a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a>    s_spare = spr_lumo_spare
+<a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a>
+<a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a>    scared = false           // our own field: true after you wave at it
+<a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a>
+<a id="__codelineno-1-18" name="__codelineno-1-18" href="#__codelineno-1-18"></a>    dialogue = method(self, function() {
+<a id="__codelineno-1-19" name="__codelineno-1-19" href="#__codelineno-1-19"></a>        if scared
+<a id="__codelineno-1-20" name="__codelineno-1-20" href="#__codelineno-1-20"></a>            return "* (Lumo hides under its cap.)"
+<a id="__codelineno-1-21" name="__codelineno-1-21" href="#__codelineno-1-21"></a>        if o_enc.turn_count == 0
+<a id="__codelineno-1-22" name="__codelineno-1-22" href="#__codelineno-1-22"></a>            return "* H-hello...?"
+<a id="__codelineno-1-23" name="__codelineno-1-23" href="#__codelineno-1-23"></a>        return choose("* Too... bright...", "* Are you... nice?")
+<a id="__codelineno-1-24" name="__codelineno-1-24" href="#__codelineno-1-24"></a>    })
+<a id="__codelineno-1-25" name="__codelineno-1-25" href="#__codelineno-1-25"></a>
+<a id="__codelineno-1-26" name="__codelineno-1-26" href="#__codelineno-1-26"></a>    turn_object = o_turn_default   // for now; Step 4 gives it its own attack
+<a id="__codelineno-1-27" name="__codelineno-1-27" href="#__codelineno-1-27"></a>}
 </code></pre></div>
 <p>Line by line, everything is from Part 3:</p>
 <ul>
@@ -2749,9 +2815,13 @@ second cave, below the cave mouth, not below the arch.</p>
 <li><strong><code>dialogue</code></strong> is a function bound with <code>method(self, ...)</code>, so it can read
   <code>scared</code>. It is called with no arguments, before each attack (Step 6 of the same
   chapter has the line that calls it).</li>
-<li><strong><code>obj = o_actor_lumo</code></strong> does not exist yet. Step 5 creates it, so the game will not
-  run until then. That is fine: Steps 2 to 5 are tested together.</li>
+<li><strong><code>obj = o_actor_lumo</code></strong> points to the actor object you just created. The
+  built-in <code>o_turn_default</code> is available now; Step 4 replaces it with Lumo's own
+  attack, after that object has been created.</li>
 </ul>
+<p><strong>Test:</strong> save and press <span class="keys"><kbd class="key-f5">F5</kbd></span> to check that the enemy sheet compiles. Lumo is
+not in the room yet. If GameMaker reports errors for unrelated engine files even
+with an empty script, first try <strong>Build → Clean</strong> and run again.</p>
 <hr />
 <h2 id="step-3-the-encounter-and-staying-beaten">Step 3 — The encounter, and staying beaten<a class="headerlink" href="#step-3-the-encounter-and-staying-beaten" title="Permanent link">&para;</a></h2>
 <p>The encounter says who fights, where and to what music, as in
@@ -2761,17 +2831,17 @@ second cave, below the cave mouth, not below the arch.</p>
    <code>rpg_enc_enemies</code>, empty.</li>
 <li>At the bottom, write:</li>
 </ol>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>// scripts/rpg_enc_sets: at the bottom of the script
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>function rpg_enc_set_lumo() : enc_set() constructor {
-<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>    enemies     = [ new rpg_enemy_lumo() ]   // the `new` is not optional
-<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>    enemies_pos = [ [0, 0, true] ]
-<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>    flavor      = "* A shy mushroom is in the way."
-<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>    bgm         = mus_battle
-<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>
-<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>    ev_win = function() {
-<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>        memory_set("dark_world", "lumo_met", true)
-<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>    }
-<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>}
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>// scripts/rpg_enc_sets: at the bottom of the script
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>function rpg_enc_set_lumo() : enc_set() constructor {
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>    enemies     = [ new rpg_enemy_lumo() ]   // the `new` is not optional
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>    enemies_pos = [ [0, 0, true] ]
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>    flavor      = "* A shy mushroom is in the way."
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>    bgm         = mus_battle
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>    ev_win = function() {
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>        memory_set("dark_world", "lumo_met", true)
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>    }
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>}
 </code></pre></div>
 <p>The first four lines are Sonso's encounter with Lumo's name. The new one is
 <strong><code>ev_win</code></strong>, a hook the battle calls once, when it is won
@@ -2809,63 +2879,63 @@ slower and with nothing else.</p>
    up</em>; the full list is in <a href="../../reference/user-events/#battles-the-turn-object">User Events in the engine</a>.</li>
 </ol>
 <p><strong>User Event 0</strong> (<em>Add Event → Other → User Events → User Event 0</em>):</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>event_inherited()
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
-<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>timer_end = 90      // the attack lasts 3 seconds (30 frames = 1 second)
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>event_inherited()
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>timer_end = 90      // the attack lasts 3 seconds (30 frames = 1 second)
 </code></pre></div>
 <p><strong>Step</strong> (<em>Add Event → Step → Step</em>):</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>event_inherited()          // counts `timer` and ends the turn at `timer_end`
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>
-<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>if timer == 0
-<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>    exit                   // the box is not there yet
-<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>
-<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>var every = (enemy_struct.scared ? 8 : 16)     // frames between two spores
-<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>
-<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>if timer % every == 0 &amp;&amp; timer &lt; timer_end - 20 {
-<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>    instance_create(o_enc_bullet,
-<a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a>        o_enc_box.x + irandom_range(-32, 32),
-<a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a>        o_enc_box.y - 60,
-<a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a>        DEPTH_ENCOUNTER.BULLETS_OUTSIDE, {
-<a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a>            speed: 2, direction: 270, att: 2
-<a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a>        })
-<a id="__codelineno-3-15" name="__codelineno-3-15" href="#__codelineno-3-15"></a>}
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>event_inherited()          // counts `timer` and ends the turn at `timer_end`
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>if timer == 0
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>    exit                   // the box is not there yet
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>var every = (enemy_struct.scared ? 8 : 16)     // frames between two spores
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>if timer % every == 0 &amp;&amp; timer &lt; timer_end - 20 {
+<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>    instance_create(o_enc_bullet,
+<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a>        o_enc_box.x + irandom_range(-32, 32),
+<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a>        o_enc_box.y - 60,
+<a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a>        DEPTH_ENCOUNTER.BULLETS_OUTSIDE, {
+<a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a>            speed: 2, direction: 270, att: 2
+<a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a>        })
+<a id="__codelineno-4-15" name="__codelineno-4-15" href="#__codelineno-4-15"></a>}
 </code></pre></div>
 <p><strong>Destroy</strong> (<em>Add Event → Destroy</em>):</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>event_inherited()               // Lumo goes back to its idle picture
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>instance_destroy(o_enc_bullet)  // no spores left over for the next turn
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>event_inherited()               // Lumo goes back to its idle picture
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>instance_destroy(o_enc_bullet)  // no spores left over for the next turn
 </code></pre></div>
 <ol>
 <li>
 <p>Go back to Lumo's sheet from <a href="#step-2-lumos-sheet">Step 2</a>: open the script
    <strong><code>rpg_enc_enemies</code></strong> and find <code>rpg_enemy_lumo</code>. Change only its last line, from
    <code>o_turn_default</code> to <strong><code>o_turn_lumo</code></strong>. The whole function then reads:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>// scripts/rpg_enc_enemies: rpg_enemy_lumo (from Step 2)
-<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>function rpg_enemy_lumo() : enemy() constructor {
-<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>    name = "Lumo"
-<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>    obj  = o_actor_lumo      // the actor on the map (Step 5)
-<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>
-<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>    hp      = 40
-<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>    max_hp  = 40
-<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a>    attack  = 2
-<a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a>    defense = 0
-<a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a>    carrying_money = 5
-<a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a>
-<a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a>    s_idle  = spr_lumo_idle
-<a id="__codelineno-5-13" name="__codelineno-5-13" href="#__codelineno-5-13"></a>    s_hurt  = spr_lumo_hurt
-<a id="__codelineno-5-14" name="__codelineno-5-14" href="#__codelineno-5-14"></a>    s_spare = spr_lumo_spare
-<a id="__codelineno-5-15" name="__codelineno-5-15" href="#__codelineno-5-15"></a>
-<a id="__codelineno-5-16" name="__codelineno-5-16" href="#__codelineno-5-16"></a>    scared = false           // our own field: true after you wave at it
-<a id="__codelineno-5-17" name="__codelineno-5-17" href="#__codelineno-5-17"></a>
-<a id="__codelineno-5-18" name="__codelineno-5-18" href="#__codelineno-5-18"></a>    dialogue = method(self, function() {
-<a id="__codelineno-5-19" name="__codelineno-5-19" href="#__codelineno-5-19"></a>        if scared
-<a id="__codelineno-5-20" name="__codelineno-5-20" href="#__codelineno-5-20"></a>            return "* (Lumo hides under its cap.)"
-<a id="__codelineno-5-21" name="__codelineno-5-21" href="#__codelineno-5-21"></a>        if o_enc.turn_count == 0
-<a id="__codelineno-5-22" name="__codelineno-5-22" href="#__codelineno-5-22"></a>            return "* H-hello...?"
-<a id="__codelineno-5-23" name="__codelineno-5-23" href="#__codelineno-5-23"></a>        return choose("* Too... bright...", "* Are you... nice?")
-<a id="__codelineno-5-24" name="__codelineno-5-24" href="#__codelineno-5-24"></a>    })
-<a id="__codelineno-5-25" name="__codelineno-5-25" href="#__codelineno-5-25"></a>
-<a id="__codelineno-5-26" name="__codelineno-5-26" href="#__codelineno-5-26"></a>    turn_object = o_turn_lumo   // &lt;-- changed: was o_turn_default
-<a id="__codelineno-5-27" name="__codelineno-5-27" href="#__codelineno-5-27"></a>}
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>// scripts/rpg_enc_enemies: rpg_enemy_lumo (from Step 2)
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>function rpg_enemy_lumo() : enemy() constructor {
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>    name = "Lumo"
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>    obj  = o_actor_lumo      // the actor created in Step 2
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>    hp      = 40
+<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>    max_hp  = 40
+<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>    attack  = 2
+<a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a>    defense = 0
+<a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a>    carrying_money = 5
+<a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a>
+<a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a>    s_idle  = spr_lumo_idle
+<a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a>    s_hurt  = spr_lumo_hurt
+<a id="__codelineno-6-14" name="__codelineno-6-14" href="#__codelineno-6-14"></a>    s_spare = spr_lumo_spare
+<a id="__codelineno-6-15" name="__codelineno-6-15" href="#__codelineno-6-15"></a>
+<a id="__codelineno-6-16" name="__codelineno-6-16" href="#__codelineno-6-16"></a>    scared = false           // our own field: true after you wave at it
+<a id="__codelineno-6-17" name="__codelineno-6-17" href="#__codelineno-6-17"></a>
+<a id="__codelineno-6-18" name="__codelineno-6-18" href="#__codelineno-6-18"></a>    dialogue = method(self, function() {
+<a id="__codelineno-6-19" name="__codelineno-6-19" href="#__codelineno-6-19"></a>        if scared
+<a id="__codelineno-6-20" name="__codelineno-6-20" href="#__codelineno-6-20"></a>            return "* (Lumo hides under its cap.)"
+<a id="__codelineno-6-21" name="__codelineno-6-21" href="#__codelineno-6-21"></a>        if o_enc.turn_count == 0
+<a id="__codelineno-6-22" name="__codelineno-6-22" href="#__codelineno-6-22"></a>            return "* H-hello...?"
+<a id="__codelineno-6-23" name="__codelineno-6-23" href="#__codelineno-6-23"></a>        return choose("* Too... bright...", "* Are you... nice?")
+<a id="__codelineno-6-24" name="__codelineno-6-24" href="#__codelineno-6-24"></a>    })
+<a id="__codelineno-6-25" name="__codelineno-6-25" href="#__codelineno-6-25"></a>
+<a id="__codelineno-6-26" name="__codelineno-6-26" href="#__codelineno-6-26"></a>    turn_object = o_turn_lumo   // &lt;-- changed: was o_turn_default
+<a id="__codelineno-6-27" name="__codelineno-6-27" href="#__codelineno-6-27"></a>}
 </code></pre></div>
 </li>
 </ol>
@@ -2883,21 +2953,12 @@ Starting 60 pixels above the box and falling 2 pixels a frame, a spore takes abo
 second to cross it, which is easy to read.</p>
 <hr />
 <h2 id="step-5-lumo-on-the-map">Step 5 — Lumo on the map<a class="headerlink" href="#step-5-lumo-on-the-map" title="Permanent link">&para;</a></h2>
+<p>The actor object was created in Step 2. Now that its sheet, encounter and attack
+are ready, you can place it in the cave.</p>
 <ol>
-<li><strong>Create → Object</strong>, <strong><code>o_actor_lumo</code></strong>, <strong>Sprite</strong> <strong><code>spr_lumo_idle</code></strong>, <strong>Parent</strong>
-   <strong><code>o_actor_e</code></strong>.</li>
-<li>
-<p><strong>Add Event → Create</strong>:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>event_inherited()
-<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>
-<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>s_intro = spr_lumo_hurt     // the startled picture when the party touches it
-</code></pre></div>
-</li>
-<li>
-<p>Open <strong><code>room_dark_glowcave</code></strong> and place an <strong><code>o_actor_lumo</code></strong> on <strong><code>Instances</code></strong> at
-   <strong><code>(250, 130)</code></strong>, between the party and the tunnel.</p>
-</li>
-<li>In its <strong>Variable Definitions</strong>, set <strong><code>encounter</code></strong> to
+<li>Open <strong><code>room_dark_glowcave</code></strong> and place an <strong><code>o_actor_lumo</code></strong> on <strong><code>Instances</code></strong> at
+   <strong><code>(250, 130)</code></strong>, between the party and the tunnel.</li>
+<li>In the actor instance's <strong>Variables</strong> panel, set <strong><code>encounter</code></strong> to
    <strong><code>new rpg_enc_set_lumo()</code></strong>. Leave the rest as it is.</li>
 </ol>
 <p>Leaving the rest is a choice. <code>enable_chasing</code> is on by default
@@ -2986,7 +3047,7 @@ the code.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>// scripts/rpg_enc_enemies: rpg_enemy_lumo, complete
 <a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>function rpg_enemy_lumo() : enemy() constructor {
 <a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>    name = "Lumo"
-<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>    obj  = o_actor_lumo      // the actor on the map (Step 5)
+<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>    obj  = o_actor_lumo      // the actor created in Step 2
 <a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>
 <a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a>    hp      = 40
 <a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a>    max_hp  = 40
@@ -3111,8 +3172,12 @@ a first fight.</p>
 </thead>
 <tbody>
 <tr>
+<td>Returning from the third cave puts the party below the left arch</td>
+<td>In <code>room_dark_meeting</code>, check the right landing marker's <code>m_id = 1</code>. In <code>room_dark_glowcave</code>, the return warp must use <code>target_room = room_dark_meeting</code> and <code>target_marker = 1</code> (Step 1)</td>
+</tr>
+<tr>
 <td>The game does not start: <code>o_actor_lumo</code> or <code>o_turn_lumo</code> not found</td>
-<td>Steps 2 to 5 go together; finish Step 5 before running</td>
+<td>Create the actor in Step 2 before writing the sheet, and create the turn in Step 4 before referring to it</td>
 </tr>
 <tr>
 <td>The battle crashes as soon as it opens</td>
@@ -3124,7 +3189,7 @@ a first fight.</p>
 </tr>
 <tr>
 <td>The battle opens with the virus monster's startled face</td>
-<td>The Create event of <code>o_actor_lumo</code> is missing <code>s_intro = spr_lumo_hurt</code> (Step 5)</td>
+<td>The Create event of <code>o_actor_lumo</code> is missing <code>s_intro = spr_lumo_hurt</code> (Step 2)</td>
 </tr>
 <tr>
 <td>A second Lumo appears in the battle, and the one on the map stays</td>
