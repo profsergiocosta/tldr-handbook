@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="356" viewBox="0 0 760 356" role="img" aria-labelledby="title desc">
+<title id="title">Collision and drawing are separate rules</title>
+<desc id="desc">The soul collides with o_enc_box_solid walls and obstacles; standard bullets ignore all walls. inside true clips the drawing, not the physical position or collision. Both views use the same bullet path.</desc>
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4.5 0 9Z" fill="#627c92"/></marker></defs>
+<rect x="1" y="1" width="758" height="354" rx="20" fill="#f4f7fb" stroke="#c9d6e2" stroke-width="2"/>
+<text x="30" y="43" font-family="Inter, Arial, sans-serif" font-size="27" font-weight="700" fill="#263238" text-anchor="start">Collision and drawing are separate rules</text>
+<rect x="30" y="69" width="340" height="224" rx="10" fill="#fff" stroke="#b9cbdc" stroke-width="1.5"/>
+<text x="200" y="97" font-family="Inter, Arial, sans-serif" font-size="21" font-weight="700" fill="#1565c0" text-anchor="middle">inside: false</text>
+<rect x="130" y="119" width="140" height="140" rx="0" fill="#e4f5f7" stroke="#007c91" stroke-width="1.5"/>
+<rect x="190" y="181" width="26" height="26" rx="1" fill="#947e67" stroke="#5f4838" stroke-width="1.5"/>
+<circle cx="165" cy="207" r="7" fill="#ad383b"/>
+<path d="M164 197V160" fill="none" stroke="#627c92" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="172" y="151" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="700" fill="#ad383b" text-anchor="start">Soul</text>
+<circle cx="85" cy="165" r="6" fill="#4c5968"/>
+<circle cx="120" cy="165" r="6" fill="#4c5968"/>
+<circle cx="155" cy="165" r="6" fill="#4c5968"/>
+<circle cx="190" cy="165" r="6" fill="#4c5968"/>
+<circle cx="225" cy="165" r="6" fill="#4c5968"/>
+<circle cx="260" cy="165" r="6" fill="#4c5968"/>
+<circle cx="295" cy="165" r="6" fill="#4c5968"/>
+<circle cx="330" cy="165" r="6" fill="#4c5968"/>
+<path d="M77 142H317" fill="none" stroke="#627c92" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="200" y="282" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#1565c0" text-anchor="middle">Drawn outside the box</text>
+<rect x="390" y="69" width="340" height="224" rx="10" fill="#fff" stroke="#b9cbdc" stroke-width="1.5"/>
+<text x="560" y="97" font-family="Inter, Arial, sans-serif" font-size="21" font-weight="700" fill="#2e7d32" text-anchor="middle">inside: true</text>
+<rect x="490" y="119" width="140" height="140" rx="0" fill="#e4f5f7" stroke="#007c91" stroke-width="1.5"/>
+<rect x="550" y="181" width="26" height="26" rx="1" fill="#947e67" stroke="#5f4838" stroke-width="1.5"/>
+<circle cx="525" cy="207" r="7" fill="#ad383b"/>
+<path d="M524 197V160" fill="none" stroke="#627c92" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="532" y="151" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="700" fill="#ad383b" text-anchor="start">Soul</text>
+<circle cx="445" cy="165" r="6" fill="none" stroke="#4c5968" stroke-opacity="0.45" stroke-dasharray="2 2"/>
+<circle cx="480" cy="165" r="6" fill="none" stroke="#4c5968" stroke-opacity="0.45" stroke-dasharray="2 2"/>
+<circle cx="515" cy="165" r="6" fill="#4c5968" stroke="#4c5968" stroke-opacity="1" stroke-dasharray="0"/>
+<circle cx="550" cy="165" r="6" fill="#4c5968" stroke="#4c5968" stroke-opacity="1" stroke-dasharray="0"/>
+<circle cx="585" cy="165" r="6" fill="#4c5968" stroke="#4c5968" stroke-opacity="1" stroke-dasharray="0"/>
+<circle cx="620" cy="165" r="6" fill="#4c5968" stroke="#4c5968" stroke-opacity="1" stroke-dasharray="0"/>
+<circle cx="655" cy="165" r="6" fill="none" stroke="#4c5968" stroke-opacity="0.45" stroke-dasharray="2 2"/>
+<circle cx="690" cy="165" r="6" fill="none" stroke="#4c5968" stroke-opacity="0.45" stroke-dasharray="2 2"/>
+<path d="M437 142H677" fill="none" stroke="#627c92" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="560" y="282" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#2e7d32" text-anchor="middle">Outside portion hidden</text>
+<text x="380" y="320" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="600" fill="#47596b" text-anchor="middle">Brown obstacle + arena border block the soul; bullets pass through both.</text>
+<text x="380" y="342" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#47596b" text-anchor="middle">Dashed bullet outlines represent existing but clipped instances.</text>
+</svg>

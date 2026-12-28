@@ -2758,6 +2758,7 @@
 </tbody>
 </table>
 <hr />
+<p><img alt="Comparison of the three arena widths at the same scale, showing the change in available dodging space" src="../../images/battle-system/preview/arena-sizes.svg" /></p>
 <h2 id="step-1-where-you-touch-the-arena">Step 1 — Where you touch the arena<a class="headerlink" href="#step-1-where-you-touch-the-arena" title="Permanent link">&para;</a></h2>
 <p>The box is the instance <strong><code>o_enc.mybox</code></strong> (object <code>o_enc_box</code>), created by the engine at the start of each defence turn. It exists from the moment the box opens until it closes.</p>
 <p>The right place to configure it is your turn object's <strong>User Event 2</strong> — the event the engine describes as <em>"box is created"</em>, called right after the box and soul are born and <strong>before</strong> the turn starts.</p>
@@ -2884,6 +2885,7 @@
 <a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>    sprite_h = sprite_get_height(sprite_index)
 <a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>}
 </code></pre></div>
+<p><img alt="The same arena shape rendered as a visible frame, hollow collision mask, and interior fill" src="../../images/battle-system/preview/arena-sprite-roles.svg" /></p>
 <p>The three must move together:</p>
 <table>
 <thead>
@@ -2922,7 +2924,8 @@
 <p>Here is a detail that opens a lot up: <strong><code>o_enc_box</code> is a child of <code>o_enc_box_solid</code></strong>, and the soul tests collision against the <strong>parent</strong>:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>if !place_meeting(x + xstep + sign(xstep)*1.5, y, o_enc_box_solid)
 </code></pre></div>
-<p>So <strong>any extra <code>o_enc_box_solid</code> instance becomes a solid wall inside the arena.</strong> Pillars, corridors, a wall that descends mid-turn.</p>
+<p>So <strong>any extra <code>o_enc_box_solid</code> instance becomes a solid wall inside the arena</strong> if it has an appropriate collision mask. Pillars, corridors, a wall that descends mid-turn. Bullets are different: their <code>inside</code> setting controls drawing, not collisions with these walls.</p>
+<p><img alt="Two copies of the same arena show unclipped and clipped bullet drawings; the soul collides with walls and an obstacle in both" src="../../images/battle-system/preview/arena-collision-clipping.svg" /></p>
 <p>For Sonso, the idea: when he is annoyed, he knocks <strong>ancient altar stones</strong> into the arena.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>// Create_0.gml — keep the list so you can clean up later
 <a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>event_inherited()
@@ -2958,7 +2961,7 @@
 </code></pre></div>
 <p>Three details:</p>
 <p><strong><code>o_enc_box_solid</code> is born invisible</strong> (<code>"visible": false</code> in its <code>.yy</code>) and without a sprite. It needs <code>sprite_index</code> and <code>visible = true</code> to become something the player can see — otherwise you have made a ghost wall, which is miserable to play against.</p>
-<p><strong><code>spr_pixel</code> is 1×1</strong>, so <code>image_xscale</code> is literally the size in pixels. Handy for prototyping; swap in a real sprite later.</p>
+<p><strong><code>spr_pixel</code> is 1×1</strong>, so <code>image_xscale</code> is literally the size in pixels. Handy for prototyping; swap in a real sprite later. The random positions are only a prototype: test for overlap with the soul, the arena wall, and the other stone before accepting a position. Keep a traversable gap; for a first test, use fixed offsets safely away from the starting soul.</p>
 <p><strong>Cleaning up in Destroy is not optional.</strong> Nothing in the engine collects these objects, exactly as with bullets. Without it, round two starts with round one's boxes still there.</p>
 <div class="admonition tip">
 <p class="admonition-title">A moving obstacle pushes</p>
@@ -2995,6 +2998,7 @@
 </tr>
 </tbody>
 </table>
+<p><img alt="The backdrop draws a curtain, scrolling grid and dark veil in order; only the veil remains with NONE" src="../../images/battle-system/preview/background-layers.svg" /></p>
 <p>Layers 1 and 2 only appear with <code>bg_type = ENC_BG.GRID</code>. Layer 3 <strong>always</strong> exists, even with <code>NONE</code> — it is what darkens the scene when the box opens, and you probably want to keep it.</p>
 <div class="admonition info">
 <p class="admonition-title">The background is drawn in room coordinates, not GUI</p>
@@ -3185,6 +3189,7 @@
 <a id="__codelineno-16-6" name="__codelineno-16-6" href="#__codelineno-16-6"></a>buff = count - 1                // and the survivor gains "buff"
 </code></pre></div>
 <p>With <code>allow_same_turns = false</code> (the default), two enemies of the same type produce <strong>one</strong> turn object with <code>buff = 1</code>. The engine assumes two identical simultaneous attacks become visual soup — so instead it hands you a counter to <strong>intensify</strong> the attack with.</p>
+<p><img alt="Two enemies may merge into one attack controller with buff 1, or keep separate turn objects; both arrangements use one shared arena" src="../../images/battle-system/preview/merged-turns.svg" /></p>
 <p>Use <code>buff</code> in <code>Step_0.gml</code>:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>if pattern == "calm" {
 <a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>    var _period = clamp(30 - 8 * buff, 14, 30)   // with 2 cats: 22 instead of 30
@@ -3204,7 +3209,7 @@
 <a id="__codelineno-18-5" name="__codelineno-18-5" href="#__codelineno-18-5"></a>
 <a id="__codelineno-18-6" name="__codelineno-18-6" href="#__codelineno-18-6"></a>pattern = _any_annoyed ? "annoyed" : enemy_struct.mood
 </code></pre></div>
-<p>If you genuinely want <strong>two independent turns</strong>, set <code>allow_same_turns = true</code> in <code>o_turn_sonso</code>'s Create. Then brace yourself: two patterns at once in the same box.</p>
+<p>If you genuinely want <strong>two independent turns</strong>, set <code>allow_same_turns = true</code> in <code>o_turn_sonso</code>'s Create. Both patterns now share the same box. Coordinate arena changes to avoid conflicting writes, and store the bullet IDs created by each controller so one Destroy event cannot remove the other controller’s bullets.</p>
 </div>
 <p><strong>Test:</strong> <span class="keys"><kbd class="key-tab">Tab</kbd></span> + <span class="keys"><kbd class="key-e">E</kbd></span> → <code>rpg_enc_set_sonso_double</code>. Check that two names appear in the list, that you can choose which to attack, and that the attack got denser than with one cat.</p>
 <div class="admonition info">
@@ -3227,7 +3232,7 @@
 <a id="__codelineno-19-10" name="__codelineno-19-10" href="#__codelineno-19-10"></a>        return true    // the default rule: nobody left fighting
 <a id="__codelineno-19-11" name="__codelineno-19-11" href="#__codelineno-19-11"></a>    }
 </code></pre></div>
-<p>The engine evaluates it <strong>before each queued action</strong> while actions run (<code>o_enc/Step_0.gml:231</code>). So the fight ends right before the next action executes; if the action that satisfied the condition was the last one of the round, it ends when the next round's actions start.</p>
+<p>The engine evaluates it <strong>before each queued action</strong> while actions run (<code>o_enc/Step_0.gml:231</code>) and when advancing battle states (<code>__battle_state_advance()</code> in <code>objects/o_enc/Create_0.gml</code>). A satisfied condition can skip the remaining actions or the next phase. Here, <code>turn_count</code> increases before <code>ev_post_turn</code> and the transition back to MENU, so the third completed defence round can end the fight without another choice.</p>
 <p>Other conditions the same structure allows: survive until <code>o_enc.turn_count == N</code>, accumulate TP (<code>o_enc.tp &gt;= 100</code>), defeat one specific enemy, or a flag an ACT flips.</p>
 <hr />
 <h2 id="step-9-where-the-party-stands">Step 9 — Where the party stands<a class="headerlink" href="#step-9-where-the-party-stands" title="Permanent link">&para;</a></h2>
