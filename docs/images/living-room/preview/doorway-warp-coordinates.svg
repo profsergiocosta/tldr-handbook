@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="392" viewBox="0 0 800 392" role="img" aria-labelledby="title desc"><title id="title">Place the warp below the wall, land beyond it</title><desc id="desc">Zoom around the bedroom door. The warp origin is at 140,60, the rectangle extends through y79, and landing marker 0 has its centre at 160,100, safely outside the trigger.</desc><defs><pattern id="grid" width="60" height="60" patternUnits="userSpaceOnUse"><path d="M60 0H0V60" fill="none" stroke="#9aadbe" stroke-width="1.2"/></pattern><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#627c92"/></marker></defs>
+<rect x="0" y="0" width="800" height="392" fill="#f4f7fb" stroke="none" stroke-width="1.5" rx="0" opacity="1"/>
+<text x="20" y="32" font-family="Arial, sans-serif" font-size="24" fill="#263238" font-weight="700" text-anchor="start">Place the warp below the wall, land beyond it</text>
+<rect x="52" y="62" width="240" height="300" fill="white" stroke="#627c92" stroke-width="1.5" rx="0" opacity="1"/>
+<rect x="52" y="62" width="240" height="120" fill="#cbd9e5" stroke="#627c92" stroke-width="1.5" rx="0" opacity="1"/>
+<rect x="52" y="62" width="240" height="300" fill="url(#grid)" stroke="none" stroke-width="1.5" rx="0" opacity="1"/>
+<text x="52" y="55" font-family="Arial, sans-serif" font-size="12" fill="#47596b" font-weight="400" text-anchor="middle">120</text>
+<text x="112" y="55" font-family="Arial, sans-serif" font-size="12" fill="#47596b" font-weight="400" text-anchor="middle">140</text>
+<text x="172" y="55" font-family="Arial, sans-serif" font-size="12" fill="#47596b" font-weight="400" text-anchor="middle">160</text>
+<text x="232" y="55" font-family="Arial, sans-serif" font-size="12" fill="#47596b" font-weight="400" text-anchor="middle">180</text>
+<text x="292" y="55" font-family="Arial, sans-serif" font-size="12" fill="#47596b" font-weight="400" text-anchor="middle">200</text>
+<text x="44" y="66" font-family="Arial, sans-serif" font-size="12" fill="#47596b" font-weight="400" text-anchor="end">20</text>
+<text x="44" y="126" font-family="Arial, sans-serif" font-size="12" fill="#47596b" font-weight="400" text-anchor="end">40</text>
+<text x="44" y="186" font-family="Arial, sans-serif" font-size="12" fill="#47596b" font-weight="400" text-anchor="end">60</text>
+<text x="44" y="246" font-family="Arial, sans-serif" font-size="12" fill="#47596b" font-weight="400" text-anchor="end">80</text>
+<text x="44" y="306" font-family="Arial, sans-serif" font-size="12" fill="#47596b" font-weight="400" text-anchor="end">100</text>
+<text x="44" y="366" font-family="Arial, sans-serif" font-size="12" fill="#47596b" font-weight="400" text-anchor="end">120</text>
+<rect x="112" y="62" width="120" height="120" fill="#e3eaf0" stroke="#627c92" stroke-width="1.5" rx="4" opacity="1"/>
+<text x="172" y="126" font-family="Arial, sans-serif" font-size="17" fill="#47596b" font-weight="700" text-anchor="middle">Door art</text>
+<rect x="112" y="182" width="120" height="60" fill="#ffdfa9" stroke="#8a5b14" stroke-width="1.5" rx="2" opacity="1"/>
+<rect x="108" y="178" width="8" height="8" fill="#8a5b14" stroke="white" stroke-width="1.5" rx="1" opacity="1"/>
+<text x="172" y="206" font-family="Arial, sans-serif" font-size="16" fill="#8a5b14" font-weight="700" text-anchor="middle">40 × 20</text>
+<text x="172" y="224" font-family="Arial, sans-serif" font-size="15" fill="#8a5b14" font-weight="700" text-anchor="middle">Warp</text>
+<rect x="148" y="278" width="45" height="24" fill="#f7c4c7" stroke="#ad383b" stroke-width="1.5" rx="0" opacity="0.85"/>
+<circle cx="172" cy="302" r="9" fill="#d2ebe9" stroke="#007c91" stroke-width="2"/>
+<path d="M167 302H177M172 297V307" stroke="#007c91" stroke-width="1.8" fill="none"/>
+<text x="172" y="328" font-family="Arial, sans-serif" font-size="15" fill="#007c91" font-weight="700" text-anchor="middle">L0</text>
+<path d="M112 182H305V128H329" stroke="#8a5b14" stroke-width="1.8" fill="none" marker-end="url(#ar)"/>
+<path d="M232 242H306V229H329" stroke="#8a5b14" stroke-width="1.8" fill="none" marker-end="url(#ar)"/>
+<path d="M181 302H306V295H329" stroke="#007c91" stroke-width="1.8" fill="none" marker-end="url(#ar)"/>
+<rect x="329" y="61" width="451" height="115" fill="white" stroke="#c9d6e2" stroke-width="1.5" rx="8" opacity="1"/>
+<text x="344" y="85" font-family="Arial, sans-serif" font-size="18" fill="#8a5b14" font-weight="700" text-anchor="start">Outgoing warp (bedroom)</text>
+<text x="344" y="108" font-family="Arial, sans-serif" font-size="15" fill="#47596b" font-weight="400" text-anchor="start">X = 140, Y = 60 (Top Left)</text>
+<text x="344" y="128" font-family="Arial, sans-serif" font-size="15" fill="#47596b" font-weight="400" text-anchor="start">Scale X = 2, Scale Y = 1</text>
+<text x="344" y="148" font-family="Arial, sans-serif" font-size="15" fill="#47596b" font-weight="400" text-anchor="start">20 × 20 base sprite → 40 × 20 area</text>
+<rect x="329" y="190" width="451" height="74" fill="white" stroke="#c9d6e2" stroke-width="1.5" rx="8" opacity="1"/>
+<text x="344" y="214" font-family="Arial, sans-serif" font-size="18" fill="#8a5b14" font-weight="700" text-anchor="start">Last warp pixel</text>
+<text x="344" y="237" font-family="Arial, sans-serif" font-size="15" fill="#47596b" font-weight="400" text-anchor="start">y = 79. The first free row is y = 80.</text>
+<rect x="329" y="278" width="451" height="82" fill="white" stroke="#c9d6e2" stroke-width="1.5" rx="8" opacity="1"/>
+<text x="344" y="302" font-family="Arial, sans-serif" font-size="18" fill="#007c91" font-weight="700" text-anchor="start">Incoming marker (bedroom)</text>
+<text x="344" y="325" font-family="Arial, sans-serif" font-size="15" fill="#47596b" font-weight="400" text-anchor="start">X = 160, Y = 100 · centre · m_id = 0</text>
+<text x="344" y="345" font-family="Arial, sans-serif" font-size="15" fill="#47596b" font-weight="400" text-anchor="start">Kris’s feet mask covers y = 92…99.</text>
+<text x="20" y="382" font-family="Arial, sans-serif" font-size="13" fill="#47596b" font-weight="400" text-anchor="start">Example: bedroom return doorway. The warp and marker do not overlap; incoming warps target this marker.</text>
+</svg>

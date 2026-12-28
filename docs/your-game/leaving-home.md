@@ -119,9 +119,7 @@ again, with a new name and new pictures.
     order, `o_dev_world`, player marker and four `o_block` walls. Then check four things
     before you go on:
 
-    1. **Delete what belongs only to the bedroom:** the bed, the desk and the door
-       objects. Their **Instance Creation Code** was copied with them, so a copied door
-       would still show the bedroom's text, or, after Step 2, take you to the wrong place.
+    1. **Delete what belongs only to the bedroom:** the bed, desk, door and opening-text `o_trigger`. Delete the extra bed and desk collision blocks too, keeping only the four perimeter `o_block` instances. If you duplicate a later version of the bedroom, also remove any copied warp or landing marker. Their **Instance Creation Code** is copied with them.
     2. **Change the pictures:** the wall on `walls` and the floor on `Background`
        (items 6 and 7).
     3. **Move the player marker** to `(60, 100)` (item 4).
@@ -208,6 +206,12 @@ in the room editor it shows as a square so you can place it.
     A warp that is too high sits inside the back wall's `o_block`, where Kris can never
     reach it; one that is too low or to the side fires when Kris walks past the door.
 
+    **Coordinates in the Inspector:** a warp uses the Top Left origin of its 20 × 20 sprite; a landing marker uses its centre (10, 10). The player marker uses its character's feet. Set the instance X and Y and scales numerically instead of guessing from the picture. Later cave coordinates such as `250` and `50` are not multiples of the 20-pixel grid; temporarily disable snapping or enter them directly.
+
+![Zoom of the bedroom doorway: warp top-left at (140,60), 40 by 20 pixels ending at y79. The return landing marker is at (160,100), with Kris’s feet mask entirely outside the trigger.](../images/living-room/preview/doorway-warp-coordinates.svg)
+
+This zoom shows the bedroom after both directions are configured (Step 3 adds the return marker). The warp here leaves the bedroom; the marker here is for warps **entering** it.
+
 **Test:** go to `room_bedroom` with ++tab++ + ++r++ and walk up into the door. The door
 opens with a sound, the screen goes black, the door closes, and Kris is in the living
 room, below the bedroom door, facing down.
@@ -272,6 +276,10 @@ the bedroom has no `o_dev_marker_land`, or its `m_id` is not the warp's `target_
 memory flag `bedroom/woke_up` is still set. The desk still remembers the drawing too.
 
 ---
+
+**Check the bedroom after Step 3.** The new warp and landing marker are not replacements for the original player marker or opening-text trigger.
+
+![Full bedroom plan with grid, all furniture, original player marker at (100,140), opening trigger, warp (140,60), and landing marker 0 at (160,100).](../images/bedroom/preview/bedroom-warp-layout.svg)
 
 ## Step 4 — The couch
 
@@ -458,6 +466,10 @@ again: you have the key. Go to the bedroom and back: the door still knows.
     only once Grandma has given the key.
 
 ---
+
+**Check the living room in the Room Editor.** P and L0 are two instances, placed at the same coordinates. The front door at the right is an interactable object, not a warp trigger.
+
+![Living room plan: return warp at (40,60), player and landing marker 0 at (60,100), couch, Grandma, and interactive front door.](../images/living-room/preview/living-room-layout-plan.svg)
 
 ## Testing checklist
 
