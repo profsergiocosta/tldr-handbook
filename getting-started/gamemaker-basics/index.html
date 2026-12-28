@@ -2683,7 +2683,8 @@ lot of confusion:</p>
   piece of code that runs at a different moment.</li>
 </ul>
 <p>A thing placed in a room from an object is an <strong>instance</strong>. One object, <code>o_ow_sign</code>, can
-have twenty instances in a room, each with its own text.</p>
+have twenty instances in a room, each with its own text. A sprite defines an appearance, while the object defines the behavior; an object can also have no sprite.</p>
+<p><img alt="The sign sprite supplies the object’s appearance, and two instances of that object have separate positions and text" src="../../images/gamemaker/preview/objects-and-instances.svg" /></p>
 <h3 id="events">Events<a class="headerlink" href="#events" title="Permanent link">&para;</a></h3>
 <p>An object does nothing until one of its events runs. Each event is a separate piece of
 code, and GameMaker decides <strong>when</strong> it runs: once at birth, every frame, at the start
@@ -2889,6 +2890,7 @@ engine lets you make a sign by writing almost nothing: your object's parent is
 the parent's code and add to it, put this as the first line:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>event_inherited()
 </code></pre></div>
+<p><img alt="A child with no Create inherits it, while a child overriding Create must call event_inherited to run the parent code as well" src="../../images/gamemaker/preview/inherited-events.svg" /></p>
 <p>GameMaker usually offers to write it for you when you add an inherited event; accept.
 Forgetting it is one of the most common reasons something "does nothing" in this engine.</p>
 <div class="admonition danger">
