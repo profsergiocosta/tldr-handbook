@@ -51,6 +51,8 @@ Then point the enemy sheet at it, back in `rpg_enc_enemies` — replace the
 
 ### 8.2 The events, one at a time
 
+![Timeline of turn object creation, initialization, box creation, attack start, counting frames and cleanup](../images/battle-system/preview/turn-object-timeline.svg)
+
 Four events. In the object editor there is an **Add Event** button; each event
 you add opens its own code tab.
 
@@ -113,7 +115,7 @@ still `undefined`** (`objects/o_turn/Other_12.gml:11`). Yours wins.
 event_inherited()          // ← THIS is what makes timer_end work
 
 if timer == 0
-    exit                   // the box and soul do not exist yet
+    exit                   // wait until the attack starts
 
 // (bullet patterns arrive in step 9)
 
@@ -139,7 +141,7 @@ event_inherited()               // returns the enemy to its idle sprite
 instance_destroy(o_enc_bullet)  // and collects orphaned bullets
 ```
 
-**Cleaning up bullets is not optional.** Nothing in the engine collects them —
+**Cleaning up bullets is not optional. This tutorial currently has one attack controller: `instance_destroy(o_enc_bullet)` removes all bullets of that parent type. If several independent turns run together later, track the IDs of the bullets each turn creates and destroy only its own.** Nothing in the engine collects them —
 they fly out of the box and keep existing. Without this line, round two starts
 with round one's litter crossing the screen. The engine does this in
 `o_ex_turn_complex_box/Destroy_0.gml`.
@@ -178,6 +180,10 @@ bullet does not already have is silently ignored
 ([details](advanced-patterns.md#the-engines-own-instance_create)). The game runs at **30 frames per second**
 (`options/main/options_main.yy:13`), so **30 frames is one second**.
 
+![Three representative patterns with directions: alternating horizontal solids, falling solids with a blue wall, and ten orange bullets converging](../images/battle-system/preview/sonso-patterns.svg)
+
+The shapes below are illustrated schematically. Think in terms of **spawn position**, **direction**, **speed**, **frequency** and **contact rule**, not individual frames of a character animation. GameMaker’s native direction convention is 0° right, 90° up, 180° left and 270° down.
+
 ### Mood `calm` — the Swipes
 
 Three parallel claw marks entering from one side, then the other. The **gap
@@ -188,7 +194,7 @@ for it.
 if pattern == "calm" {
     if timer % 30 == 0 && timer < timer_end - 30 {
         _side *= -1                              // alternate left/right
-        var _gap = irandom_range(-20, 20)        // where the hole is
+        var _gap = irandom_range(-20, 20)        // where the row group is centred
 
         for (var i = -1; i <= 1; i ++) {
             instance_create(o_enc_bullet,
@@ -243,11 +249,10 @@ else if pattern == "annoyed" {
     In tlDR, **`BLUE` only hurts a soul that is moving**
     (`objects/o_enc_bullet/Other_10.gml:4`). There is no platforming, no jump —
     the soul is always red and always moves the same. The correct response to a
-    blue bullet is to **let go of the stick**.
+    blue bullet is to **release the movement keys or stick**.
 
     And that is why the wall is 90px tall in a 75px box: if it can be dodged, the
-    player dodges it and never learns the rule. A blue bullet **must** be
-    impossible to avoid.
+    player dodges it and never learns the rule. A teaching pattern **can** span the entire arena, so the intended response is standing still rather than running around it. Telegraph it clearly, and test whether the earlier falling bullets have cleared the path.
 
 ### Mood `curious` — the Purr
 
@@ -276,20 +281,22 @@ else if pattern == "curious" {
 `ORANGE` mirrors blue: **it only hurts a soul that is standing still**
 (`objects/o_enc_bullet/Other_10.gml:7`). A slowly closing ring is the perfect
 setting, because the player's instinct is to shrink toward the centre and wait —
-exactly what kills them.
+exactly what can cause a hit. The orange rule checks actual movement, not merely whether a direction key is held.
 
 !!! info "Why does the friendly mood get the harder attack?"
     It is not harder, it is **slower**. `curious` lasts 3 seconds with 10 bullets
     at speed 1; `annoyed` lasts 5 seconds and spits one bullet every 10 frames.
     The emotional reading still holds: the annoyed cat is a storm, the curious one
-    is a lazy circling. Difficulty in a bullet hell is **density × time**, not
-    speed alone.
+    is a lazy circling. Difficulty depends on density, time, speed, available space and whether the player can understand the rule.
 
 **Test all three.** Enter the fight and watch the Swipes. Use `Call` and take a
 beating. Use `Ignore` and watch the encirclement. This is the moment the enemy
 stops being a table of numbers and becomes a character.
 
 ---
+
+!!! tip "A note on exact timer comparisons"
+    The Hiss uses `timer == timer_end - 45`. Grazing can change `timer_end`, including by fractional amounts, so that exact equality can be missed. For a scripted, guaranteed one-shot event use a one-time flag and a threshold check, or disable shortening with `shorten_by_tension = false` for that attack.
 
 ## Step 10 — Polish
 
@@ -468,8 +475,10 @@ other.
 ## Step 11 — Putting the cat in the world
 
 Only now is it worth returning to **`room_sanctuary`**, the room we built in
-[Your first room](../overworld/your-first-room.md). There are three ways to place
-Sonso in the sanctuary hall.
+[Your first room](../overworld/your-first-room.md). There are three ways to start
+Sonso’s encounter from the world or code.
+
+![Actor contact, room trigger and direct script or debug picker each start the same encounter definition](../images/battle-system/preview/encounter-entry.svg)
 
 ### A. From an actor on the map (the canonical way)
 
