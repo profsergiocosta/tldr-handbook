@@ -22,6 +22,8 @@ This matters because the box is the player's personal space. Shrinking it is not
 
 ---
 
+![Comparison of the three arena widths at the same scale, showing the change in available dodging space](../images/battle-system/preview/arena-sizes.svg)
+
 ## Step 1 — Where you touch the arena
 
 The box is the instance **`o_enc.mybox`** (object `o_enc_box`), created by the engine at the start of each defence turn. It exists from the moment the box opens until it closes.
@@ -154,6 +156,8 @@ with o_enc.mybox {
 }
 ```
 
+![The same arena shape rendered as a visible frame, hollow collision mask, and interior fill](../images/battle-system/preview/arena-sprite-roles.svg)
+
 The three must move together:
 
 | Sprite | Role | Watch out |
@@ -179,7 +183,9 @@ Here is a detail that opens a lot up: **`o_enc_box` is a child of `o_enc_box_sol
 if !place_meeting(x + xstep + sign(xstep)*1.5, y, o_enc_box_solid)
 ```
 
-So **any extra `o_enc_box_solid` instance becomes a solid wall inside the arena.** Pillars, corridors, a wall that descends mid-turn.
+So **any extra `o_enc_box_solid` instance becomes a solid wall inside the arena** if it has an appropriate collision mask. Pillars, corridors, a wall that descends mid-turn. Bullets are different: their `inside` setting controls drawing, not collisions with these walls.
+
+![Two copies of the same arena show unclipped and clipped bullet drawings; the soul collides with walls and an obstacle in both](../images/battle-system/preview/arena-collision-clipping.svg)
 
 For Sonso, the idea: when he is annoyed, he knocks **ancient altar stones** into the arena.
 
@@ -225,7 +231,7 @@ Three details:
 
 **`o_enc_box_solid` is born invisible** (`"visible": false` in its `.yy`) and without a sprite. It needs `sprite_index` and `visible = true` to become something the player can see — otherwise you have made a ghost wall, which is miserable to play against.
 
-**`spr_pixel` is 1×1**, so `image_xscale` is literally the size in pixels. Handy for prototyping; swap in a real sprite later.
+**`spr_pixel` is 1×1**, so `image_xscale` is literally the size in pixels. Handy for prototyping; swap in a real sprite later. The random positions are only a prototype: test for overlap with the soul, the arena wall, and the other stone before accepting a position. Keep a traversable gap; for a first test, use fixed offsets safely away from the starting soul.
 
 **Cleaning up in Destroy is not optional.** Nothing in the engine collects these objects, exactly as with bullets. Without it, round two starts with round one's boxes still there.
 
@@ -247,6 +253,8 @@ It all comes from one object, **`o_eff_bg`**, created by the engine at depth `DE
 | 1. Black curtain | a black rectangle covering the screen, hiding the overworld | `image_alpha` (rises 0 → 1 on its own, 0.1 per frame) |
 | 2. The grid | `spr_enc_bg` drawn **twice**, at different speeds and opacities — that is where the sense of depth comes from | `image_blend`, and only exists if `bg_type == ENC_BG.GRID` |
 | 3. The veil | another black rectangle over everything | `fade` — the engine animates it to `0.75` when the defence turn starts |
+
+![The backdrop draws a curtain, scrolling grid and dark veil in order; only the veil remains with NONE](../images/battle-system/preview/background-layers.svg)
 
 Layers 1 and 2 only appear with `bg_type = ENC_BG.GRID`. Layer 3 **always** exists, even with `NONE` — it is what darkens the scene when the box opens, and you probably want to keep it.
 
@@ -427,6 +435,8 @@ buff = count - 1                // and the survivor gains "buff"
 
 With `allow_same_turns = false` (the default), two enemies of the same type produce **one** turn object with `buff = 1`. The engine assumes two identical simultaneous attacks become visual soup — so instead it hands you a counter to **intensify** the attack with.
 
+![Two enemies may merge into one attack controller with buff 1, or keep separate turn objects; both arrangements use one shared arena](../images/battle-system/preview/merged-turns.svg)
+
 Use `buff` in `Step_0.gml`:
 
 ```gml
@@ -452,7 +462,7 @@ That is the same trick `o_turn_default_dark` uses.
     pattern = _any_annoyed ? "annoyed" : enemy_struct.mood
     ```
 
-    If you genuinely want **two independent turns**, set `allow_same_turns = true` in `o_turn_sonso`'s Create. Then brace yourself: two patterns at once in the same box.
+    If you genuinely want **two independent turns**, set `allow_same_turns = true` in `o_turn_sonso`'s Create. Both patterns now share the same box. Coordinate arena changes to avoid conflicting writes, and store the bullet IDs created by each controller so one Destroy event cannot remove the other controller’s bullets.
 
 **Test:** ++tab++ + ++e++ → `rpg_enc_set_sonso_double`. Check that two names appear in the list, that you can choose which to attack, and that the attack got denser than with one cat.
 
@@ -481,7 +491,7 @@ A Sonso who just wants to be left alone: survive three rounds and he leaves on h
     }
 ```
 
-The engine evaluates it **before each queued action** while actions run (`o_enc/Step_0.gml:231`). So the fight ends right before the next action executes; if the action that satisfied the condition was the last one of the round, it ends when the next round's actions start.
+The engine evaluates it **before each queued action** while actions run (`o_enc/Step_0.gml:231`) and when advancing battle states (`__battle_state_advance()` in `objects/o_enc/Create_0.gml`). A satisfied condition can skip the remaining actions or the next phase. Here, `turn_count` increases before `ev_post_turn` and the transition back to MENU, so the third completed defence round can end the fight without another choice.
 
 Other conditions the same structure allows: survive until `o_enc.turn_count == N`, accumulate TP (`o_enc.tp >= 100`), defeat one specific enemy, or a flag an ACT flips.
 
