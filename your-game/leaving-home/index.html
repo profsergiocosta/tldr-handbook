@@ -2822,6 +2822,7 @@ what draws the door.</p>
 </div>
 <hr />
 <h2 id="step-3-the-way-back">Step 3 — The way back<a class="headerlink" href="#step-3-the-way-back" title="Permanent link">&para;</a></h2>
+<p><img alt="room_bedroom: warp (140, 60), land (160, 100); room_living_room: warp (40, 60), land (60, 100). Both warps target the opposite room and marker 0." src="../../images/living-room/preview/bedroom-living-warps.svg" /></p>
 <p>The same thing, in the other direction.</p>
 <ol>
 <li>In <strong><code>room_living_room</code></strong>, on <strong><code>Instances</code></strong>, place an <strong><code>o_trigger_warp</code></strong> at
@@ -3010,7 +3011,7 @@ shows a face in the box is a different thing, for characters with a portrait; se
 </div>
 <hr />
 <h2 id="step-6-a-front-door-that-knows-about-grandma">Step 6 — A front door that knows about Grandma<a class="headerlink" href="#step-6-a-front-door-that-knows-about-grandma" title="Permanent link">&para;</a></h2>
-<p>The front door is the first object that changes because of <strong>another</strong> object: it
+<p>The key is represented by a memory flag here, not by an inventory item. The front door is the first object that changes because of <strong>another</strong> object: it
 reads the flag that Grandma sets. Nothing new is needed for that, since memory flags
 belong to the save file and not to any one object.</p>
 <ol>
