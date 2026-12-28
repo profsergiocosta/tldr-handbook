@@ -1601,7 +1601,7 @@
   <a href="#step-2-place-a-landing-marker-in-destination-rooms" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Step 2 — Place a landing marker in destination rooms
+        Step 2 — Place a player marker in destination rooms
       
     </span>
   </a>
@@ -1630,52 +1630,8 @@
   
 </li>
         
-          <li class="md-nav__item">
-  <a href="#step-5-test-and-verify-checklist" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Step 5 — Test and verify checklist
-      
-    </span>
-  </a>
-  
-</li>
-        
       </ul>
     </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#endless-looping-rooms-room_ex_infinity_room" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Endless looping rooms (room_ex_infinity_room)
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#common-problems" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Common problems
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#next" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Next
-      
-    </span>
-  </a>
   
 </li>
       
@@ -2340,7 +2296,7 @@
   <a href="#step-2-place-a-landing-marker-in-destination-rooms" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Step 2 — Place a landing marker in destination rooms
+        Step 2 — Place a player marker in destination rooms
       
     </span>
   </a>
@@ -2369,52 +2325,8 @@
   
 </li>
         
-          <li class="md-nav__item">
-  <a href="#step-5-test-and-verify-checklist" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Step 5 — Test and verify checklist
-      
-    </span>
-  </a>
-  
-</li>
-        
       </ul>
     </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#endless-looping-rooms-room_ex_infinity_room" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Endless looping rooms (room_ex_infinity_room)
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#common-problems" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Common problems
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#next" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Next
-      
-    </span>
-  </a>
   
 </li>
       
@@ -2469,7 +2381,7 @@
 <ol>
 <li>Select the <strong><code>Instances</code></strong> layer (or <code>decor</code> at depth <code>200</code>).</li>
 <li>Drag an instance of <strong><code>o_ow_shortcut_door</code></strong> against a north wall.</li>
-<li>Open its <strong>Variable Definitions</strong> in the Inspector:</li>
+<li>Open its instance <strong>Variables</strong> in the Inspector:</li>
 </ol>
 <table>
 <thead>
@@ -2482,8 +2394,8 @@
 <tbody>
 <tr>
 <td><strong><code>current_room_name</code></strong></td>
-<td><code>"Sanctuary"</code></td>
-<td>The label for this room (greyed out if selected).</td>
+<td>Sanctuary</td>
+<td>The final choice; selecting it shows that you are already here.</td>
 </tr>
 <tr>
 <td><strong><code>room_1</code></strong></td>
@@ -2492,7 +2404,7 @@
 </tr>
 <tr>
 <td><strong><code>room_1_name</code></strong></td>
-<td><code>"Test Zone Entrance"</code></td>
+<td>Test Zone Entrance</td>
 <td>Label displayed in the choice menu for Room 1.</td>
 </tr>
 <tr>
@@ -2502,17 +2414,15 @@
 </tr>
 <tr>
 <td><strong><code>room_2_name</code></strong></td>
-<td><code>"Cyber City"</code></td>
+<td>Cyber City</td>
 <td>Label displayed in the choice menu for Room 2.</td>
 </tr>
 </tbody>
 </table>
 <p>When the player investigates the door, the engine automatically compiles the choices into <code>{choice("</code>Test Zone Entrance<code>", "</code>Cyber City<code>", "</code>Sanctuary<code>")}</code>, fades the screen with <code>fader_fade()</code>, plays <code>snd_dooropen</code> and <code>snd_doorclose</code>, and warps cleanly to the destination.</p>
 <hr />
-<h3 id="step-2-place-a-landing-marker-in-destination-rooms">Step 2 — Place a landing marker in destination rooms<a class="headerlink" href="#step-2-place-a-landing-marker-in-destination-rooms" title="Permanent link">&para;</a></h3>
-<p>For the warp to position Kris properly:
-1. Open each target room (e.g. <code>room_test_main</code>).
-2. Ensure there is an <strong><code>o_dev_marker_land</code></strong> with <code>m_id = 0</code> on the <code>Instances</code> layer.</p>
+<h3 id="step-2-place-a-landing-marker-in-destination-rooms">Step 2 — Place a player marker in destination rooms<a class="headerlink" href="#step-2-place-a-landing-marker-in-destination-rooms" title="Permanent link">&para;</a></h3>
+<p>This shortcut calls <code>room_goto</code> without the landing-marker warp used by <code>o_trigger_warp</code> (<code>objects/o_ow_shortcut_door/Other_10.gml</code>). Open each target room and ensure it has an <strong><code>o_dev_playermarker</code></strong> at a suitable spawn position. There should be one per room; the examples already have one. You do not need a landing marker for this shortcut. To arrive at a particular door, use <a href="../rooms-and-collision/#the-proper-way-warp-triggers">a warp trigger with a matching landing ID</a> instead.</p>
 <hr />
 <h3 id="step-3-build-a-slope-dust-slide-o_trigger_slide">Step 3 — Build a slope dust slide (<code>o_trigger_slide</code>)<a class="headerlink" href="#step-3-build-a-slope-dust-slide-o_trigger_slide" title="Permanent link">&para;</a></h3>
 <ol>
@@ -2551,7 +2461,8 @@
 <a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>};
 </code></pre></div>
 <hr />
-<h3 id="step-5-test-and-verify-checklist">Step 5 — Test and verify checklist<a class="headerlink" href="#step-5-test-and-verify-checklist" title="Permanent link">&para;</a></h3>
+<h1 id="the-switch-changes-this-instance-in-the-current-room-session-to-keep-a-gate-open-after-leaving-and-re-entering-store-its-state-in-memory-see-npcs-and-dialogue-and-restore-the-gate-from-that-state">The switch changes this instance in the current room session. To keep a gate open after leaving and re-entering, store its state in memory (see <a href="../npcs-and-dialogue/">NPCs and dialogue</a>) and restore the gate from that state.<a class="headerlink" href="#the-switch-changes-this-instance-in-the-current-room-session-to-keep-a-gate-open-after-leaving-and-re-entering-store-its-state-in-memory-see-npcs-and-dialogue-and-restore-the-gate-from-that-state" title="Permanent link">&para;</a></h1>
+<h2 id="step-5-test-and-verify-checklist">Step 5 — Test and verify checklist<a class="headerlink" href="#step-5-test-and-verify-checklist" title="Permanent link">&para;</a></h2>
 <p>Run your game (<code>F5</code>) and test the mechanisms:</p>
 <ul>
 <li>[ ] Approaching <code>o_ow_shortcut_door</code> and pressing confirm opens the destination choice box.</li>
@@ -2563,7 +2474,7 @@
 </ul>
 <hr />
 <h2 id="endless-looping-rooms-room_ex_infinity_room">Endless looping rooms (<code>room_ex_infinity_room</code>)<a class="headerlink" href="#endless-looping-rooms-room_ex_infinity_room" title="Permanent link">&para;</a></h2>
-<p>To create an infinite wrapping room where walking off the right edge wraps smoothly to the left:</p>
+<p>To create an infinite wrapping room where crossing the left border wraps smoothly to the right (you can add the reverse afterward):</p>
 <ol>
 <li>
 <p>In the room's <strong>Room Creation Code</strong>, define the coordinate transposition:
@@ -2592,6 +2503,7 @@
 </li>
 </ol>
 <hr />
+<p>For the reverse route, place a second trigger on the right border. Test for positive horizontal movement and pass <code>-(room_width - 80)</code> to the same transpose function. Put the triggers and destination positions far enough apart that the wrapped player does not immediately retrigger the other border.</p>
 <h2 id="common-problems">Common problems<a class="headerlink" href="#common-problems" title="Permanent link">&para;</a></h2>
 <table>
 <thead>

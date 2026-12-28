@@ -1567,7 +1567,7 @@
   <a href="#step-3-place-the-summit-catcher-o_dev_climb_catcher" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Step 3 — Place the summit catcher (o_dev_climb_catcher)
+        Step 3 — Place the summit trigger (o_dev_climb_auto)
       
     </span>
   </a>
@@ -2395,7 +2395,7 @@
   <a href="#step-3-place-the-summit-catcher-o_dev_climb_catcher" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Step 3 — Place the summit catcher (o_dev_climb_catcher)
+        Step 3 — Place the summit trigger (o_dev_climb_auto)
       
     </span>
   </a>
@@ -2515,7 +2515,7 @@
 <li><strong>Leader transitions:</strong> The party leader switches to their climbing sprite (<code>s_climb</code>, e.g. <code>spr_kris_climb</code>) and faces upward.</li>
 <li><strong>Followers fade out:</strong> Other party members smoothly fade out (<code>party_fade_out()</code>) so they do not clutter the vertical climb.</li>
 <li><strong>Wall grid navigation:</strong> The leader moves freely across instances of <code>o_dev_climb_tile</code>. If the player reaches an edge, they can leap across gaps to nearby climb tiles.</li>
-<li><strong>Summit exit:</strong> Touching an exit catcher (<code>o_dev_climb_catcher</code>) or calling <code>climb_stop_nearest()</code> makes the leader jump onto the landing marker (<code>o_dev_marker_climb</code>), reassembles the party, and restores normal walking.</li>
+<li><strong>Summit exit:</strong> Touching an automatic trigger (<code>o_dev_climb_auto</code>) while climbing, or calling <code>climb_stop_nearest()</code>, makes the leader jump onto the nearby landing marker (<code>o_dev_marker_climb</code>), reassembles the party, and restores normal walking.</li>
 </ol>
 <hr />
 <h2 id="the-five-climbing-objects">The five climbing objects<a class="headerlink" href="#the-five-climbing-objects" title="Permanent link">&para;</a></h2>
@@ -2531,12 +2531,12 @@
 <tr>
 <td><strong><code>o_dev_climb_tile</code></strong></td>
 <td><code>collisions</code> (depth 0)</td>
-<td>Defines the climbable surface area. Stretch these across your background wall.</td>
+<td>Defines an individual grip point. Place a grid of unscaled tiles.</td>
 </tr>
 <tr>
 <td><strong><code>o_dev_climb_auto</code></strong></td>
 <td><code>Instances</code> (depth 300)</td>
-<td>A floor trigger that <strong>automatically</strong> launches the player onto the wall upon stepping on it.</td>
+<td>A trigger that starts climbing when walking, or exits to the nearest landing marker when climbing.</td>
 </tr>
 <tr>
 <td><strong><code>o_dev_climb_interact</code></strong></td>
@@ -2546,7 +2546,7 @@
 <tr>
 <td><strong><code>o_dev_climb_catcher</code></strong></td>
 <td><code>Instances</code> (depth 300)</td>
-<td>Placed at the top or bottom of a climb path to detect arrival and trigger exit.</td>
+<td>Stops climbing at the current location; useful as a catch zone at the bottom, not a marker-directed summit exit.</td>
 </tr>
 <tr>
 <td><strong><code>o_dev_marker_climb</code></strong></td>
@@ -2560,7 +2560,7 @@
 <p>Let's build a 200-pixel vertical wall climb with a floor entry trigger, climbable grip tiles, a gap to leap over, and a summit landing where Susie and followers rejoin you.</p>
 <pre class="mermaid"><code>graph TD
     A["Floor Entry: o_dev_climb_auto"] --&gt;|Hop onto wall| B["Grip Surface: o_dev_climb_tile"]
-    B --&gt;|Climb &amp; Leap Gaps| C["Summit Catcher: o_dev_climb_catcher"]
+    B --&gt;|Climb &amp; Leap Gaps| C["Summit Trigger: o_dev_climb_auto"]
     C --&gt;|Auto-Jump &amp; Land| D["Upper Floor: o_dev_marker_climb"]</code></pre>
 <h3 id="step-0-prepare-the-room-layers">Step 0 — Prepare the room layers<a class="headerlink" href="#step-0-prepare-the-room-layers" title="Permanent link">&para;</a></h3>
 <ol>
@@ -2574,8 +2574,8 @@
 <h3 id="step-1-place-the-climbable-tiles-o_dev_climb_tile">Step 1 — Place the climbable tiles (<code>o_dev_climb_tile</code>)<a class="headerlink" href="#step-1-place-the-climbable-tiles-o_dev_climb_tile" title="Permanent link">&para;</a></h3>
 <ol>
 <li>Select the <strong><code>collisions</code></strong> layer (depth <code>0</code>).</li>
-<li>Drag <strong><code>o_dev_climb_tile</code></strong> onto the room and stretch it over the wall from the bottom floor up to the top ledge.</li>
-<li>If you want a gap to jump across, leave a 20–40 pixel space between two <code>o_dev_climb_tile</code> instances.</li>
+<li>Place individual, unscaled <strong><code>o_dev_climb_tile</code></strong> instances in a 20 × 20 grid across the climbable wall. The controller searches for nearby tiles and moves towards their positions, so one giant stretched instance is not a grid of grips.</li>
+<li>First test a continuous grid. Then remove one tile to create a small gap and test a charged jump.</li>
 </ol>
 <p>Each climb tile has default properties in <code>objects/o_dev_climb_tile/Create_0.gml</code>:
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>can_climb = true;        // Solid grip
@@ -2591,28 +2591,28 @@
 - Plays <code>snd_wing</code> and <code>snd_noise</code>.
 - Kris hops onto the wall and switches to <code>spr_kris_climb</code>.
 - Susie, Ralsei, and other followers fade out smoothly.</p>
-<h3 id="step-3-place-the-summit-catcher-o_dev_climb_catcher">Step 3 — Place the summit catcher (<code>o_dev_climb_catcher</code>)<a class="headerlink" href="#step-3-place-the-summit-catcher-o_dev_climb_catcher" title="Permanent link">&para;</a></h3>
+<h3 id="step-3-place-the-summit-catcher-o_dev_climb_catcher">Step 3 — Place the summit trigger (<code>o_dev_climb_auto</code>)<a class="headerlink" href="#step-3-place-the-summit-catcher-o_dev_climb_catcher" title="Permanent link">&para;</a></h3>
 <ol>
-<li>Still on the <strong><code>Instances</code></strong> layer, drag <strong><code>o_dev_climb_catcher</code></strong> to the very top edge of the climbing wall.</li>
+<li>Still on the <strong><code>Instances</code></strong> layer, drag another <strong><code>o_dev_climb_auto</code></strong> to the very top edge of the climbing wall.</li>
 <li>Stretch its width so Kris cannot climb past the summit without touching it.</li>
 </ol>
-<p>When Kris climbs into <code>o_dev_climb_catcher</code>, the engine initiates the landing sequence.</p>
+<p>When Kris reaches this trigger while climbing, <code>climb_stop_nearest()</code> initiates the landing sequence. Keep the entry and exit triggers far enough apart for the transitions to finish.</p>
 <h3 id="step-4-place-the-landing-marker-o_dev_marker_climb">Step 4 — Place the landing marker (<code>o_dev_marker_climb</code>)<a class="headerlink" href="#step-4-place-the-landing-marker-o_dev_marker_climb" title="Permanent link">&para;</a></h3>
 <ol>
 <li>Drag <strong><code>o_dev_marker_climb</code></strong> onto the solid floor just above the ledge where you want Kris to stand.</li>
-<li>Place an <code>o_block</code> underneath the landing floor on the <code>collisions</code> layer so Kris does not fall through.</li>
+<li>Add another <code>o_dev_marker_climb</code> on walkable floor at the bottom for the return journey. Keep both landing spots clear of <code>o_block</code> walls. An optional <code>o_dev_climb_catcher</code> at the bottom stops climbing at the current position if a falling player reaches it.</li>
 </ol>
-<p>When the catcher detects the player:
+<p>When the summit trigger detects the climber:
 - Kris leaps from the wall onto <code>o_dev_marker_climb</code> with <code>actor_movement_jump_into</code>.
 - Normal top-down movement is restored.
 - Followers fade back in and line up behind Kris (<code>party_fade_in()</code>).</p>
 <h3 id="step-5-add-a-slippery-obstacle-optional">Step 5 — Add a slippery obstacle (Optional)<a class="headerlink" href="#step-5-add-a-slippery-obstacle-optional" title="Permanent link">&para;</a></h3>
 <p>To create an obstacle (e.g. loose bricks, spikes, or electric vines):
-1. Place an <code>o_dev_climb_tile</code> over the obstacle area.
+1. Replace one grip tile, rather than overlapping a working tile with an obstacle tile.
 2. Open its <strong>Instance Creation Code</strong> and write:
    <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>can_climb = false;
 </code></pre></div></p>
-<p>When Kris tries to move onto this tile, they will slip and fall with gravity until catching a valid climb tile below or landing on the ground.</p>
+<p>The controller excludes this tile as a valid grip. Test a charged jump around the gap and provide a safe route back down.</p>
 <hr />
 <h2 id="testing-checklist">Testing checklist<a class="headerlink" href="#testing-checklist" title="Permanent link">&para;</a></h2>
 <p>Run your game (<code>F5</code>) and test the climbing sequence:</p>
@@ -2620,8 +2620,8 @@
 <li>[ ] Walking onto <code>o_dev_climb_auto</code> hops Kris onto the wall with a whoosh sound.</li>
 <li>[ ] Party followers fade out cleanly without lingering on screen.</li>
 <li>[ ] Pressing <code>[UP]</code>, <code>[DOWN]</code>, <code>[LEFT]</code>, <code>[RIGHT]</code> crawls across <code>o_dev_climb_tile</code> instances.</li>
-<li>[ ] Tapping toward a gap leaps Kris across to the adjacent wall.</li>
-<li>[ ] Reaching <code>o_dev_climb_catcher</code> hops Kris onto <code>o_dev_marker_climb</code>.</li>
+<li>[ ] Holding <span class="keys"><kbd class="key-z">Z</kbd></span> while aiming toward a gap, then releasing it, leaps toward a reachable grip.</li>
+<li>[ ] Reaching the summit <code>o_dev_climb_auto</code> hops Kris toward the nearest <code>o_dev_marker_climb</code>.</li>
 <li>[ ] Normal movement resumes and party followers fade back in cleanly.</li>
 </ul>
 <hr />
@@ -2643,18 +2643,18 @@
 </tr>
 <tr>
 <td><strong>Wall Leap</strong></td>
-<td>Direction + Tap</td>
-<td>Jumps across gaps to another climb tile up to <code>jump_reach_max = 50</code> px away.</td>
+<td>Direction + hold and release <span class="keys"><kbd class="key-z">Z</kbd></span></td>
+<td>Charges reach (up to <code>jump_reach_max = 50</code>, with search margin) and jumps to a reachable grip.</td>
 </tr>
 <tr>
-<td><strong>Speed Boost / Dash</strong></td>
-<td>Run Key</td>
-<td>Accelerates climbing speed temporarily (<code>speed_boost_timer</code>).</td>
+<td><strong>Speed Boost</strong></td>
+<td>Charged jump</td>
+<td>Temporary boost after a successful charged jump (<code>speed_boost_timer</code>).</td>
 </tr>
 <tr>
 <td><strong>Falling</strong></td>
-<td>Release grip</td>
-<td>If the player moves into empty space without an adjacent tile, gravity applies (<code>leader_gravity = 0.2</code>, <code>leader_terminal_velocity = 6</code>).</td>
+<td>Lose a valid grip</td>
+<td>During a fall, gravity applies (<code>leader_gravity = 0.2</code>, <code>leader_terminal_velocity = 6</code>).</td>
 </tr>
 </tbody>
 </table>
@@ -2692,7 +2692,7 @@
 </tr>
 <tr>
 <td>Player gets stuck at the top ledge and cannot walk</td>
-<td><code>o_dev_climb_catcher</code> is missing or does not overlap the top <code>o_dev_climb_tile</code></td>
+<td>The summit auto trigger is missing or does not overlap the top grip area</td>
 </tr>
 <tr>
 <td>Followers remain invisible after climbing</td>
@@ -2700,7 +2700,7 @@
 </tr>
 <tr>
 <td>Player cannot jump across a gap</td>
-<td>Gap between <code>o_dev_climb_tile</code> instances exceeds <code>jump_reach_max</code> (50 pixels)</td>
+<td>The next grip is too far away, disabled, or the jump was not charged enough</td>
 </tr>
 </tbody>
 </table>

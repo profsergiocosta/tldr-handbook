@@ -2464,7 +2464,7 @@
 </div>
 <p>Overworld gameplay in DELTARUNE is dynamic and hazardous: enemies roam along patrol paths, spot the party with an exclamation mark, and chase you down. Furthermore, certain areas switch into a <strong>real-time bullet-dodging mode</strong> directly on the map — dodging speeding cars in Cyber City or dancing shadows in the Forest without opening the turn-based battle screen.</p>
 <p>tlDR Engine implements both systems:
-1. <strong>Enemy Overworld Actors</strong> (<code>o_actor_e</code>, <code>o_trigger_enemy_chase</code>) — patrol paths, line-of-sight chasing, and battle initialization.
+1. <strong>Enemy Overworld Actors</strong> (<code>o_actor_e</code>, <code>o_trigger_enemy_chase</code>) — patrol paths, distance-based chasing, and battle initialization.
 2. <strong>Overworld Dodging System</strong> (<code>scripts/dodge/dodge.gml</code>, <code>o_trigger_dodge</code>, <code>o_dodge_controller</code>) — real-time red SOUL control, ambient bullet collision, and map darken shaders.</p>
 <p>This chapter explains both systems, followed by a hands-on tutorial to set up an enemy patrol and a real-time hazard street crossing.</p>
 <hr />
@@ -2473,10 +2473,10 @@
     A["Patrol: o_actor_e on Path"] --&gt;|Player enters chase_dist| B["Alert: snd_exclamation"]
     B --&gt;|Chase Player| C["Contact: enc_start()"]
     D["Step into o_trigger_dodge"] --&gt;|dodge_on()| E["Red SOUL appears on Map"]
-    E --&gt;|Dodge o_dodge_bullet| F["Real-time Graze &amp; Damage"]</code></pre>
+    E --&gt;|Dodge o_dodge_bullet| F["Real-time Damage"]</code></pre>
 <ol>
-<li><strong>Enemy roaming:</strong> An <code>o_actor_e</code> instance moves back and forth along a predefined Path. If the party leader enters <code>chase_dist</code> (or enters an <code>o_trigger_enemy_chase</code>), the enemy alerts with <code>snd_exclamation</code> and sprints toward Kris. Touching the enemy starts the battle encounter (<code>enc_start</code>).</li>
-<li><strong>Real-time dodging:</strong> Stepping into an <code>o_trigger_dodge</code> activates <code>dodge_on()</code>. Kris's red SOUL (<code>o_dodge_soul</code>) appears on the map, background elements dim (<code>dodge_darken_self()</code>), and hazards parented to <code>o_dodge_bullet</code> damage party HP directly in real-time.</li>
+<li><strong>Enemy roaming:</strong> An enemy derived from <code>o_actor_e</code> can follow a predefined Path. If the party leader enters <code>chase_dist</code> (or enters an <code>o_trigger_enemy_chase</code>), the enemy alerts with <code>snd_exclamation</code> and sprints toward Kris. Touching the enemy starts the battle encounter (<code>enc_start</code>).</li>
+<li><strong>Real-time dodging:</strong> Stepping into an <code>o_trigger_dodge</code> activates <code>dodge_on()</code>. Kris's red SOUL (<code>o_dodge_soul</code>) appears on the map, background elements configured for dodge dimming can darken (<code>dodge_darken_self()</code>), and hazards parented to <code>o_dodge_bullet</code> damage party HP directly in real-time.</li>
 </ol>
 <hr />
 <h2 id="tutorial-your-first-hazard-and-chase-in-5-steps">Tutorial: Your first hazard and chase in 5 steps<a class="headerlink" href="#tutorial-your-first-hazard-and-chase-in-5-steps" title="Permanent link">&para;</a></h2>
@@ -2489,18 +2489,18 @@
 <li>In the GameMaker <strong>Asset Browser</strong>, right-click <code>Paths</code> → <strong>Create</strong> → <strong>Path</strong>.</li>
 <li>Name it <strong><code>path_corridor_patrol</code></strong>.</li>
 <li>In the Path Editor:</li>
-<li>Click to add Point 0 at <code>(0, 0)</code>.</li>
-<li>Click to add Point 1 at <code>(180, 0)</code>.</li>
-<li>Set <strong>Connection</strong> to <code>Straight Lines</code> and <strong>Closed</strong> to <code>Reverse</code> (or <code>Closed</code>).</li>
+<li>Click to add Point 0 at <code>(70, 120)</code>.</li>
+<li>Click to add Point 1 at <code>(250, 120)</code> (adjust both points to fit your actual hallway).</li>
+<li>Set <strong>Connection</strong> to <code>Straight Lines</code> and check <strong>Closed</strong>, so the path returns to its starting point.</li>
 <li>Precision: <code>1</code>.</li>
 </ol>
-<p>This creates a 180-pixel horizontal patrol line.</p>
+<p>This creates a 180-pixel horizontal route with a return segment. The engine starts idle paths with absolute coordinates and <code>path_action_continue</code> (<code>objects/o_actor_e/Alarm_0.gml</code>); do not leave an open path expecting it to reverse automatically.</p>
 <hr />
 <h3 id="step-1-place-the-roaming-enemy-o_actor_e">Step 1 — Place the roaming enemy (<code>o_actor_e</code>)<a class="headerlink" href="#step-1-place-the-roaming-enemy-o_actor_e" title="Permanent link">&para;</a></h3>
 <ol>
 <li>Open your room in the Room Editor and select the <strong><code>Instances</code></strong> layer (depth <code>300</code>).</li>
-<li>Drag an instance of <strong><code>o_actor_e</code></strong> (or <code>o_actor_e_killercar</code>) into your hallway.</li>
-<li>In the Inspector, open its <strong>Variable Definitions</strong>:</li>
+<li>Drag an instance of <strong><code>o_actor_e_killercar</code></strong> into your hallway near the path. It inherits the base enemy, which has no sprite of its own, and provides a visible test actor.</li>
+<li>In the Inspector, open its instance <strong>Variables</strong>:</li>
 </ol>
 <table>
 <thead>
@@ -2538,7 +2538,7 @@
 </tr>
 </tbody>
 </table>
-<p>When the room boots, the enemy walks back and forth along the path. If Kris walks within 60px, it alerts with an exclamation mark and chases Kris until touching or losing sight.</p>
+<p>When the room boots, the enemy walks back and forth along the path. If Kris walks within 60px, it alerts with an exclamation mark and chases Kris. This test uses a distance threshold, not a line-of-sight system; do not rely on walls automatically hiding the player.</p>
 <hr />
 <h3 id="step-2-place-the-dodge-zone-o_trigger_dodge">Step 2 — Place the dodge zone (<code>o_trigger_dodge</code>)<a class="headerlink" href="#step-2-place-the-dodge-zone-o_trigger_dodge" title="Permanent link">&para;</a></h3>
 <ol>
@@ -2557,19 +2557,17 @@
 <li>Set its <strong>Parent</strong> to <strong><code>o_dodge_bullet</code></strong> (<code>objects/o_dodge_bullet/</code>).</li>
 <li>Set its <strong>Sprite</strong> — <code>spr_e_killercar</code> works for testing, or draw your own. The sprite's collision mask is what hits the SOUL.</li>
 <li>Add a <strong>Create Event</strong>:
-   <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>event_inherited(); // Inherits collision and graze code
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>spd = 5;
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>dir = DIR.LEFT;
+   <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>event_inherited(); // Set up the inherited hazard
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>dmg = 10;          // Gentler than the parent default of 60
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>spd = 5;
 </code></pre></div></li>
 <li>Add a <strong>Step Event</strong>:
-   <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>event_inherited();
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>
-<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>// Move horizontally across the road
-<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>x -= spd;
-<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>
-<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>// Destroy when offscreen
-<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>if x &lt; -50
-<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>    instance_destroy();
+   <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>// Move horizontally across the road
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>x -= spd;
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>// Destroy when offscreen
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>if x &lt; -50
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>    instance_destroy();
 </code></pre></div></li>
 </ol>
 <hr />
@@ -2601,16 +2599,20 @@ longer exists. The engine stops its own time sources by hand when a room ends
 (<code>objects/o_intro_legend/Other_5.gml</code>). An alarm needs none of that.</p>
 </div>
 <hr />
+<p>The overworld SOUL checks contact with the hazard, which damages the party and destroys itself (<code>objects/o_dodge_bullet/Other_11.gml</code>). The default map dodge system does not award TP for grazing; that mechanic belongs to battle bullets.</p>
 <h3 id="step-5-test-and-verify-checklist">Step 5 — Test and verify checklist<a class="headerlink" href="#step-5-test-and-verify-checklist" title="Permanent link">&para;</a></h3>
 <p>Run your game (<code>F5</code>) and test both mechanics:</p>
 <ul>
 <li>[ ] The enemy paces smoothly back and forth along its path.</li>
 <li>[ ] Approaching the enemy triggers <code>snd_exclamation</code> and starts an active pursuit.</li>
 <li>[ ] Touching the enemy transitions cleanly into the turn-based battle encounter (<code>enc_set_ex</code>).</li>
-<li>[ ] Stepping into <code>o_trigger_dodge</code> summons Kris's red SOUL and dims the background.</li>
-<li>[ ] Touching an oncoming hazard car flashes the SOUL with invulnerability frames and reduces party HP.</li>
-<li>[ ] Passing very close to the car plays <code>snd_graze</code> and rewards TP.</li>
-<li>[ ] Stepping out of <code>o_trigger_dodge</code> smoothly removes the SOUL and brightens the screen.</li>
+<li>[ ] Stepping into <code>o_trigger_dodge</code> summons Kris's red SOUL and dims any background configured to react to dodge mode.</li>
+<li>
+<p>[ ] Touching an oncoming hazard car flashes the SOUL with invulnerability frames and reduces party HP.</p>
+</li>
+<li>
+<p>[ ] Stepping out of <code>o_trigger_dodge</code> smoothly removes the SOUL and brightens the screen.</p>
+</li>
 </ul>
 <hr />
 <h2 id="darkening-background-props-dodge_darken_self">Darkening background props (<code>dodge_darken_self</code>)<a class="headerlink" href="#darkening-background-props-dodge_darken_self" title="Permanent link">&para;</a></h2>
@@ -2649,7 +2651,7 @@ longer exists. The engine stops its own time sources by hand when a room ends
 </tr>
 <tr>
 <td>Red SOUL does not appear in hazard zone</td>
-<td>Missing <code>o_trigger_dodge</code> or <code>o_dodge_controller</code> in the room</td>
+<td>Check the <code>o_trigger_dodge</code> area and player actor; the actor creates the dodge controller automatically</td>
 </tr>
 <tr>
 <td>Dodging remains stuck on after leaving the area</td>

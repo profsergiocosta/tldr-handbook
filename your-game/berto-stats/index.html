@@ -2330,14 +2330,13 @@ the items stay separate.</p>
 the chapter it links to. The plan for the whole part is in the
 <a href="../../#part-5-your-own-game">Introduction</a>.</p>
 </div>
-<div class="admonition danger">
-<p class="admonition-title">Wipe your save while you iterate</p>
+<div class="admonition warning">
+<p class="admonition-title">Use a fresh test save while you iterate</p>
 <p>Party data is part of the save: when a save file exists, the game <strong>loads Berto's
 stats and equipment from it</strong>, not from your constructor (<code>save_load</code> in
 <code>objects/o_world/Other_2.gml</code>, the same mechanism that could make him disappear in
 <a href="../berto-party-member/#step-3-register-him">Making Berto a party member</a>). After you
-change his constructor, old saves keep the old values. Use <span class="keys"><kbd class="key-tab">Tab</kbd></span> + <span class="keys"><kbd class="key-d">D</kbd></span> (<em>Wipe Save Files</em>) or delete the <code>save_ch*</code> files before
-testing a change.</p>
+change his constructor, old saves keep the old values. Restart and choose an unused save slot before testing a change. Use <a href="../how-the-game-starts/#starting-a-new-game-without-losing-saves">Erase or Wipe Save Files</a> only for saves you intend to delete.</p>
 </div>
 <hr />
 <h2 id="step-1-description-and-power-stats">Step 1 — Description and power stats<a class="headerlink" href="#step-1-description-and-power-stats" title="Permanent link">&para;</a></h2>
@@ -2352,9 +2351,9 @@ constructor then reads:</p>
 <a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    obj = o_actor_berto
 <a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>
 <a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    // colours (used by the menu, the battle UI and the light effects)
-<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>    color     = c_orange
-<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>    darkcolor = c_maroon
-<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>    iconcolor = #FFA040
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>    color     = #7EC85A
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>    darkcolor = #25431E
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>    iconcolor = #A4D86C
 <a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>
 <a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>    // stats
 <a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>    max_hp  = 80
@@ -2400,7 +2399,7 @@ constructor then reads:</p>
 <li>The icons are sprites the engine ships: <code>spr_ui_menu_icon_exclamation</code>, <code>_snow</code>,
   <code>_fire</code>, <code>_demon</code>, <code>_lollipop</code>, <code>_fluff</code>, and <code>_none</code> for no icon.</li>
 </ul>
-<p><strong>Test:</strong> wipe the save, add Berto (<span class="keys"><kbd class="key-tab">Tab</kbd></span> + <span class="keys"><kbd class="key-p">P</kbd></span>), close Party Select, and open the
+<p><strong>Test:</strong> start in a fresh save slot, add Berto (<span class="keys"><kbd class="key-tab">Tab</kbd></span> + <span class="keys"><kbd class="key-p">P</kbd></span>), close Party Select, and open the
 menu with <span class="keys"><kbd class="key-c">C</kbd></span> (or <span class="keys"><kbd class="key-control">Ctrl</kbd></span>). His page shows his level, description and the three
 stats.</p>
 <hr />
@@ -2454,9 +2453,9 @@ The whole constructor then reads:</p>
 <a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>    obj = o_actor_berto
 <a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>
 <a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>    // colours (used by the menu, the battle UI and the light effects)
-<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>    color     = c_orange
-<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>    darkcolor = c_maroon
-<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>    iconcolor = #FFA040
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>    color     = #7EC85A
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>    darkcolor = #25431E
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>    iconcolor = #A4D86C
 <a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>
 <a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>    // stats
 <a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>    max_hp  = 80
@@ -2489,7 +2488,7 @@ The whole constructor then reads:</p>
 <a id="__codelineno-2-40" name="__codelineno-2-40" href="#__codelineno-2-40"></a>    s_icon_ow = spr_ui_berto_head
 <a id="__codelineno-2-41" name="__codelineno-2-41" href="#__codelineno-2-41"></a>}
 </code></pre></div>
-<p><strong>Test:</strong> wipe the save, add Berto, open the menu and look at his stats: <strong>Attack</strong> and
+<p><strong>Test:</strong> start in a fresh save slot, add Berto, open the menu and look at his stats: <strong>Attack</strong> and
 <strong>Magic</strong> should be higher than the base values. In the EQUIP page, the weapon is shown.
 The engine applies equipment when the game starts (<code>party_apply_equipment</code> in
 <code>o_world</code>'s Game Start event), so restart the game after changing it.</p>
@@ -2521,9 +2520,9 @@ whole constructor then reads:</p>
 <a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>    obj = o_actor_berto
 <a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>
 <a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>    // colours (used by the menu, the battle UI and the light effects)
-<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>    color     = c_orange
-<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>    darkcolor = c_maroon
-<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a>    iconcolor = #FFA040
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>    color     = #7EC85A
+<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>    darkcolor = #25431E
+<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a>    iconcolor = #A4D86C
 <a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a>
 <a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a>    // stats
 <a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a>    max_hp  = 80
@@ -2558,7 +2557,7 @@ whole constructor then reads:</p>
 <a id="__codelineno-4-42" name="__codelineno-4-42" href="#__codelineno-4-42"></a>    s_icon_ow = spr_ui_berto_head
 <a id="__codelineno-4-43" name="__codelineno-4-43" href="#__codelineno-4-43"></a>}
 </code></pre></div>
-<p><strong>Test:</strong> wipe the save, restart, add Berto. His Defense reflects both pieces.</p>
+<p><strong>Test:</strong> restart into a fresh slot, add Berto. His Defense reflects both pieces.</p>
 <hr />
 <h2 id="step-4-a-spell">Step 4 — A spell<a class="headerlink" href="#step-4-a-spell" title="Permanent link">&para;</a></h2>
 <p>Spells inherit <code>item_spell()</code>. A spell is mostly a <strong>cutscene</strong> that runs in battle. The
@@ -2619,9 +2618,9 @@ constructor then reads:</p>
 <a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>    obj = o_actor_berto
 <a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>
 <a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>    // colours (used by the menu, the battle UI and the light effects)
-<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>    color     = c_orange
-<a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a>    darkcolor = c_maroon
-<a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a>    iconcolor = #FFA040
+<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>    color     = #7EC85A
+<a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a>    darkcolor = #25431E
+<a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a>    iconcolor = #A4D86C
 <a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a>
 <a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a>    // stats
 <a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a>    max_hp  = 80
@@ -2660,7 +2659,7 @@ constructor then reads:</p>
 <a id="__codelineno-6-46" name="__codelineno-6-46" href="#__codelineno-6-46"></a>    s_icon_ow = spr_ui_berto_head
 <a id="__codelineno-6-47" name="__codelineno-6-47" href="#__codelineno-6-47"></a>}
 </code></pre></div>
-<p><strong>Test:</strong> wipe the save, add Berto, and start a fight (<span class="keys"><kbd class="key-tab">Tab</kbd></span> + <span class="keys"><kbd class="key-e">E</kbd></span>). Fill the TP bar
+<p><strong>Test:</strong> start in a fresh save slot, add Berto, and start a fight (<span class="keys"><kbd class="key-tab">Tab</kbd></span> + <span class="keys"><kbd class="key-e">E</kbd></span>). Fill the TP bar
 with <span class="keys"><kbd class="key-tab">Tab</kbd></span> + <span class="keys"><kbd class="key-t">T</kbd></span>, open Berto's magic menu, cast <strong>Zap</strong> on an enemy, and watch the
 damage. Berto should prepare and cast the spell using his own sprites, then return to
 idle. If he becomes Susie, check the two spell entries in the battle-sprite helper
@@ -2681,7 +2680,7 @@ and test with fresh party data.</p>
 </tr>
 <tr>
 <td>The stats do not change after editing</td>
-<td>An old save is loading the old data; wipe it (the warning at the top)</td>
+<td>An old save is loading the old data; start in a fresh slot (the warning at the top)</td>
 </tr>
 <tr>
 <td>The game fails at startup with an unknown constructor</td>

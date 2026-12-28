@@ -2629,6 +2629,7 @@ them and what does not.</p>
 swaps its sprite.</p>
 <hr />
 <h2 id="step-2-the-door-opens-onto-nothing">Step 2 — The door opens onto nothing<a class="headerlink" href="#step-2-the-door-opens-onto-nothing" title="Permanent link">&para;</a></h2>
+<p>First create an empty <strong><code>room_dark_arrival</code></strong> room asset (you will furnish it in Step 3). This makes the destination name available before entering the warp code. Do not enter the room in a test until Step 3 has added its controllers and collision.</p>
 <p>Open <strong><code>room_living_room</code></strong>, select the front door, and replace its <strong>Instance Creation
 Code</strong> from <a href="../leaving-home/#step-6-a-front-door-that-knows-about-grandma">Leaving home, Step 6</a>
 with this:</p>
@@ -2694,16 +2695,13 @@ Line by line:</p>
   after it is black.</li>
 <li><strong><code>room_goto</code> is last</strong>, for the reason in <em>How the fall works</em>.</li>
 </ul>
-<p>Do not test it yet: <code>room_dark_arrival</code> does not exist, and GameMaker will not run a game
-that names a room it cannot find. Step 3 makes it.</p>
+<p>You can compile now to catch naming mistakes, but do not walk through the door yet: Step 3 makes the empty destination playable.</p>
 <hr />
 <h2 id="step-3-the-first-dark-world-room">Step 3 — The first Dark World room<a class="headerlink" href="#step-3-the-first-dark-world-room" title="Permanent link">&para;</a></h2>
 <p>This is <a href="../the-bedroom/#step-1-an-empty-light-world-room">The bedroom, Steps 1 and 2</a>
-once more, with one value different. (You can also duplicate a room you already have,
-as in the <a href="../leaving-home/#step-1-the-living-room-empty">shortcut in Leaving home</a>; then
-delete its objects, change the pictures and set <code>o_dev_world</code> to <code>WORLD_TYPE.DARK</code>.)</p>
+once more, with one value different. Follow the steps using the empty room asset created above.</p>
 <ol>
-<li><strong>Create → Room</strong>, name it <strong><code>room_dark_arrival</code></strong>. <strong>Width <code>320</code></strong>, <strong>Height <code>240</code></strong>,
+<li>Open <strong><code>room_dark_arrival</code></strong>, created in Step 2. Set <strong>Width <code>320</code></strong>, <strong>Height <code>240</code></strong>,
    grid <strong>20 × 20</strong>.</li>
 <li>Add the same four layers, in <a href="../the-bedroom/#step-1-an-empty-light-world-room">the same order as the bedroom</a>, from top to bottom: <code>collisions</code>,
    <code>Instances</code>, <code>walls</code>, <code>Background</code>. Only the order matters; leave their depths as

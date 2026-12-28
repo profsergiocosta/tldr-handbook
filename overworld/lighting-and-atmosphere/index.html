@@ -2694,7 +2694,7 @@
 <h3 id="o_lb_dl_controller-the-shadow-canvas"><code>o_lb_dl_controller</code> (The shadow canvas)<a class="headerlink" href="#o_lb_dl_controller-the-shadow-canvas" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Sits at depth <code>-4000</code> (above all tiles, characters, and decor).</li>
-<li>Creates an offscreen surface (<code>surf_overlay</code>) every frame and clears it to semi-transparent black.</li>
+<li>Creates the offscreen surface (<code>surf_overlay</code>) when needed, clears it to black each frame, and composites it with opacity (the controller defaults to <code>image_alpha = .5</code>).</li>
 <li>Draws all <code>o_lb_dl_light_source</code> instances using <strong><code>gpu_set_blendmode(bm_subtract)</code></strong> — literally erasing the darkness wherever a light is placed to reveal the game world underneath.</li>
 </ul>
 <h3 id="o_lb_dl_light_source-the-light-cutout-cookie"><code>o_lb_dl_light_source</code> (The light cutout / cookie)<a class="headerlink" href="#o_lb_dl_light_source-the-light-cutout-cookie" title="Permanent link">&para;</a></h3>
@@ -2706,8 +2706,8 @@
 <hr />
 <h2 id="tutorial-your-first-dark-cavern-with-torches-lanterns-in-6-steps">Tutorial: Your first dark cavern with torches &amp; lanterns in 6 steps<a class="headerlink" href="#tutorial-your-first-dark-cavern-with-torches-lanterns-in-6-steps" title="Permanent link">&para;</a></h2>
 <p>Let's build a complete dark cavern featuring:
-1. Ambient pitch-black darkness.
-2. Wall torches with warm amber glows.
+1. Ambient darkness.
+2. Wall torches that reveal the scenery, with optional warm halos.
 3. A mobile lantern attached to Kris that illuminates their path.
 4. Reflective water puddles on the floor.
 5. An ancient glowing altar.</p>
@@ -2741,7 +2741,7 @@ overlay — otherwise, ignore this object entirely.</p>
 <li>Click on the instance in the Room Editor to open the <strong>Inspector</strong>:</li>
 </ol>
 <h4 id="a-selecting-the-light-sprite-shape">A. Selecting the Light Sprite (Shape)<a class="headerlink" href="#a-selecting-the-light-sprite-shape" title="Permanent link">&para;</a></h4>
-<p>In the Inspector's <strong>Sprite</strong> field:
+<p>In the instance Inspector, open <strong>Variables</strong> and set the <code>sprite_index</code> field:
 - By default, it uses <code>spr_default_alt_2</code> (a soft glowing square/circle).
 - You can select any light cookie sprite in your project (such as <code>spr_lb_dl_ex_window</code> or your own radial gradient sprite <code>spr_light_circle_soft</code>).</p>
 <h4 id="b-adjusting-light-radius-scale">B. Adjusting Light Radius (Scale)<a class="headerlink" href="#b-adjusting-light-radius-scale" title="Permanent link">&para;</a></h4>
@@ -2771,7 +2771,7 @@ overlay — otherwise, ignore this object entirely.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>   event_inherited();
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>   image_xscale = 1.2; // Light radius width
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>   image_yscale = 1.2; // Light radius height
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>   image_blend = c_orange;
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>   image_blend = c_white;
 </code></pre></div></li>
 </ol>
 <div class="admonition warning">
@@ -2807,14 +2807,14 @@ same — a real warm glow needs the extra additive pass in Step 3.5 below.</p>
 </code></pre></div></li>
 <li>Drag one instance of <code>o_player_torch</code> into your room on the <code>lighting</code> layer.</li>
 </ol>
-<p>Now, as Kris explores the room, a circle of warm lantern light moves with them seamlessly — and shifts ahead of them as they turn to face a new direction!</p>
+<p>Now, as Kris explores the room, a circle of lantern light moves with them seamlessly — and shifts ahead of them as they turn to face a new direction!</p>
 <div class="admonition warning">
 <p class="admonition-title">Do not feed <code>dir</code> straight into <code>lengthdir_x</code> / <code>lengthdir_y</code></p>
 <p>It is tempting to write <code>lengthdir_x(_offset, _leader.dir)</code> — but the engine's
 <code>DIR</code> (<code>UP=0, RIGHT=90, DOWN=180, LEFT=270</code>, clockwise from up,
 <code>scripts/macro_dir/macro_dir.gml</code>) is not the angle system <code>lengthdir_x/y</code>
 expect (0° = right, counter-clockwise). The result is a subtle, asymmetric bug:
-the light drifts too far going right/down and sticks under Kris going left/up.
+the offset points in the wrong direction relative to the player.
 The manual <code>sin</code>/<code>cos</code> conversion above avoids it.</p>
 </div>
 <div class="admonition tip">
@@ -2876,9 +2876,10 @@ The manual <code>sin</code>/<code>cos</code> conversion above avoids it.</p>
 <a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>};
 <a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>
 <a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a>trigger_exit_code = function() {
-<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a>    // Restore normal dark cavern lighting when stepping away
+<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a>    // Turn off the altar spotlight; the dark-lighting overlay is separate
 <a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a>    lighting_off();
-<a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a>};
+<a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a>    triggered = false; // Allow this trigger to run again on re-entry
+<a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a>};
 </code></pre></div></li>
 </ol>
 <hr />
@@ -2886,12 +2887,12 @@ The manual <code>sin</code>/<code>cos</code> conversion above avoids it.</p>
 <p>Run your game (<code>F5</code>) and test the atmosphere:</p>
 <ul>
 <li>[ ] The room starts in gloomy darkness.</li>
-<li>[ ] Wall torches cast warm glowing circles revealing wall tiles underneath.</li>
+<li>[ ] Wall torches reveal wall tiles underneath; optional additive halos provide a warm tint.</li>
 <li>[ ] Walking with Kris moves the lantern circle smoothly across the floor.</li>
 <li>[ ] Stepping across water puddles renders inverted character reflections.</li>
 <li>[ ] Footsteps produce rhythmic tapping sound effects.</li>
 <li>[ ] Stepping onto the altar trigger smoothly illuminates the room with golden light.</li>
-<li>[ ] Stepping away from the altar restores dark cavern lighting.</li>
+<li>[ ] Stepping away removes the altar spotlight; re-entering activates it again.</li>
 </ul>
 <hr />
 <h2 id="summary-quick-reference-for-lighting-objects">Summary: Quick reference for lighting objects<a class="headerlink" href="#summary-quick-reference-for-lighting-objects" title="Permanent link">&para;</a></h2>
@@ -2909,7 +2910,7 @@ The manual <code>sin</code>/<code>cos</code> conversion above avoids it.</p>
 </tr>
 <tr>
 <td><strong><code>o_lb_dl_light_source</code></strong></td>
-<td>Place over torches/lamps. Change Sprite in Inspector for custom light shapes, scale for size, alpha for intensity.</td>
+<td>Place over torches/lamps. Change <code>sprite_index</code> in instance Variables for custom light shapes, scale for size, alpha for intensity.</td>
 </tr>
 <tr>
 <td><strong><code>o_player_torch</code></strong></td>

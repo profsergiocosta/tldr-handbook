@@ -2556,7 +2556,7 @@
 </tr>
 <tr>
 <td><strong>Engine version</strong></td>
-<td>Verified against tlDR Engine commit <code>73280a31</code>; the author's own documentation refers to v2.2.1. Reference checks were re-run in November and December 2026 against the then-current upstream (<code>0ae5344</code> in December) with no broken references</td>
+<td>Source and example checks reviewed in December 2026 against <a href="https://github.com/tweenko/tldr-engine/commit/0ae53448e0f09920233bf82e57302202f22726d4"><code>0ae53448</code></a>. The IDE version recorded in the project is <code>2026.1.0.27</code>. Static checks are not a substitute for running every chapter in GameMaker.</td>
 </tr>
 <tr>
 <td><strong>Licence</strong></td>
@@ -2630,6 +2630,8 @@
 <h3 id="part-5-your-own-game">🎮 Part 5 — Your Own Game<a class="headerlink" href="#part-5-your-own-game" title="Permanent link">&para;</a></h3>
 <p>Replacing the engine's demo with a game that is yours from the moment it starts. This part builds <strong>one game, step by step</strong>, in the order the player meets it. Each chapter says what to do now and links back to the earlier chapter that explains it, so nothing is explained twice. The game starts with Kris in a bedroom; a character of your own, Berto, is built right after the fall to the Dark World, just before he joins the party.</p>
 <p>Every example drawing and song in the book, from Berto to the save crystal, is also in one file, one folder per chapter: <a href="downloads/all-example-files.zip"><code>all-example-files.zip</code></a>.</p>
+<p><strong>Before you start Part 5:</strong> you can follow it directly after Part 1. Create the resources when the steps tell you to; if you studied Parts 2–4, reuse your existing <code>rpg_items</code>, <code>rpg_enc_enemies</code> and <code>rpg_enc_sets</code> scripts rather than replacing their contents. Keep a Git checkpoint after each successful build. Part 5's downloadable artwork includes <strong>46 distinct sprite assets (81 frames)</strong>, including the optional protagonist fall/landing strips and Berto's portraits, icons and battle poses; through the first fight it includes 44 assets and 76 frames. The numbers count real-size PNGs once, not previews, reused assets or the engine's built-in sprites.</p>
+<p>Useful checkpoints: <a href="your-game/how-the-game-starts/#starting-a-new-game-without-losing-saves">start a new file</a>, <a href="your-game/berto-sprites/#step-1-the-down-sprite-size-origin-and-collision-mask">check sprite origins</a>, <a href="your-game/the-first-fight/#step-1-the-third-cave-and-the-way-in">test the two-door cave</a>, <a href="your-game/the-first-fight/#step-7-the-acts-and-one-with-berto">use ACTs</a>, <a href="your-game/save-and-music/#step-4-saving-and-coming-back">save and load</a>, <a href="your-game/game-over-and-export/#step-8-making-the-executable">export</a>.</p>
 <ul>
 <li><strong><a href="your-game/how-the-game-starts/">How the game starts</a></strong> — what happens when you press Run, the chapter select, intro, save select and naming already in the engine, your own chapter and title card, and the version trap in <code>game_info</code></li>
 <li><strong><a href="your-game/the-bedroom/">The bedroom</a></strong> — the first room of the game, in the Light World: a bed, a desk that remembers, a door, an opening line, and waking up alone</li>
@@ -2643,7 +2645,7 @@
 <li><strong><a href="your-game/berto-stats/">Berto's stats, equipment and spell</a></strong> — description, power stats, a weapon, armour and a spell</li>
 <li><strong><a href="your-game/the-first-fight/">The first fight</a></strong> — the cave mouth opens onto a mushroom cave, a shy enemy on the map starts a fight, Berto hums along in an ACT that needs him, and the enemy stays beaten</li>
 <li><strong><a href="your-game/save-and-music/">A save point and music of your own</a></strong> — the tunnel opens onto a quiet cave with a save crystal that heals and saves, what the save file keeps and how loading it brings the party back, and songs of your own for the house, the caves and the fight</li>
-<li><strong><a href="your-game/game-over-and-export/">Game over, and exporting the game</a></strong> — what the game over screen does and what CONTINUE loads, a save crystal before the fight, losing on purpose to test it, a line from Berto, a song and a small fix, then the console off, the game's name, version and icon, and a Windows executable to give to friends</li>
+<li><strong><a href="your-game/game-over-and-export/">Game over, and exporting the game</a></strong> — what the game over screen does and what CONTINUE loads, a save crystal before the fight, losing on purpose to test it, a line from Berto, a song and a small fix, then the console off, the game's name, version and icon, and a native Windows or Ubuntu build to give to friends</li>
 </ul>
 <h3 id="part-6-more-of-the-world-optional">🧭 Part 6 — More of the World (optional)<a class="headerlink" href="#part-6-more-of-the-world-optional" title="Permanent link">&para;</a></h3>
 <p>Mechanics to add once the game has rooms, dialogue and a fight.</p>

@@ -2298,7 +2298,9 @@
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    name = ["MyItem", "My Item"];
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>    // override only what you need — everything else has a usable default
 <a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>}
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>item_register(my_item);
 </code></pre></div>
+<p>Register your constructor once so the engine can discover it in Item Select. Build a fresh item with <code>new my_item()</code> and grant it with <code>item_add(new my_item())</code>; its return value is pickup text. See <a href="../../systems/items-and-equipment/">Items and equipment</a> for chest and storage behavior.</p>
 <div class="admonition danger">
 <p class="admonition-title">Misspelled fields never error</p>
 <p>GML structs accept any assignment. Writing <code>buyprice</code> instead of <code>buy_price</code> creates a dead field that nothing reads, with no warning. When a value seems to be ignored, check the spelling first.</p>

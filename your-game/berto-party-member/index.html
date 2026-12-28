@@ -2493,9 +2493,9 @@ your sprites.</p>
 <a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>    obj = o_actor_berto
 <a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>
 <a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>    // colours (used by the menu, the battle UI and the light effects)
-<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>    color     = c_orange
-<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>    darkcolor = c_maroon
-<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>    iconcolor = #FFA040
+<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>    color     = #7EC85A
+<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>    darkcolor = #25431E
+<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>    iconcolor = #A4D86C
 <a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>
 <a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a>    // stats
 <a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a>    max_hp  = 80
@@ -2534,8 +2534,7 @@ game the first time he attacks in a fight</strong>, with an error like
 <code>o_enc_fightstick_Other_11</code> line 36. The attack code reads the weapon's element
 (<code>weapon_element</code>) and does not check that there is a weapon
 (<code>objects/o_enc_fightstick/Other_11.gml:27-36</code>). Every character the engine ships has
-one, which is why you never see this error with them. The line <code>weapon = new
-item_w_wood_blade()</code> above is a placeholder from the engine's own weapons;
+one, which is why you never see this error with them. The line <code>weapon = new item_w_wood_blade()</code> above is a placeholder from the engine's own weapons;
 <a href="../berto-stats/">Berto's stats, equipment and spell</a> replaces it with a weapon of
 his own.</p>
 </div>
@@ -2653,7 +2652,7 @@ enlarged six times: frame 0 calm, frame 1 happy. Like the engine's faces, it is 
 lines on black. It is an original drawing for this book.</p>
 <p><img alt="The example Berto face in two frames, white lines on black: on the left a calm face
 with a small smile, on the right the same face laughing with the eyes shut. He has messy
-hair and a hoodie" src="../../images/berto/preview/face_x6.png" /></p>
+hair and a high collar" src="../../images/berto/preview/face_x6.png" /></p>
 <p>The file is a strip of the two frames,
 <a href="../../images/berto/spr_face_berto_strip2.png"><code>spr_face_berto_strip2.png</code></a>: create
 <code>spr_face_berto</code>, choose <strong>Import</strong>, and GameMaker cuts it into 2 frames of 54 × 62. Set
@@ -2727,7 +2726,7 @@ then expression 1, with the default blip. Delete the sign afterwards.</p>
 </tr>
 <tr>
 <td>The game crashes when Berto attacks, with <code>weapon_element</code> / <code>element</code> in the error</td>
-<td>He has no weapon; add <code>weapon = new item_w_wood_blade()</code> (see the warning in Step 2) and wipe the save</td>
+<td>He has no weapon; add <code>weapon = new item_w_wood_blade()</code> (see the warning in Step 2) and test in a fresh save slot</td>
 </tr>
 <tr>
 <td>The game stops at startup with an error about <code>party_m_berto</code></td>

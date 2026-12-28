@@ -2445,7 +2445,7 @@
 </tr>
 <tr>
 <td><strong>SPARE</strong></td>
-<td>Only usable when some enemy has <code>mercy &gt;= 100</code>. Ends the fight peacefully.</td>
+<td>Succeeds on a sparable enemy with <code>mercy &gt;= 100</code>. Earlier attempts may increase MERCY.</td>
 </tr>
 <tr>
 <td><strong>DEFEND</strong></td>
@@ -2462,10 +2462,10 @@
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>act → item → power → spare → fight → defend
 </code></pre></div>
 <h2 id="mercy-the-hidden-bar">MERCY, the hidden bar<a class="headerlink" href="#mercy-the-hidden-bar" title="Permanent link">&para;</a></h2>
-<p>Every enemy has an internal <strong>MERCY</strong> value from 0 to 100. At 100, <strong>SPARE</strong> becomes usable.</p>
+<p>Every enemy has an internal <strong>MERCY</strong> value from 0 to 100. At 100, <strong>SPARE</strong> succeeds if the enemy can be spared.</p>
 <p>Two things are easy to confuse:</p>
 <ul>
-<li><strong><code>mercy</code></strong> (number, 0–100) — this is what <strong>enables the SPARE button</strong>. The engine literally checks <code>_enemy.mercy &gt;= 100</code> (<code>objects/o_enc/Create_0.gml:184</code>).</li>
+<li><strong><code>mercy</code></strong> (number, 0–100) — this is what <strong>allows a successful SPARE</strong>. The engine literally checks <code>_enemy.mercy &gt;= 100</code> (<code>objects/o_enc/Create_0.gml:184</code>).</li>
 <li><strong><code>can_spare</code></strong> (<strong>boolean</strong>, default <code>true</code>) — whether this enemy is sparable <em>in principle</em>. If <code>false</code>, the MERCY bar is drawn crossed out and SPARE never works, whatever the mercy value.</li>
 </ul>
 <div class="admonition danger">

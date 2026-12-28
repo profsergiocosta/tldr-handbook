@@ -2720,9 +2720,7 @@ overworld. Here is the same Berto for the steps below: the six core sprites for 
 and the attack effect (a star burst in three frames)" src="../../images/berto/preview/battle_x6.png" /></p>
 <p>The attack, then back to idle:</p>
 <p><img alt="The example Berto swinging his staff and going back to standing" src="../../images/berto/preview/attack_x8.gif" /></p>
-<p>They are 11 frames, but almost all of them start from <strong>one</strong> drawing: the overworld
-<code>spr_berto_right</code> standing pose, because in a battle the party faces right. On top of
-that pose:</p>
+<p>The six core strips contain 11 frames. Use the overworld <code>spr_berto_right</code> standing pose as a reference for Berto’s proportions, palette and direction. The battle poses add the staff and expressions:</p>
 <ul>
 <li><strong>idle:</strong> his staff (the weapon he gets in <a href="../berto-stats/">Berto's stats, equipment and spell</a>) standing in front of him. Frame 1 is frame 0 with the upper body
   one pixel lower, so he seems to breathe.</li>
@@ -2730,8 +2728,8 @@ that pose:</p>
   in each frame (raised, swinging forward, down in front). The two swinging frames use
   the stride legs of the walk.</li>
 <li><strong>hurt:</strong> the upper body pushed back two pixels, eyes shut and mouth open.</li>
-<li><strong>defeat:</strong> the same head and hoodie, drawn lower, sitting with the legs forward.</li>
-<li><strong>attack_eff:</strong> three star shapes that grow and fade. This is the only new drawing.</li>
+<li><strong>defeat:</strong> the same head and outfit, drawn lower, sitting with the legs forward.</li>
+<li><strong>attack_eff:</strong> three star shapes that grow and fade.</li>
 </ul>
 <p>The real-size strips:</p>
 <table>
@@ -2798,7 +2796,7 @@ that pose:</p>
 </table>
 <p><a class="md-button" href="../../downloads/berto-battle.zip">Download the complete battle set and three icons (.zip)</a></p>
 <p>They follow the two rules of Step 2: every character sprite is <strong>40 pixels tall</strong> with
-the origin at <strong>10, 39</strong>, so his feet never move when the pose changes, and the effect
+the origin at <strong>10, 39</strong>, so the poses share a ground anchor, and the effect
 has its origin in the centre. They are 40 tall and not 46 like Noelle's because the
 height only has to be the same for one character. Import them the same way as the
 overworld strips; fewer frames than the engine's own (Noelle's idle has 5) is fine,
@@ -2852,8 +2850,7 @@ leave the fight. If this step fails, fix it before drawing anything.</p>
 </table>
 <p>Two rules to copy:</p>
 <ul>
-<li><strong>The origin is at the feet</strong>, as in the overworld (the bottom row of the sprite, on the
-  horizontal centre of the body). Keep it in the <strong>same place for all of a character's
+<li><strong>The origin is at the feet</strong>, as in the overworld (the ground anchor under the body, not necessarily at the centre of the whole canvas). Keep it in the <strong>same place for all of a character's
   battle sprites</strong>: if <code>idle</code> has the origin at <code>(14, 46)</code> and <code>attack</code> at <code>(30, 20)</code>,
   Berto jumps every time the sprite changes. A pixel of difference, like Noelle's
   <code>hurt</code>, is fine.</li>
@@ -2876,9 +2873,9 @@ leave the fight. If this step fails, fix it before drawing anything.</p>
 <a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>    obj = o_actor_berto
 <a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>
 <a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>    // colours (used by the menu, the battle UI and the light effects)
-<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>    color     = c_orange
-<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>    darkcolor = c_maroon
-<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>    iconcolor = #FFA040
+<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>    color     = #7EC85A
+<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>    darkcolor = #25431E
+<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>    iconcolor = #A4D86C
 <a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>
 <a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a>    // stats
 <a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a>    max_hp  = 80
@@ -2967,9 +2964,9 @@ constructor then reads:</p>
 <a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>    obj = o_actor_berto
 <a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>
 <a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>    // colours (used by the menu, the battle UI and the light effects)
-<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>    color     = c_orange
-<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>    darkcolor = c_maroon
-<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>    iconcolor = #FFA040
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>    color     = #7EC85A
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>    darkcolor = #25431E
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>    iconcolor = #A4D86C
 <a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>
 <a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>    // stats
 <a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>    max_hp  = 80
@@ -3235,9 +3232,9 @@ full-colour overworld head" src="../../images/berto/preview/icons_x8.png" /></p>
 <a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>    obj = o_actor_berto
 <a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>
 <a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>    // colours (used by the menu, the battle UI and the light effects)
-<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>    color     = c_orange
-<a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a>    darkcolor = c_maroon
-<a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a>    iconcolor = #FFA040
+<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>    color     = #7EC85A
+<a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a>    darkcolor = #25431E
+<a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a>    iconcolor = #A4D86C
 <a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a>
 <a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a>    // stats
 <a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a>    max_hp  = 80

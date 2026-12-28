@@ -2555,7 +2555,7 @@
 <tr>
 <td><strong><code>ITEM_TYPE.LIGHT</code></strong></td>
 <td>LIGHT ITEMS</td>
-<td>12 slots</td>
+<td>48 slots</td>
 <td>Items held while in the Light World.</td>
 </tr>
 </tbody>
@@ -2570,11 +2570,7 @@
 <p>(Step 0 makes the script, Steps 1 to 4 make the four things, and Step 5 tests them.)</p>
 <hr />
 <h3 id="step-0-create-your-items-script">Step 0 — Create your items script<a class="headerlink" href="#step-0-create-your-items-script" title="Permanent link">&para;</a></h3>
-<ol>
-<li>In the GameMaker <strong>Asset Browser</strong>, right-click <code>scripts</code> → <strong>Create</strong> → <strong>Script</strong>.</li>
-<li>Name it <strong><code>rpg_items</code></strong>, the same script <a href="../../your-game/berto-stats/">Berto's stats, equipment and spell</a> uses in Part 5.</li>
-<li>Clear any default template code.</li>
-</ol>
+<p>If you already have <strong><code>rpg_items</code></strong> from <a href="../../your-game/berto-stats/">Berto's stats, equipment and spell</a>, open that script and append the new constructors. Otherwise, create a Script named <code>rpg_items</code> in the Asset Browser and clear its default template. Do not delete existing item or spell constructors.</p>
 <hr />
 <h3 id="step-1-write-a-consumable-healing-item">Step 1 — Write a consumable healing item<a class="headerlink" href="#step-1-write-a-consumable-healing-item" title="Permanent link">&para;</a></h3>
 <p>Add your consumable item constructor to <code>rpg_items</code>:</p>
@@ -2704,19 +2700,20 @@
 - Plays the opening sound (<code>snd_locker</code>) and shakes the screen.
 - Adds the item to inventory with <code>item_add()</code> and shows the pickup text.
 - Records the chest as opened (<code>memory_flick(state_group, id, true)</code>, with <code>state_group = "chests_open"</code>) so it stays open when you come back.</p>
+<p>Test with room in the inventory: <code>item_add()</code> sends a consumable to storage if the bag is full. If both are full, the default chest still records itself as opened; a custom chest that guarantees pickup needs its own capacity check before opening.</p>
 <hr />
 <h3 id="step-5-test-and-verify-checklist">Step 5 — Test and verify checklist<a class="headerlink" href="#step-5-test-and-verify-checklist" title="Permanent link">&para;</a></h3>
 <p>Run your game (<code>F5</code>) and test:</p>
 <ul>
 <li>[ ] Approaching <code>o_ow_chest</code> and pressing confirm opens the chest and displays the pickup text.</li>
 <li>[ ] Opening the pause menu (<code>[C]</code> / <code>[CTRL]</code>) shows <code>StarCandy</code> in your <strong>ITEMS</strong> tab.</li>
-<li>[ ] Using the item heals the selected character's HP and displays their custom reaction quote.</li>
+<li>[ ] Using the item heals the selected character's HP and displays their custom reaction quote. In battle, choose <strong>ITEM</strong>, select the item and its target, and confirm.</li>
 <li>[ ] Opening the chest a second time shows it remains empty and already opened.</li>
 <li>[ ] In the <strong>EQUIP</strong> menu, Kris can equip <code>Starlight Sword</code> and their attack stat increases by +5. (To get the sword without a shop, put <code>new item_w_starlight_sword()</code> in a second chest, or hold <span class="keys"><kbd class="key-tab">Tab</kbd></span> + <span class="keys"><kbd class="key-i">I</kbd></span> for Item Select.)</li>
 </ul>
 <hr />
 <h2 id="giving-and-managing-items-via-script">Giving and managing items via script<a class="headerlink" href="#giving-and-managing-items-via-script" title="Permanent link">&para;</a></h2>
-<p>You can grant or remove items directly in cutscenes, dialogue scripts, or battle rewards:</p>
+<p>You can grant items directly in cutscenes, dialogue scripts, or battle rewards. <code>item_add()</code> returns pickup-message text, not a boolean success flag. The default call already redirects a full consumable bag to storage:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>// Add an item to the player's inventory
 <a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>item_add(new item_star_candy());
 <a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>

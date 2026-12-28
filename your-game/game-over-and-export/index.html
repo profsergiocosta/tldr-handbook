@@ -1560,6 +1560,34 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Step 8 — Making the executable">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#windows" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Windows
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ubuntu-linux" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ubuntu (Linux)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -2527,6 +2555,34 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Step 8 — Making the executable">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#windows" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Windows
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ubuntu-linux" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ubuntu (Linux)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -2611,10 +2667,10 @@ just before the fight so that CONTINUE has somewhere sensible to go back to, los
 purpose to test it, and make the screen a little more our own: a line from Berto, a
 song, and one small fix.</p>
 <p>The second half is <strong>exporting</strong>: turning the project into a game that runs on a
-Windows computer without GameMaker, with its own name, version and icon, and without
+Windows or Ubuntu computer without GameMaker, with its own name, version and icon, and without
 the debug console.</p>
 <p>By the end, losing to Lumo sends the party back to the crystal in the mushroom cave,
-Berto says something as the screen goes dark, and the game is a zip file you can give
+Berto says something as the screen goes dark, and the game is a native package you can give
 to someone else.</p>
 <p>Most of this is old. The second save crystal is the one from
 <a href="../save-and-music/#step-2-the-save-crystal">A save point and music</a>, and the game over
@@ -2794,7 +2850,7 @@ if it goes wrong, tries again from right here.</p>
 the cave mouth, and the save menu it opens says <strong>Mushroom Cave</strong>.</p>
 <hr />
 <h2 id="step-2-losing-on-purpose">Step 2 — Losing on purpose<a class="headerlink" href="#step-2-losing-on-purpose" title="Permanent link">&para;</a></h2>
-<p>Lumo's spores take 10 HP a hit (<a href="../the-first-fight/#step-4-lumos-attack">The first fight, Step 4</a>),
+<p>Lumo's spores have base damage 10 per hit (<a href="../the-first-fight/#step-4-lumos-attack">The first fight, Step 4</a>),
 so losing to it takes patience. For the test, make the spores much stronger, and put
 them back afterwards.</p>
 <p>Open <strong><code>o_turn_lumo</code></strong> and its <strong>Step</strong> event, from
@@ -2821,7 +2877,7 @@ number after <code>att:</code>, from <code>2</code> to <code>30</code>. The whol
 so now about 150 HP: one or two spores put a party member down.</p>
 <p><strong>Test 1, losing after a save.</strong></p>
 <ol>
-<li>Wipe the saves (<span class="keys"><kbd class="key-tab">Tab</kbd></span> + <span class="keys"><kbd class="key-d">D</kbd></span>), run the game, choose the chapter and start a new
+<li>Restart the game, choose the chapter, select an empty slot and start a new
    file. Play to the mushroom cave, or jump there with <span class="keys"><kbd class="key-tab">Tab</kbd></span> + <span class="keys"><kbd class="key-r">R</kbd></span> and add Berto
    with <span class="keys"><kbd class="key-tab">Tab</kbd></span> + <span class="keys"><kbd class="key-p">P</kbd></span>.</li>
 <li>Touch the new crystal and <strong>Save</strong> in a slot.</li>
@@ -2835,7 +2891,7 @@ so now about 150 HP: one or two spores put a party member down.</p>
 </ol>
 <p><strong>Test 2, giving up.</strong> Lose again, and this time choose <span class="keys"><kbd class="key-arrow-right">Right</kbd></span> and <span class="keys"><kbd class="key-z">Z</kbd></span> for
 <strong>GIVE UP</strong>. The text is typed, a short song plays, and the game closes.</p>
-<p><strong>Test 3, losing before any save.</strong> Wipe the saves, start a new file, jump to the
+<p><strong>Test 3, losing before any save.</strong> Start a new file in an unused slot, jump to the
 mushroom cave and lose <strong>without touching the crystal</strong>. CONTINUE puts Kris alone in the
 bedroom, as at the start of a new game.</p>
 <div class="admonition warning">
@@ -2990,12 +3046,8 @@ fine while you build, but not in a copy for other people:</p>
   build (<code>global.console_enabled = true</code>, <code>objects/o_world/Create_0.gml:31</code>) and creates
   it when the game starts (<code>objects/o_world/Other_2.gml:21-22</code>). A player holding
   <span class="keys"><kbd class="key-tab">Tab</kbd></span> could jump to any room or win any fight. Step 6.</li>
-<li><strong>The name, version and icon</strong> of the Windows game are still the engine's. Step 7.</li>
-<li><strong>Your test save files.</strong> Wipe them before you export, so that the exported game does
-  not start with your test files in its save select: <span class="keys"><kbd class="key-tab">Tab</kbd></span> + <span class="keys"><kbd class="key-d">D</kbd></span>, in a run from
-  GameMaker, before Step 6 turns the console off for good in exported builds. I have
-  not checked whether the exported game reads the same save folder as the game run from
-  GameMaker; wiping first is safe either way.</li>
+<li><strong>The name, version and icon</strong> of the exported game are still the engine's. Step 7.</li>
+<li><strong>Your test save files.</strong> Exporting the game does not require deleting your progress. Test the exported build in an empty slot or a separate system profile. Depending on the target and configuration, it may read the same local save location as your development build. Do not bundle local test saves in a release.</li>
 </ul>
 <p>Two keys stay in every build, and that is fine for players: <span class="keys"><kbd class="key-f4">F4</kbd></span> switches between a
 window and full screen, and <span class="keys"><kbd class="key-f2">F2</kbd></span> restarts the game (<code>objects/o_world/Step_0.gml:6-12</code>).</p>
@@ -3092,6 +3144,7 @@ values; I have not checked their exact labels in the GameMaker window.</p>
 </div>
 <hr />
 <h2 id="step-8-making-the-executable">Step 8 — Making the executable<a class="headerlink" href="#step-8-making-the-executable" title="Permanent link">&para;</a></h2>
+<h3 id="windows">Windows<a class="headerlink" href="#windows" title="Permanent link">&para;</a></h3>
 <ol>
 <li>In GameMaker's <strong>Targets</strong> (the platform settings at the top of the window), choose
    <strong>Windows</strong>. If GameMaker offers to download what Windows builds need, accept.</li>
@@ -3126,6 +3179,29 @@ versions, so look for those words if yours are elsewhere. Exporting may also dep
 on your GameMaker licence: check that yours covers exporting for Windows.</p>
 </div>
 <hr />
+<h3 id="ubuntu-linux">Ubuntu (Linux)<a class="headerlink" href="#ubuntu-linux" title="Permanent link">&para;</a></h3>
+<p>Use the <strong>Ubuntu</strong> target (for example, <strong>GMS2 VM</strong>) instead of Windows. Configure it using <a href="https://gamemaker.io/en/help/articles/setting-up-for-ubuntu">GameMaker's Ubuntu setup guide</a>. Check the Ubuntu game options, name and icon separately from Windows.</p>
+<ol>
+<li>Choose <strong>Build → Create Executable</strong>. For a standalone x86-64 Linux release, select <strong>AppImage</strong> if offered. GameMaker's <a href="https://manual.gamemaker.io/lts/en/Introduction/Compiling.htm">Compiling documentation</a> distinguishes the Ubuntu AppImage (standalone distribution) from the ZIP option (Steam Runtime distribution).</li>
+<li>
+<p>If you generated an AppImage, open a terminal in the output directory and run (replace the filename with your own):</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>chmod<span class="w"> </span>+x<span class="w"> </span>./BeyondTheDoor.AppImage
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>./BeyondTheDoor.AppImage
+</code></pre></div>
+</li>
+<li>
+<p>If you generated a ZIP instead, first inspect it:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>file<span class="w"> </span>BeyondTheDoor.zip
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>unzip<span class="w"> </span>-l<span class="w"> </span>BeyondTheDoor.zip
+</code></pre></div>
+<p>If it is an ordinary ZIP archive, extract it into a new folder and keep the included files together. Use <code>file</code> to identify the executable and run it from that folder if it is compatible with the installed runtime. A Steam Runtime package is not necessarily a standalone ZIP that you can simply double-click. If the archive cannot be opened or the game cannot run, build an AppImage if your platform supports it instead.</p>
+</li>
+<li>
+<p>Close GameMaker and test chapter selection, a fresh save, loading that save, audio, the first fight, and the disabled debug console. Repeat on the intended Ubuntu system if possible.</p>
+</li>
+</ol>
+<p>I checked the export instructions against the GameMaker documentation; I have not built or launched this game's Ubuntu package.</p>
+<hr />
 <h2 id="why-not-a-web-version-yet">Why not a web version, yet<a class="headerlink" href="#why-not-a-web-version-yet" title="Permanent link">&para;</a></h2>
 <p>GameMaker can also export a game that runs in a web browser (the <strong>HTML5</strong> target).
 This engine is not ready for it. When the game starts, <code>o_world</code> works out how big to
@@ -3136,7 +3212,7 @@ window (<code>objects/o_world/Other_2.gml:29</code> and <code>scripts/borders/bo
 browser tab, which is smaller than the screen, that picture does not fit, and the bottom
 of the game is cut off.</p>
 <p>Making it fit means changing how the engine sizes its window when it runs in a browser.
-That is a larger change than this chapter, so the game in this part is a Windows game.
+That is a larger change than this chapter, so this part targets native Windows and Ubuntu builds.
 I have not exported this game to HTML5 myself.</p>
 <hr />
 <h2 id="testing-checklist">Testing checklist<a class="headerlink" href="#testing-checklist" title="Permanent link">&para;</a></h2>
@@ -3149,7 +3225,7 @@ I have not exported this game to HTML5 myself.</p>
 <li>[ ] Losing with no save sends Kris alone to the bedroom.</li>
 <li>[ ] Lumo's spores are back to <strong><code>att: 2</code></strong>.</li>
 <li>[ ] In <strong>Run</strong>, the console still works; in the exported game, it does not.</li>
-<li>[ ] The exported game's window says <strong>Beyond the Door</strong>, the <code>.exe</code> has your icon, and it runs with GameMaker closed.</li>
+<li>[ ] The exported game says <strong>Beyond the Door</strong>, has the intended icon where supported, and runs with GameMaker closed on the target platform.</li>
 </ul>
 <hr />
 <h2 id="common-problems">Common problems<a class="headerlink" href="#common-problems" title="Permanent link">&para;</a></h2>
@@ -3207,7 +3283,7 @@ I have not exported this game to HTML5 myself.</p>
 </tr>
 <tr>
 <td>The window title still says <em>Totally Lit DELTARUNE Engine</em></td>
-<td>The display name was not changed on the <strong>Windows</strong> page of the Game Options (Step 7)</td>
+<td>The display name was not changed in the Game Options for the target you built (Step 7)</td>
 </tr>
 <tr>
 <td>The bottom of the game is cut off</td>
@@ -3235,8 +3311,7 @@ as a bug in this chapter and please tell me.</p>
 <li><strong>A smaller download.</strong> The exported game still carries the engine's example rooms,
   enemies and songs. Removing them from the project makes the zip smaller, but it is
   easy to remove something the engine still needs, so do it with a copy of the project.</li>
-<li><strong>Other computers.</strong> GameMaker can also export for macOS and Linux. This chapter only
-  covers Windows.</li>
+<li><strong>Other computers.</strong> GameMaker can also export for other platforms, including macOS. This chapter covers Windows and Ubuntu.</li>
 </ul>
 <h2 id="next">Next<a class="headerlink" href="#next" title="Permanent link">&para;</a></h2>
 <p>The first version of the game is done: it starts as your game, has a house, a fall into

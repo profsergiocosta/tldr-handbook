@@ -2491,32 +2491,11 @@ Step 2 beyond these four sprites is an <strong>optional extra</strong>, and you 
 without touching what you already drew.</p>
 <hr />
 <h3 id="an-example-berto">An example Berto<a class="headerlink" href="#an-example-berto" title="Permanent link">&para;</a></h3>
-<p>To show how small this job can be, I drew one example Berto. It is an original design
-for this book (an orange hoodie, because orange is his colour in
-<a href="../berto-party-member/">the next chapter</a>), not taken from DELTARUNE. Here are his four
-sprites, enlarged six times. Each row is one sprite, frames 0 to 3 from left to right:</p>
-<p><img alt="The example Berto in four rows: walking down, up, left and right, four frames each.
-He has brown hair, an orange hoodie, blue trousers and brown boots, and his arms swing
-as he walks" src="../../images/berto/preview/map_x6.png" /></p>
+<p>The example Berto is an original design for this book: green hair, a green adventurer outfit and backpack, dark trousers and brown boots. His palette carries through to <a href="../berto-party-member/">his party data</a> and battle poses. Each row below is one sprite, frames 0 to 3 from left to right, enlarged six times:</p>
+<p><img alt="Berto walking down, up, left and right, four frames per direction" src="../../images/berto/preview/map_x6.png" /></p>
 <p>And walking, at the speed the engine plays it:</p>
 <p><img alt="The example Berto walking in the four directions" src="../../images/berto/preview/walk_x8.gif" /></p>
-<p>The 16 frames are only <strong>7 real drawings</strong>. The rest are copies:</p>
-<ul>
-<li><strong>Frame 2 is a copy of frame 0</strong> in every direction: the standing pose shows twice
-  in the walk.</li>
-<li><strong>The arms swing against the legs,</strong> as people do when they walk: when one leg steps
-  out, the arm on that side goes back and the other arm comes forward.</li>
-<li><strong>Down:</strong> frame 1 lifts one foot, and the arms swing: the arm on the side of the
-  raised foot is one pixel longer, the other one two pixels shorter (an arm that comes
-  towards you looks shorter). Frame 3 is frame 1 mirrored.</li>
-<li><strong>Up:</strong> the same body, legs and arms as <em>down</em>, with hair where the face was.</li>
-<li><strong>Right:</strong> frames 1 and 3 stride the legs apart. In frame 1 the near leg is in front,
-  so the near arm swings back over the hoodie; frame 3 swaps the colours of the two legs,
-  so the other leg looks in front, and the arm swings forward, past the hoodie.</li>
-<li><strong>Left:</strong> the whole <em>right</em> sprite, mirrored (in the sprite editor, <em>Image</em> →
-  <em>Mirror</em>). Mirroring moves the origin too: on a 20-pixel-wide sprite, an origin at
-  <code>x = 10</code> becomes <code>x = 9</code>.</li>
-</ul>
+<p>There are <strong>16 exported frames</strong>. Frames 0 and 2 are the passing or neutral poses, and frames 1 and 3 are the alternating steps. The arms should swing against the legs; watch the animated preview to check the rhythm rather than judging the frames in isolation. The left strip mirrors the right strip, so four frames can be obtained by mirroring. On a 20-pixel-wide image, mirroring the anchor at <code>x = 10</code> moves it to <code>x = 9</code>.</p>
 <p>The files, at real size, are strips with the four frames side by side:
 <a href="../../images/berto/spr_berto_down_strip4.png"><code>spr_berto_down_strip4.png</code></a>,
 <a href="../../images/berto/spr_berto_up_strip4.png"><code>spr_berto_up_strip4.png</code></a>,
@@ -2609,7 +2588,7 @@ collision shape (more on that in a moment).</p>
 <p>Set the <strong>origin</strong> to the feet: horizontally centred, vertically on the bottom
    row of the sprite. In the sprite editor's <strong>Properties</strong> panel, open the <em>Origin</em>
    drop-down (it starts at <em>Top Left</em>) and choose <strong>Bottom Centre</strong>; you can then
-   adjust X and Y by hand. Kris, for instance, is <code>10, 37</code> on a 19 × 38 sprite.</p>
+   adjust X and Y by hand. For the example Berto, enter <strong>10, 39</strong> (left: <strong>9, 39</strong>). The Bottom Centre preset may put Y at the frame height, so check the numeric coordinates. Kris, for instance, is <code>10, 37</code> on a 19 × 38 sprite.</p>
 <div class="admonition warning">
 <p class="admonition-title">Never leave the origin at the GameMaker default</p>
 <p>The default is the top-left corner. A character whose origin is at the head

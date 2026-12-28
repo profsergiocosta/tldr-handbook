@@ -2262,7 +2262,7 @@
 <tr>
 <td><span class="keys"><kbd class="key-d">D</kbd></span></td>
 <td>Wipe Save Files</td>
-<td>Erase save data</td>
+<td><strong>Erase all save data</strong>; for disposable test saves only. To start again safely, use an <a href="../../your-game/how-the-game-starts/#starting-a-new-game-without-losing-saves">empty slot</a>.</td>
 </tr>
 <tr>
 <td><span class="keys"><kbd class="key-n">N</kbd></span></td>
@@ -2277,7 +2277,7 @@
 <li><strong>Triggers do not fire while you hold <span class="keys"><kbd class="key-tab">Tab</kbd></span>.</strong> The console sets <code>global.console = true</code>, and the leader's <code>_checkmove()</code> fails while it is up (<a href="../../overworld/rooms-and-collision/#3-the-player-must-be-in-control">Rooms and collision</a>).</li>
 <li><strong>Encounter Select only lists what is in its list.</strong> A new encounter must be added to <code>item_list</code> in <code>o_dev_encselect</code>'s Create event (<a href="../../battle-system/your-first-enemy/#step-4-register-the-encounter-in-the-console-picker">Your first enemy</a>).</li>
 <li><strong>Party Select lists every registered party member</strong>, three at a time; a fifth character is reached with the right arrow (<a href="../../your-game/berto-party-member/#step-4-test-add-berto-to-the-party">Making Berto a party member</a>).</li>
-<li><strong>Wipe Save Files</strong> is what you want after changing a party member, because a save keeps the old values (<a href="../../your-game/berto-stats/">Berto's stats, equipment and spell</a>).</li>
+<li><strong>Use a fresh save slot</strong> after changing a party member, because a save keeps the old values (<a href="../../your-game/berto-stats/">Berto's stats, equipment and spell</a>).</li>
 <li><strong>Open Intro Sequence</strong> lists every object tagged <code>TLDR_Intro</code> (<a href="../../your-game/how-the-game-starts/#step-4-a-title-card-of-your-own">How the game starts</a>).</li>
 <li><strong>The console is on in every build</strong> unless you change it: <code>o_world</code> sets <code>global.console_enabled = true</code> (<code>objects/o_world/Create_0.gml:31</code>). <a href="../../your-game/game-over-and-export/#step-6-the-console-only-while-you-build">Game over, and exporting the game, Step 6</a> keeps it for <strong>Run</strong> and turns it off in an exported game.</li>
 </ul>

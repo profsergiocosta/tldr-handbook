@@ -1399,6 +1399,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Step 1 — The third cave, and the way in">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#optional-give-the-player-a-healing-item-before-the-fight" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Optional — Give the player a healing item before the fight
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -2372,6 +2389,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Step 1 — The third cave, and the way in">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#optional-give-the-player-a-healing-item-before-the-fight" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Optional — Give the player a healing item before the fight
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -2748,6 +2782,10 @@ or by talking to him). Walk up into the cave mouth on the right: Kris and Berto 
 the mushroom cave, below the cave mouth on the left. Walk up into it: back in the
 second cave, below the cave mouth, not below the arch.</p>
 <hr />
+<h3 id="optional-give-the-player-a-healing-item-before-the-fight">Optional — Give the player a healing item before the fight<a class="headerlink" href="#optional-give-the-player-a-healing-item-before-the-fight" title="Permanent link">&para;</a></h3>
+<p>Place an instance of <strong><code>o_ow_chest</code></strong> on the <code>Instances</code> layer in <code>room_dark_meeting</code> at a free spot, for example <code>(120, 160)</code>. Open the instance's <strong>Variables</strong> and set <code>item_inside</code> to the expression <code>new item_lightcandy()</code>. The engine already provides this item; if you followed <a href="../../systems/items-and-equipment/">Items and equipment</a>, you can substitute <code>new item_star_candy()</code>.</p>
+<p>Face the chest and press <span class="keys"><kbd class="key-z">Z</kbd></span> to open it; <span class="keys"><kbd class="key-c">C</kbd></span> (or <span class="keys"><kbd class="key-control">Ctrl</kbd></span>) opens the overworld menu where you can check the inventory. During combat, choose <strong>ITEM</strong>, then the item and the character to heal. The chest opens only once per saved game state. For a quick test without a chest, hold <span class="keys"><kbd class="key-tab">Tab</kbd></span> + <span class="keys"><kbd class="key-i">I</kbd></span> and select an item in the console's Item Select.</p>
+<hr />
 <h2 id="step-2-lumos-sheet">Step 2 — Lumo's sheet<a class="headerlink" href="#step-2-lumos-sheet" title="Permanent link">&para;</a></h2>
 <p>Lumo is an <code>enemy()</code>, written like Sonso in
 <a href="../../battle-system/your-first-enemy/#step-1-where-the-four-pieces-live">Your first enemy, Steps 1 and 2</a>.</p>
@@ -2948,7 +2986,7 @@ when User Event 0 runs, and the parent's Destroy puts the idle picture back
 <code>__support_</code> calls; those are for fights with several enemies, and Lumo is alone, so
 it does without them.</p>
 <p>The spores are the engine's plain test bullet (<code>objects/o_enc_bullet/o_enc_bullet.yy:36-38</code>).
-Each hit costs <code>5 × att</code>, so 10 HP (<a href="../../battle-system/overview/#the-bullet">How a fight works</a>).
+Each hit starts with base damage <code>5 × att</code>, so 10 before defense and other modifiers (<a href="../../battle-system/overview/#the-bullet">How a fight works</a>).
 Starting 60 pixels above the box and falling 2 pixels a frame, a spore takes about a
 second to cross it, which is easy to read.</p>
 <hr />
@@ -3117,7 +3155,7 @@ the code.</p>
 first line fetches Lumo's sheet, and the text goes through
 <code>encounter_scene_dialogue</code>. What is new is <strong><code>party: ["berto"]</code></strong>:</p>
 <ul>
-<li><strong>It is still Kris's ACT.</strong> Only Kris has the ACT button; the others have MAGIC in
+<li><strong>It is still Kris's ACT.</strong> In this party setup, only Kris has the ACT button; the others have MAGIC in
   that place (<a href="../../battle-system/your-first-enemy/#what-an-act-is">Your first enemy, Step 7</a>).
   So <code>user</code> is Kris, and the text names Berto by hand.</li>
 <li><strong>Berto takes part.</strong> When Kris chooses it, the battle adds the names in <code>party</code> to
@@ -3135,11 +3173,14 @@ first line fetches Lumo's sheet, and the text goes through
 to its spare picture, the happy one (<code>:110-113</code>). With MERCY at 100, SPARE works
 (<code>scripts/enc_actions/enc_actions.gml:328</code>). And because <code>scared</code> is now <code>false</code>, the
 spores slow down again.</p>
-<p><strong>Test:</strong> walk into Lumo. Choose <strong>ACT → Wave</strong>: the next round Lumo says "(Lumo hides
-under its cap.)" and the spores fall twice as fast. Then <strong>ACT → Hum</strong>: Berto's icon is
-next to it, Berto does not get his own turn, the MERCY bar fills and Lumo smiles with
-its spare picture. Next round, <strong>SPARE</strong>: Lumo flashes and disappears. The battle ends,
-and the cave stays empty when you come back.</p>
+<p><strong>Test:</strong> walk into Lumo with Kris and Berto in the active party.</p>
+<ol>
+<li>With Kris selected, use the arrow keys to highlight <strong>ACT</strong>, press <span class="keys"><kbd class="key-z">Z</kbd></span>, select Lumo, then <strong>Hum</strong> and confirm. Berto must be in the party and able to act.</li>
+<li>Hum uses both characters, so Berto's action selection is skipped. Lumo's MERCY fills to 100% and its happy sprite appears.</li>
+<li>Dodge the spores. When the next round begins, choose <strong>SPARE</strong>, select Lumo and confirm. Choose <strong>DEFEND</strong> for any remaining character if asked for another action.</li>
+<li>The battle ends peacefully, and the cave stays empty when you come back.</li>
+</ol>
+<p>To test the other branch, choose <strong>ACT → Wave</strong> instead of Hum on the first turn, choose <strong>DEFEND</strong> for Berto, and dodge: Lumo hides under its cap and the spores become faster. Hum is not dependent on Wave; you can use it straight away.</p>
 <div class="admonition tip">
 <p class="admonition-title">Sparing without the right ACT</p>
 <p>Pressing SPARE before MERCY is full still adds 20% each time

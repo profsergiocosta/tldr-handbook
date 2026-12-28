@@ -1127,6 +1127,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#starting-a-new-game-without-losing-saves" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Starting a new game without losing saves
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#step-4-a-title-card-of-your-own" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2330,6 +2341,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#starting-a-new-game-without-losing-saves" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Starting a new game without losing saves
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#step-4-a-title-card-of-your-own" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2636,7 +2658,7 @@ later; any sprite works in that slot.</p>
 <a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>global.registered_chapters = [ ... ]   // the whole block from Step 2, unchanged
 <a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>room_goto(room_chapter_select)          // the last line, changed just now
 </code></pre></div>
-<p><strong>Before you test, wipe the saves</strong> with <span class="keys"><kbd class="key-tab">Tab</kbd></span> + <span class="keys"><kbd class="key-d">D</kbd></span>. Old test files were made with
+<p><strong>Before you test, choose an unused save slot.</strong> Old test files were made with
 the engine's chapter list and remember rooms such as <code>room_test_main</code>; loading one sends
 you straight back there (<code>objects/o_ui_save_select/Step_0.gml:133-135</code>).</p>
 <p><strong>Test:</strong> press <strong>Run</strong>. You should go through:</p>
@@ -2645,7 +2667,7 @@ you straight back there (<code>objects/o_ui_save_select/Step_0.gml:133-135</code
    <code>datafiles/loc/chapter_select.json</code> ("Continue from Chapter 1?") and <strong>Yes</strong> / <strong>No</strong>.
    <strong>No</strong> shows the list, with <em>Beyond the Door</em> and two empty slots.</li>
 <li>Choose <strong>Yes</strong>. The chapter sound plays and the screen shrinks away.</li>
-<li><strong>The save select</strong>, with three empty files.</li>
+<li><strong>The save select</strong>, with three files (empty on a fresh installation).</li>
 <li>Choose a file and confirm. <strong>The naming screen</strong> opens: type a name with the arrow
    keys and <span class="keys"><kbd class="key-enter">Enter</kbd></span>, pick <strong>END</strong>, then <strong>YES</strong>.</li>
 <li>After a flash, <strong>the party is in <code>room_bedroom</code></strong>. (The whole party, for now: the
@@ -2666,6 +2688,10 @@ only uses that text when <code>global.chapter</code> is <code>0</code>, and <cod
 (<code>objects/o_world/Other_2.gml:55</code>, <code>objects/o_ui_chapter_select/Other_10.gml:47-50</code>).
 So "Continue from Chapter 1?" is what I expect you to see. Tell me if yours differs.</p>
 </div>
+<hr />
+<h2 id="starting-a-new-game-without-losing-saves">Starting a new game without losing saves<a class="headerlink" href="#starting-a-new-game-without-losing-saves" title="Permanent link">&para;</a></h2>
+<p>Press <span class="keys"><kbd class="key-f2">F2</kbd></span> to restart, or close the game and run it again. Go through chapter select, choose an <strong>empty save slot</strong>, and name the player. This loads the current chapter defaults rather than an old saved party or room. The in-game menu's return-to-title option also takes you to save select. A new file is only written at a save point.</p>
+<p>If you want to reuse one occupied slot, choose <strong>ERASE</strong> in save select and select that file. <strong>Back up any progress you want to keep.</strong> Holding <span class="keys"><kbd class="key-tab">Tab</kbd></span> + <span class="keys"><kbd class="key-d">D</kbd></span> runs <em>Wipe Save Files</em>, which removes all save data; use it only for disposable development saves, or when you specifically need to test a first launch. Room Select (<span class="keys"><kbd class="key-tab">Tab</kbd></span> + <span class="keys"><kbd class="key-r">R</kbd></span>) changes rooms inside the existing session; it does not start a new game or reset chest and encounter memory.</p>
 <hr />
 <h2 id="step-4-a-title-card-of-your-own">Step 4 — A title card of your own<a class="headerlink" href="#step-4-a-title-card-of-your-own" title="Permanent link">&para;</a></h2>
 <p>An intro is any child of <code>o_intro</code> whose User Event 0 ends in <code>room_goto(target_room)</code>.
@@ -2749,7 +2775,7 @@ an array is wrapped into one for you (<code>scripts/cutscene_events/cutscene_eve
 editing it. If you have two, the one further down wins, because it runs last.</p>
 </li>
 </ol>
-<p><strong>Test:</strong> wipe the saves (<span class="keys"><kbd class="key-tab">Tab</kbd></span> + <span class="keys"><kbd class="key-d">D</kbd></span>), run, and choose <strong>Yes</strong> in the chapter
+<p><strong>Test:</strong> with no existing saves for this game (use a disposable test profile or intentionally clear its test saves), run, and choose <strong>Yes</strong> in the chapter
 select. The title fades in and out on black, then the save select appears. Our bedroom
 has no save point yet, so go to the engine's <code>room_ex_light_world</code> with <span class="keys"><kbd class="key-tab">Tab</kbd></span> + <span class="keys"><kbd class="key-r">R</kbd></span>,
 which has one (<code>o_ow_save</code>, <code>rooms/room_ex_light_world/room_ex_light_world.yy:36</code>), save
@@ -2808,7 +2834,7 @@ rest as numbers separated by dots (<code>scripts/game_info/game_info.gml:11-14</
 </tr>
 <tr>
 <td>After naming, the party is in <code>room_test_main</code></td>
-<td>You loaded an old file instead of naming a new one, or the save select was reached without going through the chapter select (Step 1's shortcut). Wipe the saves and start from the chapter select</td>
+<td>You loaded an old file instead of naming a new one, or the save select was reached without going through the chapter select (Step 1's shortcut). Choose an empty slot from the chapter select</td>
 </tr>
 <tr>
 <td>The chapter select shows the five DELTARUNE chapters</td>
@@ -2824,7 +2850,7 @@ rest as numbers separated by dots (<code>scripts/game_info/game_info.gml:11-14</
 </tr>
 <tr>
 <td>The title card never appears</td>
-<td>A save exists (only the first run plays it; wipe the saves), or <code>o_intro_door</code> is not in the first-run slot</td>
+<td>A save exists (only the first run plays it; test with no saves in a disposable profile), or <code>o_intro_door</code> is not in the first-run slot</td>
 </tr>
 <tr>
 <td>The title card appears and the game hangs on black</td>

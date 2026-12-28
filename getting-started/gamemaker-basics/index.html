@@ -581,10 +581,32 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#sprite-origins-and-strips" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sprite origins and strips
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#structs-and-constructors" class="md-nav__link">
     <span class="md-ellipsis">
       
         Structs and constructors
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#when-a-blank-script-seems-to-break-compilation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When a blank script seems to break compilation
       
     </span>
   </a>
@@ -2443,10 +2465,32 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#sprite-origins-and-strips" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sprite origins and strips
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#structs-and-constructors" class="md-nav__link">
     <span class="md-ellipsis">
       
         Structs and constructors
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#when-a-blank-script-seems-to-break-compilation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When a blank script seems to break compilation
       
     </span>
   </a>
@@ -2795,7 +2839,7 @@ changes the engine for every object that uses it.</p>
 </tr>
 </tbody>
 </table>
-<p>When a chapter says "open its Variable Definitions", you fill a form. When it says "open
+<p>When a chapter says "open its Variable Definitions", open <strong>Variables</strong> on the placed instance in the Room Editor; the object editor’s Variable Definitions declares the fields for all its instances. For a String field, enter the text itself; for an Expression field, enter GML such as <code>new item_lightcandy()</code> or <code>WORLD_TYPE.LIGHT</code>, without adding quotation marks. When it says "open
 its Instance Creation Code", you write code.</p>
 <p>Instance Creation Code belongs to <strong>one placed instance</strong>, not to the object, so you will
 not find it in the object editor. Open the room, select the layer the instance is on,
@@ -2808,6 +2852,10 @@ their own.</p>
 Select (<span class="keys"><kbd class="key-tab">Tab</kbd></span> + <span class="keys"><kbd class="key-r">R</kbd></span>, below). To make the game start in your own room, see
 <a href="../../your-game/how-the-game-starts/#step-1-the-quick-way-start-in-your-own-room">the quick way</a>.</p>
 </div>
+<hr />
+<h2 id="sprite-origins-and-strips">Sprite origins and strips<a class="headerlink" href="#sprite-origins-and-strips" title="Permanent link">&para;</a></h2>
+<p>The origin is the local coordinate inside a sprite that GameMaker places at the instance's <code>(x, y)</code>. For an actor, it is the ground anchor at the feet. Choose <strong>Bottom Centre</strong>, then check the numeric coordinates: Berto's 20 × 40 walk frames use <code>(10, 39)</code> (left: <code>(9, 39)</code>). Wider battle frames still use <code>(10, 39)</code>, not the centre of the staff's extra space. Use <strong>Top Left</strong> for room art and <strong>Middle Centre</strong> for centred effects or portraits when the chapter specifies it.</p>
+<p>A file named <code>spr_berto_down_strip4.png</code> contains four equal-width frames side by side. Create the sprite asset <strong><code>spr_berto_down</code></strong>, without the suffix; import the strip, verify that four frames appear, and check Fps, origin and collision mask. See <a href="../../your-game/berto-sprites/#step-1-the-down-sprite-size-origin-and-collision-mask">Berto's walk</a> for the exact settings.</p>
 <hr />
 <h2 id="structs-and-constructors">Structs and constructors<a class="headerlink" href="#structs-and-constructors" title="Permanent link">&para;</a></h2>
 <p>Enemies, encounters, items and party members are not objects. They are <strong>structs</strong>: a bag
@@ -2831,14 +2879,16 @@ many times:</p>
 <p>Every line inside the braces sets one field on that struct.</p>
 <div class="admonition warning">
 <p class="admonition-title">The rule that avoids 90% of the pain</p>
-<p>A bare name such as <code>spr_ex_e_tasque</code> is an <strong>asset name</strong>, checked when the game
-compiles: if no asset has that exact name, the project does not compile, and you find
-the typo at once.</p>
+<p>A bare name such as <code>spr_ex_e_tasque</code> is intended to refer to an <strong>asset name</strong>. Create the asset first and check its exact name. A missing name may fail during compilation or be treated as an undefined variable at runtime.</p>
 <p>A <strong>struct field</strong> with a wrong name never errors. Writing <code>maxhp</code> when the engine
 reads <code>max_hp</code> simply creates a new field that nothing reads. So when something
 silently does nothing, suspect the spelling of a field first, and copy from a working
 example rather than typing from memory.</p>
 </div>
+<hr />
+<h2 id="when-a-blank-script-seems-to-break-compilation">When a blank script seems to break compilation<a class="headerlink" href="#when-a-blank-script-seems-to-break-compilation" title="Permanent link">&para;</a></h2>
+<p>If creating a script (even an empty one) triggers many errors in engine files, do not rewrite those files to silence the messages. Save your work, look at the <strong>first</strong> compiler error and the Output panel, and check that newly referenced objects, scripts and sprites exist with exactly the names in the example. The compiler can report cascading errors far from the original problem.</p>
+<p>Check the IDE and selected Runtime against <a href="../installation/">Installation</a>, use <strong>Build → Clean</strong> (<a href="https://manual.gamemaker.io/lts/en/IDE_Navigation/Menus/The_Build_Menu.htm">GameMaker manual</a>), then build again. If needed, close and reopen the project and try compiling a known-good Git revision in a separate copy. An empty script alone does not establish the cause; compare before and after, and create the resources required by the next step before referring to them in code.</p>
 <hr />
 <h2 id="the-debug-console">The debug console<a class="headerlink" href="#the-debug-console" title="Permanent link">&para;</a></h2>
 <p>The engine has a debug console, and it is <strong>not</strong> a text prompt: you never type a command
@@ -2877,7 +2927,7 @@ name into it. It works by holding keys:</p>
 </tr>
 <tr>
 <td><span class="keys"><kbd class="key-d">D</kbd></span></td>
-<td>Wipe the save files</td>
+<td>Wipe <strong>all</strong> save files (destructive)</td>
 </tr>
 <tr>
 <td><span class="keys"><kbd class="key-h">H</kbd></span></td>

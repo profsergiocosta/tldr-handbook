@@ -2518,7 +2518,7 @@
 <tbody>
 <tr>
 <td><strong><code>o_dev_world</code></strong></td>
-<td>The controller. It calls <code>world_switch(world)</code> on creation, which sets <code>global.world</code> and converts party equipment accordingly. Without it, nothing initialises.</td>
+<td>The controller. It calls <code>world_switch(world)</code> on creation, which sets <code>global.world</code> and converts party equipment accordingly. Place it in each room to select that room’s world; the global game setup belongs to <code>o_world</code>.</td>
 </tr>
 <tr>
 <td><strong><code>o_dev_playermarker</code></strong></td>
@@ -2673,6 +2673,7 @@
 <li>Fill in its Variable Definitions: the target room, the target marker's <code>m_id</code>, and the facing direction on arrival.</li>
 <li>Stretch it (see below).</li>
 </ol>
+<p>Give landing markers distinct IDs within each destination room. For two doors into the same room, use two separate landing markers, for example <code>m_id = 0</code> and <code>m_id = 1</code>, and set the incoming warps to those IDs. The reverse route needs its own warp and destination marker. See the <a href="../../your-game/the-first-fight/#step-1-the-third-cave-and-the-way-in">two-door diagram</a>.</p>
 <p><code>MARKER_LAND</code> is just the string <code>"land"</code> (<code>scripts/macro_markers/macro_markers.gml:4</code>) — markers are grouped by kind, and landing spots are one kind.</p>
 <h2 id="triggers">Triggers<a class="headerlink" href="#triggers" title="Permanent link">&para;</a></h2>
 <p><code>o_trigger</code> runs your code when the player walks into it. It is the general-purpose "something happens here" object. Put the code in the instance's <strong>Instance Creation Code</strong>:</p>
@@ -2754,7 +2755,7 @@
 </tr>
 <tr>
 <td>The player walks through a wall</td>
-<td>the <code>o_block</code> is on a layer the player does not collide with, or <code>collide</code> was set to <code>false</code></td>
+<td>a collision instance is missing, its mask or scale does not cover the wall, or <code>collide</code> was set to <code>false</code> (the layer name itself does not control collision)</td>
 </tr>
 <tr>
 <td>A trigger never fires</td>

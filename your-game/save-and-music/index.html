@@ -2920,9 +2920,8 @@ on itself (<code>objects/o_dev_playermarker/Other_4.gml:1-4</code>). Step 1 put 
 the tunnel, so that is where you appear, a few steps from the crystal. If you want to
 appear right in front of the crystal, move the marker to <code>(160, 140)</code>.</p>
 <div class="admonition tip">
-<p class="admonition-title">Wiping the saves while you test</p>
-<p>Old test files can send you to a room that has changed since. <span class="keys"><kbd class="key-tab">Tab</kbd></span> + <span class="keys"><kbd class="key-d">D</kbd></span> wipes
-them (<a href="../how-the-game-starts/#step-3-boot-into-the-chapter-select">How the game starts, Step 3</a>).</p>
+<p class="admonition-title">Starting fresh while you test</p>
+<p>Old test files may remember a room that has changed. Start in an unused slot instead; <a href="../how-the-game-starts/#starting-a-new-game-without-losing-saves">Wipe Save Files</a> deletes all saves.</p>
 </div>
 <hr />
 <h2 id="how-the-engine-plays-music">How the engine plays music<a class="headerlink" href="#how-the-engine-plays-music" title="Permanent link">&para;</a></h2>
@@ -3053,7 +3052,7 @@ reads:</p>
 <code>time</code> frames (<code>scripts/music/music.gml:107-113</code>). It does not stop the song; the cave
 song replaces it when <code>room_dark_arrival</code> opens, because it is a different song
 (<code>objects/o_dev_musiccontrol/Other_10.gml:3-6</code>), and starts at full volume.</p>
-<p><strong>Test:</strong> wipe the saves (<span class="keys"><kbd class="key-tab">Tab</kbd></span> + <span class="keys"><kbd class="key-d">D</kbd></span>) and play from the start. The bedroom plays
+<p><strong>Test:</strong> choose an empty save slot and play from the start. The bedroom plays
 the house song; walking into the living room, it carries on without starting over. At
 the front door the song fades with the screen, and the first cave starts the cave song,
 which then plays on through every cave and door. Talking to Berto, his tune
@@ -3128,7 +3127,7 @@ it stopped</strong>, not from the beginning.</p>
 </tr>
 <tr>
 <td>Loading sends you to an engine test room</td>
-<td>An old test file; wipe the saves with <span class="keys"><kbd class="key-tab">Tab</kbd></span> + <span class="keys"><kbd class="key-d">D</kbd></span></td>
+<td>An old test file; start in an empty slot</td>
 </tr>
 <tr>
 <td>Lumo is back after loading</td>
