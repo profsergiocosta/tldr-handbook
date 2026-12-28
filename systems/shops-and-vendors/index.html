@@ -2492,21 +2492,17 @@
 
 
 <h1 id="shops-and-vendors">Shops and vendors<a class="headerlink" href="#shops-and-vendors" title="Permanent link">&para;</a></h1>
-<p>Shops in DELTARUNE are memorable character moments: cozy theme music, animated shopkeeper portraits, interactive item catalogs, and rich conversational dialogue.</p>
+<p>A shop is a place where players exchange their in-game money (Dark Dollars, D$) for items. Selling exchanges owned items back for money; talking does not normally change money or inventory. A shopkeeper can also be a character who reveals information about the world.</p>
+<p>Before programming a store, distinguish <strong>catalog</strong> (what the store offers), <strong>stock</strong> (how many are left), <strong>inventory</strong> (what the party owns) and <strong>money</strong> (the balance in the active save). Buying a weapon puts it in the weapon inventory; the player still needs to equip it, as in <a href="../items-and-equipment/">Items and equipment</a>.</p>
 <p>tlDR Engine implements two distinct shopping systems:
 1. <strong>Full Dedicated Shop Rooms</strong> (<code>shop_start()</code>) — transitions to the dedicated shop screen (<code>o_shop</code>) with an animated shopkeeper, buy/sell menus, conversation topics, and contextual dialogue reactions.
-2. <strong>Overworld Quick Shops / Vending Machines</strong> (<code>shop_ow_start()</code>) — opens a lightweight purchasing overlay directly in the overworld without leaving the current room.</p>
+2. <strong>Overworld Shops / Vending Machines</strong> (<code>shop_ow_start()</code>) — opens the same shop menu controller as an overlay in the current room, without a room transition. Configure the options to make it a simple vending machine if desired.</p>
 <p>This chapter covers the shop architecture, followed by a step-by-step tutorial to create a custom vendor and vending machine.</p>
 <hr />
 <h2 id="how-the-shop-system-works">How the shop system works<a class="headerlink" href="#how-the-shop-system-works" title="Permanent link">&para;</a></h2>
-<p>A shop is defined as a struct inheriting from <strong><code>shop()</code></strong> (<code>scripts/shops/shops.gml</code>):</p>
-<pre class="mermaid"><code>graph TD
-    A["shop() Struct Definition"] --&gt; B["Full Shop Room: shop_start()"]
-    A --&gt; C["Overworld Vending: shop_ow_start()"]
-    B --&gt; D["Buy Menu (shop_option_buy)"]
-    B --&gt; E["Sell Menu (shop_option_sell)"]
-    B --&gt; F["Talk Menu (shop_option_talk)"]
-    B --&gt; G["Exit (shop_option_exit)"]</code></pre>
+<p>A shop is defined as a struct inheriting from <strong><code>shop()</code></strong> (<code>scripts/shops/shops.gml</code>). The shop data is independent of the NPC or room used to open it. Both entry points eventually create an <code>o_shop</code> instance, which delegates each menu's input and drawing to the selected option.</p>
+<p><img alt="One shop definition can open a full room or an overlay; both use o_shop and its buy, sell, talk and exit options" src="../../images/systems/preview/shop-entry-points.svg" /></p>
+<p>GameMaker provides the room transitions, instances and structs. The catalog, stock, option constructors and return-marker convention are implemented by the tlDR Engine.</p>
 <h3 id="the-4-standard-shop-options">The 4 Standard Shop Options<a class="headerlink" href="#the-4-standard-shop-options" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
@@ -2521,11 +2517,11 @@
 <td>Catalog of items for sale, with dynamic dialogue reactions when purchasing, lacking funds, or when inventory is full.</td>
 </tr>
 <tr>
-<td><strong><code>new shop_option_sell([callback])</code></strong></td>
-<td>Allows the player to sell consumables, weapons, or armor for Dark Dollars ($).</td>
+<td><strong><code>new shop_option_sell([sell_options], [callback], [refuse_items])</code></strong></td>
+<td>Default categories: consumables, unequipped weapons, unequipped armor and storage. The callback supplies contextual dialogue.</td>
 </tr>
 <tr>
-<td><strong><code>new shop_option_talk(topics, [callback])</code></strong></td>
+<td><strong><code>new shop_option_talk(topics, callback)</code></strong></td>
 <td>A submenu of lore topics and conversations that develop the shopkeeper's personality.</td>
 </tr>
 <tr>
@@ -2541,7 +2537,7 @@
 <h3 id="step-0-create-your-shop-script">Step 0 — Create your shop script<a class="headerlink" href="#step-0-create-your-shop-script" title="Permanent link">&para;</a></h3>
 <ol>
 <li>In the GameMaker <strong>Asset Browser</strong>, right-click <code>scripts</code> → <strong>Create</strong> → <strong>Script</strong>.</li>
-<li>Name it <strong><code>rpg_shops</code></strong>. It uses the items from <a href="../items-and-equipment/">Items and equipment</a>, so make those first.</li>
+<li>Name it <strong><code>rpg_shops</code></strong>. It uses the items from <a href="../items-and-equipment/">Items and equipment</a>, so make those first. Delete only the new script’s default template. Steps 1–3 are consecutive fragments of <strong>one constructor</strong>: paste them in order without closing the constructor early, then compile after Step 3.</li>
 </ol>
 <hr />
 <h3 id="step-1-define-the-shop-struct-shop">Step 1 — Define the shop struct (<code>shop()</code>)<a class="headerlink" href="#step-1-define-the-shop-struct-shop" title="Permanent link">&para;</a></h3>
@@ -2565,6 +2561,8 @@
 <a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>    var shop_catalog = [item1, item2, item3];
 </code></pre></div>
 <hr />
+<p><code>shop_catalog</code> contains example structs describing the available items, not items the party already owns. Buying reconstructs a fresh item from its constructor.</p>
+<p>Stock for a limited item is read from <code>shop_in_stock</code> the first time and then tracked in the active save's <code>SHOP_DATA</code> by <strong>shop constructor name and item constructor name</strong> (<code>shop_get_in_stock</code>, <code>shop_data_item_eval</code>). Leaving and returning does not reset it; save the game to persist stock between sessions. Two vendors using the same shop constructor share that stock, even if each calls <code>new shop_starlight_cafe()</code>.</p>
 <h3 id="step-2-configure-contextual-buy-and-sell-dialogue">Step 2 — Configure contextual buy and sell dialogue<a class="headerlink" href="#step-2-configure-contextual-buy-and-sell-dialogue" title="Permanent link">&para;</a></h3>
 <p>Shopkeepers react dynamically to the player's actions via <code>SHOP_TALK_CONTEXT</code> enum values:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>    options = [
@@ -2587,7 +2585,7 @@
 <a id="__codelineno-1-18" name="__codelineno-1-18" href="#__codelineno-1-18"></a>        }),
 <a id="__codelineno-1-19" name="__codelineno-1-19" href="#__codelineno-1-19"></a>
 <a id="__codelineno-1-20" name="__codelineno-1-20" href="#__codelineno-1-20"></a>        // --- SELL MENU ---
-<a id="__codelineno-1-21" name="__codelineno-1-21" href="#__codelineno-1-21"></a>        new shop_option_sell(function(context) {
+<a id="__codelineno-1-21" name="__codelineno-1-21" href="#__codelineno-1-21"></a>        new shop_option_sell(, function(context) {
 <a id="__codelineno-1-22" name="__codelineno-1-22" href="#__codelineno-1-22"></a>            switch context {
 <a id="__codelineno-1-23" name="__codelineno-1-23" href="#__codelineno-1-23"></a>                case SHOP_TALK_CONTEXT.IDLE:
 <a id="__codelineno-1-24" name="__codelineno-1-24" href="#__codelineno-1-24"></a>                    return "* Got something rare to trade in?";
@@ -2595,14 +2593,29 @@
 <a id="__codelineno-1-26" name="__codelineno-1-26" href="#__codelineno-1-26"></a>                    return "* Pleasure doing business with you!";
 <a id="__codelineno-1-27" name="__codelineno-1-27" href="#__codelineno-1-27"></a>                case SHOP_TALK_CONTEXT.NO_ITEMS:
 <a id="__codelineno-1-28" name="__codelineno-1-28" href="#__codelineno-1-28"></a>                    return "* You don't have anything to sell.";
-<a id="__codelineno-1-29" name="__codelineno-1-29" href="#__codelineno-1-29"></a>                case SHOP_TALK_CONTEXT.REFUSE:
-<a id="__codelineno-1-30" name="__codelineno-1-30" href="#__codelineno-1-30"></a>                    return "* I cannot buy key items from you.";
-<a id="__codelineno-1-31" name="__codelineno-1-31" href="#__codelineno-1-31"></a>                case SHOP_TALK_CONTEXT.CANCELED:
-<a id="__codelineno-1-32" name="__codelineno-1-32" href="#__codelineno-1-32"></a>                    return "* Keeping your gear? Smart.";
-<a id="__codelineno-1-33" name="__codelineno-1-33" href="#__codelineno-1-33"></a>            }
-<a id="__codelineno-1-34" name="__codelineno-1-34" href="#__codelineno-1-34"></a>        }),
+<a id="__codelineno-1-29" name="__codelineno-1-29" href="#__codelineno-1-29"></a>                case SHOP_TALK_CONTEXT.SELL_CONSUMABLE:
+<a id="__codelineno-1-30" name="__codelineno-1-30" href="#__codelineno-1-30"></a>                    return "* Which snack would you like to sell?";
+<a id="__codelineno-1-31" name="__codelineno-1-31" href="#__codelineno-1-31"></a>                case SHOP_TALK_CONTEXT.SELL_WEAPON:
+<a id="__codelineno-1-32" name="__codelineno-1-32" href="#__codelineno-1-32"></a>                    return "* Which weapon would you like to sell?";
+<a id="__codelineno-1-33" name="__codelineno-1-33" href="#__codelineno-1-33"></a>                case SHOP_TALK_CONTEXT.SELL_ARMOR:
+<a id="__codelineno-1-34" name="__codelineno-1-34" href="#__codelineno-1-34"></a>                    return "* Which armor would you like to sell?";
+<a id="__codelineno-1-35" name="__codelineno-1-35" href="#__codelineno-1-35"></a>                case SHOP_TALK_CONTEXT.REFUSE:
+<a id="__codelineno-1-36" name="__codelineno-1-36" href="#__codelineno-1-36"></a>                    return "* I cannot buy that item.";
+<a id="__codelineno-1-37" name="__codelineno-1-37" href="#__codelineno-1-37"></a>                case SHOP_TALK_CONTEXT.CANCELED:
+<a id="__codelineno-1-38" name="__codelineno-1-38" href="#__codelineno-1-38"></a>                    return "* Keeping your gear? Smart.";
+<a id="__codelineno-1-39" name="__codelineno-1-39" href="#__codelineno-1-39"></a>            }
+<a id="__codelineno-1-40" name="__codelineno-1-40" href="#__codelineno-1-40"></a>        }),
 </code></pre></div>
 <hr />
+<p>The comma immediately after <code>shop_option_sell(</code> is intentional: it leaves the first parameter (the array of sell categories) at its default, so the function you supply occupies the second parameter, <code>_talk_gen</code>. Passing the callback as the first argument would replace the categories with a function. You can pass an explicit array instead if you need custom sale categories.</p>
+<p>For a consumable, the engine checks the price and routes a successful purchase to the bag or storage. The returned context controls the vendor's response:</p>
+<p><img alt="The purchase decision branches on money and available consumable bag or storage space, then updates money and stock on success" src="../../images/systems/preview/shop-buy-flow.svg" /></p>
+<p>For example, with 500 D$ and room in the weapon inventory, buying the 450 D$ sword leaves 50 D$, adds one sword to the weapon inventory and reduces the available stock to zero. Selling it for 150 D$ leaves 200 D$; the sale removes the item but does not replenish the store's catalog.</p>
+<p><img alt="Illustrative balance, equipment inventory and shop stock before buying the sword, after buying, and after selling it" src="../../images/systems/preview/shop-transaction.svg" /></p>
+<div class="admonition warning">
+<p class="admonition-title">Check equipment capacity before testing purchases</p>
+<p>The diagram describes the consumable branch. In the engine revision used by this book, the separate non-consumable branch in <code>scripts/shop_options/shop_options.gml</code> can report <code>NO_SPACE</code> but still attempt <code>item_add()</code>, decrement stock and subtract money when its count check fails. Test weapon and armor purchases with free inventory slots. Before releasing a custom game, correct or guard that branch so an unsuccessful equipment purchase cannot charge the player. The book does not modify the engine itself.</p>
+</div>
 <h3 id="step-3-add-conversational-talk-topics">Step 3 — Add conversational talk topics<a class="headerlink" href="#step-3-add-conversational-talk-topics" title="Permanent link">&para;</a></h3>
 <p>The <code>shop_option_talk</code> constructor takes an array of <code>__shop_talk_option(title, dialogue_text)</code> structs:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>        // --- TALK MENU ---
@@ -2644,7 +2657,9 @@
 <a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>    shop_start(new shop_starlight_cafe(), room, return_marker);
 <a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>};
 </code></pre></div>
-<p>Make sure there is an <strong><code>o_dev_marker_land</code></strong> with <code>m_id = 1</code> in your room so Kris lands in front of the counter when leaving the shop!</p>
+<p>Place an <strong><code>o_dev_marker_land</code></strong> in the return room on its Instances layer, at a free walkable position in front of the counter. Set its <code>m_id = 1</code> (match <code>return_marker</code> in the code). It is a landing location, not an NPC or an exit trigger.</p>
+<p><img alt="The full store moves to room_shop and uses the original room and marker ID to return; the overlay never changes rooms" src="../../images/systems/preview/shop-return-marker.svg" /></p>
+<p>The full shop always opens the engine's <code>room_shop</code>. The exit option uses the stored return room and marker ID; it faces the leader down by default unless you pass a different <code>return_direction</code> to <code>shop_start()</code>.</p>
 <hr />
 <h3 id="overworld-vending-machines-shop_ow_start">Overworld Vending Machines (<code>shop_ow_start</code>)<a class="headerlink" href="#overworld-vending-machines-shop_ow_start" title="Permanent link">&para;</a></h3>
 <p>For quick purchases (like soda machines or bake sale stands) where the player shouldn't leave the current overworld room:</p>
@@ -2654,19 +2669,20 @@
 <a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>    quick_shop.bgm = undefined;        // Don't interrupt room music
 <a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>    quick_shop.shopkeeper = undefined; // No shopkeeper portrait
 <a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>
-<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>    // Open lightweight overworld shopping overlay
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>    // Open the shop menu without changing rooms
 <a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>    shop_ow_start(quick_shop);
 <a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>};
 </code></pre></div>
+<p>This example deliberately uses the same catalog and stock as the cafe, but removes the presentation assets. To make a vending-only menu, write a separate shop constructor with just <code>shop_option_buy</code> and <code>shop_option_exit</code>; that also gives it its own stock record. On EXIT the overlay destroys <code>o_shop</code>, restoring the leader's movement without a room warp.</p>
 <hr />
 <h3 id="step-5-test-and-verify-checklist">Step 5 — Test and verify checklist<a class="headerlink" href="#step-5-test-and-verify-checklist" title="Permanent link">&para;</a></h3>
 <p>Run your game (<code>F5</code>) and test your new shop:</p>
 <ul>
 <li>[ ] Interacting with the shopkeeper transitions cleanly to the shop screen with <code>mus_ex_hip_shop</code>.</li>
 <li>[ ] The <strong>BUY</strong> menu displays the 3 items with their respective prices.</li>
-<li>[ ] Buying the <code>Starlight Sword</code> reduces stock to <code>0</code> and shows <code>SOLD OUT</code>.</li>
-<li>[ ] Attempting to buy without enough money displays the custom <code>NOT_ENOUGH</code> message.</li>
-<li>[ ] The <strong>TALK</strong> menu displays your 3 topics and renders the formatted dialogue.</li>
+<li>[ ] With 450 D$ or more and a free slot in the shared weapon inventory, buying the sword adds one weapon, deducts 450 D$ and shows SOLD OUT. Closing and reopening this store does not reset its stock.</li>
+<li>[ ] Attempting to buy an in-stock item without enough money displays the custom <code>NOT_ENOUGH</code> message without removing money. Test full consumable bag with room in storage, then full bag and storage.</li>
+<li>[ ] The <strong>SELL</strong> menu lists the categories and selling a candy credits 40 D$ and removes it. The TALK menu displays your 3 topics and renders the formatted dialogue.</li>
 <li>[ ] Selecting <strong>EXIT</strong> returns the party to <code>o_dev_marker_land</code> in the overworld.</li>
 </ul>
 <hr />
@@ -2676,10 +2692,11 @@
 <li>Draw a shopkeeper sprite whose frames are the <strong>mouth animation</strong> (frame 0 = mouth closed).</li>
 <li>Create an object, set its <strong>Sprite</strong> to it and its <strong>Parent</strong> to <strong><code>o_shop_shopkeep</code></strong>.</li>
 <li>Add a <strong>Step</strong> event that animates only while talking:
-   <div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>if talking
-<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>    image_index = (image_index + 0.25) mod image_number;
-<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>else
-<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>    image_index = 0;
+   <div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>image_speed = 0; // Step drives the animation, not automatic sprite playback
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>if talking
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>    image_index = (image_index + 0.25) mod image_number;
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>else
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>    image_index = 0;
 </code></pre></div></li>
 <li>In your shop struct, assign the object and <strong>link the text to it</strong>, as the example shop does:
    <div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>shopkeeper    = o_my_custom_shopkeep;
@@ -2688,7 +2705,8 @@
 <a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>flavor_prefix = "{link(0, true, `o_shop_shopkeep`)}";
 </code></pre></div></li>
 </ol>
-<p>Without the <code>{link(...)}</code> in <code>flavor_prefix</code>, <code>talking</code> never becomes <code>true</code> and the mouth never moves.</p>
+<p><img alt="The text link activates the shopkeeper’s talking flag; the child Step chooses animated frames or the closed-mouth frame" src="../../images/systems/preview/shopkeeper-animation.svg" /></p>
+<p>The <code>flavor_prefix</code> link is used for the greeting and small-talk sidebar. For other dialogue, explicitly include the appropriate link tag if you want the portrait to animate. Without an appropriate link the text typer will not animate that portrait.</p>
 <hr />
 <h2 id="common-problems">Common problems<a class="headerlink" href="#common-problems" title="Permanent link">&para;</a></h2>
 <table>
@@ -2709,11 +2727,23 @@
 </tr>
 <tr>
 <td>Shop crashes on talk option</td>
-<td>Topic dialogue array was not formatted as string array or string</td>
+<td>Check that each topic is a <code>__shop_talk_option</code> with a string or array answer and that the menu has a dialogue callback</td>
 </tr>
 <tr>
-<td>Vending machine crashes</td>
-<td>Used <code>shop_start()</code> instead of <code>shop_ow_start()</code> without setting return room</td>
+<td>Vending machine changes rooms</td>
+<td>Used <code>shop_start()</code> rather than <code>shop_ow_start()</code></td>
+</tr>
+<tr>
+<td>SELL crashes or does not list categories</td>
+<td>The callback was provided as the first parameter rather than the second of <code>shop_option_sell</code></td>
+</tr>
+<tr>
+<td>Stock remains sold out after reopening</td>
+<td>Intended: stock is stored by constructor names in the active save</td>
+</tr>
+<tr>
+<td>Portrait cycles even when silent</td>
+<td>Set <code>image_speed = 0</code> when manually controlling <code>image_index</code></td>
 </tr>
 </tbody>
 </table>

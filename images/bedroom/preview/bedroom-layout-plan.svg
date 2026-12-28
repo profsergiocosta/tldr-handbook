@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="445" viewBox="0 0 760 445" role="img" aria-labelledby="title desc"><title id="title">Bedroom: final placeholder layout</title><desc id="desc">320 by 240 room, 20-pixel grid, walls, furniture, spawn and opening trigger.</desc><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#627c92"/></marker></defs>
+<rect x="0" y="0" width="760" height="445" rx="0" fill="#f4f7fb" stroke="none" stroke-width="1.5"/>
+<text x="22" y="32" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#263238" text-anchor="start">Bedroom: final placeholder layout</text>
+<rect x="24" y="62" width="480" height="360" rx="0" fill="#fff" stroke="#627c92" stroke-width="1.5"/>
+<path d="M24 62L24 422" fill="none" stroke="#e1e8ef" stroke-width="1"/>
+<path d="M54 62L54 422" fill="none" stroke="#e1e8ef" stroke-width="1"/>
+<path d="M84 62L84 422" fill="none" stroke="#e1e8ef" stroke-width="1"/>
+<path d="M114 62L114 422" fill="none" stroke="#e1e8ef" stroke-width="1"/>
+<path d="M144 62L144 422" fill="none" stroke="#e1e8ef" stroke-width="1"/>
+<path d="M174 62L174 422" fill="none" stroke="#e1e8ef" stroke-width="1"/>
+<path d="M204 62L204 422" fill="none" stroke="#e1e8ef" stroke-width="1"/>
+<path d="M234 62L234 422" fill="none" stroke="#e1e8ef" stroke-width="1"/>
+<path d="M264 62L264 422" fill="none" stroke="#e1e8ef" stroke-width="1"/>
+<path d="M294 62L294 422" fill="none" stroke="#e1e8ef" stroke-width="1"/>
+<path d="M324 62L324 422" fill="none" stroke="#e1e8ef" stroke-width="1"/>
+<path d="M354 62L354 422" fill="none" stroke="#e1e8ef" stroke-width="1"/>
+<path d="M384 62L384 422" fill="none" stroke="#e1e8ef" stroke-width="1"/>
+<path d="M414 62L414 422" fill="none" stroke="#e1e8ef" stroke-width="1"/>
+<path d="M444 62L444 422" fill="none" stroke="#e1e8ef" stroke-width="1"/>
+<path d="M474 62L474 422" fill="none" stroke="#e1e8ef" stroke-width="1"/>
+<path d="M504 62L504 422" fill="none" stroke="#e1e8ef" stroke-width="1"/>
+<path d="M24 62L504 62" fill="none" stroke="#e1e8ef" stroke-width="1"/>
+<path d="M24 92L504 92" fill="none" stroke="#e1e8ef" stroke-width="1"/>
+<path d="M24 122L504 122" fill="none" stroke="#e1e8ef" stroke-width="1"/>
+<path d="M24 152L504 152" fill="none" stroke="#e1e8ef" stroke-width="1"/>
+<path d="M24 182L504 182" fill="none" stroke="#e1e8ef" stroke-width="1"/>
+<path d="M24 212L504 212" fill="none" stroke="#e1e8ef" stroke-width="1"/>
+<path d="M24 242L504 242" fill="none" stroke="#e1e8ef" stroke-width="1"/>
+<path d="M24 272L504 272" fill="none" stroke="#e1e8ef" stroke-width="1"/>
+<path d="M24 302L504 302" fill="none" stroke="#e1e8ef" stroke-width="1"/>
+<path d="M24 332L504 332" fill="none" stroke="#e1e8ef" stroke-width="1"/>
+<path d="M24 362L504 362" fill="none" stroke="#e1e8ef" stroke-width="1"/>
+<path d="M24 392L504 392" fill="none" stroke="#e1e8ef" stroke-width="1"/>
+<path d="M24 422L504 422" fill="none" stroke="#e1e8ef" stroke-width="1"/>
+<rect x="24.0" y="62.0" width="480.0" height="90.0" rx="0" fill="#cdd9e5" stroke="#627c92" stroke-width="1.5"/>
+<rect x="24.0" y="152.0" width="30.0" height="240.0" rx="0" fill="#cdd9e5" stroke="#627c92" stroke-width="1.5"/>
+<rect x="474.0" y="152.0" width="30.0" height="240.0" rx="0" fill="#cdd9e5" stroke="#627c92" stroke-width="1.5"/>
+<rect x="24.0" y="392.0" width="480.0" height="30.0" rx="0" fill="#cdd9e5" stroke="#627c92" stroke-width="1.5"/>
+<rect x="84.0" y="182.0" width="60.0" height="90.0" rx="0" fill="#d7e8ff" stroke="#1565c0" stroke-width="1.5"/>
+<rect x="354.0" y="152.0" width="90.0" height="30.0" rx="0" fill="#ffe2b6" stroke="#8a5b14" stroke-width="1.5"/>
+<rect x="234.0" y="92.0" width="60.0" height="60.0" rx="0" fill="#daf0d8" stroke="#2e7d32" stroke-width="1.5"/>
+<rect x="144.0" y="212.0" width="90.0" height="90.0" rx="0" fill="#f2e2fb" stroke="#8754ac" stroke-width="1.5"/>
+<circle cx="174" cy="272" r="6" fill="#2e7d32" stroke="white" stroke-width="1.5"/>
+<circle cx="24" cy="62" r="5" fill="#1565c0" stroke="white" stroke-width="1.5"/>
+<text x="114.0" y="234.5" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#263238" text-anchor="middle">Bed</text>
+<text x="399.0" y="171.5" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#263238" text-anchor="middle">Desk</text>
+<text x="264.0" y="128.0" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#263238" text-anchor="middle">Door</text>
+<text x="189" y="225" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#754597" text-anchor="middle">Trigger</text>
+<rect x="524" y="62" width="216" height="122" rx="8" fill="#fff" stroke="#c9d6e2" stroke-width="1.5"/>
+<text x="536" y="86" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#1565c0" text-anchor="start">Room geometry</text>
+<text x="536" y="110" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#47596b" text-anchor="start">320 × 240 pixels</text>
+<text x="536" y="129" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#47596b" text-anchor="start">20 × 20 grid</text>
+<text x="536" y="148" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#47596b" text-anchor="start">Grey = collision walls</text>
+<rect x="524" y="194" width="216" height="106" rx="8" fill="#fff" stroke="#c9d6e2" stroke-width="1.5"/>
+<text x="536" y="218" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#8a5b14" text-anchor="start">Furniture</text>
+<text x="536" y="242" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#47596b" text-anchor="start">Bed (40, 80)</text>
+<text x="536" y="261" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#47596b" text-anchor="start">Desk (220, 60)</text>
+<text x="536" y="280" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#47596b" text-anchor="start">Door (140, 20)</text>
+<rect x="524" y="310" width="216" height="112" rx="8" fill="#fff" stroke="#c9d6e2" stroke-width="1.5"/>
+<text x="536" y="334" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#2e7d32" text-anchor="start">Instances</text>
+<text x="536" y="358" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#47596b" text-anchor="start">World (0, 0)</text>
+<text x="536" y="377" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#47596b" text-anchor="start">Spawn (100, 140)</text>
+<text x="536" y="396" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#47596b" text-anchor="start">Trigger (80, 100), 3 × 3</text>
+</svg>

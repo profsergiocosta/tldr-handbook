@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="301" viewBox="0 0 760 301" role="img" aria-labelledby="title desc">
+<title id="title">Linking a talking portrait to text</title>
+<desc id="desc">For linked greeting and sidebar text, flavor_prefix uses link ID 0 and o_shop_shopkeep parent. The engine sets talking according to text typing. The child Step cycles mouth animation frames while talking and returns to frame zero when not talking.</desc>
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4.5 0 9Z" fill="#627c92"/></marker></defs>
+<rect x="1" y="1" width="758" height="299" rx="20" fill="#f4f7fb" stroke="#c9d6e2" stroke-width="2"/>
+<text x="30" y="43" font-family="Inter, Arial, sans-serif" font-size="27" font-weight="700" fill="#263238" text-anchor="start">Linking a talking portrait to text</text>
+<rect x="30" y="65" width="700" height="64" rx="10" fill="#e5efff" stroke="#1565c0" stroke-width="1.5"/>
+<text x="44" y="92" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="700" fill="#1565c0" text-anchor="start">Shop data</text>
+<text x="44" y="115" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="400" fill="#47596b" text-anchor="start">flavor_prefix links text to link_id = 0 on o_shop_shopkeep</text>
+<path d="M380 130V149H200V168" fill="none" stroke="#627c92" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M380 149H560V168" fill="none" stroke="#627c92" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="30" y="170" width="340" height="84" rx="10" fill="#fff" stroke="#2e7d32" stroke-width="1.5"/>
+<text x="44" y="197" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="700" fill="#2e7d32" text-anchor="start">talking = true</text>
+<text x="44" y="220" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="400" fill="#47596b" text-anchor="start">Step advances frames</text>
+<rect x="390" y="170" width="340" height="84" rx="10" fill="#fff" stroke="#8a5b14" stroke-width="1.5"/>
+<text x="404" y="197" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="700" fill="#8a5b14" text-anchor="start">talking = false</text>
+<text x="404" y="220" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="400" fill="#47596b" text-anchor="start">Step selects frame 0</text>
+<text x="380" y="284" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="600" fill="#47596b" text-anchor="middle">Disable automatic image_speed if Step controls image_index manually.</text>
+</svg>

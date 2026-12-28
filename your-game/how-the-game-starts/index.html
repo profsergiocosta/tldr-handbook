@@ -2436,6 +2436,7 @@ this part begins. That room is built in the <a href="../the-bedroom/">next chapt
 sequence built in. It just is not switched on.</p>
 <hr />
 <h2 id="what-happens-when-you-press-run-in-short">What happens when you press Run, in short<a class="headerlink" href="#what-happens-when-you-press-run-in-short" title="Permanent link">&para;</a></h2>
+<p><img alt="Boot diagram: room_init initializes the engine; direct test skips menus, but normal startup selects chapter, intro and save slot, then loads defaults for a new file or existing saved data." src="../../images/getting-started/preview/chapter-start-paths.svg" /></p>
 <ol>
 <li>GameMaker opens the first room of the <strong>Room Order</strong>, <code>room_init</code>, which holds the engine's controller, <code>o_world</code>.</li>
 <li><code>o_world</code> sets everything up in its <strong>Game Start</strong> event and then goes to the <em>next</em> room on the list, <code>room_test_main</code>. That is why the game opens in the test zone.</li>
@@ -2743,7 +2744,8 @@ GameMaker keeps them for whatever draws next.</p>
 <a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a>cutscene_play()
 </code></pre></div>
 <p>At 30 frames per second that is: two thirds of a second of black, a one-second fade
-in, three seconds on screen, a one-second fade out, and then the save select.
+in, three seconds on screen, a one-second fade out, then another 40 frames of black
+before the save select. The queued durations add up to 210 frames (about seven seconds).
 <code>cutscene_func(room_goto, target_room)</code> is written exactly as the engine's example
 writes it (<code>objects/o_ex_intro_tldr/Other_10.gml:41</code>); a single argument that is not
 an array is wrapped into one for you (<code>scripts/cutscene_events/cutscene_events.gml:116-119</code>).</p>
