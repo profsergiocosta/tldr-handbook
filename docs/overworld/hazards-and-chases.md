@@ -3,7 +3,7 @@
 !!! note "Optional chapter"
     This chapter is part of *More of the world*: mechanics you can add once the game has rooms, dialogue and a fight. Nothing in Parts 1 to 5 depends on it. I checked its object, variable and function names against the engine source (tlDR Engine, November 2026), but I have not built this section in GameMaker; if a step does not behave as written, treat it as a bug in this chapter.
 
-Overworld gameplay in DELTARUNE is dynamic and hazardous: enemies roam along patrol paths, spot the party with an exclamation mark, and chase you down. Furthermore, certain areas switch into a **real-time bullet-dodging mode** directly on the map — dodging speeding cars in Cyber City or dancing shadows in the Forest without opening the turn-based battle screen.
+Exploration does not have to stop whenever a character encounters danger. A roaming enemy can spot and chase the party, opening a turn-based fight on contact. A hazardous area can instead use **real-time dodging**, where moving obstacles can hurt the party without opening the battle screen. DELTARUNE uses both approaches.
 
 tlDR Engine implements both systems:
 1. **Enemy Overworld Actors** (`o_actor_e`, `o_trigger_enemy_chase`) — patrol paths, distance-based chasing, and battle initialization.
@@ -15,16 +15,10 @@ This chapter explains both systems, followed by a hands-on tutorial to set up an
 
 ## How overworld enemies and dodging work
 
-```mermaid
-graph LR
-    A["Patrol: o_actor_e on Path"] -->|Player enters chase_dist| B["Alert: snd_exclamation"]
-    B -->|Chase Player| C["Contact: enc_start()"]
-    D["Step into o_trigger_dodge"] -->|dodge_on()| E["Red SOUL appears on Map"]
-    E -->|Dodge o_dodge_bullet| F["Real-time Damage"]
-```
+![Patrolling enemies notice the leader, chase and start a separate encounter on contact. Entering a dodge zone keeps play on the map, where a hazard hit reduces party HP; leaving the last active zone turns dodge mode off.](../images/overworld/preview/patrol-versus-dodge.svg)
 
-1. **Enemy roaming:** An enemy derived from `o_actor_e` can follow a predefined Path. If the party leader enters `chase_dist` (or enters an `o_trigger_enemy_chase`), the enemy alerts with `snd_exclamation` and sprints toward Kris. Touching the enemy starts the battle encounter (`enc_start`).
-2. **Real-time dodging:** Stepping into an `o_trigger_dodge` activates `dodge_on()`. Kris's red SOUL (`o_dodge_soul`) appears on the map, background elements configured for dodge dimming can darken (`dodge_darken_self()`), and hazards parented to `o_dodge_bullet` damage party HP directly in real-time.
+1. **Enemy roaming:** An enemy derived from `o_actor_e` can follow a predefined Path. If the party leader enters `chase_dist` (or enters an `o_trigger_enemy_chase`), the enemy alerts with `snd_exclamation` and sprints toward Kris. Touching the enemy starts the battle encounter through `encounter._start()` (`objects/o_actor_e/Step_0.gml`). The alert lasts 30 frames before the active chase starts.
+2. **Real-time dodging:** Stepping into an `o_trigger_dodge` activates `dodge_on()`. A red SOUL (`o_dodge_soul`, the small collision target that follows the leader) appears on the map, background elements configured for dodge dimming can darken (`dodge_darken_self()`), and hazards parented to `o_dodge_bullet` damage party HP directly in real-time.
 
 ---
 
@@ -37,6 +31,8 @@ Let's build a hazardous hallway with two connected challenges:
 ---
 
 ### Step 0 — Create the patrol path asset
+
+![Closed horizontal patrol from (70, 120) to (250, 120), with separate distance-based chase detection around the enemy.](../images/overworld/preview/patrol-route-and-chase.svg)
 
 1. In the GameMaker **Asset Browser**, right-click `Paths` → **Create** → **Path**.
 2. Name it **`path_corridor_patrol`**.
@@ -60,11 +56,11 @@ This creates a 180-pixel horizontal route with a return segment. The engine star
 |---|---|---|
 | **`idle_path`** | `path_corridor_patrol` | The path created in Step 0. |
 | **`idle_path_spd`** | `2` | Pacing speed. |
-| **`chase_dist`** | `60` | Detection radius in pixels. |
+| **`chase_dist`** | `60` | Distance threshold in pixels (from the enemy bounds to the leader). |
 | **`chase_spd`** | `4` | Sprint speed when chasing Kris. |
 | **`encounter`** | `new enc_set_ex()` | The encounter struct triggered on contact. |
 
-When the room boots, the enemy walks back and forth along the path. If Kris walks within 60px, it alerts with an exclamation mark and chases Kris. This test uses a distance threshold, not a line-of-sight system; do not rely on walls automatically hiding the player.
+When the room boots, the enemy walks back and forth along the path. If Kris walks within 60px, it alerts with an exclamation mark and begins the chase after 30 frames. This test uses a distance threshold, not a line-of-sight system; do not rely on walls automatically hiding the player.
 
 ---
 
@@ -76,7 +72,7 @@ When the room boots, the enemy walks back and forth along the path. If Kris walk
 
 `o_trigger_dodge` handles all state management automatically (`objects/o_trigger_dodge/Create_0.gml`):
 - **Entering:** Calls `dodge_on()` → Spawns `o_dodge_soul` over Kris and enables real-time damage.
-- **Exiting:** Calls `dodge_off()` → Destroys `o_dodge_soul` and restores normal overworld control.
+- **Exiting the last active zone:** Calls `dodge_off()` → The controller fades out the dodge effect and the soul removes itself once its alpha reaches zero. The leader is still controlled using ordinary map movement.
 
 ---
 
@@ -106,6 +102,8 @@ Let's make a simple moving obstacle that crosses the road and damages the red SO
 ---
 
 ### Step 4 — Place a hazard spawner in the room
+
+![A dodge zone across a road, cars moving left from a spawner, and the recurring 40-frame alarm checking dodge mode before creating a hazard.](../images/overworld/preview/hazard-spawner-alarm.svg)
 
 The spawner is a small object of its own that uses an **alarm** to make a car every 40
 frames ([Alarms](../getting-started/gamemaker-basics.md#alarms) explains them). An alarm
@@ -166,14 +164,14 @@ dodge_darken_self(); // Applies the overworld combat dark shader overlay
 
 ## Overworld Game Over (`dodge_gameover`)
 
-If party HP reaches zero during overworld dodging, the engine executes `dodge_gameover()` (`scripts/dodge/dodge.gml:34`):
+An overworld hazard attacks the party, not just the leader. In the overworld, the defeat condition is **every active party member at 1 HP or less**; if at least one member still has more than 1 HP, downed members are held at 1 HP (`scripts/party_hp/party_hp.gml:96-110` and `:205-216`). The engine then executes `dodge_gameover()` (`scripts/dodge/dodge.gml:34`):
 
 ```gml
 function dodge_gameover() {
     // 1. Captures application_surface as a frozen screenshot
-    // 2. Plays snd_hurt and cuts all music
-    // 3. Spawns the soul shatter particle effect
-    // 4. Transitions directly to room_gameover
+    // 2. Creates persistent o_gameover at the soul's screen position
+    // 3. Transitions directly to room_gameover
+    // 4. Stops audio and plays snd_hurt (the game-over object handles the animation)
 }
 ```
 
