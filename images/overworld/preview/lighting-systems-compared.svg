@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="354" viewBox="0 0 760 354" role="img" aria-labelledby="title desc"><title id="title">Two independent lighting systems</title><desc id="desc">Dark lighting reveals a scene through holes in a dark overlay; atmospheric lighting applies a room-wide fade and actor highlights.</desc><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#627c92"/></marker><radialGradient id="light"><stop stop-color="#fff" stop-opacity="1"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><radialGradient id="warm"><stop stop-color="#fcb342" stop-opacity=".75"/><stop offset="1" stop-color="#fcb342" stop-opacity="0"/></radialGradient></defs>
+<rect x="0" y="0" width="760" height="354" rx="0" fill="#f4f7fb" stroke="none" stroke-width="1.5"/>
+<text x="20" y="32" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#263238" text-anchor="start">Two independent lighting systems</text>
+<rect x="20" y="52" width="350" height="88" rx="8" fill="#fff" stroke="#c9d6e2" stroke-width="1.5"/>
+<text x="32" y="77" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#1565c0" text-anchor="start">Dark Lighting</text>
+<text x="32" y="101" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#47596b" text-anchor="start">o_lb_dl_controller</text>
+<text x="32" y="121" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#47596b" text-anchor="start">o_lb_dl_light_source</text>
+<rect x="390" y="52" width="350" height="88" rx="8" fill="#fff" stroke="#c9d6e2" stroke-width="1.5"/>
+<text x="402" y="77" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#007c91" text-anchor="start">Atmospheric lighting</text>
+<text x="402" y="101" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#47596b" text-anchor="start">o_eff_lighting_controller</text>
+<text x="402" y="121" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#47596b" text-anchor="start">lighting_on(color, fade_color)</text>
+<rect x="20" y="155" width="350" height="143" rx="0" fill="#fff" stroke="#627c92" stroke-width="1.5"/>
+<rect x="32" y="167" width="326" height="119" rx="0" fill="#4f6874" stroke="#627c92" stroke-width="1.5"/>
+<path d="M32 167V286" fill="none" stroke="#657d89" stroke-width="1"/>
+<path d="M97 167V286" fill="none" stroke="#657d89" stroke-width="1"/>
+<path d="M162 167V286" fill="none" stroke="#657d89" stroke-width="1"/>
+<path d="M227 167V286" fill="none" stroke="#657d89" stroke-width="1"/>
+<path d="M292 167V286" fill="none" stroke="#657d89" stroke-width="1"/>
+<path d="M32 167H358" fill="none" stroke="#657d89" stroke-width="1"/>
+<path d="M32 207H358" fill="none" stroke="#657d89" stroke-width="1"/>
+<path d="M32 247H358" fill="none" stroke="#657d89" stroke-width="1"/>
+<rect x="173" y="220" width="24" height="35" rx="3" fill="#bad5c3" stroke="#2e7d32" stroke-width="1.5"/>
+<circle cx="185" cy="215" r="10" fill="#e1e2d0" stroke="none" stroke-width="1.5"/>
+<defs><radialGradient id="shadowHole" gradientUnits="userSpaceOnUse" cx="185" cy="219" r="72"><stop stop-color="#1b283a" stop-opacity="0"/><stop offset=".45" stop-color="#1b283a" stop-opacity=".08"/><stop offset="1" stop-color="#1b283a" stop-opacity=".85"/></radialGradient></defs>
+<rect x="32" y="167" width="326" height="119" rx="0" fill="url(#shadowHole)" stroke="none" stroke-width="1.5"/>
+<text x="195" y="320" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#1565c0" text-anchor="middle">Local reveal following light sprites</text>
+<rect x="390" y="155" width="350" height="143" rx="0" fill="#fff" stroke="#627c92" stroke-width="1.5"/>
+<rect x="402" y="167" width="326" height="119" rx="0" fill="#4f6874" stroke="#627c92" stroke-width="1.5"/>
+<path d="M402 167V286" fill="none" stroke="#657d89" stroke-width="1"/>
+<path d="M467 167V286" fill="none" stroke="#657d89" stroke-width="1"/>
+<path d="M532 167V286" fill="none" stroke="#657d89" stroke-width="1"/>
+<path d="M597 167V286" fill="none" stroke="#657d89" stroke-width="1"/>
+<path d="M662 167V286" fill="none" stroke="#657d89" stroke-width="1"/>
+<path d="M402 167H728" fill="none" stroke="#657d89" stroke-width="1"/>
+<path d="M402 207H728" fill="none" stroke="#657d89" stroke-width="1"/>
+<path d="M402 247H728" fill="none" stroke="#657d89" stroke-width="1"/>
+<rect x="543" y="220" width="24" height="35" rx="3" fill="#bad5c3" stroke="#2e7d32" stroke-width="1.5"/>
+<circle cx="555" cy="215" r="10" fill="#e1e2d0" stroke="none" stroke-width="1.5"/>
+<rect x="402" y="167" width="326" height="119" fill="#293257" opacity=".62"/>
+<rect x="543" y="220" width="24" height="35" rx="3" fill="#dab868" stroke="none" stroke-width="1.5"/>
+<circle cx="555" cy="215" r="10" fill="#f8e2ac" stroke="none" stroke-width="1.5"/>
+<text x="565" y="320" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#007c91" text-anchor="middle">Room-wide fade + actor highlight</text>
+<text x="20" y="341" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#47596b" text-anchor="start">The two controllers are separate: enabling or disabling one does not disable the other.</text>
+</svg>

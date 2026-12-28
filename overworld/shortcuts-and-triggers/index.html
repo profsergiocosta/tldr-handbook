@@ -1635,6 +1635,50 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#step-5-test-and-verify-checklist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 5 — Test and verify checklist
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#endless-looping-rooms-room_ex_infinity_room" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Endless looping rooms (room_ex_infinity_room)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#common-problems" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Common problems
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#next" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Next
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -2330,6 +2374,50 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#step-5-test-and-verify-checklist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 5 — Test and verify checklist
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#endless-looping-rooms-room_ex_infinity_room" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Endless looping rooms (room_ex_infinity_room)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#common-problems" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Common problems
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#next" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Next
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -2352,17 +2440,14 @@
 <p class="admonition-title">Optional chapter</p>
 <p>This chapter is part of <em>More of the world</em>: mechanics you can add once the game has rooms, dialogue and a fight. Nothing in Parts 1 to 5 depends on it. I checked its object, variable and function names against the engine source (tlDR Engine, November 2026), but I have not built this section in GameMaker; if a step does not behave as written, treat it as a bug in this chapter.</p>
 </div>
-<p>Overworld exploration in DELTARUNE features physical, tactile environmental mechanisms: fast-travel shortcut doors, steep dust slopes that slide the whole party downhill, timed traffic switches, and endless looping rooms.</p>
+<p>Room mechanisms make exploration more interactive: a shortcut door offers fast travel, a slope changes movement, a switch opens a passage, and a looping room wraps the camera and party to the opposite side. DELTARUNE uses versions of these ideas.</p>
 <p>This chapter explains how each mechanism works, followed by a step-by-step tutorial to build a functioning fast-travel door, a cliff dust slide, and an interactive switch puzzle.</p>
 <hr />
 <h2 id="how-overworld-mechanisms-work">How overworld mechanisms work<a class="headerlink" href="#how-overworld-mechanisms-work" title="Permanent link">&para;</a></h2>
-<pre class="mermaid"><code>graph TD
-    A["Interact with o_ow_shortcut_door"] --&gt; B["Dialogue Choice: [Test City, Test Forest, Test Church]"]
-    B --&gt;|Select Target Room| C["snd_dooropen &amp; Fade Out"]
-    C --&gt; D["room_goto(target_room) &amp; Fade In"]</code></pre>
+<p><img alt="Shortcut door uses a menu and room_goto, so the party spawns at the player marker; a warp trigger selects a numbered landing marker in its destination." src="../../images/overworld/preview/shortcut-versus-warp.svg" /></p>
 <ol>
 <li><strong>Shortcut Doors:</strong> An <code>o_ow_shortcut_door</code> displays animated flaming borders (<code>spr_ow_shortcut_door_fire</code>). When investigated, it queries its room list, opens a formatted dialogue choice, plays door sound effects, and transitions cleanly between rooms.</li>
-<li><strong>Dust Sliders:</strong> Stepping onto <code>o_trigger_slide</code> pulls the leader downward at <code>global.slide_speed</code>, forces followers into their sliding poses (<code>s_slide</code>), and continuously spawns dust particles (<code>spr_eff_slidedust</code>).</li>
+<li><strong>Dust Sliders:</strong> Stepping onto <code>o_trigger_slide</code> pulls the leader downward at <code>global.slide_speed</code>, switches party members to their sliding poses (<code>s_slide</code>), and continuously spawns dust particles (<code>spr_eff_slidedust</code>).</li>
 <li><strong>Interactive Switches:</strong> Triggers and NPCs toggle variables at runtime (e.g. flipping <code>collide = false</code> on an <code>o_block</code> to open a locked gate).</li>
 </ol>
 <hr />
@@ -2432,12 +2517,13 @@
 <li>Stretch its bounding box so it spans the entire width of the ledge and the full height down to the lower floor.</li>
 </ol>
 <p><code>o_trigger_slide</code> requires <strong>zero code</strong>:
-- As soon as Kris steps onto it, the leader is locked into downward movement.
+- As soon as Kris steps onto it, the trigger adds downward movement each step. Left/right steering remains available; up/down input is disabled by default while sliding (<code>objects/o_actor/Step_0.gml:76-90</code>).
 - Susie, Ralsei, and other party members automatically switch to their sliding sprites (<code>spr_susie_slide</code>).
 - Slidedust particles (<code>spr_eff_slidedust</code>) emit under everyone's feet.
 - When reaching the bottom, followers smoothly interpolate back into following line (<code>party_member_interpolate()</code>).</p>
 <hr />
 <h3 id="step-4-add-an-interactive-switch-that-opens-a-gate">Step 4 — Add an interactive switch that opens a gate<a class="headerlink" href="#step-4-add-an-interactive-switch-that-opens-a-gate" title="Permanent link">&para;</a></h3>
+<p><img alt="Before interacting, the gate collision blocks the passage and the switch is frame zero; after interacting, collide is false and the switch is frame one. Gate artwork and persisted memory are separate." src="../../images/overworld/preview/switch-gate-collision.svg" /></p>
 <p>Let's place a switch that unlocks a passage by removing collision:</p>
 <ol>
 <li>Select the <strong><code>collisions</code></strong> layer and place an <code>o_block</code> across an archway. Double-click the instance and change its <strong>name</strong> at the top of the instance window to <code>inst_iron_gate</code> — that name is what the code below refers to.</li>
@@ -2461,7 +2547,7 @@
 <a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>};
 </code></pre></div>
 <hr />
-<h1 id="the-switch-changes-this-instance-in-the-current-room-session-to-keep-a-gate-open-after-leaving-and-re-entering-store-its-state-in-memory-see-npcs-and-dialogue-and-restore-the-gate-from-that-state">The switch changes this instance in the current room session. To keep a gate open after leaving and re-entering, store its state in memory (see <a href="../npcs-and-dialogue/">NPCs and dialogue</a>) and restore the gate from that state.<a class="headerlink" href="#the-switch-changes-this-instance-in-the-current-room-session-to-keep-a-gate-open-after-leaving-and-re-entering-store-its-state-in-memory-see-npcs-and-dialogue-and-restore-the-gate-from-that-state" title="Permanent link">&para;</a></h1>
+<p>The switch changes this instance in the current room session. To keep a gate open after leaving and re-entering, store its state in memory (see <a href="../npcs-and-dialogue/">NPCs and dialogue</a>) and restore the gate from that state. If you drew a gate on another layer or object, also update its artwork: setting <code>collide = false</code> only changes whether movement is blocked.</p>
 <h2 id="step-5-test-and-verify-checklist">Step 5 — Test and verify checklist<a class="headerlink" href="#step-5-test-and-verify-checklist" title="Permanent link">&para;</a></h2>
 <p>Run your game (<code>F5</code>) and test the mechanisms:</p>
 <ul>
@@ -2474,6 +2560,7 @@
 </ul>
 <hr />
 <h2 id="endless-looping-rooms-room_ex_infinity_room">Endless looping rooms (<code>room_ex_infinity_room</code>)<a class="headerlink" href="#endless-looping-rooms-room_ex_infinity_room" title="Permanent link">&para;</a></h2>
+<p><img alt="Before and after a leftward room wrap, party members keep their relative positions and the camera is shifted by the same room_width minus 80 offset." src="../../images/overworld/preview/looping-room-transpose.svg" /></p>
 <p>To create an infinite wrapping room where crossing the left border wraps smoothly to the right (you can add the reverse afterward):</p>
 <ol>
 <li>

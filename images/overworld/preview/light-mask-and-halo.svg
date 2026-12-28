@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="336" viewBox="0 0 760 336" role="img" aria-labelledby="title desc"><title id="title">A light mask reveals; an additive pass colours</title><desc id="desc">Three panels: normal room, subtractive light mask, and optional warm additive halo.</desc><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#627c92"/></marker><radialGradient id="light"><stop stop-color="#fff" stop-opacity="1"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><radialGradient id="warm"><stop stop-color="#fcb342" stop-opacity=".75"/><stop offset="1" stop-color="#fcb342" stop-opacity="0"/></radialGradient></defs>
+<rect x="0" y="0" width="760" height="336" rx="0" fill="#f4f7fb" stroke="none" stroke-width="1.5"/>
+<text x="20" y="32" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#263238" text-anchor="start">A light mask reveals; an additive pass colours</text>
+<rect x="20" y="52" width="220" height="222" rx="8" fill="#fff" stroke="#c9d6e2" stroke-width="1.5"/>
+<text x="32" y="77" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#1565c0" text-anchor="start">Base scene</text>
+<text x="32" y="101" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#47596b" text-anchor="start">Room before overlay</text>
+<rect x="32" y="117" width="196" height="139" rx="0" fill="#647d88" stroke="#627c92" stroke-width="1.5"/>
+<path d="M32 117V256" fill="none" stroke="#8aa0aa" stroke-width="1"/>
+<path d="M81 117V256" fill="none" stroke="#8aa0aa" stroke-width="1"/>
+<path d="M130 117V256" fill="none" stroke="#8aa0aa" stroke-width="1"/>
+<path d="M179 117V256" fill="none" stroke="#8aa0aa" stroke-width="1"/>
+<path d="M228 117V256" fill="none" stroke="#8aa0aa" stroke-width="1"/>
+<path d="M32 117H228" fill="none" stroke="#8aa0aa" stroke-width="1"/>
+<path d="M32 163H228" fill="none" stroke="#8aa0aa" stroke-width="1"/>
+<path d="M32 209H228" fill="none" stroke="#8aa0aa" stroke-width="1"/>
+<rect x="40" y="124" width="44" height="35" rx="2" fill="#a7a271" stroke="#627c92" stroke-width="1.5"/>
+<rect x="169" y="197" width="48" height="30" rx="2" fill="#7fbaad" stroke="#627c92" stroke-width="1.5"/>
+<rect x="119" y="181" width="23" height="30" rx="3" fill="#a5c8e0" stroke="#1565c0" stroke-width="1.5"/>
+<rect x="270" y="52" width="220" height="222" rx="8" fill="#fff" stroke="#c9d6e2" stroke-width="1.5"/>
+<text x="282" y="77" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#1565c0" text-anchor="start">Subtractive mask</text>
+<text x="282" y="101" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#47596b" text-anchor="start">Reveal the scene</text>
+<rect x="282" y="117" width="196" height="139" rx="0" fill="#647d88" stroke="#627c92" stroke-width="1.5"/>
+<path d="M282 117V256" fill="none" stroke="#8aa0aa" stroke-width="1"/>
+<path d="M331 117V256" fill="none" stroke="#8aa0aa" stroke-width="1"/>
+<path d="M380 117V256" fill="none" stroke="#8aa0aa" stroke-width="1"/>
+<path d="M429 117V256" fill="none" stroke="#8aa0aa" stroke-width="1"/>
+<path d="M478 117V256" fill="none" stroke="#8aa0aa" stroke-width="1"/>
+<path d="M282 117H478" fill="none" stroke="#8aa0aa" stroke-width="1"/>
+<path d="M282 163H478" fill="none" stroke="#8aa0aa" stroke-width="1"/>
+<path d="M282 209H478" fill="none" stroke="#8aa0aa" stroke-width="1"/>
+<rect x="290" y="124" width="44" height="35" rx="2" fill="#a7a271" stroke="#627c92" stroke-width="1.5"/>
+<rect x="419" y="197" width="48" height="30" rx="2" fill="#7fbaad" stroke="#627c92" stroke-width="1.5"/>
+<rect x="369" y="181" width="23" height="30" rx="3" fill="#a5c8e0" stroke="#1565c0" stroke-width="1.5"/>
+<defs><radialGradient id="dark270"><stop stop-color="#172536" stop-opacity="0"/><stop offset=".7" stop-color="#172536" stop-opacity=".25"/><stop offset="1" stop-color="#172536" stop-opacity=".88"/></radialGradient></defs>
+<rect x="282" y="117" width="196" height="139" rx="0" fill="url(#dark270)" stroke="none" stroke-width="1.5"/>
+<text x="380" y="247" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">Light centre</text>
+<rect x="520" y="52" width="220" height="222" rx="8" fill="#fff" stroke="#c9d6e2" stroke-width="1.5"/>
+<text x="532" y="77" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#8a5b14" text-anchor="start">Additive halo</text>
+<text x="532" y="101" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#47596b" text-anchor="start">Add warm colour</text>
+<rect x="532" y="117" width="196" height="139" rx="0" fill="#647d88" stroke="#627c92" stroke-width="1.5"/>
+<path d="M532 117V256" fill="none" stroke="#8aa0aa" stroke-width="1"/>
+<path d="M581 117V256" fill="none" stroke="#8aa0aa" stroke-width="1"/>
+<path d="M630 117V256" fill="none" stroke="#8aa0aa" stroke-width="1"/>
+<path d="M679 117V256" fill="none" stroke="#8aa0aa" stroke-width="1"/>
+<path d="M728 117V256" fill="none" stroke="#8aa0aa" stroke-width="1"/>
+<path d="M532 117H728" fill="none" stroke="#8aa0aa" stroke-width="1"/>
+<path d="M532 163H728" fill="none" stroke="#8aa0aa" stroke-width="1"/>
+<path d="M532 209H728" fill="none" stroke="#8aa0aa" stroke-width="1"/>
+<rect x="540" y="124" width="44" height="35" rx="2" fill="#a7a271" stroke="#627c92" stroke-width="1.5"/>
+<rect x="669" y="197" width="48" height="30" rx="2" fill="#7fbaad" stroke="#627c92" stroke-width="1.5"/>
+<rect x="619" y="181" width="23" height="30" rx="3" fill="#a5c8e0" stroke="#1565c0" stroke-width="1.5"/>
+<defs><radialGradient id="dark520"><stop stop-color="#172536" stop-opacity="0"/><stop offset=".7" stop-color="#172536" stop-opacity=".25"/><stop offset="1" stop-color="#172536" stop-opacity=".88"/></radialGradient></defs>
+<rect x="532" y="117" width="196" height="139" rx="0" fill="url(#dark520)" stroke="none" stroke-width="1.5"/>
+<circle cx="630" cy="181" r="46" fill="url(#warm)" stroke="none" stroke-width="1.5"/>
+<text x="630" y="247" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">Light centre</text>
+<path d="M240 185L270 185" fill="none" stroke="#627c92" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M490 185L520 185" fill="none" stroke="#627c92" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="20" y="302" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#47596b" text-anchor="start">bm_subtract changes the darkness layer, revealing existing scene colours.</text>
+<text x="20" y="321" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#47596b" text-anchor="start">A separate visible Draw event with bm_add adds colour under the overlay. Reset to bm_normal.</text>
+</svg>

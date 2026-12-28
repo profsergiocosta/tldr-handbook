@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="413" viewBox="0 0 760 413" role="img" aria-labelledby="title desc"><title id="title">Place the lantern ahead of the leader</title><desc id="desc">DIR is clockwise from up; a centred cookie moves 40 pixels from the actor midpoint, not from the sprite corner.</desc><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#627c92"/></marker><radialGradient id="light"><stop stop-color="#fff" stop-opacity="1"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><radialGradient id="warm"><stop stop-color="#fcb342" stop-opacity=".75"/><stop offset="1" stop-color="#fcb342" stop-opacity="0"/></radialGradient></defs>
+<rect x="0" y="0" width="760" height="413" rx="0" fill="#f4f7fb" stroke="none" stroke-width="1.5"/>
+<text x="20" y="32" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#263238" text-anchor="start">Place the lantern ahead of the leader</text>
+<rect x="20" y="52" width="395" height="332" rx="8" fill="#fff" stroke="#627c92" stroke-width="1.5"/>
+<circle cx="217" cy="139" r="29" fill="#dce8f4" stroke="#1565c0" stroke-width="1"/>
+<path d="M217 217L217 139" fill="none" stroke="#627c92" stroke-width="2" marker-end="url(#arrow)"/>
+<circle cx="295" cy="217" r="29" fill="#dce8f4" stroke="#007c91" stroke-width="1"/>
+<path d="M217 217L295 217" fill="none" stroke="#627c92" stroke-width="2" marker-end="url(#arrow)"/>
+<circle cx="217" cy="295" r="29" fill="#dce8f4" stroke="#1565c0" stroke-width="1"/>
+<path d="M217 217L217 295" fill="none" stroke="#627c92" stroke-width="2" marker-end="url(#arrow)"/>
+<circle cx="139" cy="217" r="29" fill="#dce8f4" stroke="#007c91" stroke-width="1"/>
+<path d="M217 217L139 217" fill="none" stroke="#627c92" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="217" y="105" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#1565c0" text-anchor="middle">UP = 0°</text>
+<text x="295" y="264" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#007c91" text-anchor="middle">RIGHT = 90°</text>
+<text x="217" y="349" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#1565c0" text-anchor="middle">DOWN = 180°</text>
+<text x="139" y="264" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#007c91" text-anchor="middle">LEFT = 270°</text>
+<rect x="204" y="207" width="26" height="33" rx="3" fill="#bad5c3" stroke="#2e7d32" stroke-width="1.5"/>
+<circle cx="217" cy="203" r="11" fill="#e2e2d1" stroke="white" stroke-width="1.5"/>
+<circle cx="217" cy="217" r="4" fill="#2e7d32" stroke="white" stroke-width="1.5"/>
+<text x="217" y="370" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#47596b" text-anchor="middle">Each arrow = 40 px; +x right, +y down</text>
+<rect x="430" y="52" width="310" height="104" rx="8" fill="#fff" stroke="#c9d6e2" stroke-width="1.5"/>
+<text x="442" y="77" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#007c91" text-anchor="start">Offsets (40 px)</text>
+<text x="442" y="101" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#47596b" text-anchor="start">UP: (0, −40)     RIGHT: (+40, 0)</text>
+<text x="442" y="121" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#47596b" text-anchor="start">DOWN: (0, +40) LEFT: (−40, 0)</text>
+<rect x="430" y="170" width="310" height="214" rx="8" fill="#fff" stroke="#c9d6e2" stroke-width="1.5"/>
+<text x="442" y="195" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#2e7d32" text-anchor="start">Sprite origin</text>
+<text x="442" y="219" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#47596b" text-anchor="start">128 × 128 light cookie</text>
+<text x="442" y="239" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#47596b" text-anchor="start">Middle Centre = (64, 64)</text>
+<rect x="450" y="247" width="114" height="111" rx="0" fill="#33445a" stroke="#627c92" stroke-width="1.5"/>
+<circle cx="507" cy="302" r="54" fill="url(#light)" stroke="none" stroke-width="1.5"/>
+<circle cx="450" cy="247" r="5" fill="#ad383b" stroke="white" stroke-width="1.5"/>
+<text x="507" y="375" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#ad383b" text-anchor="middle">Top Left: bias</text>
+<rect x="595" y="247" width="114" height="111" rx="0" fill="#33445a" stroke="#627c92" stroke-width="1.5"/>
+<circle cx="652" cy="302" r="54" fill="url(#light)" stroke="none" stroke-width="1.5"/>
+<circle cx="652" cy="302" r="5" fill="#2e7d32" stroke="white" stroke-width="1.5"/>
+<text x="652" y="375" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#2e7d32" text-anchor="middle">Middle Centre</text>
+<text x="20" y="402" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#47596b" text-anchor="start">x = leader.x + 40 × sin(rad); y = leader.s_get_middle_y() − 40 × cos(rad).</text>
+</svg>

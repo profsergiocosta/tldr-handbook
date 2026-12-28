@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="294" viewBox="0 0 760 294" role="img" aria-labelledby="title desc"><title id="title">Wrap the camera and the whole party together</title><desc id="desc">Example leftward wrap moves all party members and the camera by the same positive delta.</desc><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#627c92"/></marker><radialGradient id="light"><stop stop-color="#fff" stop-opacity="1"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><radialGradient id="warm"><stop stop-color="#fcb342" stop-opacity=".75"/><stop offset="1" stop-color="#fcb342" stop-opacity="0"/></radialGradient></defs>
+<rect x="0" y="0" width="760" height="294" rx="0" fill="#f4f7fb" stroke="none" stroke-width="1.5"/>
+<text x="20" y="32" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#263238" text-anchor="start">Wrap the camera and the whole party together</text>
+<rect x="20" y="55" width="340" height="186" rx="8" fill="#fff" stroke="#627c92" stroke-width="1.5"/>
+<rect x="400" y="55" width="340" height="186" rx="8" fill="#fff" stroke="#627c92" stroke-width="1.5"/>
+<text x="34" y="81" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#1565c0" text-anchor="start">Before left-edge wrap</text>
+<rect x="34" y="96" width="312" height="108" rx="0" fill="#e7edf4" stroke="#627c92" stroke-width="1.5"/>
+<rect x="37" y="96" width="14" height="108" rx="0" fill="#ffe2b6" stroke="#8a5b14" stroke-width="1.5"/>
+<circle cx="60" cy="162" r="7" fill="#2e7d32" stroke="white" stroke-width="1.5"/>
+<circle cx="83" cy="162" r="7" fill="#007c91" stroke="white" stroke-width="1.5"/>
+<circle cx="106" cy="162" r="7" fill="#007c91" stroke="white" stroke-width="1.5"/>
+<rect x="36" y="122" width="90" height="80" rx="0" fill="none" stroke="#1565c0" stroke-width="2"/>
+<path d="M52 162L36 162" fill="none" stroke="#627c92" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="190" y="226" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#47596b" text-anchor="middle">Camera + followers + leader</text>
+<text x="414" y="81" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#1565c0" text-anchor="start">After wrap</text>
+<rect x="414" y="96" width="312" height="108" rx="0" fill="#e7edf4" stroke="#627c92" stroke-width="1.5"/>
+<rect x="701" y="96" width="14" height="108" rx="0" fill="#ffe2b6" stroke="#8a5b14" stroke-width="1.5"/>
+<circle cx="634" cy="162" r="7" fill="#2e7d32" stroke="white" stroke-width="1.5"/>
+<circle cx="657" cy="162" r="7" fill="#007c91" stroke="white" stroke-width="1.5"/>
+<circle cx="680" cy="162" r="7" fill="#007c91" stroke="white" stroke-width="1.5"/>
+<rect x="610" y="122" width="90" height="80" rx="0" fill="none" stroke="#1565c0" stroke-width="2"/>
+<path d="M626 162L610 162" fill="none" stroke="#627c92" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="570" y="226" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#47596b" text-anchor="middle">Camera + followers + leader</text>
+<path d="M360 150L400 150" fill="none" stroke="#627c92" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="20" y="265" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#47596b" text-anchor="start">dx = room_width − 80, dy = 0 for a left wrap; the reverse uses the negative dx.</text>
+<text x="20" y="284" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#47596b" text-anchor="start">The positions are schematic. Keep the arrival clear of the opposite trigger.</text>
+</svg>
