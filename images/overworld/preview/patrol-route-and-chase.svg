@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="352" viewBox="0 0 760 352" role="img" aria-labelledby="title desc"><title id="title">Patrol route and detection are separate</title><desc id="desc">A closed back-and-forth path between two points, with a distance threshold around the patrol actor.</desc><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#627c92"/></marker><radialGradient id="light"><stop stop-color="#fff" stop-opacity="1"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><radialGradient id="warm"><stop stop-color="#fcb342" stop-opacity=".75"/><stop offset="1" stop-color="#fcb342" stop-opacity="0"/></radialGradient></defs>
+<rect x="0" y="0" width="760" height="352" rx="0" fill="#f4f7fb" stroke="none" stroke-width="1.5"/>
+<text x="20" y="32" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#263238" text-anchor="start">Patrol route and detection are separate</text>
+<rect x="20" y="52" width="480" height="274" rx="8" fill="#fff" stroke="#627c92" stroke-width="1.5"/>
+<rect x="38" y="86" width="444" height="218" rx="4" fill="#e1eaf1" stroke="#627c92" stroke-width="1.5"/>
+<circle cx="260.0" cy="195.0" r="83.25" fill="#cbe4f0" stroke="#007c91" stroke-width="1"/>
+<path d="M135.125 187.0H384.875" fill="none" stroke="#627c92" stroke-width="2.4" marker-end="url(#arrow)"/>
+<path d="M384.875 203.0H135.125" fill="none" stroke="#627c92" stroke-width="2.4" marker-end="url(#arrow)"/>
+<circle cx="135.125" cy="195.0" r="5" fill="#1565c0" stroke="white" stroke-width="1.5"/>
+<circle cx="384.875" cy="195.0" r="5" fill="#1565c0" stroke="white" stroke-width="1.5"/>
+<text x="135.125" y="227.0" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#1565c0" text-anchor="middle">(70, 120)</text>
+<text x="384.875" y="227.0" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#1565c0" text-anchor="middle">(250, 120)</text>
+<rect x="249.0" y="184.0" width="22" height="22" rx="3" fill="#d1e5f6" stroke="#1565c0" stroke-width="1.5"/>
+<text x="260.0" y="175.0" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#1565c0" text-anchor="middle">Enemy</text>
+<circle cx="287.75" cy="249.0" r="7" fill="#2e7d32" stroke="white" stroke-width="1.5"/>
+<path d="M264.0 208.0L283.75 239.0" fill="none" stroke="#627c92" stroke-width="2" marker-end="url(#arrow)" stroke-dasharray="5 4"/>
+<text x="301.75" y="255.0" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#2e7d32" text-anchor="start">Leader</text>
+<rect x="518" y="52" width="222" height="112" rx="8" fill="#fff" stroke="#c9d6e2" stroke-width="1.5"/>
+<text x="530" y="77" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#1565c0" text-anchor="start">Path</text>
+<text x="530" y="101" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#47596b" text-anchor="start">Closed route</text>
+<text x="530" y="121" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#47596b" text-anchor="start">Absolute room positions</text>
+<text x="530" y="141" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#47596b" text-anchor="start">idle_path_spd = 2</text>
+<rect x="518" y="178" width="222" height="148" rx="8" fill="#fff" stroke="#c9d6e2" stroke-width="1.5"/>
+<text x="530" y="203" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#007c91" text-anchor="start">Detection</text>
+<text x="530" y="227" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#47596b" text-anchor="start">chase_dist = 60</text>
+<text x="530" y="247" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#47596b" text-anchor="start">chase_spd = 4</text>
+<text x="530" y="267" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#47596b" text-anchor="start">Measured to the leader;</text>
+<text x="530" y="287" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#47596b" text-anchor="start">not a line-of-sight test.</text>
+<text x="20" y="342" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#47596b" text-anchor="start">The coloured region is schematic: distance is measured from the enemy bounds, not from the path.</text>
+</svg>

@@ -2506,7 +2506,7 @@
 <p class="admonition-title">Optional chapter</p>
 <p>This chapter is part of <em>More of the world</em>: mechanics you can add once the game has rooms, dialogue and a fight. Nothing in Parts 1 to 5 depends on it. I checked its object, variable and function names against the engine source (tlDR Engine, November 2026), but I have not built this section in GameMaker; if a step does not behave as written, treat it as a bug in this chapter.</p>
 </div>
-<p>DELTARUNE Chapter 2 introduced vertical climbing sections — Kris scaling towering book shelves, castle spires, and wire fences while followers wait or cheer from below. tlDR Engine includes a dedicated, physics-based <strong>Climbing System</strong> (<code>scripts/climb/climb.gml</code>, <code>objects/o_dev_climb_controller/</code>) that handles vertical movement, wall hopping, falling physics, and smooth entry/exit transitions.</p>
+<p>A climbing section is a change of movement rules: the player can move along a vertical surface instead of a walkable floor. In DELTARUNE, these sections let the leader climb while followers wait below. tlDR Engine includes a dedicated, physics-based <strong>Climbing System</strong> (<code>scripts/climb/climb.gml</code>, <code>objects/o_dev_climb_controller/</code>) that handles vertical movement, wall hopping, falling physics, and smooth entry/exit transitions.</p>
 <p>This chapter explains how the climbing system works, followed by a step-by-step tutorial to build a complete vertical climbing section from scratch.</p>
 <hr />
 <h2 id="how-climbing-works-in-the-engine">How climbing works in the engine<a class="headerlink" href="#how-climbing-works-in-the-engine" title="Permanent link">&para;</a></h2>
@@ -2558,10 +2558,7 @@
 <hr />
 <h2 id="tutorial-your-first-climbing-wall-in-5-steps">Tutorial: Your first climbing wall in 5 steps<a class="headerlink" href="#tutorial-your-first-climbing-wall-in-5-steps" title="Permanent link">&para;</a></h2>
 <p>Let's build a 200-pixel vertical wall climb with a floor entry trigger, climbable grip tiles, a gap to leap over, and a summit landing where Susie and followers rejoin you.</p>
-<pre class="mermaid"><code>graph TD
-    A["Floor Entry: o_dev_climb_auto"] --&gt;|Hop onto wall| B["Grip Surface: o_dev_climb_tile"]
-    B --&gt;|Climb &amp; Leap Gaps| C["Summit Trigger: o_dev_climb_auto"]
-    C --&gt;|Auto-Jump &amp; Land| D["Upper Floor: o_dev_marker_climb"]</code></pre>
+<p><img alt="A climbing wall with individual 20 by 20 grips, bottom automatic trigger, summit trigger overlapping the top row, and separate ground landing markers outside both triggers." src="../../images/overworld/preview/climbing-wall-layout.svg" /></p>
 <h3 id="step-0-prepare-the-room-layers">Step 0 — Prepare the room layers<a class="headerlink" href="#step-0-prepare-the-room-layers" title="Permanent link">&para;</a></h3>
 <ol>
 <li>Open your room in the GameMaker Room Editor.</li>
@@ -2574,7 +2571,7 @@
 <h3 id="step-1-place-the-climbable-tiles-o_dev_climb_tile">Step 1 — Place the climbable tiles (<code>o_dev_climb_tile</code>)<a class="headerlink" href="#step-1-place-the-climbable-tiles-o_dev_climb_tile" title="Permanent link">&para;</a></h3>
 <ol>
 <li>Select the <strong><code>collisions</code></strong> layer (depth <code>0</code>).</li>
-<li>Place individual, unscaled <strong><code>o_dev_climb_tile</code></strong> instances in a 20 × 20 grid across the climbable wall. The controller searches for nearby tiles and moves towards their positions, so one giant stretched instance is not a grid of grips.</li>
+<li>Place individual, unscaled <strong><code>o_dev_climb_tile</code></strong> instances in a 20 × 20 grid across the climbable wall. Their sprite origin is <strong>Middle Centre (10, 10)</strong> (<code>sprites/spr_dev_climb_tile/spr_dev_climb_tile.yy</code>), so align their centres rather than their upper-left corners. The controller searches for nearby tiles and moves towards their positions, so one giant stretched instance is not a grid of grips.</li>
 <li>First test a continuous grid. Then remove one tile to create a small gap and test a charged jump.</li>
 </ol>
 <p>Each climb tile has default properties in <code>objects/o_dev_climb_tile/Create_0.gml</code>:
@@ -2600,7 +2597,7 @@
 <h3 id="step-4-place-the-landing-marker-o_dev_marker_climb">Step 4 — Place the landing marker (<code>o_dev_marker_climb</code>)<a class="headerlink" href="#step-4-place-the-landing-marker-o_dev_marker_climb" title="Permanent link">&para;</a></h3>
 <ol>
 <li>Drag <strong><code>o_dev_marker_climb</code></strong> onto the solid floor just above the ledge where you want Kris to stand.</li>
-<li>Add another <code>o_dev_marker_climb</code> on walkable floor at the bottom for the return journey. Keep both landing spots clear of <code>o_block</code> walls. An optional <code>o_dev_climb_catcher</code> at the bottom stops climbing at the current position if a falling player reaches it.</li>
+<li>Add another <code>o_dev_marker_climb</code> on walkable floor at the bottom for the return journey. Keep both landing spots clear of <code>o_block</code> walls and outside the auto triggers so landing does not immediately start another climb. An optional <code>o_dev_climb_catcher</code> at the bottom stops climbing at the current position if a falling player reaches it.</li>
 </ol>
 <p>When the summit trigger detects the climber:
 - Kris leaps from the wall onto <code>o_dev_marker_climb</code> with <code>actor_movement_jump_into</code>.
@@ -2626,6 +2623,8 @@
 </ul>
 <hr />
 <h2 id="climbing-controls-mechanics">Climbing controls &amp; mechanics<a class="headerlink" href="#climbing-controls-mechanics" title="Permanent link">&para;</a></h2>
+<p><img alt="Centres of adjacent grips are 20 pixels apart; with one grip missing, the next valid centre is 40 pixels away. Use a charged jump to reach a valid grip." src="../../images/overworld/preview/climbing-grip-gap.svg" /></p>
+<p>Start with a complete grid, then remove one interior tile. Do not put the missing or disabled grip at the entry: the initial jump uses the nearest tile, without checking <code>can_climb</code> (<code>scripts/climb/climb.gml</code>).</p>
 <p>The climbing controller (<code>objects/o_dev_climb_controller/</code>) manages physics while on the wall:</p>
 <table>
 <thead>

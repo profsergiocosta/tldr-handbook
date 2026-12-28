@@ -2462,21 +2462,17 @@
 <p class="admonition-title">Optional chapter</p>
 <p>This chapter is part of <em>More of the world</em>: mechanics you can add once the game has rooms, dialogue and a fight. Nothing in Parts 1 to 5 depends on it. I checked its object, variable and function names against the engine source (tlDR Engine, November 2026), but I have not built this section in GameMaker; if a step does not behave as written, treat it as a bug in this chapter.</p>
 </div>
-<p>Overworld gameplay in DELTARUNE is dynamic and hazardous: enemies roam along patrol paths, spot the party with an exclamation mark, and chase you down. Furthermore, certain areas switch into a <strong>real-time bullet-dodging mode</strong> directly on the map — dodging speeding cars in Cyber City or dancing shadows in the Forest without opening the turn-based battle screen.</p>
+<p>Exploration does not have to stop whenever a character encounters danger. A roaming enemy can spot and chase the party, opening a turn-based fight on contact. A hazardous area can instead use <strong>real-time dodging</strong>, where moving obstacles can hurt the party without opening the battle screen. DELTARUNE uses both approaches.</p>
 <p>tlDR Engine implements both systems:
 1. <strong>Enemy Overworld Actors</strong> (<code>o_actor_e</code>, <code>o_trigger_enemy_chase</code>) — patrol paths, distance-based chasing, and battle initialization.
 2. <strong>Overworld Dodging System</strong> (<code>scripts/dodge/dodge.gml</code>, <code>o_trigger_dodge</code>, <code>o_dodge_controller</code>) — real-time red SOUL control, ambient bullet collision, and map darken shaders.</p>
 <p>This chapter explains both systems, followed by a hands-on tutorial to set up an enemy patrol and a real-time hazard street crossing.</p>
 <hr />
 <h2 id="how-overworld-enemies-and-dodging-work">How overworld enemies and dodging work<a class="headerlink" href="#how-overworld-enemies-and-dodging-work" title="Permanent link">&para;</a></h2>
-<pre class="mermaid"><code>graph LR
-    A["Patrol: o_actor_e on Path"] --&gt;|Player enters chase_dist| B["Alert: snd_exclamation"]
-    B --&gt;|Chase Player| C["Contact: enc_start()"]
-    D["Step into o_trigger_dodge"] --&gt;|dodge_on()| E["Red SOUL appears on Map"]
-    E --&gt;|Dodge o_dodge_bullet| F["Real-time Damage"]</code></pre>
+<p><img alt="Patrolling enemies notice the leader, chase and start a separate encounter on contact. Entering a dodge zone keeps play on the map, where a hazard hit reduces party HP; leaving the last active zone turns dodge mode off." src="../../images/overworld/preview/patrol-versus-dodge.svg" /></p>
 <ol>
-<li><strong>Enemy roaming:</strong> An enemy derived from <code>o_actor_e</code> can follow a predefined Path. If the party leader enters <code>chase_dist</code> (or enters an <code>o_trigger_enemy_chase</code>), the enemy alerts with <code>snd_exclamation</code> and sprints toward Kris. Touching the enemy starts the battle encounter (<code>enc_start</code>).</li>
-<li><strong>Real-time dodging:</strong> Stepping into an <code>o_trigger_dodge</code> activates <code>dodge_on()</code>. Kris's red SOUL (<code>o_dodge_soul</code>) appears on the map, background elements configured for dodge dimming can darken (<code>dodge_darken_self()</code>), and hazards parented to <code>o_dodge_bullet</code> damage party HP directly in real-time.</li>
+<li><strong>Enemy roaming:</strong> An enemy derived from <code>o_actor_e</code> can follow a predefined Path. If the party leader enters <code>chase_dist</code> (or enters an <code>o_trigger_enemy_chase</code>), the enemy alerts with <code>snd_exclamation</code> and sprints toward Kris. Touching the enemy starts the battle encounter through <code>encounter._start()</code> (<code>objects/o_actor_e/Step_0.gml</code>). The alert lasts 30 frames before the active chase starts.</li>
+<li><strong>Real-time dodging:</strong> Stepping into an <code>o_trigger_dodge</code> activates <code>dodge_on()</code>. A red SOUL (<code>o_dodge_soul</code>, the small collision target that follows the leader) appears on the map, background elements configured for dodge dimming can darken (<code>dodge_darken_self()</code>), and hazards parented to <code>o_dodge_bullet</code> damage party HP directly in real-time.</li>
 </ol>
 <hr />
 <h2 id="tutorial-your-first-hazard-and-chase-in-5-steps">Tutorial: Your first hazard and chase in 5 steps<a class="headerlink" href="#tutorial-your-first-hazard-and-chase-in-5-steps" title="Permanent link">&para;</a></h2>
@@ -2485,6 +2481,7 @@
 2. A street crossing where stepping onto the asphalt spawns the red SOUL to dodge oncoming hazards.</p>
 <hr />
 <h3 id="step-0-create-the-patrol-path-asset">Step 0 — Create the patrol path asset<a class="headerlink" href="#step-0-create-the-patrol-path-asset" title="Permanent link">&para;</a></h3>
+<p><img alt="Closed horizontal patrol from (70, 120) to (250, 120), with separate distance-based chase detection around the enemy." src="../../images/overworld/preview/patrol-route-and-chase.svg" /></p>
 <ol>
 <li>In the GameMaker <strong>Asset Browser</strong>, right-click <code>Paths</code> → <strong>Create</strong> → <strong>Path</strong>.</li>
 <li>Name it <strong><code>path_corridor_patrol</code></strong>.</li>
@@ -2524,7 +2521,7 @@
 <tr>
 <td><strong><code>chase_dist</code></strong></td>
 <td><code>60</code></td>
-<td>Detection radius in pixels.</td>
+<td>Distance threshold in pixels (from the enemy bounds to the leader).</td>
 </tr>
 <tr>
 <td><strong><code>chase_spd</code></strong></td>
@@ -2538,7 +2535,7 @@
 </tr>
 </tbody>
 </table>
-<p>When the room boots, the enemy walks back and forth along the path. If Kris walks within 60px, it alerts with an exclamation mark and chases Kris. This test uses a distance threshold, not a line-of-sight system; do not rely on walls automatically hiding the player.</p>
+<p>When the room boots, the enemy walks back and forth along the path. If Kris walks within 60px, it alerts with an exclamation mark and begins the chase after 30 frames. This test uses a distance threshold, not a line-of-sight system; do not rely on walls automatically hiding the player.</p>
 <hr />
 <h3 id="step-2-place-the-dodge-zone-o_trigger_dodge">Step 2 — Place the dodge zone (<code>o_trigger_dodge</code>)<a class="headerlink" href="#step-2-place-the-dodge-zone-o_trigger_dodge" title="Permanent link">&para;</a></h3>
 <ol>
@@ -2548,7 +2545,7 @@
 </ol>
 <p><code>o_trigger_dodge</code> handles all state management automatically (<code>objects/o_trigger_dodge/Create_0.gml</code>):
 - <strong>Entering:</strong> Calls <code>dodge_on()</code> → Spawns <code>o_dodge_soul</code> over Kris and enables real-time damage.
-- <strong>Exiting:</strong> Calls <code>dodge_off()</code> → Destroys <code>o_dodge_soul</code> and restores normal overworld control.</p>
+- <strong>Exiting the last active zone:</strong> Calls <code>dodge_off()</code> → The controller fades out the dodge effect and the soul removes itself once its alpha reaches zero. The leader is still controlled using ordinary map movement.</p>
 <hr />
 <h3 id="step-3-create-an-overworld-hazard-bullet-o_hazard_car">Step 3 — Create an overworld hazard bullet (<code>o_hazard_car</code>)<a class="headerlink" href="#step-3-create-an-overworld-hazard-bullet-o_hazard_car" title="Permanent link">&para;</a></h3>
 <p>Let's make a simple moving obstacle that crosses the road and damages the red SOUL:</p>
@@ -2572,6 +2569,7 @@
 </ol>
 <hr />
 <h3 id="step-4-place-a-hazard-spawner-in-the-room">Step 4 — Place a hazard spawner in the room<a class="headerlink" href="#step-4-place-a-hazard-spawner-in-the-room" title="Permanent link">&para;</a></h3>
+<p><img alt="A dodge zone across a road, cars moving left from a spawner, and the recurring 40-frame alarm checking dodge mode before creating a hazard." src="../../images/overworld/preview/hazard-spawner-alarm.svg" /></p>
 <p>The spawner is a small object of its own that uses an <strong>alarm</strong> to make a car every 40
 frames (<a href="../../getting-started/gamemaker-basics/#alarms">Alarms</a> explains them). An alarm
 belongs to its instance, so it stops by itself when the room ends and the spawner goes
@@ -2623,12 +2621,12 @@ longer exists. The engine stops its own time sources by hand when a room ends
 </code></pre></div>
 <hr />
 <h2 id="overworld-game-over-dodge_gameover">Overworld Game Over (<code>dodge_gameover</code>)<a class="headerlink" href="#overworld-game-over-dodge_gameover" title="Permanent link">&para;</a></h2>
-<p>If party HP reaches zero during overworld dodging, the engine executes <code>dodge_gameover()</code> (<code>scripts/dodge/dodge.gml:34</code>):</p>
+<p>An overworld hazard attacks the party, not just the leader. In the overworld, the defeat condition is <strong>every active party member at 1 HP or less</strong>; if at least one member still has more than 1 HP, downed members are held at 1 HP (<code>scripts/party_hp/party_hp.gml:96-110</code> and <code>:205-216</code>). The engine then executes <code>dodge_gameover()</code> (<code>scripts/dodge/dodge.gml:34</code>):</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>function dodge_gameover() {
 <a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>    // 1. Captures application_surface as a frozen screenshot
-<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>    // 2. Plays snd_hurt and cuts all music
-<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>    // 3. Spawns the soul shatter particle effect
-<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>    // 4. Transitions directly to room_gameover
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>    // 2. Creates persistent o_gameover at the soul's screen position
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>    // 3. Transitions directly to room_gameover
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>    // 4. Stops audio and plays snd_hurt (the game-over object handles the animation)
 <a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>}
 </code></pre></div>
 <hr />

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="368" viewBox="0 0 760 368" role="img" aria-labelledby="title desc"><title id="title">Two ways to face danger on the map</title><desc id="desc">Patrol and chase lead to a separate battle; a dodge zone keeps the player in the room and changes the hazard collision rules.</desc><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#627c92"/></marker><radialGradient id="light"><stop stop-color="#fff" stop-opacity="1"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><radialGradient id="warm"><stop stop-color="#fcb342" stop-opacity=".75"/><stop offset="1" stop-color="#fcb342" stop-opacity="0"/></radialGradient></defs>
+<rect x="0" y="0" width="760" height="368" rx="0" fill="#f4f7fb" stroke="none" stroke-width="1.5"/>
+<text x="20" y="32" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#263238" text-anchor="start">Two ways to face danger on the map</text>
+<rect x="20" y="52" width="350" height="64" rx="8" fill="#fff" stroke="#c9d6e2" stroke-width="1.5"/>
+<text x="32" y="77" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#1565c0" text-anchor="start">Patrol and chase</text>
+<rect x="390" y="52" width="350" height="64" rx="8" fill="#fff" stroke="#c9d6e2" stroke-width="1.5"/>
+<text x="402" y="77" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#007c91" text-anchor="start">Real-time dodge zone</text>
+<rect x="20" y="132" width="350" height="67" rx="8" fill="#fff" stroke="#c9d6e2" stroke-width="1.5"/>
+<text x="32" y="157" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#1565c0" text-anchor="start">Patrol</text>
+<text x="32" y="181" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#47596b" text-anchor="start">o_actor_e → idle_path</text>
+<rect x="390" y="132" width="350" height="67" rx="8" fill="#fff" stroke="#c9d6e2" stroke-width="1.5"/>
+<text x="402" y="157" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#007c91" text-anchor="start">Enter zone</text>
+<text x="402" y="181" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#47596b" text-anchor="start">o_trigger_dodge → dodge_on()</text>
+<path d="M195 199L195 214" fill="none" stroke="#627c92" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="20" y="214" width="350" height="67" rx="8" fill="#fff" stroke="#c9d6e2" stroke-width="1.5"/>
+<text x="32" y="239" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#8a5b14" text-anchor="start">Notice and approach</text>
+<text x="32" y="263" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#47596b" text-anchor="start">Distance threshold; 30-frame alert</text>
+<path d="M565 199L565 214" fill="none" stroke="#627c92" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="390" y="214" width="350" height="67" rx="8" fill="#fff" stroke="#c9d6e2" stroke-width="1.5"/>
+<text x="402" y="239" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#8a5b14" text-anchor="start">Soul follows leader</text>
+<text x="402" y="263" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#47596b" text-anchor="start">Hazard hit → party HP decreases</text>
+<path d="M195 281L195 296" fill="none" stroke="#627c92" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="20" y="296" width="350" height="60" rx="8" fill="#fff" stroke="#c9d6e2" stroke-width="1.5"/>
+<text x="32" y="321" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#2e7d32" text-anchor="start">Contact: open a battle</text>
+<text x="32" y="345" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#47596b" text-anchor="start">encounter._start()</text>
+<path d="M565 281L565 296" fill="none" stroke="#627c92" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="390" y="296" width="350" height="60" rx="8" fill="#fff" stroke="#c9d6e2" stroke-width="1.5"/>
+<text x="402" y="321" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#2e7d32" text-anchor="start">Leave last active zone</text>
+<text x="402" y="345" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#47596b" text-anchor="start">dodge_off() → fade out</text>
+</svg>

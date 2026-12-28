@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="316" viewBox="0 0 760 316" role="img" aria-labelledby="title desc"><title id="title">A hazard spawner is a repeating alarm</title><desc id="desc">The zone turns dodge mode on; the alarm creates hazards every 40 frames only while that mode is active.</desc><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#627c92"/></marker><radialGradient id="light"><stop stop-color="#fff" stop-opacity="1"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><radialGradient id="warm"><stop stop-color="#fcb342" stop-opacity=".75"/><stop offset="1" stop-color="#fcb342" stop-opacity="0"/></radialGradient></defs>
+<rect x="0" y="0" width="760" height="316" rx="0" fill="#f4f7fb" stroke="none" stroke-width="1.5"/>
+<text x="20" y="32" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#263238" text-anchor="start">A hazard spawner is a repeating alarm</text>
+<rect x="20" y="52" width="470" height="234" rx="8" fill="#fff" stroke="#627c92" stroke-width="1.5"/>
+<rect x="34" y="78" width="442" height="42" rx="0" fill="#e1e8ef" stroke="#627c92" stroke-width="1.5"/>
+<rect x="34" y="120" width="442" height="105" rx="0" fill="#dce4ef" stroke="#1565c0" stroke-width="1.5"/>
+<rect x="34" y="225" width="442" height="45" rx="0" fill="#e1e8ef" stroke="#627c92" stroke-width="1.5"/>
+<text x="50" y="102" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#47596b" text-anchor="start">Safe floor</text>
+<text x="50" y="248" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#47596b" text-anchor="start">Safe floor</text>
+<text x="48" y="140" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#1565c0" text-anchor="start">Dodge zone</text>
+<rect x="120" y="159" width="50" height="22" rx="3" fill="#f2c4c5" stroke="#ad383b" stroke-width="1.5"/>
+<path d="M115 170L77 170" fill="none" stroke="#627c92" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="260" y="159" width="50" height="22" rx="3" fill="#f2c4c5" stroke="#ad383b" stroke-width="1.5"/>
+<path d="M255 170L217 170" fill="none" stroke="#627c92" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="400" y="159" width="50" height="22" rx="3" fill="#f2c4c5" stroke="#ad383b" stroke-width="1.5"/>
+<path d="M395 170L357 170" fill="none" stroke="#627c92" stroke-width="2" marker-end="url(#arrow)"/>
+<circle cx="240" cy="201" r="7" fill="#ad383b" stroke="white" stroke-width="1.5"/>
+<text x="253" y="207" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#ad383b" text-anchor="start">Soul follows leader</text>
+<rect x="453" y="148" width="23" height="42" rx="2" fill="#ffe2b6" stroke="#8a5b14" stroke-width="1.5"/>
+<text x="445" y="141" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#8a5b14" text-anchor="end">Spawner</text>
+<rect x="508" y="52" width="232" height="100" rx="8" fill="#fff" stroke="#c9d6e2" stroke-width="1.5"/>
+<text x="520" y="77" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#8a5b14" text-anchor="start">Alarm 0</text>
+<text x="520" y="101" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#47596b" text-anchor="start">40 frames → check mode</text>
+<text x="520" y="121" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#47596b" text-anchor="start">Create car if mode is on</text>
+<text x="520" y="141" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#47596b" text-anchor="start">Set alarm[0] = 40 again</text>
+<rect x="508" y="166" width="232" height="120" rx="8" fill="#fff" stroke="#c9d6e2" stroke-width="1.5"/>
+<text x="520" y="191" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#ad383b" text-anchor="start">Hazard Step</text>
+<text x="520" y="215" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#47596b" text-anchor="start">x -= spd (5)</text>
+<text x="520" y="235" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#47596b" text-anchor="start">If x &lt; −50, destroy.</text>
+<text x="520" y="255" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#47596b" text-anchor="start">On soul hit: damage</text>
+<text x="520" y="275" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#47596b" text-anchor="start">and destroy the hazard.</text>
+<text x="20" y="304" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#47596b" text-anchor="start">Car motion is horizontal; the leader can move on the map, including out of the zone.</text>
+</svg>
