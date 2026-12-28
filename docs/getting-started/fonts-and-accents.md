@@ -31,6 +31,8 @@ The engine's fonts are **bitmap fonts**: every glyph is a slice of a prepared im
 
 `á` is 225. `ç` is 231. `ã` is 227. All above 127, so they are simply **not in the atlas**. GameMaker has nothing to draw and draws nothing.
 
+![The string still contains ê; the font lacks its glyph until the accent range is added and the atlas regenerated](../images/getting-started/preview/missing-glyph.svg)
+
 !!! info "This is not a UTF-8 problem"
     Your `.gml` is fine, the encoding is fine, GameMaker read the right string. The gap is at draw time only. Changing file encodings will not help.
 
@@ -101,6 +103,8 @@ Do not test in the middle of your game. A minimal room opens in two seconds and 
 
 ### Confirm the system sees it
 
+On Linux, use the fontconfig command below. On Windows or macOS, inspect the installed font in the system’s font manager instead.
+
 ```bash
 fc-list : family | grep -i "8bitoperator"
 ```
@@ -108,6 +112,8 @@ fc-list : family | grep -i "8bitoperator"
 It must print `8bitoperator JVE`. **That exact name matters** — it is what you will select inside GameMaker.
 
 ### Confirm it actually has the accents
+
+On Linux:
 
 ```bash
 fc-list ":lang=pt" family | grep -i "8bitoperator"
@@ -136,6 +142,8 @@ This is the step that costs the most time. The engine does not draw all text wit
 
 Which key maps to which asset lives in `datafiles/loc/fonts.json`.
 
+![Signs and dialogue, enemy speech, and menus resolve through different localization keys to three font assets](../images/getting-started/preview/text-font-mapping.svg)
+
 **Your test sign** takes this path:
 
 ```text
@@ -153,7 +161,7 @@ The enemy's speech bubble in a battle and the menus use the other two assets, so
 
 1. Open **`font_main_mono`** in the Asset Browser.
 2. In the **Font** field, replace `Monospaced JVE` with **`8bitoperator JVE`**.
-3. Under **Character Range**, click **Add** and enter *lower* = **192**, *upper* = **255**. That covers `À`–`ÿ`, every accented character in Portuguese, Spanish, French and German. Use 160 instead of 192 if you also want `º ª « » ¿`.
+3. Under **Character Range**, click **Add** and enter *lower* = **192**, *upper* = **255**. That covers `À`–`ÿ`, including the usual Portuguese accents and many Spanish, French and German characters. For characters outside Latin-1 (for example French œ), add their Unicode code points separately. Use 160 instead of 192 if you also want `º ª « » ¿`.
 4. **Force regeneration.** GameMaker only redraws the bitmap when something changes — nudge **Size** from `12` to `13` and back to `12`.
 5. **Ctrl+S.**
 
@@ -174,6 +182,8 @@ Run `RoomTest`. The sign should now read **`Bem-vindo, você é o campeão da na
 tlDR dialogue is **monospaced**: every character advances exactly 8 pixels. That is what gives the text its typewriter rhythm.
 
 `8bitoperator` is proportional — `.` advances 3px, `i` advances 7, `W` advances 8. Regenerating from it in step 4 gave the dialogue that variable spacing. This step puts the fixed advance back.
+
+![Proportional text spaces the next glyph at different distances; setting each glyph advance to eight pixels creates regular spacing without stretching the glyphs](../images/getting-started/preview/glyph-advance.svg)
 
 It is safe because no glyph in the font is drawn wider than 8px, so nothing can bleed into the next character.
 
