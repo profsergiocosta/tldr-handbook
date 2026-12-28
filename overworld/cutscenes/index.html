@@ -2684,6 +2684,7 @@
 <p>This chapter covers how the cutscene queue works, then a step-by-step tutorial for your first scripted scene, and then the building blocks for bigger ones. The full lists of functions and arguments are in the <a href="../../reference/cutscene-functions/">cutscene reference</a>.</p>
 <hr />
 <h2 id="how-the-cutscene-queue-works">How the cutscene queue works<a class="headerlink" href="#how-the-cutscene-queue-works" title="Permanent link">&para;</a></h2>
+<p>GameMaker supplies the struct, methods and time sources used by this system. The queue, <code>cutscene_create()</code>, <code>cutscene_play()</code> and its event stages are tlDR Engine conventions. The optional <strong><code>step</code></strong> method of a queued cutscene event is not the native GameMaker <strong>Step</strong> event.</p>
 <p>When you call <code>cutscene_create()</code>, the engine instantiates a <code>cutscene</code> struct (<code>scripts/cutscenes/cutscenes.gml:3</code>) and binds it as <code>global.current_cutscene</code>. Every subsequent <code>cutscene_*</code> helper pushes an event into its internal <code>queue</code> array.</p>
 <p>When you call <code>cutscene_play()</code>, the engine starts a continuous <code>time_source</code> loop:</p>
 <p><img alt="The cutscene is built before playback; each event calls once, checks its resume condition, steps while waiting, and finishes before the next event starts" src="../../images/overworld/preview/cutscene-queue.svg" /></p>
@@ -2714,7 +2715,7 @@
 <hr />
 <h2 id="moving-characters-actor_movement">Moving characters: <code>actor_movement</code><a class="headerlink" href="#moving-characters-actor_movement" title="Permanent link">&para;</a></h2>
 <p>A character walks in a cutscene with <code>cutscene_actor_move(who, movement)</code>. The <em>movement</em> says where to go and how long to take, and you build it with <code>new actor_movement(x, y, frames)</code>:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>// walk to room position (240, 180) in 30 frames (half a second at 60 FPS)
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>// walk to room position (240, 180) in 30 frames (one second at the engine’s default 30 FPS)
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>cutscene_actor_move(susie, new actor_movement(240, 180, 30))
 </code></pre></div>
 <p>By default the cutscene waits until the character arrives. A few more arguments can set the facing direction, make the position relative, or make it a jump; you will see <code>,,, DIR.RIGHT</code> in the tutorial, which skips two arguments and sets the direction. Every argument and the movement patterns (relative, waypoints, jumps) are in the <a href="../../reference/cutscene-functions/#actor_movement">cutscene reference</a>.</p>

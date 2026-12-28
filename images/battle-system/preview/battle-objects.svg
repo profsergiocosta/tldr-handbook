@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="414" viewBox="0 0 760 414" role="img" aria-labelledby="title desc">
+<title id="title">The battle controller and its objects</title>
+<desc id="desc">o_enc coordinates actions, enemy turn objects, the arena, soul and grazer. The enemies are data structs and have actors on screen. A bullet is a separate instance.</desc>
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4.5 0 9Z" fill="#627c92"/></marker></defs>
+<rect x="1" y="1" width="758" height="412" rx="20" fill="#f4f7fb" stroke="#c9d6e2" stroke-width="2"/>
+<text x="30" y="43" font-family="Inter, Arial, sans-serif" font-size="27" font-weight="700" fill="#263238" text-anchor="start">The battle controller and its objects</text>
+<rect x="270" y="66" width="220" height="69" rx="10" fill="#e5efff" stroke="#1565c0" stroke-width="1.5"/>
+<text x="284" y="93" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="700" fill="#1565c0" text-anchor="start">o_enc</text>
+<text x="284" y="116" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="400" fill="#47596b" text-anchor="start">Battle state + action queue</text>
+<path d="M380 135V157H141V174" fill="none" stroke="#627c92" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M380 157H380V174" fill="none" stroke="#627c92" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M380 157H619V174" fill="none" stroke="#627c92" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="30" y="176" width="222" height="66" rx="10" fill="#fff" stroke="#2e7d32" stroke-width="1.5"/>
+<text x="44" y="203" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="700" fill="#2e7d32" text-anchor="start">enemies[]</text>
+<text x="44" y="226" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="400" fill="#47596b" text-anchor="start">Data: HP, MERCY, ACTs</text>
+<rect x="269" y="176" width="222" height="66" rx="10" fill="#fff" stroke="#8a5b14" stroke-width="1.5"/>
+<text x="283" y="203" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="700" fill="#8a5b14" text-anchor="start">o_turn_*</text>
+<text x="283" y="226" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="400" fill="#47596b" text-anchor="start">Attack logic (can merge)</text>
+<rect x="508" y="176" width="222" height="66" rx="10" fill="#fff" stroke="#007c91" stroke-width="1.5"/>
+<text x="522" y="203" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="700" fill="#007c91" text-anchor="start">o_enc_box</text>
+<text x="522" y="226" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="400" fill="#47596b" text-anchor="start">Arena and walls</text>
+<path d="M141 243V267" fill="none" stroke="#627c92" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M380 243V267" fill="none" stroke="#627c92" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M619 243V267" fill="none" stroke="#627c92" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="30" y="269" width="222" height="67" rx="10" fill="#fff" stroke="#2e7d32" stroke-width="1.5"/>
+<text x="44" y="296" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="700" fill="#2e7d32" text-anchor="start">o_actor_e child</text>
+<text x="44" y="319" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="400" fill="#47596b" text-anchor="start">Enemy body / sprites</text>
+<rect x="269" y="269" width="222" height="67" rx="10" fill="#fff" stroke="#8a5b14" stroke-width="1.5"/>
+<text x="283" y="296" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="700" fill="#8a5b14" text-anchor="start">o_enc_bullet</text>
+<text x="283" y="319" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="400" fill="#47596b" text-anchor="start">Each projectile = instance</text>
+<rect x="508" y="269" width="222" height="67" rx="10" fill="#fff" stroke="#007c91" stroke-width="1.5"/>
+<text x="522" y="296" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="700" fill="#007c91" text-anchor="start">o_enc_soul</text>
+<text x="522" y="319" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="400" fill="#47596b" text-anchor="start">One dodging cursor</text>
+<path d="M619 338V353" fill="none" stroke="#627c92" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="619" y="374" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="700" fill="#007c91" text-anchor="middle">o_enc_soul_grazer</text>
+<text x="619" y="394" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#47596b" text-anchor="middle">Near-miss detector</text>
+<text x="30" y="369" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="400" fill="#47596b" text-anchor="start">Arrows show coordination, not inheritance.</text>
+</svg>

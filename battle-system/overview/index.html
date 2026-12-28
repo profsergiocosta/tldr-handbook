@@ -754,6 +754,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#what-the-player-actually-does" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What the player actually does
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#who-owns-what" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2264,6 +2275,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#what-the-player-actually-does" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What the player actually does
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#who-owns-what" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2380,12 +2402,27 @@
 
 
 <h1 id="how-a-fight-works">How a fight works<a class="headerlink" href="#how-a-fight-works" title="Permanent link">&para;</a></h1>
-<p><a href="../../getting-started/what-kind-of-game/">What kind of game is this</a> explains the design of a fight: FIGHT and ACT, MERCY, the dodging phase and the bullet colours. This chapter is the implementation: which object owns each part of a battle, and in what order things happen. You do not need to memorise it before <a href="../your-first-enemy/">Your first enemy</a>; come back when something in a fight surprises you.</p>
+<p><a href="../../getting-started/what-kind-of-game/">What kind of game is this</a> explains the design of a fight: FIGHT and ACT, MERCY, the dodging phase and the bullet colours. This chapter connects those ideas to the implementation, without assuming you have played the original games: which object owns each part of a battle, and in what order things happen. You do not need to memorise it before <a href="../your-first-enemy/">Your first enemy</a>; come back when something in a fight surprises you.</p>
 <div class="admonition info">
 <p class="admonition-title">The game runs at 30 FPS</p>
 <p><code>options/main/options_main.yy</code> sets <code>option_game_speed: 30</code>, and nothing calls <code>game_set_speed</code> anywhere. Every frame count in this book assumes 30. <code>timer_end = 60</code> is <strong>two</strong> seconds, not one.</p>
 </div>
+<h2 id="what-the-player-actually-does">What the player actually does<a class="headerlink" href="#what-the-player-actually-does" title="Permanent link">&para;</a></h2>
+<p>A <strong>party</strong> is the team of characters you control. An <strong>enemy</strong> is an opponent; an <strong>encounter</strong> is the entire fight, including the opponents, music and victory condition. A <strong>round</strong> starts with decisions and usually ends with a short real-time attack.</p>
+<ol>
+<li>Choose an action for each available party member with the arrow keys and confirm (<span class="keys"><kbd class="key-z">Z</kbd></span> / <span class="keys"><kbd class="key-enter">Enter</kbd></span>). Cancel (<span class="keys"><kbd class="key-x">X</kbd></span> / <span class="keys"><kbd class="key-shift">Shift</kbd></span>) lets you back out of a selection.</li>
+<li>The engine performs the chosen actions. HP (hit points) measures health; MERCY tracks how close an enemy is to being spared. TP (Tension Points) is a shared 0–100 resource used for spells. DEFEND can also generate TP.</li>
+<li>If the fight continues, a small arena opens. Move the <strong>soul</strong> (one shared red cursor) with the arrow keys to avoid bullets. You do not move the individual party members here. A damaging contact affects the party member(s) targeted by the attack.</li>
+<li>When the attack ends, choose actions again. A fight can end early when its victory condition is met; if the entire party is down, the game-over sequence starts.</li>
+</ol>
+<p><img alt="Three player-facing phases of a round and six available action types; ACT and MAGIC share a slot" src="../../images/battle-system/preview/player-round.svg" /></p>
+<p>For example, against a shy enemy, try a friendly ACT, survive the counterattack, and try SPARE when its MERCY reaches 100 (and it is sparable). It may take several rounds. You do not have to know the original game's characters or story to follow this example.</p>
+<div class="admonition note">
+<p class="admonition-title">GameMaker mechanics versus engine conventions</p>
+<p>GameMaker supplies objects, Create/Step/Destroy, User Events, collision masks and functions such as <code>instance_create_depth()</code>. The tlDR Engine supplies the battle state machine, custom constructors, <code>o_enc</code>, <code>o_turn</code>, and the meaning of User Events 0, 1 and 2 in a turn. Those numbers are <strong>not</strong> special battle events built into GameMaker.</p>
+</div>
 <h2 id="who-owns-what">Who owns what<a class="headerlink" href="#who-owns-what" title="Permanent link">&para;</a></h2>
+<p><img alt="The encounter controller coordinates enemy data and actors, attack controllers and bullets, arena, soul and grazer; arrows are not object inheritance" src="../../images/battle-system/preview/battle-objects.svg" /></p>
 <table>
 <thead>
 <tr>
@@ -2429,35 +2466,39 @@
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>o_enc.turn_count      // which round (0, 1, 2…)
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>o_enc.encounter_data  // the enc_set() in use, with its enemies[] array
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>o_enc.tp              // the magic bar, 0–100, fed by grazing
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>o_enc.turn_objects    // one turn object per enemy
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>o_enc.turn_objects    // turn object slots per enemy (identical turns may merge)
 <a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>o_enc.mybox           // the arena instance for this turn
 <a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>o_enc.mysoul          // the soul instance for this turn
 </code></pre></div>
 <h2 id="the-real-order-of-events">The real order of events<a class="headerlink" href="#the-real-order-of-events" title="Permanent link">&para;</a></h2>
 <p>This is the exact sequence from <code>objects/o_enc/Step_0.gml</code>, and it is worth memorising because the intuitive version is wrong in two places:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>MENU        → you pick actions
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>EXEC        → actions run (fixed order: act, item, power, spare, fight, defend)
-<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>              → ev_party_exec
-<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>DIALOGUE    → turn_objects are CREATED     ← the instances already exist here
-<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>              → User Event 0 on each turn_object   ("init")
-<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>              → ev_dialogue
-<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>              → attack targets are chosen
-<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>TURN        → o_enc_box and o_enc_soul are created
-<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>              → User Event 2 on each turn_object   ("box is created")
-<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>              → User Event 1 on each turn_object   ("turn starts")
-<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>              → ev_turn_start
-<a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a>              → … the turn runs …
-<a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a>              → ends when EVERY turn_object has been destroyed
-<a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a>              → the box closes
-<a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a>POST_TURN   → turn_count ++                ← already incremented
-<a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a>              → ev_post_turn
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>EXEC        → ev_party_exec
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>              → actions run (fixed order: act, item, power, spare, fight, defend)
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>DIALOGUE    → ev_pre_dialogue
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>              → turn_objects are CREATED     ← the instances already exist here
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>              → User Event 0 on each turn_object   ("init")
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>              → ev_dialogue
+<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>              → attack targets are chosen
+<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>TURN        → ev_turn
+<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>              → o_enc_box and o_enc_soul are created
+<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>              → User Event 2 on each turn_object   ("box is created")
+<a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a>              → wait for box opening
+<a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a>              → User Event 1 on each turn_object   ("turn starts")
+<a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a>              → ev_turn_start
+<a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a>              → … the turn runs …
+<a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a>              → ends when no fighting enemy has a live turn object
+<a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a>              → the box closes
+<a id="__codelineno-1-18" name="__codelineno-1-18" href="#__codelineno-1-18"></a>POST_TURN   → turn_count ++                ← already incremented
+<a id="__codelineno-1-19" name="__codelineno-1-19" href="#__codelineno-1-19"></a>              → ev_post_turn
 </code></pre></div>
+<p><img alt="Battle state sequence with early win and game-over exits, highlighting when turn objects and the arena are created" src="../../images/battle-system/preview/battle-states.svg" /></p>
 <p>Two traps:</p>
 <ul>
 <li><strong>The turn object is created before <code>ev_turn_start</code></strong>, not after. If you need to configure it from an enemy hook, the right place is <code>ev_dialogue</code> — or the turn object's own User Events.</li>
 <li><strong><code>turn_count</code> has already been incremented when <code>ev_post_turn</code> runs.</strong> Inside that hook it holds the <em>next</em> round's number.</li>
 </ul>
-<p>And note what ends a turn: not a timer on <code>o_enc</code>, but <strong>every turn object being destroyed</strong>. While one is alive, the box stays open.</p>
+<p>And note what ends a turn: not a timer on <code>o_enc</code>, but <strong>no fighting enemy having a surviving turn object</strong>. While such a turn is active, the box stays open. Identical turn objects may merge during initialization (see <a href="../the-arena/#step-7-two-sonsos">Two Sonsos</a>).</p>
 <h2 id="the-box">The box<a class="headerlink" href="#the-box" title="Permanent link">&para;</a></h2>
 <p><code>o_enc_box</code> is created centred, 75 × 75 by default:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>o_enc_box.x        // centre X
@@ -2483,15 +2524,16 @@
 </code></pre></div>
 <p>So <strong>User Event 0 on <code>o_enc_bullet</code> is the hit event</strong>. That is where the colour rule is checked, i-frames applied and damage dealt.</p>
 <h2 id="graze">Graze<a class="headerlink" href="#graze" title="Permanent link">&para;</a></h2>
+<p><img alt="Three schematic contact situations: miss, graze, and collision with the soul" src="../../images/battle-system/preview/graze-hit.svg" /></p>
 <p>A second object, <strong><code>o_enc_soul_grazer</code></strong>, follows the soul with a larger area. A <strong><code>SOLID</code></strong> bullet touching the ring but not the heart counts as a graze, and pays twice:</p>
 <ol>
 <li><strong>TP</strong> — the bullet's <code>graze</code> value (default 2) is added to <code>o_enc.tp</code>, capped at 100. TP pays for spells.</li>
-<li><strong>A shorter turn</strong> — the bullet's <code>time_points</code> (default 5) is subtracted from <code>timer_end</code> on every turn object with <code>shorten_by_tension = true</code>.</li>
+<li><strong>A shorter turn</strong> — the bullet's <code>time_points</code> (default 5) is subtracted from <code>timer_end</code> on eligible live turn objects with <code>shorten_by_tension = true</code>, a numeric timer limit and more than 10 frames remaining.</li>
 </ol>
 <p>Rules the engine enforces:</p>
 <ul>
 <li>Only <code>SOLID</code> bullets. Blue and orange are worth nothing.</li>
-<li>Grazing the same bullet again pays <code>graze/12</code> and <code>time_points/30</code> — you cannot farm one bullet.</li>
+<li>Repeated grazing of the currently tracked bullet pays <code>graze/12</code> and <code>time_points/30</code>, encouraging the player to approach new bullets.</li>
 <li>No grazing while invincible (<code>i_frames &gt; 0</code>), and none in the first 10 frames of a turn.</li>
 <li>The ring's <strong>size</strong> comes from the grazer sprite's scale, and grows with equipped items (<code>item_a_pink_ribbon</code> +20%, <code>item_a_twin_ribbon</code> +25%, capped at 2.5×).</li>
 </ul>
@@ -2515,7 +2557,7 @@
 </code></pre></div>
 <div class="admonition warning">
 <p class="admonition-title"><code>att</code> is not damage</p>
-<p>Damage is <code>5 * att</code>, minus the target's defence, times 2/3 if they are defending (<code>scripts/party_hp/party_hp.gml:225</code>). So <code>att: 4</code> costs about 20 HP, not 4. Think of it on the same scale as an enemy's <code>attack</code> stat.</p>
+<p>Damage starts at <code>5 * att</code>, subtracts 1–3 per defense point depending on the target’s HP thresholds, is multiplied by 2/3 if defending, then applies elemental resistance and rounds with a minimum of 1 (<code>scripts/party_hp/party_hp.gml:225</code>). So <code>att: 4</code> costs about 20 HP, not 4. Think of it on the same scale as an enemy's <code>attack</code> stat.</p>
 </div>
 <p><code>inside</code> does <strong>not</strong> control where a bullet spawns. It controls whether it is drawn onto the box's surface — that is, <strong>clipped by the walls</strong> (<code>objects/o_enc_bullet/Draw_0.gml</code>). Draw order comes from depth:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>DEPTH_ENCOUNTER.BULLETS_OUTSIDE  // -6500 — in front of everything, soul included
@@ -2586,7 +2628,7 @@
 <p><strong><code>__support_destroy_check()</code></strong> does <strong>not</strong> look at <code>timer_end</code>. It exists for support enemies (<code>am_support = true</code>): it destroys this turn when no <em>main</em> turn is left (<code>objects/o_turn/Create_0.gml:31</code>). On a normal turn it does nothing.</p>
 <div class="admonition danger">
 <p class="admonition-title">Nothing collects orphaned bullets</p>
-<p>Bullets that leave the box keep existing. Every turn object is responsible for its own cleanup, in its Destroy event — the engine does this in <code>o_ex_turn_complex_box/Destroy_0.gml</code>. Skip it and the next round starts with last round's litter flying across the screen.</p>
+<p>Bullets that leave the box keep existing. Every turn object is responsible for cleaning up what it spawned, in its Destroy event — the engine does this in <code>o_ex_turn_complex_box/Destroy_0.gml</code>. Skip it and the next round starts with last round's litter flying across the screen.</p>
 </div>
 <h2 id="where-to-go-next">Where to go next<a class="headerlink" href="#where-to-go-next" title="Permanent link">&para;</a></h2>
 <ul>
