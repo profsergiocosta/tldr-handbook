@@ -2680,9 +2680,7 @@ right-click <strong><code>room_bedroom</code></strong> → <strong>Duplicate</st
 order, <code>o_dev_world</code>, player marker and four <code>o_block</code> walls. Then check four things
 before you go on:</p>
 <ol>
-<li><strong>Delete what belongs only to the bedroom:</strong> the bed, the desk and the door
-   objects. Their <strong>Instance Creation Code</strong> was copied with them, so a copied door
-   would still show the bedroom's text, or, after Step 2, take you to the wrong place.</li>
+<li><strong>Delete what belongs only to the bedroom:</strong> the bed, desk, door and opening-text <code>o_trigger</code>. Delete the extra bed and desk collision blocks too, keeping only the four perimeter <code>o_block</code> instances. If you duplicate a later version of the bedroom, also remove any copied warp or landing marker. Their <strong>Instance Creation Code</strong> is copied with them.</li>
 <li><strong>Change the pictures:</strong> the wall on <code>walls</code> and the floor on <code>Background</code>
    (items 6 and 7).</li>
 <li><strong>Move the player marker</strong> to <code>(60, 100)</code> (item 4).</li>
@@ -2808,7 +2806,10 @@ the left edge is <code>140</code>, the bottom edge <code>20 + 40 = 60</code> and
 <code>40</code>, comes out at <code>(60, 100)</code>.</p>
 <p>A warp that is too high sits inside the back wall's <code>o_block</code>, where Kris can never
 reach it; one that is too low or to the side fires when Kris walks past the door.</p>
+<p><strong>Coordinates in the Inspector:</strong> a warp uses the Top Left origin of its 20 × 20 sprite; a landing marker uses its centre (10, 10). The player marker uses its character's feet. Set the instance X and Y and scales numerically instead of guessing from the picture. Later cave coordinates such as <code>250</code> and <code>50</code> are not multiples of the 20-pixel grid; temporarily disable snapping or enter them directly.</p>
 </div>
+<p><img alt="Zoom of the bedroom doorway: warp top-left at (140,60), 40 by 20 pixels ending at y79. The return landing marker is at (160,100), with Kris’s feet mask entirely outside the trigger." src="../../images/living-room/preview/doorway-warp-coordinates.svg" /></p>
+<p>This zoom shows the bedroom after both directions are configured (Step 3 adds the return marker). The warp here leaves the bedroom; the marker here is for warps <strong>entering</strong> it.</p>
 <p><strong>Test:</strong> go to <code>room_bedroom</code> with <span class="keys"><kbd class="key-tab">Tab</kbd></span> + <span class="keys"><kbd class="key-r">R</kbd></span> and walk up into the door. The door
 opens with a sound, the screen goes black, the door closes, and Kris is in the living
 room, below the bedroom door, facing down.</p>
@@ -2869,6 +2870,8 @@ the bedroom has no <code>o_dev_marker_land</code>, or its <code>m_id</code> is n
 <strong>not</strong> play again: when the bedroom is created again, its trigger is new, but the
 memory flag <code>bedroom/woke_up</code> is still set. The desk still remembers the drawing too.</p>
 <hr />
+<p><strong>Check the bedroom after Step 3.</strong> The new warp and landing marker are not replacements for the original player marker or opening-text trigger.</p>
+<p><img alt="Full bedroom plan with grid, all furniture, original player marker at (100,140), opening trigger, warp (140,60), and landing marker 0 at (160,100)." src="../../images/bedroom/preview/bedroom-warp-layout.svg" /></p>
 <h2 id="step-4-the-couch">Step 4 — The couch<a class="headerlink" href="#step-4-the-couch" title="Permanent link">&para;</a></h2>
 <p>The couch is the bed from <a href="../the-bedroom/#step-3-the-bed">The bedroom, Step 3</a> with
 another picture and other words.</p>
@@ -3045,6 +3048,8 @@ again: you have the key. Go to the bedroom and back: the door still knows.</p>
 only once Grandma has given the key.</p>
 </div>
 <hr />
+<p><strong>Check the living room in the Room Editor.</strong> P and L0 are two instances, placed at the same coordinates. The front door at the right is an interactable object, not a warp trigger.</p>
+<p><img alt="Living room plan: return warp at (40,60), player and landing marker 0 at (60,100), couch, Grandma, and interactive front door." src="../../images/living-room/preview/living-room-layout-plan.svg" /></p>
 <h2 id="testing-checklist">Testing checklist<a class="headerlink" href="#testing-checklist" title="Permanent link">&para;</a></h2>
 <ul>
 <li>[ ] Walking into the bedroom door goes to the living room, with the door sounds and a fade.</li>
