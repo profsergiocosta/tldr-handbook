@@ -2611,6 +2611,7 @@
 </tr>
 </tbody>
 </table>
+<p><img alt="Custom bullets inherit the base and selectively override Step, User Event 1 for drawing, or User Event 0 for hits" src="../../images/battle-system/preview/custom-bullet-events.svg" /></p>
 <p>The base's <code>Draw_0</code> decides <em>where</em> to draw — screen or box surface — and then calls <code>event_user(1)</code>. That is why custom visuals go in <code>Other_11</code>.</p>
 <h3 id="a-minimal-custom-bullet">A minimal custom bullet<a class="headerlink" href="#a-minimal-custom-bullet" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>// o_bullet_feather / Create_0.gml   (Parent: o_enc_bullet)
@@ -2631,8 +2632,8 @@
 <a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>draw_self()
 </code></pre></div>
 <h3 id="homing-done-properly">Homing done properly<a class="headerlink" href="#homing-done-properly" title="Permanent link">&para;</a></h3>
-<p>The naive version — recalculating <code>direction</code> toward the soul every frame — makes a bullet that is impossible to dodge, which is not a difficulty setting, it is a broken fight.</p>
-<p>The engine's own homing bullet, <code>o_enc_bullet_dark</code>, does something better: it accepts a <code>homing_target</code> in its creation struct and steers with <code>friction</code> and a shrinking scale, so it curves rather than snaps. Read its Create event for the full technique.</p>
+<p>Recalculating <code>direction</code> directly toward the soul every frame can make a fast projectile nearly impossible to dodge. If you want a tracking attack, give the player an opportunity to react and limit the projectile’s speed or turn rate.</p>
+<p>The engine's own homing bullet, <code>o_enc_bullet_dark</code>, does something better: it accepts a <code>homing_target</code> in its creation struct and limits heading changes in Step (adjusting by four degrees when the angular difference exceeds two). Read its Create and Step events; the exact direction calculation is specific to that attack. A generic homing bullet can use the same idea of limiting the turn rate.</p>
 <p>For most cases, <strong>aim once at spawn</strong>:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>instance_create(o_enc_bullet, xx, yy, DEPTH_ENCOUNTER.BULLETS_OUTSIDE, {
 <a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>    speed: 3,
@@ -2653,6 +2654,7 @@
 <a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>
 <a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>anime_set_loop(a, true)
 </code></pre></div>
+<p><img alt="Three alternatives: aim once at the initial target position, gradually steer a path, or animate x across timed keyframes" src="../../images/battle-system/preview/bullet-paths.svg" /></p>
 <p>The pattern is: <code>animate(...)</code> with <code>start = false</code>, chain more keyframes with <code>_add</code>, then <code>_start()</code>. <code>anime_set_loop</code> makes it repeat.</p>
 <p>Available curves are in <code>anime_curve</code> (<code>scripts/anime_functions/anime_functions.gml</code>): <code>linear</code>, <code>quad_*</code>, <code>cubic_*</code>, <code>quart_*</code>, <code>quint_*</code>, <code>expo_*</code>, <code>sine_*</code>, <code>circ_*</code>, <code>back_*</code>, <code>elastic_*</code>, <code>bounce_*</code>, <code>hold</code> — each with <code>_in</code>, <code>_out</code> and <code>_in_out</code> variants.</p>
 <div class="admonition tip">
@@ -2669,6 +2671,7 @@
 <a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>assign_unique_patterns = true      // default
 </code></pre></div>
 <p>The base's <strong>User Event 2</strong> shuffles the pool and assigns <code>pattern</code> — using <code>??=</code>, so it only fills a pattern you have not already set. With <code>assign_unique_patterns</code> on, several enemies of the same type try to get <em>different</em> patterns rather than all rolling the same one.</p>
+<p><img alt="Pattern selection uses a preassigned state value when present or chooses from the pool when undefined" src="../../images/battle-system/preview/pattern-selection.svg" /></p>
 <p>Then branch in the Step, exactly as Sonso branches on mood:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>if pattern == "swipes" { ... }
 <a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>else if pattern == "hiss" { ... }
@@ -2688,29 +2691,34 @@
 <h2 id="support-enemies">Support enemies<a class="headerlink" href="#support-enemies" title="Permanent link">&para;</a></h2>
 <p>Some enemies should not have their own turn — they augment someone else's. That is what <code>am_support</code> is for.</p>
 <p><code>__support_init_default()</code> marks this turn as support if any non-support turn object already exists. <code>__support_destroy_check()</code> then destroys it once no main turn remains. The net effect: <strong>a support enemy adds bullets to whatever the main enemy is doing, and disappears when the main attack ends.</strong></p>
-<p>The template is <code>o_turn_default_dark</code>:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>// Other_10.gml
+<p>The template is <code>o_turn_default_dark</code>. It sets <code>timer_end = undefined</code> in Create — an important step because the base default is 60. Here is a shorter main-turn version (the engine example uses a longer limit):</p>
+<p><img alt="Timeline of a main attack and a support attack that ends after checking that the last main turn ended" src="../../images/battle-system/preview/support-lifetime.svg" /></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>// Create_0.gml
 <a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>event_inherited()
-<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>__support_init_default()
-<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>
-<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>if !am_support
-<a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>    timer_end = 60          // only a MAIN turn gets a timer
-<a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a>                            // support turns leave timer_end undefined
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>timer_end = undefined
 </code></pre></div>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>// Step_0.gml
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>// Other_10.gml
 <a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>event_inherited()
-<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>
-<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>if timer == 0
-<a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>    exit
-<a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a>
-<a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a>var _period = clamp(25 - (5 * buff), 15, 25)
-<a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a>if timer % _period == 0 {
-<a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a>    instance_create(o_enc_bullet_dark, /* … */)
-<a id="__codelineno-9-10" name="__codelineno-9-10" href="#__codelineno-9-10"></a>}
-<a id="__codelineno-9-11" name="__codelineno-9-11" href="#__codelineno-9-11"></a>
-<a id="__codelineno-9-12" name="__codelineno-9-12" href="#__codelineno-9-12"></a>__support_destroy_check();
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>__support_init_default()
+<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>
+<a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>if !am_support
+<a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a>    timer_end = 60          // only a MAIN turn gets a timer
+<a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a>                            // support turns leave timer_end undefined
 </code></pre></div>
-<p>Note the shape: the support turn has <strong>no timer of its own</strong>. It lives exactly as long as the main attack does.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>// Step_0.gml
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>event_inherited()
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>
+<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>if timer == 0
+<a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a>    exit
+<a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a>
+<a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a>var _period = clamp(25 - (5 * buff), 15, 25)
+<a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a>if timer % _period == 0 {
+<a id="__codelineno-10-9" name="__codelineno-10-9" href="#__codelineno-10-9"></a>    instance_create(o_enc_bullet_dark, /* … */)
+<a id="__codelineno-10-10" name="__codelineno-10-10" href="#__codelineno-10-10"></a>}
+<a id="__codelineno-10-11" name="__codelineno-10-11" href="#__codelineno-10-11"></a>
+<a id="__codelineno-10-12" name="__codelineno-10-12" href="#__codelineno-10-12"></a>__support_destroy_check();
+</code></pre></div>
+<p>Note the shape: the support turn has <strong>no automatic timer limit</strong> (its elapsed <code>timer</code> still counts up). It lives exactly as long as the main attack does.</p>
 <hr />
 <h2 id="difficulty-that-scales-with-the-encounter">Difficulty that scales with the encounter<a class="headerlink" href="#difficulty-that-scales-with-the-encounter" title="Permanent link">&para;</a></h2>
 <p>Two counters are handed to every turn object in User Event 0:</p>
@@ -2734,75 +2742,76 @@
 </table>
 <p><code>buff</code> goes up when you put two of the same enemy in an encounter; <code>debuff</code> goes up when the enemy is fighting alongside different creatures.</p>
 <p>Use them instead of writing separate patterns:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>var _period = clamp(30 - 8 * buff, 14, 30)      // denser with more of the same
-<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>var _damage = max(2, 4 - debuff)                 // gentler in a crowded fight
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>var _period = clamp(30 - 8 * buff, 14, 30)      // denser with more of the same
+<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>var _damage = max(2, 4 - debuff)                 // gentler in a crowded fight
 </code></pre></div>
 <p>This is how one enemy definition covers "alone", "in a pair" and "in a mixed group" without branching.</p>
 <hr />
 <h2 id="driving-the-enemys-sprite-during-its-attack">Driving the enemy's sprite during its attack<a class="headerlink" href="#driving-the-enemys-sprite-during-its-attack" title="Permanent link">&para;</a></h2>
 <p><code>enemy_struct.actor_id</code> is the on-screen instance of the enemy this turn belongs to. Animating it during the attack is what makes a pattern feel like it came <em>from</em> the creature.</p>
 <p><code>o_ex_turn_dentos</code> does this with cutscene calls, which queue neatly instead of fighting the Step:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>// Step_0.gml
-<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>event_inherited()
-<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>var inst = enemy_struct.actor_id
-<a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>
-<a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a>if pattern == "explosions" {
-<a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a>    if timer &gt; 0 {
-<a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a>        if timer % 60 == (enemy_index * 20) % 60 {
-<a id="__codelineno-11-8" name="__codelineno-11-8" href="#__codelineno-11-8"></a>            current_cutscene = cutscene_create()
-<a id="__codelineno-11-9" name="__codelineno-11-9" href="#__codelineno-11-9"></a>
-<a id="__codelineno-11-10" name="__codelineno-11-10" href="#__codelineno-11-10"></a>            cutscene_set_variable(inst, "image_speed", 0)
-<a id="__codelineno-11-11" name="__codelineno-11-11" href="#__codelineno-11-11"></a>            cutscene_set_variable(inst, "image_index", 3)
-<a id="__codelineno-11-12" name="__codelineno-11-12" href="#__codelineno-11-12"></a>            cutscene_animate(0, 3, 10, "linear", inst, "shake")
-<a id="__codelineno-11-13" name="__codelineno-11-13" href="#__codelineno-11-13"></a>            cutscene_sleep(15)
-<a id="__codelineno-11-14" name="__codelineno-11-14" href="#__codelineno-11-14"></a>            cutscene_set_variable(inst, "image_index", 0)
-<a id="__codelineno-11-15" name="__codelineno-11-15" href="#__codelineno-11-15"></a>            cutscene_animate(3, 0, 20, "linear", inst, "shake")
-<a id="__codelineno-11-16" name="__codelineno-11-16" href="#__codelineno-11-16"></a>
-<a id="__codelineno-11-17" name="__codelineno-11-17" href="#__codelineno-11-17"></a>            cutscene_func(function() { /* Spawn your bullet here. */ })
-<a id="__codelineno-11-18" name="__codelineno-11-18" href="#__codelineno-11-18"></a>
-<a id="__codelineno-11-19" name="__codelineno-11-19" href="#__codelineno-11-19"></a>            cutscene_play()
-<a id="__codelineno-11-20" name="__codelineno-11-20" href="#__codelineno-11-20"></a>        }
-<a id="__codelineno-11-21" name="__codelineno-11-21" href="#__codelineno-11-21"></a>    }
-<a id="__codelineno-11-22" name="__codelineno-11-22" href="#__codelineno-11-22"></a>}
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>// Step_0.gml
+<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>event_inherited()
+<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>var inst = enemy_struct.actor_id
+<a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a>
+<a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a>if pattern == "explosions" {
+<a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a>    if timer &gt; 0 {
+<a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a>        if timer % 60 == (enemy_index * 20) % 60 {
+<a id="__codelineno-12-8" name="__codelineno-12-8" href="#__codelineno-12-8"></a>            current_cutscene = cutscene_create()
+<a id="__codelineno-12-9" name="__codelineno-12-9" href="#__codelineno-12-9"></a>
+<a id="__codelineno-12-10" name="__codelineno-12-10" href="#__codelineno-12-10"></a>            cutscene_set_variable(inst, "image_speed", 0)
+<a id="__codelineno-12-11" name="__codelineno-12-11" href="#__codelineno-12-11"></a>            cutscene_set_variable(inst, "image_index", 3)
+<a id="__codelineno-12-12" name="__codelineno-12-12" href="#__codelineno-12-12"></a>            cutscene_animate(0, 3, 10, "linear", inst, "shake")
+<a id="__codelineno-12-13" name="__codelineno-12-13" href="#__codelineno-12-13"></a>            cutscene_sleep(15)
+<a id="__codelineno-12-14" name="__codelineno-12-14" href="#__codelineno-12-14"></a>            cutscene_set_variable(inst, "image_index", 0)
+<a id="__codelineno-12-15" name="__codelineno-12-15" href="#__codelineno-12-15"></a>            cutscene_animate(3, 0, 20, "linear", inst, "shake")
+<a id="__codelineno-12-16" name="__codelineno-12-16" href="#__codelineno-12-16"></a>
+<a id="__codelineno-12-17" name="__codelineno-12-17" href="#__codelineno-12-17"></a>            cutscene_func(function() { /* Spawn your bullet here. */ })
+<a id="__codelineno-12-18" name="__codelineno-12-18" href="#__codelineno-12-18"></a>
+<a id="__codelineno-12-19" name="__codelineno-12-19" href="#__codelineno-12-19"></a>            cutscene_play()
+<a id="__codelineno-12-20" name="__codelineno-12-20" href="#__codelineno-12-20"></a>        }
+<a id="__codelineno-12-21" name="__codelineno-12-21" href="#__codelineno-12-21"></a>    }
+<a id="__codelineno-12-22" name="__codelineno-12-22" href="#__codelineno-12-22"></a>}
 </code></pre></div>
 <p>Two things to steal from this:</p>
 <p><strong><code>(enemy_index * 20) % 60</code></strong> staggers the attack when several of the same enemy are on the field, so they do not all fire on the same frame.</p>
 <p><strong><code>shake</code></strong> is a field on <code>o_ow_depthobj</code>, which every actor inherits — animating it from 0 to 3 and back is a ready-made recoil.</p>
 <p>Simpler, without cutscenes:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>if timer == 20 {
-<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>    enemy_struct.actor_id.sprite_index = spr_my_enemy_attack
-<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>    enemy_struct.actor_id.image_index  = 0
-<a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a>}
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>if timer == 20 {
+<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>    enemy_struct.actor_id.sprite_index = spr_my_enemy_attack
+<a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a>    enemy_struct.actor_id.image_index  = 0
+<a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a>}
 </code></pre></div>
 <p>The parent's Destroy returns the sprite to idle for you — as long as your Destroy calls <code>event_inherited()</code>.</p>
 <div class="admonition tip">
 <p class="admonition-title">Drawing the enemy in front of the bullets</p>
 <p>Set <code>actor_id.depth_override</code> to bring the attacking enemy forward, as <code>o_ex_turn_sguy</code> does:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>var o = enemy_struct.actor_id
-<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>o.depth_override = DEPTH_ENCOUNTER.BULLETS_OUTSIDE - (o.y - guipos_y())
-<a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a>o.depth = o.depth_override
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>var o = enemy_struct.actor_id
+<a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>o.depth_override = DEPTH_ENCOUNTER.BULLETS_OUTSIDE - (o.y - guipos_y())
+<a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a>o.depth = o.depth_override
 </code></pre></div>
 <p>Set it back to <code>undefined</code> when the attack ends.</p>
 </div>
 <hr />
 <h2 id="ending-a-turn-on-a-condition">Ending a turn on a condition<a class="headerlink" href="#ending-a-turn-on-a-condition" title="Permanent link">&para;</a></h2>
 <p><code>timer_end</code> covers most attacks. When the turn should last exactly as long as the pattern does, set <code>timer_end = undefined</code> and destroy the object yourself:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>// Other_10.gml
-<a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>event_inherited()
-<a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a>__support_init_default()
-<a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a>timer_end = undefined            // disable the automatic ending
-</code></pre></div>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>// Step_0.gml
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>// Other_10.gml
 <a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>event_inherited()
-<a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a>if timer == 0 exit
-<a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a>
-<a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a>// ... spawn bullets ...
-<a id="__codelineno-15-6" name="__codelineno-15-6" href="#__codelineno-15-6"></a>
-<a id="__codelineno-15-7" name="__codelineno-15-7" href="#__codelineno-15-7"></a>if timer &gt; 30 &amp;&amp; !instance_exists(o_enc_bullet)
-<a id="__codelineno-15-8" name="__codelineno-15-8" href="#__codelineno-15-8"></a>    instance_destroy()           // ends when the last bullet is gone
-<a id="__codelineno-15-9" name="__codelineno-15-9" href="#__codelineno-15-9"></a>
-<a id="__codelineno-15-10" name="__codelineno-15-10" href="#__codelineno-15-10"></a>__support_destroy_check()
+<a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a>__support_init_default()
+<a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a>timer_end = undefined            // disable the automatic ending
 </code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>// Step_0.gml
+<a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>event_inherited()
+<a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a>if timer == 0 exit
+<a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a>
+<a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a>// ... spawn bullets ...
+<a id="__codelineno-16-6" name="__codelineno-16-6" href="#__codelineno-16-6"></a>
+<a id="__codelineno-16-7" name="__codelineno-16-7" href="#__codelineno-16-7"></a>if timer &gt; 30 &amp;&amp; !instance_exists(o_enc_bullet)
+<a id="__codelineno-16-8" name="__codelineno-16-8" href="#__codelineno-16-8"></a>    instance_destroy()           // ends when the last bullet is gone
+<a id="__codelineno-16-9" name="__codelineno-16-9" href="#__codelineno-16-9"></a>
+<a id="__codelineno-16-10" name="__codelineno-16-10" href="#__codelineno-16-10"></a>__support_destroy_check()
+</code></pre></div>
+<p>This example assumes only one controller creates bullets. Give projectiles an explicit lifetime or an offscreen cleanup rule so the condition can become true. In a multi-controller fight, track each turn’s own bullet IDs instead of waiting for all bullets of the parent type.</p>
 <div class="admonition danger">
 <p class="admonition-title">The most common way to freeze a battle</p>
 <p><code>timer_end = undefined</code> with no exit condition means the turn never ends and the fight locks up. If you use it, write the <code>instance_destroy()</code> in the same sitting. The console command <code>encounter_end</code> gets you out while testing.</p>
@@ -2835,63 +2844,64 @@
 <p><code>time_points</code> only applies to turn objects with <code>shorten_by_tension = true</code> (the default). Set it to <code>false</code> on a scripted attack whose timing must not change.</p>
 <div class="admonition info">
 <p class="admonition-title">The design test</p>
-<p>If a pattern cannot be grazed at all, the player earns no TP, cannot cast, and the fight flattens out. Ask of every attack: <strong>where is the reward for playing close?</strong></p>
+<p>If a pattern cannot be grazed, it provides no TP through that route. The player can still gain TP through DEFEND or other mechanics. Plan where TP should come from rather than accidentally starving spell users. Ask of every attack: <strong>where is the reward for playing close?</strong></p>
 </div>
 <hr />
 <h2 id="reusable-helper-objects">Reusable helper objects<a class="headerlink" href="#reusable-helper-objects" title="Permanent link">&para;</a></h2>
 <p>For anything with its own lifetime — a warning marker, a laser charging up, a projectile that spawns other projectiles — make a separate object rather than tracking state in the turn.</p>
 <p><code>o_ex_bullet_dentos_eye</code> is the pattern: a bullet that, at a certain point, spawns a different bullet:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>// Step_0.gml of the parent bullet
-<a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>instance_create(o_ex_bullet_dentos_diamond, x, y, depth, {
-<a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a>    speed: .2,
-<a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a>    direction: /* … */
-<a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a>})
+<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>// Step_0.gml of the parent bullet
+<a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>instance_create(o_ex_bullet_dentos_diamond, x, y, depth, {
+<a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a>    speed: .2,
+<a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a>    direction: /* … */
+<a id="__codelineno-17-5" name="__codelineno-17-5" href="#__codelineno-17-5"></a>})
 </code></pre></div>
 <p>Just remember the cleanup rule: <strong>your turn object's Destroy is responsible for everything it spawned.</strong> If the helper can outlive the turn, destroy it there too:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>// Destroy_0.gml
-<a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>event_inherited()
-<a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a>instance_destroy(o_enc_bullet)
-<a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a>instance_destroy(o_my_helper_object)
+<div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>// Destroy_0.gml
+<a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a>event_inherited()
+<a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a>instance_destroy(o_enc_bullet)
+<a id="__codelineno-18-4" name="__codelineno-18-4" href="#__codelineno-18-4"></a>instance_destroy(o_my_helper_object)
 </code></pre></div>
 <hr />
 <h2 id="the-engines-own-instance_create">The engine's own <code>instance_create</code><a class="headerlink" href="#the-engines-own-instance_create" title="Permanent link">&para;</a></h2>
 <p>The engine overrides <code>instance_create</code> (<code>scripts/custom/custom.gml:315</code>):</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>function instance_create(obj, xx = 0, yy = 0, dpth = 0, post_var_struct = {})
+<div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>function instance_create(obj, xx = 0, yy = 0, dpth = 0, post_var_struct = {})
 </code></pre></div>
 <p>Two things differ from what you might expect, and both matter:</p>
 <ol>
 <li>The struct is applied <strong>after</strong> the Create event runs, so it overrides defaults instead of being overwritten by them.</li>
 <li>It only assigns fields that <strong>already exist</strong> on the instance. Inventing a new field in the struct is <strong>silently ignored</strong>.</li>
 </ol>
+<p><img alt="The wrapper invokes native creation and the Create event first, then applies existing fields and ignores undeclared fields" src="../../images/battle-system/preview/post-create-values.svg" /></p>
 <p>That second rule catches everyone once. If you need to attach your own data to an instance, either declare the variable in that object's Create event first, or assign it after creation:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>var inst = instance_create(o_enc_bullet, xx, yy, depth);
-<a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a>inst.my_own_field = 5;    // works; passing it in the struct would not
+<div class="highlight"><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a>var inst = instance_create(o_enc_bullet, xx, yy, depth);
+<a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a>inst.my_own_field = 5;    // works; passing it in the struct would not
 </code></pre></div>
 <hr />
 <h2 id="recruits">Recruits<a class="headerlink" href="#recruits" title="Permanent link">&para;</a></h2>
 <p>In DELTARUNE Chapter 2, sparing the same kind of enemy enough times recruits it to Castle Town. tlDR Engine tracks recruit progress in <code>scripts/recruits/recruits.gml</code>.</p>
 <h3 id="how-recruits-work">How recruits work<a class="headerlink" href="#how-recruits-work" title="Permanent link">&para;</a></h3>
 <p>An enemy is recruitable when its <code>recruit</code> field holds a recruit struct. The base <code>enemy()</code> sets <code>recruit = new enemy_recruit()</code>; the virovirokun overrides it with its own (<code>scripts/enc_enemies/enc_enemies.gml:261</code>). Recruit structs live in <code>scripts/enc_enemies_recruits/enc_enemies_recruits.gml</code> and inherit from <code>enemy_recruit()</code>, whose <code>need</code> field is how many spares it takes (default <code>2</code>):</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a>// scripts/rpg_enc_recruits/rpg_enc_recruits.gml
-<a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a>function enemy_recruit_sonso(data = {progress: 0}) : enemy_recruit(data) constructor {
-<a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a>    need    = 3                 // spare him 3 times to recruit him
-<a id="__codelineno-20-4" name="__codelineno-20-4" href="#__codelineno-20-4"></a>    sprite  = spr_ex_e_tasque
-<a id="__codelineno-20-5" name="__codelineno-20-5" href="#__codelineno-20-5"></a>    bgcolor = c_orange
-<a id="__codelineno-20-6" name="__codelineno-20-6" href="#__codelineno-20-6"></a>}
-<a id="__codelineno-20-7" name="__codelineno-20-7" href="#__codelineno-20-7"></a>
-<a id="__codelineno-20-8" name="__codelineno-20-8" href="#__codelineno-20-8"></a>// inside rpg_enemy_sonso()
-<a id="__codelineno-20-9" name="__codelineno-20-9" href="#__codelineno-20-9"></a>recruit = new enemy_recruit_sonso()
+<div class="highlight"><pre><span></span><code><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a>// scripts/rpg_enc_recruits/rpg_enc_recruits.gml
+<a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a>function enemy_recruit_sonso(data = {progress: 0}) : enemy_recruit(data) constructor {
+<a id="__codelineno-21-3" name="__codelineno-21-3" href="#__codelineno-21-3"></a>    need    = 3                 // spare him 3 times to recruit him
+<a id="__codelineno-21-4" name="__codelineno-21-4" href="#__codelineno-21-4"></a>    sprite  = spr_ex_e_tasque
+<a id="__codelineno-21-5" name="__codelineno-21-5" href="#__codelineno-21-5"></a>    bgcolor = c_orange
+<a id="__codelineno-21-6" name="__codelineno-21-6" href="#__codelineno-21-6"></a>}
+<a id="__codelineno-21-7" name="__codelineno-21-7" href="#__codelineno-21-7"></a>
+<a id="__codelineno-21-8" name="__codelineno-21-8" href="#__codelineno-21-8"></a>// inside rpg_enemy_sonso()
+<a id="__codelineno-21-9" name="__codelineno-21-9" href="#__codelineno-21-9"></a>recruit = new enemy_recruit_sonso()
 </code></pre></div>
 <p>Sparing advances progress with <code>recruit_advance(enemy)</code> (<code>scripts/recruits/recruits.gml:3</code>), called from the spare cutscene in <code>scripts/cutscene_shortcuts/cutscene_shortcuts.gml</code>. Defeating a recruitable enemy calls <code>recruit_lose</code>, after which it can no longer be recruited (<code>recruit_islost</code>).</p>
 <h3 id="checking-recruit-status-in-scripts">Checking recruit status in scripts<a class="headerlink" href="#checking-recruit-status-in-scripts" title="Permanent link">&para;</a></h3>
 <p>All the recruit functions take an <strong>enemy struct</strong>:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a>var _virovirokun = new enemy_virovirokun();
-<a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a>
-<a id="__codelineno-21-3" name="__codelineno-21-3" href="#__codelineno-21-3"></a>if recruit_isrecruited(_virovirokun) {
-<a id="__codelineno-21-4" name="__codelineno-21-4" href="#__codelineno-21-4"></a>    // Spawn the NPC in your town room!
-<a id="__codelineno-21-5" name="__codelineno-21-5" href="#__codelineno-21-5"></a>}
-<a id="__codelineno-21-6" name="__codelineno-21-6" href="#__codelineno-21-6"></a>var _progress = recruit_get_progress(_virovirokun);   // how many spares so far
-<a id="__codelineno-21-7" name="__codelineno-21-7" href="#__codelineno-21-7"></a>var _need     = recruit_getneed(_virovirokun);        // how many it takes
+<div class="highlight"><pre><span></span><code><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a>var _virovirokun = new enemy_virovirokun();
+<a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a>
+<a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a>if recruit_isrecruited(_virovirokun) {
+<a id="__codelineno-22-4" name="__codelineno-22-4" href="#__codelineno-22-4"></a>    // Spawn the NPC in your town room!
+<a id="__codelineno-22-5" name="__codelineno-22-5" href="#__codelineno-22-5"></a>}
+<a id="__codelineno-22-6" name="__codelineno-22-6" href="#__codelineno-22-6"></a>var _progress = recruit_get_progress(_virovirokun);   // how many spares so far
+<a id="__codelineno-22-7" name="__codelineno-22-7" href="#__codelineno-22-7"></a>var _need     = recruit_getneed(_virovirokun);        // how many it takes
 </code></pre></div>
 <hr />
 <h2 id="a-checklist-for-a-new-attack">A checklist for a new attack<a class="headerlink" href="#a-checklist-for-a-new-attack" title="Permanent link">&para;</a></h2>
@@ -2900,7 +2910,7 @@
 <li>[ ] Can it be dodged cleanly once the player understands it?</li>
 <li>[ ] Does the first second give time to react — nothing spawns on top of the soul?</li>
 <li>[ ] Is there somewhere worth grazing?</li>
-<li>[ ] If it uses <code>BLUE</code> or <code>ORANGE</code>, is the bullet big or dense enough to force the rule? A small blue bullet just gets dodged and teaches nothing.</li>
+<li>[ ] If it uses <code>BLUE</code> or <code>ORANGE</code>, does the pattern clearly teach the contact rule, with enough warning and a fair response window?</li>
 <li>[ ] Does it look like it came from <em>this</em> creature, and not from a bullet library?</li>
 <li>[ ] Does the turn object clean up everything it spawned?</li>
 <li>[ ] Does the turn actually end — every path, including the ones you did not plan?</li>

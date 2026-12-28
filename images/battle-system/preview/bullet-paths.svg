@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="386" viewBox="0 0 760 386" role="img" aria-labelledby="title desc">
+<title id="title">Movement: straight path, steering and keyframes</title>
+<desc id="desc">Three patterns: aiming once uses a constant direction; steering adjusts direction gradually across updates; animated x keyframes sweep from -40 to 40 and back over 60 plus 60 frames. Curve shown qualitatively.</desc>
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4.5 0 9Z" fill="#627c92"/></marker></defs>
+<rect x="1" y="1" width="758" height="384" rx="20" fill="#f4f7fb" stroke="#c9d6e2" stroke-width="2"/>
+<text x="30" y="43" font-family="Inter, Arial, sans-serif" font-size="27" font-weight="700" fill="#263238" text-anchor="start">Movement: straight path, steering and keyframes</text>
+<rect x="30" y="65" width="220" height="290" rx="10" fill="#fff" stroke="#b9cbdc" stroke-width="1.5"/>
+<text x="140" y="93" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="700" fill="#263238" text-anchor="middle">Aim once</text>
+<text x="140" y="117" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#47596b" text-anchor="middle">Fixed speed + direction</text>
+<rect x="270" y="65" width="220" height="290" rx="10" fill="#fff" stroke="#b9cbdc" stroke-width="1.5"/>
+<text x="380" y="93" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="700" fill="#263238" text-anchor="middle">Steer</text>
+<text x="380" y="117" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#47596b" text-anchor="middle">Limit heading change</text>
+<rect x="510" y="65" width="220" height="290" rx="10" fill="#fff" stroke="#b9cbdc" stroke-width="1.5"/>
+<text x="620" y="93" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="700" fill="#263238" text-anchor="middle">Keyframes</text>
+<text x="620" y="117" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#47596b" text-anchor="middle">Animate x over time</text>
+<circle cx="60" cy="280" r="7" fill="#47596b"/>
+<path d="M70 273L205 158" fill="none" stroke="#627c92" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<circle cx="205" cy="158" r="9" fill="#ad383b"/>
+<circle cx="205" cy="242" r="9" fill="#ad383b" opacity=".45"/>
+<text x="143" y="304" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#1565c0" text-anchor="middle">Target may move;</text>
+<text x="143" y="326" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#47596b" text-anchor="middle">the heading stays fixed.</text>
+<circle cx="293" cy="280" r="7" fill="#47596b"/>
+<path d="M303 279Q400 277 422 208T456 157" fill="none" stroke="#627c92" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<circle cx="456" cy="157" r="9" fill="#ad383b"/>
+<text x="380" y="304" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#007c91" text-anchor="middle">Curved trajectory</text>
+<text x="380" y="326" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#47596b" text-anchor="middle">not instant snapping.</text>
+<text x="526" y="152" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#47596b" text-anchor="start">x</text>
+<path d="M542 276V143" fill="none" stroke="#627c92" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M542 276H711" fill="none" stroke="#627c92" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="705" y="267" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="700" fill="#47596b" text-anchor="start">t</text>
+<path d="M542 254C575 254 579 160 626 160S675 254 698 254" fill="none" stroke="#1565c0" stroke-width="3"/>
+<circle cx="542" cy="254" r="4" fill="#1565c0"/>
+<text x="542" y="296" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#47596b" text-anchor="middle">0</text>
+<circle cx="626" cy="160" r="4" fill="#1565c0"/>
+<text x="626" y="296" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#47596b" text-anchor="middle">60</text>
+<circle cx="698" cy="254" r="4" fill="#1565c0"/>
+<text x="698" y="296" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#47596b" text-anchor="middle">120</text>
+<text x="620" y="321" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#1565c0" text-anchor="middle">−40 → +40 → −40</text>
+<text x="620" y="341" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#47596b" text-anchor="middle">Repeat if loop is enabled.</text>
+</svg>
