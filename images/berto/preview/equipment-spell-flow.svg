@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="306" viewBox="0 0 760 306" role="img" aria-labelledby="title desc"><title id="title">From equipment to a spell</title><desc id="desc">Equipped gear contributes to the caster’s stats; the selected spell requires TP and a target.</desc><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#627c92"/></marker></defs>
+<rect x="0" y="0" width="760" height="306" rx="0" fill="#f4f7fb" stroke="none" stroke-width="1.5"/>
+<text x="22" y="32" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#263238" text-anchor="start">From equipment to a spell</text>
+<rect x="20" y="52" width="220" height="88" rx="8" fill="#fff" stroke="#c9d6e2" stroke-width="1.5"/>
+<text x="32" y="76" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#1565c0" text-anchor="start">Party data</text>
+<text x="32" y="100" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#47596b" text-anchor="start">Berto’s base magic</text>
+<text x="32" y="119" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#47596b" text-anchor="start">Weapon: magic bonus</text>
+<rect x="270" y="52" width="220" height="88" rx="8" fill="#fff" stroke="#c9d6e2" stroke-width="1.5"/>
+<text x="282" y="76" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#2e7d32" text-anchor="start">Effective stats</text>
+<text x="282" y="100" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#47596b" text-anchor="start">party_getdata(user, "magic")</text>
+<text x="282" y="119" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#47596b" text-anchor="start">Includes equipment</text>
+<rect x="520" y="52" width="220" height="88" rx="8" fill="#fff" stroke="#c9d6e2" stroke-width="1.5"/>
+<text x="532" y="76" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#007c91" text-anchor="start">Zap</text>
+<text x="532" y="100" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#47596b" text-anchor="start">Choose target enemy</text>
+<text x="532" y="119" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#47596b" text-anchor="start">Cost: 16% TP</text>
+<path d="M240 96L270 96" fill="none" stroke="#627c92" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M490 96L520 96" fill="none" stroke="#627c92" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="20" y="180" width="340" height="90" rx="8" fill="#fff" stroke="#c9d6e2" stroke-width="1.5"/>
+<text x="32" y="204" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#007c91" text-anchor="start">Spell cutscene</text>
+<text x="32" y="228" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#47596b" text-anchor="start">Pause battle flow</text>
+<text x="32" y="247" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#47596b" text-anchor="start">Cast dialogue; damage = 40 + magic × 10</text>
+<rect x="400" y="180" width="340" height="90" rx="8" fill="#fff" stroke="#c9d6e2" stroke-width="1.5"/>
+<text x="412" y="204" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#2e7d32" text-anchor="start">Resume battle</text>
+<text x="412" y="228" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#47596b" text-anchor="start">Close the cast dialogue</text>
+<text x="412" y="247" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#47596b" text-anchor="start">Release the battle wait</text>
+<path d="M630 140V158H190V180" fill="none" stroke="#627c92" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M360 225L400 225" fill="none" stroke="#627c92" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="20" y="291" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#47596b" text-anchor="start">The weapon’s magic bonus affects Zap; the spell is not the same thing as the weapon.</text>
+</svg>
