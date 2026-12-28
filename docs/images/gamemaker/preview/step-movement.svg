@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="290" viewBox="0 0 760 290" role="img" aria-labelledby="title desc">
+<title id="title">Movement across four game steps</title>
+<desc id="desc">A player marker starts at x equals 20 pixels, then moves two pixels at each Step: x 22, 24, 26. At 30 steps per second, 30 updates move the player 60 pixels.</desc>
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4.5 0 9Z" fill="#627c92"/></marker></defs>
+<rect x="1" y="1" width="758" height="288" rx="20" fill="#f4f7fb" stroke="#c9d6e2" stroke-width="2"/>
+<text x="30" y="43" font-family="Inter, Arial, sans-serif" font-size="26" font-weight="700" fill="#263238" text-anchor="start">Movement is repeated, not continuous code</text>
+<text x="30" y="72" font-family="Inter, Arial, sans-serif" font-size="19" font-weight="400" fill="#47596b" text-anchor="start">For each Step: x += 2 (while Right is held)</text>
+<rect x="30" y="99" width="163" height="119" rx="8" fill="#ffffff" stroke="#bccddd" stroke-width="1.5"/>
+<text x="111.5" y="122" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="700" fill="#1565c0" text-anchor="middle">Initial</text>
+<path d="M52 137v39" stroke="#e0e8ef" stroke-width="1"/>
+<path d="M64 137v39" stroke="#e0e8ef" stroke-width="1"/>
+<path d="M76 137v39" stroke="#e0e8ef" stroke-width="1"/>
+<path d="M88 137v39" stroke="#e0e8ef" stroke-width="1"/>
+<path d="M100 137v39" stroke="#e0e8ef" stroke-width="1"/>
+<path d="M112 137v39" stroke="#e0e8ef" stroke-width="1"/>
+<path d="M124 137v39" stroke="#e0e8ef" stroke-width="1"/>
+<path d="M136 137v39" stroke="#e0e8ef" stroke-width="1"/>
+<path d="M148 137v39" stroke="#e0e8ef" stroke-width="1"/>
+<path d="M160 137v39" stroke="#e0e8ef" stroke-width="1"/>
+<path d="M172 137v39" stroke="#e0e8ef" stroke-width="1"/>
+<path d="M40 176h143" stroke="#a6b8c7" stroke-width="1.5"/>
+<rect x="59" y="149" width="18" height="24" rx="2" fill="#2e7d32"/>
+<rect x="63" y="152" width="10" height="6" fill="#b6e1a8"/>
+<text x="111.5" y="204" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="600" fill="#263238" text-anchor="middle">x = 20</text>
+<path d="M193 158h14" fill="none" stroke="#627c92" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="209" y="99" width="163" height="119" rx="8" fill="#ffffff" stroke="#bccddd" stroke-width="1.5"/>
+<text x="290.5" y="122" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="700" fill="#1565c0" text-anchor="middle">Step 1</text>
+<path d="M231 137v39" stroke="#e0e8ef" stroke-width="1"/>
+<path d="M243 137v39" stroke="#e0e8ef" stroke-width="1"/>
+<path d="M255 137v39" stroke="#e0e8ef" stroke-width="1"/>
+<path d="M267 137v39" stroke="#e0e8ef" stroke-width="1"/>
+<path d="M279 137v39" stroke="#e0e8ef" stroke-width="1"/>
+<path d="M291 137v39" stroke="#e0e8ef" stroke-width="1"/>
+<path d="M303 137v39" stroke="#e0e8ef" stroke-width="1"/>
+<path d="M315 137v39" stroke="#e0e8ef" stroke-width="1"/>
+<path d="M327 137v39" stroke="#e0e8ef" stroke-width="1"/>
+<path d="M339 137v39" stroke="#e0e8ef" stroke-width="1"/>
+<path d="M351 137v39" stroke="#e0e8ef" stroke-width="1"/>
+<path d="M219 176h143" stroke="#a6b8c7" stroke-width="1.5"/>
+<rect x="250" y="149" width="18" height="24" rx="2" fill="#2e7d32"/>
+<rect x="254" y="152" width="10" height="6" fill="#b6e1a8"/>
+<text x="290.5" y="204" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="600" fill="#263238" text-anchor="middle">x = 22</text>
+<path d="M372 158h14" fill="none" stroke="#627c92" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="388" y="99" width="163" height="119" rx="8" fill="#ffffff" stroke="#bccddd" stroke-width="1.5"/>
+<text x="469.5" y="122" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="700" fill="#1565c0" text-anchor="middle">Step 2</text>
+<path d="M410 137v39" stroke="#e0e8ef" stroke-width="1"/>
+<path d="M422 137v39" stroke="#e0e8ef" stroke-width="1"/>
+<path d="M434 137v39" stroke="#e0e8ef" stroke-width="1"/>
+<path d="M446 137v39" stroke="#e0e8ef" stroke-width="1"/>
+<path d="M458 137v39" stroke="#e0e8ef" stroke-width="1"/>
+<path d="M470 137v39" stroke="#e0e8ef" stroke-width="1"/>
+<path d="M482 137v39" stroke="#e0e8ef" stroke-width="1"/>
+<path d="M494 137v39" stroke="#e0e8ef" stroke-width="1"/>
+<path d="M506 137v39" stroke="#e0e8ef" stroke-width="1"/>
+<path d="M518 137v39" stroke="#e0e8ef" stroke-width="1"/>
+<path d="M530 137v39" stroke="#e0e8ef" stroke-width="1"/>
+<path d="M398 176h143" stroke="#a6b8c7" stroke-width="1.5"/>
+<rect x="441" y="149" width="18" height="24" rx="2" fill="#2e7d32"/>
+<rect x="445" y="152" width="10" height="6" fill="#b6e1a8"/>
+<text x="469.5" y="204" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="600" fill="#263238" text-anchor="middle">x = 24</text>
+<path d="M551 158h14" fill="none" stroke="#627c92" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="567" y="99" width="163" height="119" rx="8" fill="#ffffff" stroke="#bccddd" stroke-width="1.5"/>
+<text x="648.5" y="122" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="700" fill="#1565c0" text-anchor="middle">Step 3</text>
+<path d="M589 137v39" stroke="#e0e8ef" stroke-width="1"/>
+<path d="M601 137v39" stroke="#e0e8ef" stroke-width="1"/>
+<path d="M613 137v39" stroke="#e0e8ef" stroke-width="1"/>
+<path d="M625 137v39" stroke="#e0e8ef" stroke-width="1"/>
+<path d="M637 137v39" stroke="#e0e8ef" stroke-width="1"/>
+<path d="M649 137v39" stroke="#e0e8ef" stroke-width="1"/>
+<path d="M661 137v39" stroke="#e0e8ef" stroke-width="1"/>
+<path d="M673 137v39" stroke="#e0e8ef" stroke-width="1"/>
+<path d="M685 137v39" stroke="#e0e8ef" stroke-width="1"/>
+<path d="M697 137v39" stroke="#e0e8ef" stroke-width="1"/>
+<path d="M709 137v39" stroke="#e0e8ef" stroke-width="1"/>
+<path d="M577 176h143" stroke="#a6b8c7" stroke-width="1.5"/>
+<rect x="632" y="149" width="18" height="24" rx="2" fill="#2e7d32"/>
+<rect x="636" y="152" width="10" height="6" fill="#b6e1a8"/>
+<text x="648.5" y="204" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="600" fill="#263238" text-anchor="middle">x = 26</text>
+<rect x="30" y="236" width="700" height="38" rx="8" fill="#e8f4e8" stroke="#8abf8d" stroke-width="1.5"/>
+<text x="380" y="261" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="700" fill="#2e7d32" text-anchor="middle">30 updates × 2 pixels = 60 pixels in about one second</text>
+</svg>

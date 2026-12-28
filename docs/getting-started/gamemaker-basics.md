@@ -71,22 +71,90 @@ the book gives when it points at the engine's code.
 | **Animation End** (`Other_7.gml`) | Other → Animation End | when its sprite has played its last frame | switching to the next picture |
 | **User Event 0, 1, 2…** (`Other_10.gml`, `Other_11.gml`…) | Other → User Events | only when code calls `event_user(n)` (below) | the engine's own hooks: "interact", "the turn starts" |
 
-The game runs at 30 frames per second, so a Step event runs 30 times a second.
+#### The game loop
 
-**One frame, in order.** Every frame, GameMaker runs the **Begin Step** of every
-instance, then every **Step**, then every **End Step**, and then draws: every **Draw**,
-then every **Draw GUI**. That is why "follow what already moved" goes in End Step: by
-then, every Step of that frame has run.
+Unlike a command-line program, a game does not normally run from the first line of
+your code to the last and then exit. GameMaker owns the **game loop**: it repeatedly
+updates the active instances and renders the result. Your event code is called at
+the appropriate phase. You do not write a `while` loop to keep the game running.
 
-**Create, then the room's own code.** When a room opens, each placed instance gets its
-Variable Definitions, then its **Create** event, then its **Instance Creation Code**
-(next section). **Room Start** runs after all of them exist, so it is the place for code
-that needs the other instances.
+![The GameMaker game loop: Begin Step, alarms, Step, automatic motion and collisions, End Step, Draw, Draw GUI, then repeat](../images/gamemaker/preview/game-loop.svg)
+
+The tlDR Engine targets **30 steps per second**. At that rate, a step lasts roughly
+33 milliseconds. Each active instance with a Step event runs it once per update.
+Draw events render visible instances; the diagram leaves out optional event phases
+such as time sources and the additional Draw events.
+
+**Order matters.** All Begin Step events run before the main Step events, and End
+Step follows them. If you need an object to follow another object's newly updated
+position, use End Step rather than relying on which instance gets its Step first.
+GameMaker does not guarantee the execution order of instances within the same
+Step event. Alarms count down after Begin Step and before Step.
+
+See the [GameMaker manual: Event Order](https://manual.gamemaker.io/lts/en/The_Asset_Editors/Object_Properties/Event_Order.htm)
+for the full sequence.
+
+#### A small experiment: move an instance
+
+Create a temporary object with a visible sprite of your own, put it in a test room,
+and add the following two events. This example uses GameMaker's built-in input
+function to explain its event model; the tlDR actors use the engine's own input and
+movement system.
+
+**Create** (once per new instance):
+
+```gml
+move_speed = 2;
+```
+
+**Step** (once per update):
+
+```gml
+if keyboard_check(vk_right) {
+    x += move_speed;
+}
+```
+
+Hold the right arrow. If the instance starts at x = 20, the first update moves it
+to 22, the second to 24, and the third to 26. Release the key and those updates stop
+changing x, but the Step event keeps running.
+
+![Four snapshots of an instance moving two pixels per Step, with a calculation of 60 pixels per second at 30 steps per second](../images/gamemaker/preview/step-movement.svg)
+
+At the target rate of 30 steps per second, 2 pixels per step means 60 pixels per
+second. At 60 steps per second, the very same code moves 120 pixels per second.
+This is why the tutorial expresses many engine timings in steps. Sprite animation
+Fps is a separate setting; it does not change how often Step runs. Use this
+temporary object only to learn the event model, not to replace the party actor.
+
+#### What happens when a room starts?
+
+For each new room-placed instance, GameMaker initializes its object variables,
+runs **Create**, and then executes that instance's **Instance Creation Code**.
+It then moves on to the next instance in the room's creation order. After the
+new instances are ready, Game Start runs if this is the first room of the game,
+then Room Creation Code, and finally **Room Start**.
+
+![Room entry: instance A is initialized, then instance B; Game Start only on the first room, followed by Room Creation Code and Room Start](../images/gamemaker/preview/room-event-order.svg)
+
+This explains why Create should initialize the instance's own values, while
+Room Start is a better place for code that needs the other room instances.
+A persistent instance is not recreated when it travels to a new room, but it
+still receives Room Start. Restarting the game begins a new game run.
+
+Think of the events in three groups:
+
+- **Lifecycle events:** Create, Game Start, Room Start, Destroy and Clean Up.
+  They run at particular points in the lifetime of a game, room or instance.
+- **Recurring events:** Begin Step, Step, End Step and Draw phases run as
+  GameMaker updates and renders the game.
+- **Triggered events:** an Alarm runs when its countdown reaches zero, Animation
+  End when the animation finishes, and a User Event when your code calls it.
 
 #### Alarms
 
 An alarm is a countdown in frames. `alarm[0] = 30` starts alarm 0 at 30; GameMaker
-takes one off every frame, and when it reaches zero it runs that instance's
+takes one off per step after Begin Step and before the main Step, and when it reaches zero it runs that instance's
 **Alarm 0** event, once. A value of `-1` means the alarm is off. Each instance has
 twelve, `alarm[0]` to `alarm[11]`.
 
