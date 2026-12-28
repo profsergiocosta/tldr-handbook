@@ -61,6 +61,9 @@ own works the same way.
 
 ## How game over works
 
+![When everyone is down, CONTINUE restores the active save slot or chapter defaults; GIVE UP closes the game after the ending sequence.](../images/save/preview/game-over-recovery.svg)
+
+
 The engine does all of this by itself; nothing in our game has to call it. This is what
 happens, from the last hit to the choice.
 
