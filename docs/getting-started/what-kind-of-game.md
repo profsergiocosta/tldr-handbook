@@ -13,6 +13,8 @@ A DELTARUNE-style game moves between two worlds:
 - the **Light World**, the ordinary town: school, home, a small menu (ITEM, STAT, CELL), characters in everyday clothes;
 - the **Dark World**, the fantasy places: bigger menus, equipment, magic, and the battles this book spends most time on.
 
+![Light and Dark World settings in two connected rooms of one game](../images/getting-started/preview/two-worlds.svg)
+
 The engine treats them as a setting of each room, not as two games. One object in the room says which world it is, and the sprites, the menu and the equipment follow ([Your first room](../overworld/your-first-room.md#step-1-the-two-essential-objects) places it; [Light World and Dark World](../overworld/light-and-dark-world.md) has the details).
 
 ---
@@ -21,7 +23,7 @@ The engine treats them as a setting of each room, not as two games. One object i
 
 A tlDR battle is a hybrid of two things that do not normally mix: a **turn-based menu** and a **bullet hell** — a real-time dodging game.
 
-The important difference from a traditional RPG is that **you are almost never required to kill anything**. Every fight has two endings:
+The important difference from a traditional RPG is that **you are almost never required to kill anything**. Many fights offer two main ways to win:
 
 - **Violent** — reduce the enemy's HP to zero (`Fight`).
 - **Peaceful** — convince the enemy to stop fighting and spare it (`Act` + `Spare`).
@@ -63,10 +65,10 @@ Two things are easy to confuse:
 !!! danger "`can_spare` must be a bool, not a function"
     The engine reads it in direct boolean context, every frame, while drawing the bar (`objects/o_enc/Draw_64.gml:229`) and again in `scripts/enc_actions/enc_actions.gml:369`. A method there crashes at runtime. If you want "only sparable when full", that is already the default — leave `can_spare = true`.
 
-What raises MERCY:
+What makes a peaceful ending possible:
 
 - Using the **right ACT** for that specific enemy, sometimes several in sequence.
-- Leaving the enemy at **low HP** without killing it. With `low_hp_tired = true` (the default) and HP below `low_hp_tired_threshold` (default `1/2`), it becomes **TIRED** — a state that mercy spells look for.
+- Leaving the enemy at **low HP** without killing it. With `low_hp_tired = true` (the default) and HP below `low_hp_tired_threshold` (default `1/2`), it can become **TIRED** — a separate state that pacifying spells look for, not an automatic increase in MERCY.
 - Failing to spare: if `can_spare` is true, each failed attempt still adds `mercy_add_pity_percent` (default **20**).
 
 ## ACTs are where the character lives
@@ -98,6 +100,8 @@ What has colour is the **bullet**, and the colour is a rule about **when that bu
 | **`BLUE`** | only if the soul is **moving** | **stand still** while it passes |
 | **`ORANGE`** | only if the soul is **still** | **keep moving** |
 
+![Contact outcomes for solid, blue and orange bullets, comparing a stationary and moving soul](../images/getting-started/preview/bullet-colour-rules.svg)
+
 `BLUE` and `ORANGE` are mirror images. The player's mental model is "freeze" versus "never stop", and that gives you rhythm variety without inventing new mechanics.
 
 Three non-obvious consequences:
@@ -109,6 +113,8 @@ Three non-obvious consequences:
 ## The loop, in one sentence
 
 > *"Choose an action → see the result → dodge the counterattack → repeat, until the enemy is ready to be spared (or out of HP)."*
+
+![The battle loop from action selection through resolution and dodging, with victory and game over exits](../images/getting-started/preview/battle-loop.svg)
 
 Conscious decision followed by real-time reflex. That is why the genre is sometimes called **turn-based bullet hell**: an RPG in your head, a shooter in your fingers.
 
