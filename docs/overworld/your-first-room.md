@@ -12,6 +12,10 @@ A quiet sanctuary called **`room_sanctuary`**.
 
 The party arrives at the bottom of the room. On the left sits an introductory sign; in the middle, a friendly NPC greets the player and remembers if they speak again. Walking toward the altar at the top of the room triggers an atmospheric shift: the room dims with warm golden light, the camera frames the shrine, and a glowing prophecy mural materializes above the wall. Finally, an archway on the right leads to the next area.
 
+![Sanctuary plan with the world controller, spawn, sign, guide, mural, altar trigger, collision walls and open right-hand exit](../images/overworld/preview/sanctuary-plan.svg)
+
+This is one suggested layout. The coordinates in the steps below match the plan; you may move things later.
+
 | Area element | Object | What it demonstrates |
 |---|---|---|
 | The Controller | `o_dev_world` | World initialization and dark/light mode switch |
@@ -48,6 +52,8 @@ t_grounddecor       Tiles         700      Carpets, weeds, decorative tiles
 t_ground            Tiles        1000      Walkable floor tiles
 Background          Background   1200      Solid background color (#161224)
 ```
+
+![Foreground is drawn in front of y-sorted actors; walls and ground are behind them](../images/overworld/preview/room-depth-order.svg)
 
 !!! tip "What the depth numbers do"
     **Larger numbers are further back.** GameMaker numbers the layers by their place in the list, so for every layer but one, putting them in this order is all you do; the numbers in the table are roughly what you will see, not values to type.
@@ -89,7 +95,7 @@ Tiles are small 20 × 20 squares cut from a picture called a **tile set**. You p
 1. Select the **`t_ground`** layer (depth `1000`).
 2. In the layer's properties, choose its **Tile Set**: `tile_ex_church` or `tile_ex_ow_city`. A tile palette with the tile set's squares appears.
 3. Click a floor tile in the palette, then click and drag in the room to paint with it. Right-click erases.
-4. Paint a central hall roughly 20 tiles wide and 16 tiles high.
+4. For the suggested plan, paint a hall from `(120, 160)` to `(600, 420)` (24 × 13 tiles), plus a right-hand corridor from `(600, 240)` to `(640, 300)`. The coordinate pairs are the top-left and exclusive bottom-right corners.
 
 GameMaker also has fill and rectangle tools for tiles; the brush is enough here. If the panels are not where I describe them in your GameMaker version, look for the tile palette in the room editor's window list.
 
@@ -100,16 +106,20 @@ GameMaker also has fill and rectangle tools for tiles; the brush is enough here.
 Switch to the **`collisions`** layer (depth `0`):
 
 1. Drag **`o_block`** from the Asset Browser to the room.
-2. Stretch the instances along the top, left, right, and bottom boundaries of the walkable hall.
+2. Stretch the instances along the boundaries of the hall, leaving a gap for the right-hand exit (y = 240 to 299). Use the five rectangles below for the suggested plan. Each `o_block` starts with a 20 × 20 mask and a top-left origin.
 3. If your room has diagonal corners, place **`o_block_diag`** and rotate or flip them to match the slope.
 
-```text
-    ┌──────────────────[ o_block ]──────────────────┐
-    │                                               │
-[ o_block ]         (Walkable Area)             [ o_block ]
-    │                                               │
-    └──────────────────[ o_block ]──────────────────┘
-```
+| Block | Position (x, y) | Scale X × Y |
+|---|---|---|
+| Top | (120, 140) | 24 × 1 |
+| Left | (100, 160) | 1 × 13 |
+| Bottom | (120, 420) | 24 × 1 |
+| Right, above exit | (600, 160) | 1 × 4 |
+| Right, below exit | (600, 300) | 1 × 6 |
+
+The gap is 60 pixels tall. Do not place a collision block across it: the warp in
+Step 7 will occupy the last 20 pixels of walkable floor immediately before the gap.
+
 
 **Test:** Run the game. Walk directly into the walls and push diagonally against them. The party should slide along the edges without getting stuck or clipping outside.
 
@@ -271,7 +281,7 @@ Finally, let us connect your sanctuary to the rest of the world. In tlDR Engine,
 
    - `enter_sound`: *(leave empty)*.
    - `exit_sound`: *(leave empty)*.
-   - `exit_direction`: `DIR.RIGHT` (the leader keeps walking right).
+   - `exit_direction`: `DIR.RIGHT` (the leader arrives facing right).
 
 !!! warning "The destination needs a landing marker"
     Not every example room has one. `room_ex_city`, for instance, has **no** `o_dev_marker_land`, so warping there drops the party in the wrong place. `room_test_main` has two.
@@ -300,6 +310,8 @@ If your exit represents a physical door (like entering a shop, house, or inner s
 ### Setting up the destination landing marker (`o_dev_marker_land`)
 
 Whichever transition style you use, the destination room **must** know where the party should land:
+
+![A source warp targets another room and chooses a landing marker whose m_id matches target_marker; the player marker creates the party separately](../images/overworld/preview/warp-and-landing.svg)
 
 1. Open your destination room in the Room Editor.
 2. On the **`Instances`** layer, place an **`o_dev_marker_land`** right outside the doorway/corridor where the party should appear.
@@ -333,7 +345,7 @@ Play through your new room and verify each interaction:
 | The room is pitch black and input does not respond | Missing `o_dev_world` on the `Instances` layer |
 | The screen is pitch black even with `o_dev_world` | You placed `o_camera` in the room; delete it (see Step 1) |
 | The party never appears | Missing `o_dev_playermarker` |
-| The player walks through the wall | `o_block` is on an inactive layer, or its `collide` variable was set to `false` |
+| The player walks through the wall | Missing or mis-scaled `o_block`, or its `collide` variable was set to `false` (the layer name does not determine collision) |
 | The trigger never activates | The trigger is still 20×20 px — select it and stretch its `scaleX` and `scaleY` |
 | The trigger fires once and never again | Missing `triggered = false` inside `trigger_exit_code` |
 | The prophecy mural is always black/invisible | The trigger did not call `lighting_on()` or `o_eff_lighting_controller` was disabled |
