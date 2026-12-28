@@ -14,6 +14,10 @@ The engine code is MIT licensed. When distributing your own game, use art, music
 
 The engine's author asks you **not** to just download or clone the repository. Create a repository of your own and pull the engine into it, so that you can take future updates with a normal `git pull` (see [Updating the engine](#updating-the-engine) below).
 
+![The upstream engine repository is fetched into a local working copy, and the local project is pushed to the student’s own GitHub repository](../images/getting-started/preview/repository-workflow.svg)
+
+Both methods below give you the same layout. The local project is where you open the `.yyp` file and make changes; your own GitHub repository stores your progress. The upstream engine remains a separate source of updates.
+
 ### Using GitHub Desktop (Windows or macOS)
 
 1. Install [GitHub Desktop](https://desktop.github.com/) if you do not have it.
@@ -29,7 +33,7 @@ The engine's author asks you **not** to just download or clone the repository. C
 
     The official documentation writes the second command with a URL instead of `FETCH_HEAD`; `git reset` needs a commit, so `FETCH_HEAD` (the commit you just fetched) is what actually works.
 
-4. Publish your repository with the big **Publish** button in GitHub Desktop (press *Fetch origin* first if you cannot see it).
+4. Push the imported history to your own repository using **Push origin** in GitHub Desktop. If you have not created a remote repository yet, publish it first. Check the repository name before pushing; it should be your repository, not the engine’s.
 
 ### Using Git from a terminal (including Ubuntu)
 

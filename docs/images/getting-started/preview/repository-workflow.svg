@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="443" viewBox="0 0 760 443" role="img" aria-labelledby="title desc">
+<title id="title">How the engine becomes your game</title>
+<desc id="desc">The engine upstream repository is fetched into the local project, which stores the imported history and your edits. Push the local project to your own GitHub repository. Open the local yyp in GameMaker. Later pull updates from upstream after committing your work.</desc>
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4.5 0 9Z" fill="#627c92"/></marker></defs>
+<rect x="1" y="1" width="758" height="441" rx="20" fill="#f4f7fb" stroke="#c9d6e2" stroke-width="2"/>
+<text x="30" y="43" font-family="Inter, Arial, sans-serif" font-size="28" font-weight="700" fill="#263238" text-anchor="start">From the engine to your own project</text>
+<text x="30" y="73" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="400" fill="#47596b" text-anchor="start">One local working copy, two different remote repositories.</text>
+<rect x="30" y="104" width="300" height="103" rx="10" fill="#e5efff" stroke="#1565c0" stroke-width="1.5"/>
+<text x="48" y="131" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="700" fill="#1565c0" text-anchor="start">Engine repository</text>
+<text x="48" y="157" font-family="Inter, Arial, sans-serif" font-size="19" font-weight="600" fill="#263238" text-anchor="start">tweenko/tldr-engine</text>
+<text x="48" y="182" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="400" fill="#47596b" text-anchor="start">Upstream source</text>
+<rect x="430" y="104" width="300" height="103" rx="10" fill="#e8f4e8" stroke="#2e7d32" stroke-width="1.5"/>
+<text x="448" y="131" font-family="Inter, Arial, sans-serif" font-size="21" font-weight="700" fill="#2e7d32" text-anchor="start">Your GitHub repository</text>
+<text x="448" y="157" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="600" fill="#263238" text-anchor="start">YOUR-NAME/YOUR-GAME</text>
+<text x="448" y="182" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="400" fill="#47596b" text-anchor="start">Your project history / backup</text>
+<path d="M180 207V236H310V268" fill="none" stroke="#627c92" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="192" y="229" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="600" fill="#1565c0" text-anchor="start">Fetch engine history</text>
+<path d="M450 268V236H580V209" fill="none" stroke="#627c92" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="588" y="229" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="600" fill="#2e7d32" text-anchor="start">Push edits</text>
+<rect x="170" y="270" width="420" height="79" rx="10" fill="#fff" stroke="#007c91" stroke-width="1.5"/>
+<text x="190" y="300" font-family="Inter, Arial, sans-serif" font-size="23" font-weight="700" fill="#007c91" text-anchor="start">Local working copy</text>
+<text x="190" y="327" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="400" fill="#47596b" text-anchor="start">Your project files + Git history</text>
+<path d="M380 349V370" fill="none" stroke="#627c92" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="170" y="372" width="420" height="47" rx="10" fill="#fff" stroke="#627c92" stroke-width="1.5"/>
+<text x="380" y="402" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="600" fill="#263238" text-anchor="middle">Open tldr-engine.yyp in GameMaker</text>
+</svg>
