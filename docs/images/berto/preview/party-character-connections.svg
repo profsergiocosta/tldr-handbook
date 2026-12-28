@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="338" viewBox="0 0 760 338" role="img" aria-labelledby="title desc"><title id="title">One character, three connections</title><desc id="desc">Party registration links a name to data and actor, and dialogue uses a separately registered typer character.</desc><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#627c92"/></marker></defs>
+<rect x="0" y="0" width="760" height="338" rx="0" fill="#f4f7fb" stroke="none" stroke-width="1.5"/>
+<text x="22" y="32" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#263238" text-anchor="start">One character, three connections</text>
+<rect x="20" y="52" width="340" height="94" rx="8" fill="#fff" stroke="#c9d6e2" stroke-width="1.5"/>
+<text x="32" y="76" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#1565c0" text-anchor="start">Registration</text>
+<text x="32" y="100" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#47596b" text-anchor="start">party_m_initialize(&quot;berto&quot;, party_m_berto)</text>
+<text x="32" y="119" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#47596b" text-anchor="start">Name identifies the party data</text>
+<rect x="400" y="52" width="340" height="94" rx="8" fill="#fff" stroke="#c9d6e2" stroke-width="1.5"/>
+<text x="412" y="76" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#1565c0" text-anchor="start">Data constructor</text>
+<text x="412" y="100" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#47596b" text-anchor="start">party_m_berto → obj: o_actor_berto</text>
+<text x="412" y="119" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#47596b" text-anchor="start">Stats, colour, s_name: &quot;berto&quot;</text>
+<path d="M360 99L400 99" fill="none" stroke="#627c92" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="20" y="180" width="340" height="108" rx="8" fill="#fff" stroke="#c9d6e2" stroke-width="1.5"/>
+<text x="32" y="204" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#2e7d32" text-anchor="start">Overworld</text>
+<text x="32" y="228" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#47596b" text-anchor="start">global.party_names contains &quot;berto&quot;</text>
+<text x="32" y="247" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#47596b" text-anchor="start">Player marker creates o_actor_berto</text>
+<text x="32" y="266" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#47596b" text-anchor="start">s_name selects the walking sprites</text>
+<rect x="400" y="180" width="340" height="108" rx="8" fill="#fff" stroke="#c9d6e2" stroke-width="1.5"/>
+<text x="412" y="204" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#007c91" text-anchor="start">Dialogue</text>
+<text x="412" y="228" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#47596b" text-anchor="start">Registered typer character &quot;berto&quot;</text>
+<text x="412" y="247" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#47596b" text-anchor="start">{char(berto, 0)} → calm</text>
+<text x="412" y="266" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#47596b" text-anchor="start">{char(berto, 1)} → happy</text>
+<path d="M190 146L190 180" fill="none" stroke="#627c92" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="570" y="169" font-family="Arial, sans-serif" font-size="14" fill="#47596b" text-anchor="middle">Separate registration</text>
+<text x="20" y="317" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#47596b" text-anchor="start">Registering data alone does not put Berto into the active party or register his dialogue portrait.</text>
+</svg>

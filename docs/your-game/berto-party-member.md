@@ -121,6 +121,9 @@ What each part does:
 
 ## Step 3 — Register him
 
+![Registration connects the name berto to a party constructor; the actor and sprite name come from that data. Active party names determine who is created; dialogue needs its own typer registration.](../images/berto/preview/party-character-connections.svg)
+
+
 The engine only knows about party members that were registered with
 `party_m_initialize(name, constructor)`
 (`scripts/party_init/party_init.gml:12`). The engine registers its own four there:
