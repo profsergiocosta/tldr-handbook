@@ -123,6 +123,9 @@ the left, in the Dark World sprites, and cannot leave the room.
 
 ## Step 2 — The arch, both ways
 
+![room_dark_arrival: warp (140, 60), land (160, 100); room_dark_meeting: warp (40, 60), land (60, 100). Both warps target the opposite room and marker 0. The right opening of the meeting room stays closed until the next cave is built.](../images/dark-world/preview/arrival-meeting-warps.svg)
+
+
 The arch is the bedroom door from [Leaving home, Steps 2 and 3](leaving-home.md#step-2-the-bedroom-door-becomes-an-exit),
 with one difference: a passage in rock makes no door sounds.
 
