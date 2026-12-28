@@ -8,6 +8,8 @@ This chapter covers how the cutscene queue works, then a step-by-step tutorial f
 
 ## How the cutscene queue works
 
+GameMaker supplies the struct, methods and time sources used by this system. The queue, `cutscene_create()`, `cutscene_play()` and its event stages are tlDR Engine conventions. The optional **`step`** method of a queued cutscene event is not the native GameMaker **Step** event.
+
 When you call `cutscene_create()`, the engine instantiates a `cutscene` struct (`scripts/cutscenes/cutscenes.gml:3`) and binds it as `global.current_cutscene`. Every subsequent `cutscene_*` helper pushes an event into its internal `queue` array.
 
 When you call `cutscene_play()`, the engine starts a continuous `time_source` loop:
@@ -51,7 +53,7 @@ cutscene_play();                // 6. Launch the queue
 A character walks in a cutscene with `cutscene_actor_move(who, movement)`. The *movement* says where to go and how long to take, and you build it with `new actor_movement(x, y, frames)`:
 
 ```gml
-// walk to room position (240, 180) in 30 frames (half a second at 60 FPS)
+// walk to room position (240, 180) in 30 frames (one second at the engine’s default 30 FPS)
 cutscene_actor_move(susie, new actor_movement(240, 180, 30))
 ```
 

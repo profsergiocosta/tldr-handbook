@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="350" viewBox="0 0 760 350" role="img" aria-labelledby="title desc">
+<title id="title">One round from the player’s point of view</title>
+<desc id="desc">Choose an action for each active party member, resolve actions, dodge the shared attack with one soul, then repeat. A successful spare or defeat can end the fight before attacks.</desc>
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4.5 0 9Z" fill="#627c92"/></marker></defs>
+<rect x="1" y="1" width="758" height="348" rx="20" fill="#f4f7fb" stroke="#c9d6e2" stroke-width="2"/>
+<text x="30" y="43" font-family="Inter, Arial, sans-serif" font-size="27" font-weight="700" fill="#263238" text-anchor="start">One round from the player’s point of view</text>
+<rect x="30" y="64" width="216" height="75" rx="10" fill="#fff" stroke="#1565c0" stroke-width="1.5"/>
+<text x="44" y="91" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="700" fill="#1565c0" text-anchor="start">Choose</text>
+<text x="44" y="114" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="400" fill="#47596b" text-anchor="start">One action per ally</text>
+<rect x="272" y="64" width="216" height="75" rx="10" fill="#fff" stroke="#2e7d32" stroke-width="1.5"/>
+<text x="286" y="91" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="700" fill="#2e7d32" text-anchor="start">Resolve</text>
+<text x="286" y="114" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="400" fill="#47596b" text-anchor="start">Apply action effects</text>
+<rect x="514" y="64" width="216" height="75" rx="10" fill="#fff" stroke="#007c91" stroke-width="1.5"/>
+<text x="528" y="91" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="700" fill="#007c91" text-anchor="start">Dodge</text>
+<text x="528" y="114" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="400" fill="#47596b" text-anchor="start">Move one shared soul</text>
+<path d="M247 102H270" fill="none" stroke="#627c92" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M489 102H512" fill="none" stroke="#627c92" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="30" y="159" width="224" height="54" rx="10" fill="#fff" stroke="#b9cbdc" stroke-width="1.5"/>
+<text x="42" y="179" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700" fill="#1565c0" text-anchor="start">FIGHT</text>
+<text x="42" y="200" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#47596b" text-anchor="start">Reduce enemy HP</text>
+<rect x="268" y="159" width="224" height="54" rx="10" fill="#fff" stroke="#b9cbdc" stroke-width="1.5"/>
+<text x="280" y="179" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700" fill="#1565c0" text-anchor="start">ACT</text>
+<text x="280" y="200" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#47596b" text-anchor="start">Try a social action</text>
+<rect x="506" y="159" width="224" height="54" rx="10" fill="#fff" stroke="#b9cbdc" stroke-width="1.5"/>
+<text x="518" y="179" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700" fill="#1565c0" text-anchor="start">MAGIC</text>
+<text x="518" y="200" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#47596b" text-anchor="start">Spend TP on a spell</text>
+<rect x="30" y="222" width="224" height="54" rx="10" fill="#fff" stroke="#b9cbdc" stroke-width="1.5"/>
+<text x="42" y="242" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700" fill="#1565c0" text-anchor="start">ITEM</text>
+<text x="42" y="263" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#47596b" text-anchor="start">Use an item</text>
+<rect x="268" y="222" width="224" height="54" rx="10" fill="#fff" stroke="#b9cbdc" stroke-width="1.5"/>
+<text x="280" y="242" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700" fill="#1565c0" text-anchor="start">SPARE</text>
+<text x="280" y="263" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#47596b" text-anchor="start">Try to end peacefully</text>
+<rect x="506" y="222" width="224" height="54" rx="10" fill="#fff" stroke="#b9cbdc" stroke-width="1.5"/>
+<text x="518" y="242" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700" fill="#1565c0" text-anchor="start">DEFEND</text>
+<text x="518" y="263" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#47596b" text-anchor="start">Reduce damage; gain TP</text>
+<text x="380" y="294" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="400" fill="#47596b" text-anchor="middle">ACT and MAGIC share one menu slot; the available action depends on the character.</text>
+<text x="380" y="326" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="700" fill="#263238" text-anchor="middle">Repeat until the encounter’s win condition or the party’s defeat.</text>
+</svg>

@@ -1,11 +1,29 @@
 # How a fight works
 
-[What kind of game is this](../getting-started/what-kind-of-game.md) explains the design of a fight: FIGHT and ACT, MERCY, the dodging phase and the bullet colours. This chapter is the implementation: which object owns each part of a battle, and in what order things happen. You do not need to memorise it before [Your first enemy](your-first-enemy.md); come back when something in a fight surprises you.
+[What kind of game is this](../getting-started/what-kind-of-game.md) explains the design of a fight: FIGHT and ACT, MERCY, the dodging phase and the bullet colours. This chapter connects those ideas to the implementation, without assuming you have played the original games: which object owns each part of a battle, and in what order things happen. You do not need to memorise it before [Your first enemy](your-first-enemy.md); come back when something in a fight surprises you.
 
 !!! info "The game runs at 30 FPS"
     `options/main/options_main.yy` sets `option_game_speed: 30`, and nothing calls `game_set_speed` anywhere. Every frame count in this book assumes 30. `timer_end = 60` is **two** seconds, not one.
 
+## What the player actually does
+
+A **party** is the team of characters you control. An **enemy** is an opponent; an **encounter** is the entire fight, including the opponents, music and victory condition. A **round** starts with decisions and usually ends with a short real-time attack.
+
+1. Choose an action for each available party member with the arrow keys and confirm (++z++ / ++enter++). Cancel (++x++ / ++shift++) lets you back out of a selection.
+2. The engine performs the chosen actions. HP (hit points) measures health; MERCY tracks how close an enemy is to being spared. TP (Tension Points) is a shared 0–100 resource used for spells. DEFEND can also generate TP.
+3. If the fight continues, a small arena opens. Move the **soul** (one shared red cursor) with the arrow keys to avoid bullets. You do not move the individual party members here. A damaging contact affects the party member(s) targeted by the attack.
+4. When the attack ends, choose actions again. A fight can end early when its victory condition is met; if the entire party is down, the game-over sequence starts.
+
+![Three player-facing phases of a round and six available action types; ACT and MAGIC share a slot](../images/battle-system/preview/player-round.svg)
+
+For example, against a shy enemy, try a friendly ACT, survive the counterattack, and try SPARE when its MERCY reaches 100 (and it is sparable). It may take several rounds. You do not have to know the original game's characters or story to follow this example.
+
+!!! note "GameMaker mechanics versus engine conventions"
+    GameMaker supplies objects, Create/Step/Destroy, User Events, collision masks and functions such as `instance_create_depth()`. The tlDR Engine supplies the battle state machine, custom constructors, `o_enc`, `o_turn`, and the meaning of User Events 0, 1 and 2 in a turn. Those numbers are **not** special battle events built into GameMaker.
+
 ## Who owns what
+
+![The encounter controller coordinates enemy data and actors, attack controllers and bullets, arena, soul and grazer; arrows are not object inheritance](../images/battle-system/preview/battle-objects.svg)
 
 | Phase | Object |
 |---|---|
@@ -25,7 +43,7 @@
 o_enc.turn_count      // which round (0, 1, 2…)
 o_enc.encounter_data  // the enc_set() in use, with its enemies[] array
 o_enc.tp              // the magic bar, 0–100, fed by grazing
-o_enc.turn_objects    // one turn object per enemy
+o_enc.turn_objects    // turn object slots per enemy (identical turns may merge)
 o_enc.mybox           // the arena instance for this turn
 o_enc.mysoul          // the soul instance for this turn
 ```
@@ -36,29 +54,34 @@ This is the exact sequence from `objects/o_enc/Step_0.gml`, and it is worth memo
 
 ```text
 MENU        → you pick actions
-EXEC        → actions run (fixed order: act, item, power, spare, fight, defend)
-              → ev_party_exec
-DIALOGUE    → turn_objects are CREATED     ← the instances already exist here
+EXEC        → ev_party_exec
+              → actions run (fixed order: act, item, power, spare, fight, defend)
+DIALOGUE    → ev_pre_dialogue
+              → turn_objects are CREATED     ← the instances already exist here
               → User Event 0 on each turn_object   ("init")
               → ev_dialogue
               → attack targets are chosen
-TURN        → o_enc_box and o_enc_soul are created
+TURN        → ev_turn
+              → o_enc_box and o_enc_soul are created
               → User Event 2 on each turn_object   ("box is created")
+              → wait for box opening
               → User Event 1 on each turn_object   ("turn starts")
               → ev_turn_start
               → … the turn runs …
-              → ends when EVERY turn_object has been destroyed
+              → ends when no fighting enemy has a live turn object
               → the box closes
 POST_TURN   → turn_count ++                ← already incremented
               → ev_post_turn
 ```
+
+![Battle state sequence with early win and game-over exits, highlighting when turn objects and the arena are created](../images/battle-system/preview/battle-states.svg)
 
 Two traps:
 
 - **The turn object is created before `ev_turn_start`**, not after. If you need to configure it from an enemy hook, the right place is `ev_dialogue` — or the turn object's own User Events.
 - **`turn_count` has already been incremented when `ev_post_turn` runs.** Inside that hook it holds the *next* round's number.
 
-And note what ends a turn: not a timer on `o_enc`, but **every turn object being destroyed**. While one is alive, the box stays open.
+And note what ends a turn: not a timer on `o_enc`, but **no fighting enemy having a surviving turn object**. While such a turn is active, the box stays open. Identical turn objects may merge during initialization (see [Two Sonsos](the-arena.md#step-7-two-sonsos)).
 
 ## The box
 
@@ -99,15 +122,17 @@ So **User Event 0 on `o_enc_bullet` is the hit event**. That is where the colour
 
 ## Graze
 
+![Three schematic contact situations: miss, graze, and collision with the soul](../images/battle-system/preview/graze-hit.svg)
+
 A second object, **`o_enc_soul_grazer`**, follows the soul with a larger area. A **`SOLID`** bullet touching the ring but not the heart counts as a graze, and pays twice:
 
 1. **TP** — the bullet's `graze` value (default 2) is added to `o_enc.tp`, capped at 100. TP pays for spells.
-2. **A shorter turn** — the bullet's `time_points` (default 5) is subtracted from `timer_end` on every turn object with `shorten_by_tension = true`.
+2. **A shorter turn** — the bullet's `time_points` (default 5) is subtracted from `timer_end` on eligible live turn objects with `shorten_by_tension = true`, a numeric timer limit and more than 10 frames remaining.
 
 Rules the engine enforces:
 
 - Only `SOLID` bullets. Blue and orange are worth nothing.
-- Grazing the same bullet again pays `graze/12` and `time_points/30` — you cannot farm one bullet.
+- Repeated grazing of the currently tracked bullet pays `graze/12` and `time_points/30`, encouraging the player to approach new bullets.
 - No grazing while invincible (`i_frames > 0`), and none in the first 10 frames of a turn.
 - The ring's **size** comes from the grazer sprite's scale, and grows with equipped items (`item_a_pink_ribbon` +20%, `item_a_twin_ribbon` +25%, capped at 2.5×).
 
@@ -133,7 +158,7 @@ inside      = false                 // draw clipped inside the box?
 ```
 
 !!! warning "`att` is not damage"
-    Damage is `5 * att`, minus the target's defence, times 2/3 if they are defending (`scripts/party_hp/party_hp.gml:225`). So `att: 4` costs about 20 HP, not 4. Think of it on the same scale as an enemy's `attack` stat.
+    Damage starts at `5 * att`, subtracts 1–3 per defense point depending on the target’s HP thresholds, is multiplied by 2/3 if defending, then applies elemental resistance and rounds with a minimum of 1 (`scripts/party_hp/party_hp.gml:225`). So `att: 4` costs about 20 HP, not 4. Think of it on the same scale as an enemy's `attack` stat.
 
 `inside` does **not** control where a bullet spawns. It controls whether it is drawn onto the box's surface — that is, **clipped by the walls** (`objects/o_enc_bullet/Draw_0.gml`). Draw order comes from depth:
 
@@ -176,7 +201,7 @@ if !is_undefined(timer_end) && timer > timer_end
 **`__support_destroy_check()`** does **not** look at `timer_end`. It exists for support enemies (`am_support = true`): it destroys this turn when no *main* turn is left (`objects/o_turn/Create_0.gml:31`). On a normal turn it does nothing.
 
 !!! danger "Nothing collects orphaned bullets"
-    Bullets that leave the box keep existing. Every turn object is responsible for its own cleanup, in its Destroy event — the engine does this in `o_ex_turn_complex_box/Destroy_0.gml`. Skip it and the next round starts with last round's litter flying across the screen.
+    Bullets that leave the box keep existing. Every turn object is responsible for cleaning up what it spawned, in its Destroy event — the engine does this in `o_ex_turn_complex_box/Destroy_0.gml`. Skip it and the next round starts with last round's litter flying across the screen.
 
 ## Where to go next
 
