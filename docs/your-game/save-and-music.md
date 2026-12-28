@@ -311,9 +311,8 @@ on itself (`objects/o_dev_playermarker/Other_4.gml:1-4`). Step 1 put the marker 
 the tunnel, so that is where you appear, a few steps from the crystal. If you want to
 appear right in front of the crystal, move the marker to `(160, 140)`.
 
-!!! tip "Wiping the saves while you test"
-    Old test files can send you to a room that has changed since. ++tab++ + ++d++ wipes
-    them ([How the game starts, Step 3](how-the-game-starts.md#step-3-boot-into-the-chapter-select)).
+!!! tip "Starting fresh while you test"
+    Old test files may remember a room that has changed. Start in an unused slot instead; [Wipe Save Files](how-the-game-starts.md#starting-a-new-game-without-losing-saves) deletes all saves.
 
 ---
 
@@ -455,7 +454,7 @@ interaction_code = function() {
 song replaces it when `room_dark_arrival` opens, because it is a different song
 (`objects/o_dev_musiccontrol/Other_10.gml:3-6`), and starts at full volume.
 
-**Test:** wipe the saves (++tab++ + ++d++) and play from the start. The bedroom plays
+**Test:** choose an empty save slot and play from the start. The bedroom plays
 the house song; walking into the living room, it carries on without starting over. At
 the front door the song fades with the screen, and the first cave starts the cave song,
 which then plays on through every cave and door. Talking to Berto, his tune
@@ -518,7 +517,7 @@ it stopped**, not from the beginning.
 | Only the heal sound, no text | The Instance Creation Code is missing, or it sets `text` on a different instance (Step 3) |
 | The save file says *Undefined Room Name* | `save_room_name` was not set in the instance's Variable Definitions (Step 3); that is the parent's default (`objects/o_ow_save/o_ow_save.yy:34`) |
 | Loading puts you in the wrong place in the room | The file keeps only the room; you appear at `o_dev_playermarker` (Step 4) |
-| Loading sends you to an engine test room | An old test file; wipe the saves with ++tab++ + ++d++ |
+| Loading sends you to an engine test room | An old test file; start in an empty slot |
 | Lumo is back after loading | The file was saved before the fight, or `ev_win` sets a different flag from the one Lumo checks ([The first fight, Step 6](the-first-fight.md#step-6-staying-beaten)) |
 | A room is silent after loading a file | That room has no `o_dev_music` (Step 6); loading stops all music |
 | The song restarts at every door | Two rooms use two **different** Sound assets with the same music; use the same asset in both |

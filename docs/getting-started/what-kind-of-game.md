@@ -37,7 +37,7 @@ Each party member gets a row of **five buttons** (`objects/o_enc/Create_0.gml:82
 | **FIGHT** | Real damage. Reduces `hp`. |
 | **ACT** *or* **MAGIC** | One shared slot. It is **ACT** for a character who has the `item_s_act` spell, and **MAGIC** otherwise. |
 | **ITEM** | Use an inventory item. |
-| **SPARE** | Only usable when some enemy has `mercy >= 100`. Ends the fight peacefully. |
+| **SPARE** | Succeeds on a sparable enemy with `mercy >= 100`. Earlier attempts may increase MERCY. |
 | **DEFEND** | Damage taken drops to 2/3 and the turn gets shorter. |
 
 !!! warning "Only Kris has ACT"
@@ -53,11 +53,11 @@ act → item → power → spare → fight → defend
 
 ## MERCY, the hidden bar
 
-Every enemy has an internal **MERCY** value from 0 to 100. At 100, **SPARE** becomes usable.
+Every enemy has an internal **MERCY** value from 0 to 100. At 100, **SPARE** succeeds if the enemy can be spared.
 
 Two things are easy to confuse:
 
-- **`mercy`** (number, 0–100) — this is what **enables the SPARE button**. The engine literally checks `_enemy.mercy >= 100` (`objects/o_enc/Create_0.gml:184`).
+- **`mercy`** (number, 0–100) — this is what **allows a successful SPARE**. The engine literally checks `_enemy.mercy >= 100` (`objects/o_enc/Create_0.gml:184`).
 - **`can_spare`** (**boolean**, default `true`) — whether this enemy is sparable *in principle*. If `false`, the MERCY bar is drawn crossed out and SPARE never works, whatever the mercy value.
 
 !!! danger "`can_spare` must be a bool, not a function"

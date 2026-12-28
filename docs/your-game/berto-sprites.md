@@ -51,35 +51,15 @@ without touching what you already drew.
 
 ### An example Berto
 
-To show how small this job can be, I drew one example Berto. It is an original design
-for this book (an orange hoodie, because orange is his colour in
-[the next chapter](berto-party-member.md)), not taken from DELTARUNE. Here are his four
-sprites, enlarged six times. Each row is one sprite, frames 0 to 3 from left to right:
+The example Berto is an original design for this book: green hair, a green adventurer outfit and backpack, dark trousers and brown boots. His palette carries through to [his party data](berto-party-member.md) and battle poses. Each row below is one sprite, frames 0 to 3 from left to right, enlarged six times:
 
-![The example Berto in four rows: walking down, up, left and right, four frames each.
-He has brown hair, an orange hoodie, blue trousers and brown boots, and his arms swing
-as he walks](../images/berto/preview/map_x6.png)
+![Berto walking down, up, left and right, four frames per direction](../images/berto/preview/map_x6.png)
 
 And walking, at the speed the engine plays it:
 
 ![The example Berto walking in the four directions](../images/berto/preview/walk_x8.gif)
 
-The 16 frames are only **7 real drawings**. The rest are copies:
-
-- **Frame 2 is a copy of frame 0** in every direction: the standing pose shows twice
-  in the walk.
-- **The arms swing against the legs,** as people do when they walk: when one leg steps
-  out, the arm on that side goes back and the other arm comes forward.
-- **Down:** frame 1 lifts one foot, and the arms swing: the arm on the side of the
-  raised foot is one pixel longer, the other one two pixels shorter (an arm that comes
-  towards you looks shorter). Frame 3 is frame 1 mirrored.
-- **Up:** the same body, legs and arms as *down*, with hair where the face was.
-- **Right:** frames 1 and 3 stride the legs apart. In frame 1 the near leg is in front,
-  so the near arm swings back over the hoodie; frame 3 swaps the colours of the two legs,
-  so the other leg looks in front, and the arm swings forward, past the hoodie.
-- **Left:** the whole *right* sprite, mirrored (in the sprite editor, *Image* →
-  *Mirror*). Mirroring moves the origin too: on a 20-pixel-wide sprite, an origin at
-  `x = 10` becomes `x = 9`.
+There are **16 exported frames**. Frames 0 and 2 are the passing or neutral poses, and frames 1 and 3 are the alternating steps. The arms should swing against the legs; watch the animated preview to check the rhythm rather than judging the frames in isolation. The left strip mirrors the right strip, so four frames can be obtained by mirroring. On a 20-pixel-wide image, mirroring the anchor at `x = 10` moves it to `x = 9`.
 
 The files, at real size, are strips with the four frames side by side:
 [`spr_berto_down_strip4.png`](../images/berto/spr_berto_down_strip4.png),
@@ -139,7 +119,7 @@ collision shape (more on that in a moment).
 3. Set the **origin** to the feet: horizontally centred, vertically on the bottom
    row of the sprite. In the sprite editor's **Properties** panel, open the *Origin*
    drop-down (it starts at *Top Left*) and choose **Bottom Centre**; you can then
-   adjust X and Y by hand. Kris, for instance, is `10, 37` on a 19 × 38 sprite.
+   adjust X and Y by hand. For the example Berto, enter **10, 39** (left: **9, 39**). The Bottom Centre preset may put Y at the frame height, so check the numeric coordinates. Kris, for instance, is `10, 37` on a 19 × 38 sprite.
 
     !!! warning "Never leave the origin at the GameMaker default"
         The default is the top-left corner. A character whose origin is at the head

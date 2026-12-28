@@ -110,6 +110,8 @@ swaps its sprite.
 
 ## Step 2 — The door opens onto nothing
 
+First create an empty **`room_dark_arrival`** room asset (you will furnish it in Step 3). This makes the destination name available before entering the warp code. Do not enter the room in a test until Step 3 has added its controllers and collision.
+
 Open **`room_living_room`**, select the front door, and replace its **Instance Creation
 Code** from [Leaving home, Step 6](leaving-home.md#step-6-a-front-door-that-knows-about-grandma)
 with this:
@@ -178,19 +180,16 @@ Line by line:
   after it is black.
 - **`room_goto` is last**, for the reason in *How the fall works*.
 
-Do not test it yet: `room_dark_arrival` does not exist, and GameMaker will not run a game
-that names a room it cannot find. Step 3 makes it.
+You can compile now to catch naming mistakes, but do not walk through the door yet: Step 3 makes the empty destination playable.
 
 ---
 
 ## Step 3 — The first Dark World room
 
 This is [The bedroom, Steps 1 and 2](the-bedroom.md#step-1-an-empty-light-world-room)
-once more, with one value different. (You can also duplicate a room you already have,
-as in the [shortcut in Leaving home](leaving-home.md#step-1-the-living-room-empty); then
-delete its objects, change the pictures and set `o_dev_world` to `WORLD_TYPE.DARK`.)
+once more, with one value different. Follow the steps using the empty room asset created above.
 
-1. **Create → Room**, name it **`room_dark_arrival`**. **Width `320`**, **Height `240`**,
+1. Open **`room_dark_arrival`**, created in Step 2. Set **Width `320`**, **Height `240`**,
    grid **20 × 20**.
 2. Add the same four layers, in [the same order as the bedroom](the-bedroom.md#step-1-an-empty-light-world-room), from top to bottom: `collisions`,
    `Instances`, `walls`, `Background`. Only the order matters; leave their depths as

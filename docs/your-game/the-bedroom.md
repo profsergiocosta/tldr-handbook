@@ -392,8 +392,7 @@ This only changes **new** files. The console's room select keeps whatever party 
 already have, so testing with ++tab++ + ++r++ still brings Susie and Ralsei along unless
 you remove them with ++tab++ + ++p++.
 
-**Test, the whole way:** wipe the saves (++tab++ + ++d++) and run. Choose **Yes** in the
-chapter select, watch the title card, pick a file, type a name and confirm. The screen
+**Test, the whole way:** restart and choose **Yes** in the chapter select, watch the title card if this is a first launch, pick an empty file, type a name and confirm. The screen
 fades in on the bedroom, Kris is alone, and after a second: *"(You wake up.)"*.
 
 ---

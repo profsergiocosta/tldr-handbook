@@ -31,7 +31,7 @@ graph TD
 | **`ITEM_TYPE.KEY`** | KEY ITEMS | 48 slots | Plot items that cannot be dropped or sold to vendors. |
 | **`ITEM_TYPE.SPELL`** | MAGIC | Bound to Party | Spells that consume TP (`tp_cost`) in battle or out-of-battle. |
 | **`ITEM_TYPE.STORAGE`** | STORAGE BOX | 12 slots/page | Items stored in dimensional boxes or Castle Town chests. |
-| **`ITEM_TYPE.LIGHT`** | LIGHT ITEMS | 12 slots | Items held while in the Light World. |
+| **`ITEM_TYPE.LIGHT`** | LIGHT ITEMS | 48 slots | Items held while in the Light World. |
 
 ---
 
@@ -49,9 +49,7 @@ Let's create:
 
 ### Step 0 — Create your items script
 
-1. In the GameMaker **Asset Browser**, right-click `scripts` → **Create** → **Script**.
-2. Name it **`rpg_items`**, the same script [Berto's stats, equipment and spell](../your-game/berto-stats.md) uses in Part 5.
-3. Clear any default template code.
+If you already have **`rpg_items`** from [Berto's stats, equipment and spell](../your-game/berto-stats.md), open that script and append the new constructors. Otherwise, create a Script named `rpg_items` in the Asset Browser and clear its default template. Do not delete existing item or spell constructors.
 
 ---
 
@@ -201,6 +199,8 @@ item_register(item_w_starlight_sword);
 - Adds the item to inventory with `item_add()` and shows the pickup text.
 - Records the chest as opened (`memory_flick(state_group, id, true)`, with `state_group = "chests_open"`) so it stays open when you come back.
 
+Test with room in the inventory: `item_add()` sends a consumable to storage if the bag is full. If both are full, the default chest still records itself as opened; a custom chest that guarantees pickup needs its own capacity check before opening.
+
 ---
 
 ### Step 5 — Test and verify checklist
@@ -209,7 +209,7 @@ Run your game (`F5`) and test:
 
 - [ ] Approaching `o_ow_chest` and pressing confirm opens the chest and displays the pickup text.
 - [ ] Opening the pause menu (`[C]` / `[CTRL]`) shows `StarCandy` in your **ITEMS** tab.
-- [ ] Using the item heals the selected character's HP and displays their custom reaction quote.
+- [ ] Using the item heals the selected character's HP and displays their custom reaction quote. In battle, choose **ITEM**, select the item and its target, and confirm.
 - [ ] Opening the chest a second time shows it remains empty and already opened.
 - [ ] In the **EQUIP** menu, Kris can equip `Starlight Sword` and their attack stat increases by +5. (To get the sword without a shop, put `new item_w_starlight_sword()` in a second chest, or hold ++tab++ + ++i++ for Item Select.)
 
@@ -217,7 +217,7 @@ Run your game (`F5`) and test:
 
 ## Giving and managing items via script
 
-You can grant or remove items directly in cutscenes, dialogue scripts, or battle rewards:
+You can grant items directly in cutscenes, dialogue scripts, or battle rewards. `item_add()` returns pickup-message text, not a boolean success flag. The default call already redirects a full consumable bag to storage:
 
 ```gml
 // Add an item to the player's inventory

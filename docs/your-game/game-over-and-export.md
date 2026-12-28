@@ -11,11 +11,11 @@ purpose to test it, and make the screen a little more our own: a line from Berto
 song, and one small fix.
 
 The second half is **exporting**: turning the project into a game that runs on a
-Windows computer without GameMaker, with its own name, version and icon, and without
+Windows or Ubuntu computer without GameMaker, with its own name, version and icon, and without
 the debug console.
 
 By the end, losing to Lumo sends the party back to the crystal in the mushroom cave,
-Berto says something as the screen goes dark, and the game is a zip file you can give
+Berto says something as the screen goes dark, and the game is a native package you can give
 to someone else.
 
 Most of this is old. The second save crystal is the one from
@@ -157,7 +157,7 @@ the cave mouth, and the save menu it opens says **Mushroom Cave**.
 
 ## Step 2 — Losing on purpose
 
-Lumo's spores take 10 HP a hit ([The first fight, Step 4](the-first-fight.md#step-4-lumos-attack)),
+Lumo's spores have base damage 10 per hit ([The first fight, Step 4](the-first-fight.md#step-4-lumos-attack)),
 so losing to it takes patience. For the test, make the spores much stronger, and put
 them back afterwards.
 
@@ -189,7 +189,7 @@ so now about 150 HP: one or two spores put a party member down.
 
 **Test 1, losing after a save.**
 
-1. Wipe the saves (++tab++ + ++d++), run the game, choose the chapter and start a new
+1. Restart the game, choose the chapter, select an empty slot and start a new
    file. Play to the mushroom cave, or jump there with ++tab++ + ++r++ and add Berto
    with ++tab++ + ++p++.
 2. Touch the new crystal and **Save** in a slot.
@@ -204,7 +204,7 @@ so now about 150 HP: one or two spores put a party member down.
 **Test 2, giving up.** Lose again, and this time choose ++right++ and ++z++ for
 **GIVE UP**. The text is typed, a short song plays, and the game closes.
 
-**Test 3, losing before any save.** Wipe the saves, start a new file, jump to the
+**Test 3, losing before any save.** Start a new file in an unused slot, jump to the
 mushroom cave and lose **without touching the crystal**. CONTINUE puts Kris alone in the
 bedroom, as at the start of a new game.
 
@@ -382,12 +382,8 @@ fine while you build, but not in a copy for other people:
   build (`global.console_enabled = true`, `objects/o_world/Create_0.gml:31`) and creates
   it when the game starts (`objects/o_world/Other_2.gml:21-22`). A player holding
   ++tab++ could jump to any room or win any fight. Step 6.
-- **The name, version and icon** of the Windows game are still the engine's. Step 7.
-- **Your test save files.** Wipe them before you export, so that the exported game does
-  not start with your test files in its save select: ++tab++ + ++d++, in a run from
-  GameMaker, before Step 6 turns the console off for good in exported builds. I have
-  not checked whether the exported game reads the same save folder as the game run from
-  GameMaker; wiping first is safe either way.
+- **The name, version and icon** of the exported game are still the engine's. Step 7.
+- **Your test save files.** Exporting the game does not require deleting your progress. Test the exported build in an empty slot or a separate system profile. Depending on the target and configuration, it may read the same local save location as your development build. Do not bundle local test saves in a release.
 
 Two keys stay in every build, and that is fine for players: ++f4++ switches between a
 window and full screen, and ++f2++ restarts the game (`objects/o_world/Step_0.gml:6-12`).
@@ -456,6 +452,8 @@ still describe the engine:
 
 ## Step 8 — Making the executable
 
+### Windows
+
 1. In GameMaker's **Targets** (the platform settings at the top of the window), choose
    **Windows**. If GameMaker offers to download what Windows builds need, accept.
 2. Choose **Build → Create Executable** (or the **Create Executable** button next to
@@ -488,6 +486,33 @@ still describe the engine:
 
 ---
 
+### Ubuntu (Linux)
+
+Use the **Ubuntu** target (for example, **GMS2 VM**) instead of Windows. Configure it using [GameMaker's Ubuntu setup guide](https://gamemaker.io/en/help/articles/setting-up-for-ubuntu). Check the Ubuntu game options, name and icon separately from Windows.
+
+1. Choose **Build → Create Executable**. For a standalone x86-64 Linux release, select **AppImage** if offered. GameMaker's [Compiling documentation](https://manual.gamemaker.io/lts/en/Introduction/Compiling.htm) distinguishes the Ubuntu AppImage (standalone distribution) from the ZIP option (Steam Runtime distribution).
+2. If you generated an AppImage, open a terminal in the output directory and run (replace the filename with your own):
+
+    ```bash
+    chmod +x ./BeyondTheDoor.AppImage
+    ./BeyondTheDoor.AppImage
+    ```
+
+3. If you generated a ZIP instead, first inspect it:
+
+    ```bash
+    file BeyondTheDoor.zip
+    unzip -l BeyondTheDoor.zip
+    ```
+
+    If it is an ordinary ZIP archive, extract it into a new folder and keep the included files together. Use `file` to identify the executable and run it from that folder if it is compatible with the installed runtime. A Steam Runtime package is not necessarily a standalone ZIP that you can simply double-click. If the archive cannot be opened or the game cannot run, build an AppImage if your platform supports it instead.
+
+4. Close GameMaker and test chapter selection, a fresh save, loading that save, audio, the first fight, and the disabled debug console. Repeat on the intended Ubuntu system if possible.
+
+I checked the export instructions against the GameMaker documentation; I have not built or launched this game's Ubuntu package.
+
+---
+
 ## Why not a web version, yet
 
 GameMaker can also export a game that runs in a web browser (the **HTML5** target).
@@ -500,7 +525,7 @@ browser tab, which is smaller than the screen, that picture does not fit, and th
 of the game is cut off.
 
 Making it fit means changing how the engine sizes its window when it runs in a browser.
-That is a larger change than this chapter, so the game in this part is a Windows game.
+That is a larger change than this chapter, so this part targets native Windows and Ubuntu builds.
 I have not exported this game to HTML5 myself.
 
 ---
@@ -515,7 +540,7 @@ I have not exported this game to HTML5 myself.
 - [ ] Losing with no save sends Kris alone to the bedroom.
 - [ ] Lumo's spores are back to **`att: 2`**.
 - [ ] In **Run**, the console still works; in the exported game, it does not.
-- [ ] The exported game's window says **Beyond the Door**, the `.exe` has your icon, and it runs with GameMaker closed.
+- [ ] The exported game says **Beyond the Door**, has the intended icon where supported, and runs with GameMaker closed on the target platform.
 
 ---
 
@@ -534,7 +559,7 @@ I have not exported this game to HTML5 myself.
 | The engine's game over song still plays | `mus_defeat` is still in the frame-200 block of the Step event (Step 4) |
 | GIVE UP never closes the game | The song at GIVE UP loops; the game closes only when it ends (Step 4) |
 | The console still works in the exported game | Line 31 of `o_world`'s Create still says `true` (Step 6) |
-| The window title still says *Totally Lit DELTARUNE Engine* | The display name was not changed on the **Windows** page of the Game Options (Step 7) |
+| The window title still says *Totally Lit DELTARUNE Engine* | The display name was not changed in the Game Options for the target you built (Step 7) |
 | The bottom of the game is cut off | You exported for a browser; see *Why not a web version, yet* |
 
 I checked every step against the engine's source, and listened to the example song only
@@ -559,8 +584,7 @@ as a bug in this chapter and please tell me.
 - **A smaller download.** The exported game still carries the engine's example rooms,
   enemies and songs. Removing them from the project makes the zip smaller, but it is
   easy to remove something the engine still needs, so do it with a copy of the project.
-- **Other computers.** GameMaker can also export for macOS and Linux. This chapter only
-  covers Windows.
+- **Other computers.** GameMaker can also export for other platforms, including macOS. This chapter covers Windows and Ubuntu.
 
 ## Next
 

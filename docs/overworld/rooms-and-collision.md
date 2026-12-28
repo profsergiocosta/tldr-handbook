@@ -10,7 +10,7 @@ Drop these into any new room and it will boot:
 
 | Object | Why |
 |---|---|
-| **`o_dev_world`** | The controller. It calls `world_switch(world)` on creation, which sets `global.world` and converts party equipment accordingly. Without it, nothing initialises. |
+| **`o_dev_world`** | The controller. It calls `world_switch(world)` on creation, which sets `global.world` and converts party equipment accordingly. Place it in each room to select that room’s world; the global game setup belongs to `o_world`. |
 | **`o_dev_playermarker`** | Where the party spawns. It creates the leader with `party_leader_create(...)` and then every other member behind them, and automatically points the camera at the leader. |
 
 `o_dev_world` has one Variable Definition worth knowing: **`world`**, which is `WORLD_TYPE.DARK` by default. Set it to `WORLD_TYPE.LIGHT` for Light World rooms — party sprites and equipment switch accordingly (`scripts/party_scripts/party_scripts.gml:268`).
@@ -109,6 +109,8 @@ So the recipe for a doorway is:
 3. Fill in its Variable Definitions: the target room, the target marker's `m_id`, and the facing direction on arrival.
 4. Stretch it (see below).
 
+Give landing markers distinct IDs within each destination room. For two doors into the same room, use two separate landing markers, for example `m_id = 0` and `m_id = 1`, and set the incoming warps to those IDs. The reverse route needs its own warp and destination marker. See the [two-door diagram](../your-game/the-first-fight.md#step-1-the-third-cave-and-the-way-in).
+
 `MARKER_LAND` is just the string `"land"` (`scripts/macro_markers/macro_markers.gml:4`) — markers are grouped by kind, and landing spots are one kind.
 
 ## Triggers
@@ -165,7 +167,7 @@ In practice: **while you are holding ++tab++ for the console, no trigger fires.*
 | The room is black and nothing responds | no `o_dev_world` in the room |
 | The screen is pitch black even with `o_dev_world` | you placed an `o_camera` in the room — delete it (`o_camera` is a global singleton) |
 | The party never appears | no `o_dev_playermarker` |
-| The player walks through a wall | the `o_block` is on a layer the player does not collide with, or `collide` was set to `false` |
+| The player walks through a wall | a collision instance is missing, its mask or scale does not cover the wall, or `collide` was set to `false` (the layer name itself does not control collision) |
 | A trigger never fires | the instance is still 20×20 — stretch it |
 | A trigger fires once and never again | expected; reset `triggered` in `trigger_exit_code` |
 | No trigger fires while you are testing | you are holding ++tab++ (the console) |

@@ -206,7 +206,7 @@ if pattern == "explosions" {
             cutscene_set_variable(inst, "image_index", 0)
             cutscene_animate(3, 0, 20, "linear", inst, "shake")
 
-            cutscene_func(/* spawn the bullet here */)
+            cutscene_func(function() { /* Spawn your bullet here. */ })
 
             cutscene_play()
         }

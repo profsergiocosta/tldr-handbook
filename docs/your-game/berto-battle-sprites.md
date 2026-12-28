@@ -115,9 +115,7 @@ The attack, then back to idle:
 
 ![The example Berto swinging his staff and going back to standing](../images/berto/preview/attack_x8.gif)
 
-They are 11 frames, but almost all of them start from **one** drawing: the overworld
-`spr_berto_right` standing pose, because in a battle the party faces right. On top of
-that pose:
+The six core strips contain 11 frames. Use the overworld `spr_berto_right` standing pose as a reference for Berto’s proportions, palette and direction. The battle poses add the staff and expressions:
 
 - **idle:** his staff (the weapon he gets in [Berto's stats, equipment and spell](berto-stats.md)) standing in front of him. Frame 1 is frame 0 with the upper body
   one pixel lower, so he seems to breathe.
@@ -125,8 +123,8 @@ that pose:
   in each frame (raised, swinging forward, down in front). The two swinging frames use
   the stride legs of the walk.
 - **hurt:** the upper body pushed back two pixels, eyes shut and mouth open.
-- **defeat:** the same head and hoodie, drawn lower, sitting with the legs forward.
-- **attack_eff:** three star shapes that grow and fade. This is the only new drawing.
+- **defeat:** the same head and outfit, drawn lower, sitting with the legs forward.
+- **attack_eff:** three star shapes that grow and fade.
 
 The real-size strips:
 
@@ -142,7 +140,7 @@ The real-size strips:
 [Download the complete battle set and three icons (.zip)](../downloads/berto-battle.zip){ .md-button }
 
 They follow the two rules of Step 2: every character sprite is **40 pixels tall** with
-the origin at **10, 39**, so his feet never move when the pose changes, and the effect
+the origin at **10, 39**, so the poses share a ground anchor, and the effect
 has its origin in the centre. They are 40 tall and not 46 like Noelle's because the
 height only has to be the same for one character. Import them the same way as the
 overworld strips; fewer frames than the engine's own (Noelle's idle has 5) is fine,
@@ -178,8 +176,7 @@ Look at what the engine's own characters use, so yours are consistent:
 
 Two rules to copy:
 
-- **The origin is at the feet**, as in the overworld (the bottom row of the sprite, on the
-  horizontal centre of the body). Keep it in the **same place for all of a character's
+- **The origin is at the feet**, as in the overworld (the ground anchor under the body, not necessarily at the centre of the whole canvas). Keep it in the **same place for all of a character's
   battle sprites**: if `idle` has the origin at `(14, 46)` and `attack` at `(30, 20)`,
   Berto jumps every time the sprite changes. A pixel of difference, like Noelle's
   `hurt`, is fine.
@@ -204,9 +201,9 @@ Animated sprites use the Fps of the engine's own: about 6 for idle. `hurt` and
         obj = o_actor_berto
 
         // colours (used by the menu, the battle UI and the light effects)
-        color     = c_orange
-        darkcolor = c_maroon
-        iconcolor = #FFA040
+        color     = #7EC85A
+        darkcolor = #25431E
+        iconcolor = #A4D86C
 
         // stats
         max_hp  = 80
@@ -271,9 +268,9 @@ function party_m_berto(_initialized_name) : party_m(_initialized_name) construct
     obj = o_actor_berto
 
     // colours (used by the menu, the battle UI and the light effects)
-    color     = c_orange
-    darkcolor = c_maroon
-    iconcolor = #FFA040
+    color     = #7EC85A
+    darkcolor = #25431E
+    iconcolor = #A4D86C
 
     // stats
     max_hp  = 80
@@ -464,9 +461,9 @@ function party_m_berto(_initialized_name) : party_m(_initialized_name) construct
     obj = o_actor_berto
 
     // colours (used by the menu, the battle UI and the light effects)
-    color     = c_orange
-    darkcolor = c_maroon
-    iconcolor = #FFA040
+    color     = #7EC85A
+    darkcolor = #25431E
+    iconcolor = #A4D86C
 
     // stats
     max_hp  = 80

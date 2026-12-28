@@ -17,13 +17,12 @@ the items stay separate.
     the chapter it links to. The plan for the whole part is in the
     [Introduction](../index.md#part-5-your-own-game).
 
-!!! danger "Wipe your save while you iterate"
+!!! warning "Use a fresh test save while you iterate"
     Party data is part of the save: when a save file exists, the game **loads Berto's
     stats and equipment from it**, not from your constructor (`save_load` in
     `objects/o_world/Other_2.gml`, the same mechanism that could make him disappear in
     [Making Berto a party member](berto-party-member.md#step-3-register-him)). After you
-    change his constructor, old saves keep the old values. Use ++tab++ + ++d++ (*Wipe Save Files*) or delete the `save_ch*` files before
-    testing a change.
+    change his constructor, old saves keep the old values. Restart and choose an unused save slot before testing a change. Use [Erase or Wipe Save Files](how-the-game-starts.md#starting-a-new-game-without-losing-saves) only for saves you intend to delete.
 
 ---
 
@@ -42,9 +41,9 @@ function party_m_berto(_initialized_name) : party_m(_initialized_name) construct
     obj = o_actor_berto
 
     // colours (used by the menu, the battle UI and the light effects)
-    color     = c_orange
-    darkcolor = c_maroon
-    iconcolor = #FFA040
+    color     = #7EC85A
+    darkcolor = #25431E
+    iconcolor = #A4D86C
 
     // stats
     max_hp  = 80
@@ -90,7 +89,7 @@ function party_m_berto(_initialized_name) : party_m(_initialized_name) construct
 - The icons are sprites the engine ships: `spr_ui_menu_icon_exclamation`, `_snow`,
   `_fire`, `_demon`, `_lollipop`, `_fluff`, and `_none` for no icon.
 
-**Test:** wipe the save, add Berto (++tab++ + ++p++), close Party Select, and open the
+**Test:** start in a fresh save slot, add Berto (++tab++ + ++p++), close Party Select, and open the
 menu with ++c++ (or ++ctrl++). His page shows his level, description and the three
 stats.
 
@@ -152,9 +151,9 @@ function party_m_berto(_initialized_name) : party_m(_initialized_name) construct
     obj = o_actor_berto
 
     // colours (used by the menu, the battle UI and the light effects)
-    color     = c_orange
-    darkcolor = c_maroon
-    iconcolor = #FFA040
+    color     = #7EC85A
+    darkcolor = #25431E
+    iconcolor = #A4D86C
 
     // stats
     max_hp  = 80
@@ -188,7 +187,7 @@ function party_m_berto(_initialized_name) : party_m(_initialized_name) construct
 }
 ```
 
-**Test:** wipe the save, add Berto, open the menu and look at his stats: **Attack** and
+**Test:** start in a fresh save slot, add Berto, open the menu and look at his stats: **Attack** and
 **Magic** should be higher than the base values. In the EQUIP page, the weapon is shown.
 The engine applies equipment when the game starts (`party_apply_equipment` in
 `o_world`'s Game Start event), so restart the game after changing it.
@@ -229,9 +228,9 @@ function party_m_berto(_initialized_name) : party_m(_initialized_name) construct
     obj = o_actor_berto
 
     // colours (used by the menu, the battle UI and the light effects)
-    color     = c_orange
-    darkcolor = c_maroon
-    iconcolor = #FFA040
+    color     = #7EC85A
+    darkcolor = #25431E
+    iconcolor = #A4D86C
 
     // stats
     max_hp  = 80
@@ -267,7 +266,7 @@ function party_m_berto(_initialized_name) : party_m(_initialized_name) construct
 }
 ```
 
-**Test:** wipe the save, restart, add Berto. His Defense reflects both pieces.
+**Test:** restart into a fresh slot, add Berto. His Defense reflects both pieces.
 
 ---
 
@@ -335,9 +334,9 @@ function party_m_berto(_initialized_name) : party_m(_initialized_name) construct
     obj = o_actor_berto
 
     // colours (used by the menu, the battle UI and the light effects)
-    color     = c_orange
-    darkcolor = c_maroon
-    iconcolor = #FFA040
+    color     = #7EC85A
+    darkcolor = #25431E
+    iconcolor = #A4D86C
 
     // stats
     max_hp  = 80
@@ -377,7 +376,7 @@ function party_m_berto(_initialized_name) : party_m(_initialized_name) construct
 }
 ```
 
-**Test:** wipe the save, add Berto, and start a fight (++tab++ + ++e++). Fill the TP bar
+**Test:** start in a fresh save slot, add Berto, and start a fight (++tab++ + ++e++). Fill the TP bar
 with ++tab++ + ++t++, open Berto's magic menu, cast **Zap** on an enemy, and watch the
 damage. Berto should prepare and cast the spell using his own sprites, then return to
 idle. If he becomes Susie, check the two spell entries in the battle-sprite helper
@@ -390,7 +389,7 @@ and test with fresh party data.
 | Symptom | Likely cause |
 |---|---|
 | Berto looks like Susie when using MAGIC | Keep `battle_sprites = berto_battle_sprites()` in the constructor and test with fresh party data |
-| The stats do not change after editing | An old save is loading the old data; wipe it (the warning at the top) |
+| The stats do not change after editing | An old save is loading the old data; start in a fresh slot (the warning at the top) |
 | The game fails at startup with an unknown constructor | The script holding `item_w_berto_staff`, `item_a_berto_charm` or `item_s_berto_zap` is missing or misspelled in `party_m_berto` |
 | He cannot equip his own weapon | `weapon_whitelist` does not contain the exact registration name `"berto"` |
 | Zap is greyed out | Not enough TP; fill it with ++tab++ + ++t++ |

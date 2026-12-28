@@ -97,6 +97,9 @@ Every enemy needs an actor representation in the world and battle. By creating a
    generates placeholder template code (such as `function rpg_enc_enemies(){ }`).
    **Select everything and delete it** so the file is completely blank.
 
+!!! tip "A compiler error even with an empty script?"
+    Save and build after creating the actor and before adding the constructor. If a blank script still leads to errors in unrelated engine files, consult [compiler troubleshooting](../getting-started/gamemaker-basics.md#when-a-blank-script-seems-to-break-compilation). Do not modify the engine just to remove cascading errors.
+
 !!! tip "Adding more enemies later"
     Whenever you create another enemy in the future, you do not need a new
     script — simply open `rpg_enc_enemies`, scroll to the very bottom, and write

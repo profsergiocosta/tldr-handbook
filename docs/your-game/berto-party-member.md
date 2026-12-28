@@ -66,9 +66,9 @@ Put your own constructors in your own script instead of the engine's
         obj = o_actor_berto
 
         // colours (used by the menu, the battle UI and the light effects)
-        color     = c_orange
-        darkcolor = c_maroon
-        iconcolor = #FFA040
+        color     = #7EC85A
+        darkcolor = #25431E
+        iconcolor = #A4D86C
 
         // stats
         max_hp  = 80
@@ -250,7 +250,7 @@ lines on black. It is an original drawing for this book.
 
 ![The example Berto face in two frames, white lines on black: on the left a calm face
 with a small smile, on the right the same face laughing with the eyes shut. He has messy
-hair and a hoodie](../images/berto/preview/face_x6.png)
+hair and a high collar](../images/berto/preview/face_x6.png)
 
 The file is a strip of the two frames,
 [`spr_face_berto_strip2.png`](../images/berto/spr_face_berto_strip2.png): create
@@ -321,7 +321,7 @@ then expression 1, with the default blip. Delete the sign afterwards.
 | He walks, but the animation is too fast or too slow | Change the sprite's **Fps** in the sprite editor (the engine's own use 4) |
 | He floats above, or sinks into, the ground | The sprite origin is not at the feet |
 | Walls stop him at the chest | The object's collision mask is not the manual box from `spr_berto_down` |
-| The game crashes when Berto attacks, with `weapon_element` / `element` in the error | He has no weapon; add `weapon = new item_w_wood_blade()` (see the warning in Step 2) and wipe the save |
+| The game crashes when Berto attacks, with `weapon_element` / `element` in the error | He has no weapon; add `weapon = new item_w_wood_blade()` (see the warning in Step 2) and test in a fresh save slot |
 | The game stops at startup with an error about `party_m_berto` | The script with the constructor is missing, or the name is misspelled in `o_world` |
 | The text shows but there is no face | `face_sprite` is not set, the sprite is missing, or the `{char(...)}` name does not match `name` |
 | The game fails when the text starts | The name in `{char(...)}` was never registered with `__initialize()` in `o_world` |

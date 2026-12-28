@@ -17,7 +17,7 @@ Part of the **[LambdaGeo](https://lambdageo.github.io/ebooks/)** collection of o
 | **Prerequisites** | GameMaker installed; no prior DELTARUNE-style battle experience assumed |
 | **Structure** | 32 chapters in 6 parts, two appendices and 13 reference pages |
 | **Status** | Work in progress — written as I learn, and still moving |
-| **Engine version** | Verified against tlDR Engine commit `73280a31`; the author's own documentation refers to v2.2.1. Reference checks were re-run in November and December 2026 against the then-current upstream (`0ae5344` in December) with no broken references |
+| **Engine version** | Source and example checks reviewed in December 2026 against [`0ae53448`](https://github.com/tweenko/tldr-engine/commit/0ae53448e0f09920233bf82e57302202f22726d4). The IDE version recorded in the project is `2026.1.0.27`. Static checks are not a substitute for running every chapter in GameMaker. |
 | **Licence** | Text under CC BY 4.0. The engine itself is MIT, © tweenko |
 
 If you have never played DELTARUNE or Undertale, the first chapter, **[What kind of game is this](getting-started/what-kind-of-game.md)**, explains the genre before any GameMaker.
@@ -106,6 +106,10 @@ Replacing the engine's demo with a game that is yours from the moment it starts.
 
 Every example drawing and song in the book, from Berto to the save crystal, is also in one file, one folder per chapter: [`all-example-files.zip`](downloads/all-example-files.zip).
 
+**Before you start Part 5:** you can follow it directly after Part 1. Create the resources when the steps tell you to; if you studied Parts 2–4, reuse your existing `rpg_items`, `rpg_enc_enemies` and `rpg_enc_sets` scripts rather than replacing their contents. Keep a Git checkpoint after each successful build. Part 5's downloadable artwork includes **46 distinct sprite assets (81 frames)**, including the optional protagonist fall/landing strips and Berto's portraits, icons and battle poses; through the first fight it includes 44 assets and 76 frames. The numbers count real-size PNGs once, not previews, reused assets or the engine's built-in sprites.
+
+Useful checkpoints: [start a new file](your-game/how-the-game-starts.md#starting-a-new-game-without-losing-saves), [check sprite origins](your-game/berto-sprites.md#step-1-the-down-sprite-size-origin-and-collision-mask), [test the two-door cave](your-game/the-first-fight.md#step-1-the-third-cave-and-the-way-in), [use ACTs](your-game/the-first-fight.md#step-7-the-acts-and-one-with-berto), [save and load](your-game/save-and-music.md#step-4-saving-and-coming-back), [export](your-game/game-over-and-export.md#step-8-making-the-executable).
+
 * **[How the game starts](your-game/how-the-game-starts.md)** — what happens when you press Run, the chapter select, intro, save select and naming already in the engine, your own chapter and title card, and the version trap in `game_info`
 * **[The bedroom](your-game/the-bedroom.md)** — the first room of the game, in the Light World: a bed, a desk that remembers, a door, an opening line, and waking up alone
 * **[Drawing the bedroom](your-game/drawing-the-bedroom.md)** — drawing the bed, desk, door, wall and floor in GameMaker's sprite editor, and swapping them in for the coloured squares without changing any code
@@ -118,7 +122,7 @@ Every example drawing and song in the book, from Berto to the save crystal, is a
 * **[Berto's stats, equipment and spell](your-game/berto-stats.md)** — description, power stats, a weapon, armour and a spell
 * **[The first fight](your-game/the-first-fight.md)** — the cave mouth opens onto a mushroom cave, a shy enemy on the map starts a fight, Berto hums along in an ACT that needs him, and the enemy stays beaten
 * **[A save point and music of your own](your-game/save-and-music.md)** — the tunnel opens onto a quiet cave with a save crystal that heals and saves, what the save file keeps and how loading it brings the party back, and songs of your own for the house, the caves and the fight
-* **[Game over, and exporting the game](your-game/game-over-and-export.md)** — what the game over screen does and what CONTINUE loads, a save crystal before the fight, losing on purpose to test it, a line from Berto, a song and a small fix, then the console off, the game's name, version and icon, and a Windows executable to give to friends
+* **[Game over, and exporting the game](your-game/game-over-and-export.md)** — what the game over screen does and what CONTINUE loads, a save crystal before the fight, losing on purpose to test it, a line from Berto, a song and a small fix, then the console off, the game's name, version and icon, and a native Windows or Ubuntu build to give to friends
 
 ### 🧭 Part 6 — More of the World (optional)
 

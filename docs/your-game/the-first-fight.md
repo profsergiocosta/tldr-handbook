@@ -199,6 +199,14 @@ second cave, below the cave mouth, not below the arch.
 
 ---
 
+### Optional — Give the player a healing item before the fight
+
+Place an instance of **`o_ow_chest`** on the `Instances` layer in `room_dark_meeting` at a free spot, for example `(120, 160)`. Open the instance's **Variables** and set `item_inside` to the expression `new item_lightcandy()`. The engine already provides this item; if you followed [Items and equipment](../systems/items-and-equipment.md), you can substitute `new item_star_candy()`.
+
+Face the chest and press ++z++ to open it; ++c++ (or ++ctrl++) opens the overworld menu where you can check the inventory. During combat, choose **ITEM**, then the item and the character to heal. The chest opens only once per saved game state. For a quick test without a chest, hold ++tab++ + ++i++ and select an item in the console's Item Select.
+
+---
+
 ## Step 2 — Lumo's sheet
 
 Lumo is an `enemy()`, written like Sonso in
@@ -419,7 +427,7 @@ when User Event 0 runs, and the parent's Destroy puts the idle picture back
 it does without them.
 
 The spores are the engine's plain test bullet (`objects/o_enc_bullet/o_enc_bullet.yy:36-38`).
-Each hit costs `5 × att`, so 10 HP ([How a fight works](../battle-system/overview.md#the-bullet)).
+Each hit starts with base damage `5 × att`, so 10 before defense and other modifiers ([How a fight works](../battle-system/overview.md#the-bullet)).
 Starting 60 pixels above the box and falling 2 pixels a frame, a spore takes about a
 second to cross it, which is easy to read.
 
@@ -606,7 +614,7 @@ The rules for `exec` are in
 first line fetches Lumo's sheet, and the text goes through
 `encounter_scene_dialogue`. What is new is **`party: ["berto"]`**:
 
-- **It is still Kris's ACT.** Only Kris has the ACT button; the others have MAGIC in
+- **It is still Kris's ACT.** In this party setup, only Kris has the ACT button; the others have MAGIC in
   that place ([Your first enemy, Step 7](../battle-system/your-first-enemy.md#what-an-act-is)).
   So `user` is Kris, and the text names Berto by hand.
 - **Berto takes part.** When Kris chooses it, the battle adds the names in `party` to
@@ -625,11 +633,14 @@ to its spare picture, the happy one (`:110-113`). With MERCY at 100, SPARE works
 (`scripts/enc_actions/enc_actions.gml:328`). And because `scared` is now `false`, the
 spores slow down again.
 
-**Test:** walk into Lumo. Choose **ACT → Wave**: the next round Lumo says "(Lumo hides
-under its cap.)" and the spores fall twice as fast. Then **ACT → Hum**: Berto's icon is
-next to it, Berto does not get his own turn, the MERCY bar fills and Lumo smiles with
-its spare picture. Next round, **SPARE**: Lumo flashes and disappears. The battle ends,
-and the cave stays empty when you come back.
+**Test:** walk into Lumo with Kris and Berto in the active party.
+
+1. With Kris selected, use the arrow keys to highlight **ACT**, press ++z++, select Lumo, then **Hum** and confirm. Berto must be in the party and able to act.
+2. Hum uses both characters, so Berto's action selection is skipped. Lumo's MERCY fills to 100% and its happy sprite appears.
+3. Dodge the spores. When the next round begins, choose **SPARE**, select Lumo and confirm. Choose **DEFEND** for any remaining character if asked for another action.
+4. The battle ends peacefully, and the cave stays empty when you come back.
+
+To test the other branch, choose **ACT → Wave** instead of Hum on the first turn, choose **DEFEND** for Berto, and dodge: Lumo hides under its cap and the spores become faster. Hum is not dependent on Wave; you can use it straight away.
 
 !!! tip "Sparing without the right ACT"
     Pressing SPARE before MERCY is full still adds 20% each time

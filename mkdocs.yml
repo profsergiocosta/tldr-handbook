@@ -10,6 +10,10 @@ site_url: https://profsergiocosta.github.io/tldr-handbook/
 docs_dir: docs
 site_dir: site
 
+validation:
+  links:
+    anchors: warn
+
 theme:
   name: material
   custom_dir: overrides

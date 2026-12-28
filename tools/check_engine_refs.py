@@ -85,9 +85,9 @@ def main():
         lines = text.splitlines()
 
         for n, line in enumerate(lines, 1):
-            refs = [(m.group(1), m.group(2)) for m in REF.finditer(line)]
-            refs += [("objects/" + m.group(1), m.group(2)) for m in SHORT_REF.finditer(line)]
-            for path, num in refs:
+            refs = [(m.group(1), m.group(2), m.group(3)) for m in REF.finditer(line)]
+            refs += [("objects/" + m.group(1), m.group(2), None) for m in SHORT_REF.finditer(line)]
+            for path, num, end in refs:
                 target = os.path.join(args.engine, path)
                 if not os.path.exists(target):
                     print(f"{rel}:{n}: missing file {path}")
@@ -96,8 +96,9 @@ def main():
                 with open(target, errors="ignore") as fh:
                     src = fh.read().splitlines()
                 num = int(num)
-                if num > len(src):
-                    print(f"{rel}:{n}: {path}:{num} is past the end ({len(src)} lines)")
+                last = int(end) if end else num
+                if not 1 <= num <= last <= len(src):
+                    print(f"{rel}:{n}: {path}:{num}-{last} outside valid range (1-{len(src)})")
                     problems += 1
                 elif args.show:
                     print(f"{rel}:{n}: {path}:{num}: {src[num - 1].strip()[:100]}")

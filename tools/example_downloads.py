@@ -28,6 +28,7 @@ import argparse
 import os
 import re
 import sys
+import struct
 import tempfile
 import zipfile
 
@@ -85,10 +86,32 @@ def plan(docs=DOCS):
             folders[stem] = assets
         zips[ALL] = [(p, f"{ALL}/{folder}/{os.path.basename(p)}")
                      for folder in sorted(folders) for p in folders[folder]]
+    for entries in zips.values():
+        validate_entries(entries)
     return zips
 
 
+def validate_entries(entries):
+    """Reject ambiguous archive names and malformed horizontal PNG strips."""
+    seen = set()
+    for path, inner in entries:
+        if inner.casefold() in seen:
+            raise SystemExit(f"Duplicate archive path: {inner}")
+        seen.add(inner.casefold())
+        match = re.search(r"_strip(\d+)\.png$", path, re.I)
+        if path.lower().endswith(".png"):
+            with open(path, "rb") as f:
+                header = f.read(24)
+            if len(header) != 24 or header[:8] != b"\x89PNG\r\n\x1a\n" or header[12:16] != b"IHDR":
+                raise SystemExit(f"Invalid PNG header: {path}")
+            width, height = struct.unpack(">II", header[16:24])
+            frames = int(match.group(1)) if match else 1
+            if frames < 1 or width < 1 or height < 1 or width % frames:
+                raise SystemExit(f"Invalid sprite strip: {path} ({width} x {height}, {frames} frames)")
+
+
 def write_zip(target, entries):
+    validate_entries(entries)
     with zipfile.ZipFile(target, "w", zipfile.ZIP_DEFLATED) as z:
         for path, inner in entries:
             info = zipfile.ZipInfo(inner, date_time=FIXED_TIME)

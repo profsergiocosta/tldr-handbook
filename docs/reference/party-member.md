@@ -3,7 +3,7 @@
 A party member is a constructor that inherits from `party_m` (`scripts/party_init/party_init.gml`), registered with `party_m_initialize(name, constructor)` in `o_world`'s Game Start event. Part 5 builds one, Berto, in [Making Berto a party member](../your-game/berto-party-member.md). Every field you do not set keeps the base value, and some base values are Susie's.
 
 !!! danger "Old saves override your constructor"
-    A save file stores the party. After changing a constructor, wipe the saves (++tab++ + ++d++) before testing ([why](../your-game/berto-stats.md)).
+    A save file stores the party. After changing a constructor, start in an empty slot before testing ([why](../your-game/berto-stats.md)).
 
 ## Identity
 

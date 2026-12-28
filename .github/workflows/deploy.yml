@@ -36,8 +36,8 @@ jobs:
       - name: Build only (validation)
         # On pull requests, just check that the site compiles
         if: github.event_name == 'pull_request'
-        run: mkdocs build
+        run: mkdocs build --strict
 
       - name: Build and deploy to gh-pages
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-        run: mkdocs gh-deploy --force
+        run: mkdocs gh-deploy --strict --force

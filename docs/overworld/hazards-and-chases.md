@@ -6,7 +6,7 @@
 Overworld gameplay in DELTARUNE is dynamic and hazardous: enemies roam along patrol paths, spot the party with an exclamation mark, and chase you down. Furthermore, certain areas switch into a **real-time bullet-dodging mode** directly on the map — dodging speeding cars in Cyber City or dancing shadows in the Forest without opening the turn-based battle screen.
 
 tlDR Engine implements both systems:
-1. **Enemy Overworld Actors** (`o_actor_e`, `o_trigger_enemy_chase`) — patrol paths, line-of-sight chasing, and battle initialization.
+1. **Enemy Overworld Actors** (`o_actor_e`, `o_trigger_enemy_chase`) — patrol paths, distance-based chasing, and battle initialization.
 2. **Overworld Dodging System** (`scripts/dodge/dodge.gml`, `o_trigger_dodge`, `o_dodge_controller`) — real-time red SOUL control, ambient bullet collision, and map darken shaders.
 
 This chapter explains both systems, followed by a hands-on tutorial to set up an enemy patrol and a real-time hazard street crossing.
@@ -20,11 +20,11 @@ graph LR
     A["Patrol: o_actor_e on Path"] -->|Player enters chase_dist| B["Alert: snd_exclamation"]
     B -->|Chase Player| C["Contact: enc_start()"]
     D["Step into o_trigger_dodge"] -->|dodge_on()| E["Red SOUL appears on Map"]
-    E -->|Dodge o_dodge_bullet| F["Real-time Graze & Damage"]
+    E -->|Dodge o_dodge_bullet| F["Real-time Damage"]
 ```
 
-1. **Enemy roaming:** An `o_actor_e` instance moves back and forth along a predefined Path. If the party leader enters `chase_dist` (or enters an `o_trigger_enemy_chase`), the enemy alerts with `snd_exclamation` and sprints toward Kris. Touching the enemy starts the battle encounter (`enc_start`).
-2. **Real-time dodging:** Stepping into an `o_trigger_dodge` activates `dodge_on()`. Kris's red SOUL (`o_dodge_soul`) appears on the map, background elements dim (`dodge_darken_self()`), and hazards parented to `o_dodge_bullet` damage party HP directly in real-time.
+1. **Enemy roaming:** An enemy derived from `o_actor_e` can follow a predefined Path. If the party leader enters `chase_dist` (or enters an `o_trigger_enemy_chase`), the enemy alerts with `snd_exclamation` and sprints toward Kris. Touching the enemy starts the battle encounter (`enc_start`).
+2. **Real-time dodging:** Stepping into an `o_trigger_dodge` activates `dodge_on()`. Kris's red SOUL (`o_dodge_soul`) appears on the map, background elements configured for dodge dimming can darken (`dodge_darken_self()`), and hazards parented to `o_dodge_bullet` damage party HP directly in real-time.
 
 ---
 
@@ -41,20 +41,20 @@ Let's build a hazardous hallway with two connected challenges:
 1. In the GameMaker **Asset Browser**, right-click `Paths` → **Create** → **Path**.
 2. Name it **`path_corridor_patrol`**.
 3. In the Path Editor:
-   - Click to add Point 0 at `(0, 0)`.
-   - Click to add Point 1 at `(180, 0)`.
-   - Set **Connection** to `Straight Lines` and **Closed** to `Reverse` (or `Closed`).
+   - Click to add Point 0 at `(70, 120)`.
+   - Click to add Point 1 at `(250, 120)` (adjust both points to fit your actual hallway).
+   - Set **Connection** to `Straight Lines` and check **Closed**, so the path returns to its starting point.
    - Precision: `1`.
 
-This creates a 180-pixel horizontal patrol line.
+This creates a 180-pixel horizontal route with a return segment. The engine starts idle paths with absolute coordinates and `path_action_continue` (`objects/o_actor_e/Alarm_0.gml`); do not leave an open path expecting it to reverse automatically.
 
 ---
 
 ### Step 1 — Place the roaming enemy (`o_actor_e`)
 
 1. Open your room in the Room Editor and select the **`Instances`** layer (depth `300`).
-2. Drag an instance of **`o_actor_e`** (or `o_actor_e_killercar`) into your hallway.
-3. In the Inspector, open its **Variable Definitions**:
+2. Drag an instance of **`o_actor_e_killercar`** into your hallway near the path. It inherits the base enemy, which has no sprite of its own, and provides a visible test actor.
+3. In the Inspector, open its instance **Variables**:
 
 | Variable | Value | Explanation |
 |---|---|---|
@@ -64,7 +64,7 @@ This creates a 180-pixel horizontal patrol line.
 | **`chase_spd`** | `4` | Sprint speed when chasing Kris. |
 | **`encounter`** | `new enc_set_ex()` | The encounter struct triggered on contact. |
 
-When the room boots, the enemy walks back and forth along the path. If Kris walks within 60px, it alerts with an exclamation mark and chases Kris until touching or losing sight.
+When the room boots, the enemy walks back and forth along the path. If Kris walks within 60px, it alerts with an exclamation mark and chases Kris. This test uses a distance threshold, not a line-of-sight system; do not rely on walls automatically hiding the player.
 
 ---
 
@@ -89,14 +89,12 @@ Let's make a simple moving obstacle that crosses the road and damages the red SO
 3. Set its **Sprite** — `spr_e_killercar` works for testing, or draw your own. The sprite's collision mask is what hits the SOUL.
 4. Add a **Create Event**:
    ```gml
-   event_inherited(); // Inherits collision and graze code
+   event_inherited(); // Set up the inherited hazard
+   dmg = 10;          // Gentler than the parent default of 60
    spd = 5;
-   dir = DIR.LEFT;
    ```
 5. Add a **Step Event**:
    ```gml
-   event_inherited();
-   
    // Move horizontally across the road
    x -= spd;
    
@@ -138,6 +136,8 @@ with it.
 
 ---
 
+The overworld SOUL checks contact with the hazard, which damages the party and destroys itself (`objects/o_dodge_bullet/Other_11.gml`). The default map dodge system does not award TP for grazing; that mechanic belongs to battle bullets.
+
 ### Step 5 — Test and verify checklist
 
 Run your game (`F5`) and test both mechanics:
@@ -145,9 +145,9 @@ Run your game (`F5`) and test both mechanics:
 - [ ] The enemy paces smoothly back and forth along its path.
 - [ ] Approaching the enemy triggers `snd_exclamation` and starts an active pursuit.
 - [ ] Touching the enemy transitions cleanly into the turn-based battle encounter (`enc_set_ex`).
-- [ ] Stepping into `o_trigger_dodge` summons Kris's red SOUL and dims the background.
+- [ ] Stepping into `o_trigger_dodge` summons Kris's red SOUL and dims any background configured to react to dodge mode.
 - [ ] Touching an oncoming hazard car flashes the SOUL with invulnerability frames and reduces party HP.
-- [ ] Passing very close to the car plays `snd_graze` and rewards TP.
+
 - [ ] Stepping out of `o_trigger_dodge` smoothly removes the SOUL and brightens the screen.
 
 ---
@@ -185,7 +185,7 @@ function dodge_gameover() {
 |---|---|
 | Enemy touches player but battle never starts | `encounter` field on `o_actor_e` is not initialized or invalid |
 | Enemy does not chase when player approaches | `chase_dist` is too small, or the enemy is stuck inside an `o_block` collision |
-| Red SOUL does not appear in hazard zone | Missing `o_trigger_dodge` or `o_dodge_controller` in the room |
+| Red SOUL does not appear in hazard zone | Check the `o_trigger_dodge` area and player actor; the actor creates the dodge controller automatically |
 | Dodging remains stuck on after leaving the area | `o_trigger_dodge` was deleted or did not execute `trigger_exit_code` |
 | Overworld bullets do not deal damage | The bullet object was not parented to `o_dodge_bullet` |
 

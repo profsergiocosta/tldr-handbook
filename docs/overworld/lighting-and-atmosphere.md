@@ -33,7 +33,7 @@ The dark lighting system (`folders/@Libraries/dark_lighting_ch4.yy`) consists of
 
 ### `o_lb_dl_controller` (The shadow canvas)
 - Sits at depth `-4000` (above all tiles, characters, and decor).
-- Creates an offscreen surface (`surf_overlay`) every frame and clears it to semi-transparent black.
+- Creates the offscreen surface (`surf_overlay`) when needed, clears it to black each frame, and composites it with opacity (the controller defaults to `image_alpha = .5`).
 - Draws all `o_lb_dl_light_source` instances using **`gpu_set_blendmode(bm_subtract)`** — literally erasing the darkness wherever a light is placed to reveal the game world underneath.
 
 ### `o_lb_dl_light_source` (The light cutout / cookie)
@@ -46,8 +46,8 @@ The dark lighting system (`folders/@Libraries/dark_lighting_ch4.yy`) consists of
 ## Tutorial: Your first dark cavern with torches & lanterns in 6 steps
 
 Let's build a complete dark cavern featuring:
-1. Ambient pitch-black darkness.
-2. Wall torches with warm amber glows.
+1. Ambient darkness.
+2. Wall torches that reveal the scenery, with optional warm halos.
 3. A mobile lantern attached to Kris that illuminates their path.
 4. Reflective water puddles on the floor.
 5. An ancient glowing altar.
@@ -86,7 +86,7 @@ In the GameMaker Room Editor layer list:
 2. Click on the instance in the Room Editor to open the **Inspector**:
 
 #### A. Selecting the Light Sprite (Shape)
-In the Inspector's **Sprite** field:
+In the instance Inspector, open **Variables** and set the `sprite_index` field:
 - By default, it uses `spr_default_alt_2` (a soft glowing square/circle).
 - You can select any light cookie sprite in your project (such as `spr_lb_dl_ex_window` or your own radial gradient sprite `spr_light_circle_soft`).
 
@@ -115,7 +115,7 @@ If Kris should hold a lantern or flashlight that lights up wherever they walk:
    event_inherited();
    image_xscale = 1.2; // Light radius width
    image_yscale = 1.2; // Light radius height
-   image_blend = c_orange;
+   image_blend = c_white;
 ```
 
 !!! warning "`image_blend` here does not paint the light orange"
@@ -149,14 +149,14 @@ If Kris should hold a lantern or flashlight that lights up wherever they walk:
 ```
 6. Drag one instance of `o_player_torch` into your room on the `lighting` layer.
 
-Now, as Kris explores the room, a circle of warm lantern light moves with them seamlessly — and shifts ahead of them as they turn to face a new direction!
+Now, as Kris explores the room, a circle of lantern light moves with them seamlessly — and shifts ahead of them as they turn to face a new direction!
 
 !!! warning "Do not feed `dir` straight into `lengthdir_x` / `lengthdir_y`"
     It is tempting to write `lengthdir_x(_offset, _leader.dir)` — but the engine's
     `DIR` (`UP=0, RIGHT=90, DOWN=180, LEFT=270`, clockwise from up,
     `scripts/macro_dir/macro_dir.gml`) is not the angle system `lengthdir_x/y`
     expect (0° = right, counter-clockwise). The result is a subtle, asymmetric bug:
-    the light drifts too far going right/down and sticks under Kris going left/up.
+    the offset points in the wrong direction relative to the player.
     The manual `sin`/`cos` conversion above avoids it.
 
 !!! tip "Tuning the offset"
@@ -231,8 +231,9 @@ To transition smoothly from cavern darkness into a dramatic golden altar:
    };
    
    trigger_exit_code = function() {
-       // Restore normal dark cavern lighting when stepping away
+       // Turn off the altar spotlight; the dark-lighting overlay is separate
        lighting_off();
+       triggered = false; // Allow this trigger to run again on re-entry
    };
    ```
 
@@ -243,12 +244,12 @@ To transition smoothly from cavern darkness into a dramatic golden altar:
 Run your game (`F5`) and test the atmosphere:
 
 - [ ] The room starts in gloomy darkness.
-- [ ] Wall torches cast warm glowing circles revealing wall tiles underneath.
+- [ ] Wall torches reveal wall tiles underneath; optional additive halos provide a warm tint.
 - [ ] Walking with Kris moves the lantern circle smoothly across the floor.
 - [ ] Stepping across water puddles renders inverted character reflections.
 - [ ] Footsteps produce rhythmic tapping sound effects.
 - [ ] Stepping onto the altar trigger smoothly illuminates the room with golden light.
-- [ ] Stepping away from the altar restores dark cavern lighting.
+- [ ] Stepping away removes the altar spotlight; re-entering activates it again.
 
 ---
 
@@ -257,7 +258,7 @@ Run your game (`F5`) and test the atmosphere:
 | Object | How to use |
 |---|---|
 | **`o_lb_dl_controller`** | Controls the black overlay surface. Auto-spawned by any `o_lb_dl_light_source`. |
-| **`o_lb_dl_light_source`** | Place over torches/lamps. Change Sprite in Inspector for custom light shapes, scale for size, alpha for intensity. |
+| **`o_lb_dl_light_source`** | Place over torches/lamps. Change `sprite_index` in instance Variables for custom light shapes, scale for size, alpha for intensity. |
 | **`o_player_torch`** | Parent to `o_lb_dl_light_source`; follow `get_leader()` in its **End Step** event (Step 3). |
 | **`lighting_on(col, fade)`** | Call via GML to create colored room spotlights (altars, cutscenes). |
 | **`lighting_darken_self()`** | Put in custom prop Draw events so they dim when `lighting_on()` is active. |

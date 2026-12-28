@@ -9,7 +9,10 @@ function my_item() : item() constructor {
     name = ["MyItem", "My Item"];
     // override only what you need — everything else has a usable default
 }
+item_register(my_item);
 ```
+
+Register your constructor once so the engine can discover it in Item Select. Build a fresh item with `new my_item()` and grant it with `item_add(new my_item())`; its return value is pickup text. See [Items and equipment](../systems/items-and-equipment.md) for chest and storage behavior.
 
 !!! danger "Misspelled fields never error"
     GML structs accept any assignment. Writing `buyprice` instead of `buy_price` creates a dead field that nothing reads, with no warning. When a value seems to be ignored, check the spelling first.

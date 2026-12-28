@@ -43,25 +43,23 @@ Let's build a sanctuary hub containing two core DELTARUNE mechanisms:
 
 1. Select the **`Instances`** layer (or `decor` at depth `200`).
 2. Drag an instance of **`o_ow_shortcut_door`** against a north wall.
-3. Open its **Variable Definitions** in the Inspector:
+3. Open its instance **Variables** in the Inspector:
 
 | Variable | Value | Explanation |
 |---|---|---|
-| **`current_room_name`** | `"Sanctuary"` | The label for this room (greyed out if selected). |
+| **`current_room_name`** | Sanctuary | The final choice; selecting it shows that you are already here. |
 | **`room_1`** | `room_test_main` | Destination Room 1 asset. |
-| **`room_1_name`** | `"Test Zone Entrance"` | Label displayed in the choice menu for Room 1. |
+| **`room_1_name`** | Test Zone Entrance | Label displayed in the choice menu for Room 1. |
 | **`room_2`** | `room_ex_city` | Destination Room 2 asset. |
-| **`room_2_name`** | `"Cyber City"` | Label displayed in the choice menu for Room 2. |
+| **`room_2_name`** | Cyber City | Label displayed in the choice menu for Room 2. |
 
 When the player investigates the door, the engine automatically compiles the choices into `{choice("`Test Zone Entrance`", "`Cyber City`", "`Sanctuary`")}`, fades the screen with `fader_fade()`, plays `snd_dooropen` and `snd_doorclose`, and warps cleanly to the destination.
 
 ---
 
-### Step 2 — Place a landing marker in destination rooms
+### Step 2 — Place a player marker in destination rooms { #step-2-place-a-landing-marker-in-destination-rooms }
 
-For the warp to position Kris properly:
-1. Open each target room (e.g. `room_test_main`).
-2. Ensure there is an **`o_dev_marker_land`** with `m_id = 0` on the `Instances` layer.
+This shortcut calls `room_goto` without the landing-marker warp used by `o_trigger_warp` (`objects/o_ow_shortcut_door/Other_10.gml`). Open each target room and ensure it has an **`o_dev_playermarker`** at a suitable spawn position. There should be one per room; the examples already have one. You do not need a landing marker for this shortcut. To arrive at a particular door, use [a warp trigger with a matching landing ID](rooms-and-collision.md#the-proper-way-warp-triggers) instead.
 
 ---
 
@@ -108,7 +106,9 @@ interaction_code = function() {
 
 ---
 
-### Step 5 — Test and verify checklist
+#The switch changes this instance in the current room session. To keep a gate open after leaving and re-entering, store its state in memory (see [NPCs and dialogue](npcs-and-dialogue.md)) and restore the gate from that state.
+
+## Step 5 — Test and verify checklist
 
 Run your game (`F5`) and test the mechanisms:
 
@@ -123,7 +123,7 @@ Run your game (`F5`) and test the mechanisms:
 
 ## Endless looping rooms (`room_ex_infinity_room`)
 
-To create an infinite wrapping room where walking off the right edge wraps smoothly to the left:
+To create an infinite wrapping room where crossing the left border wraps smoothly to the right (you can add the reverse afterward):
 
 1. In the room's **Room Creation Code**, define the coordinate transposition:
    ```gml
@@ -151,6 +151,8 @@ To create an infinite wrapping room where walking off the right edge wraps smoot
    ```
 
 ---
+
+For the reverse route, place a second trigger on the right border. Test for positive horizontal movement and pass `-(room_width - 80)` to the same transpose function. Put the triggers and destination positions far enough apart that the wrapped player does not immediately retrigger the other border.
 
 ## Common problems
 

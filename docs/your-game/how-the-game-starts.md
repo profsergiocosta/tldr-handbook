@@ -242,7 +242,7 @@ global.registered_chapters = [ ... ]   // the whole block from Step 2, unchanged
 room_goto(room_chapter_select)          // the last line, changed just now
 ```
 
-**Before you test, wipe the saves** with ++tab++ + ++d++. Old test files were made with
+**Before you test, choose an unused save slot.** Old test files were made with
 the engine's chapter list and remember rooms such as `room_test_main`; loading one sends
 you straight back there (`objects/o_ui_save_select/Step_0.gml:133-135`).
 
@@ -252,7 +252,7 @@ you straight back there (`objects/o_ui_save_select/Step_0.gml:133-135`).
    `datafiles/loc/chapter_select.json` ("Continue from Chapter 1?") and **Yes** / **No**.
    **No** shows the list, with *Beyond the Door* and two empty slots.
 2. Choose **Yes**. The chapter sound plays and the screen shrinks away.
-3. **The save select**, with three empty files.
+3. **The save select**, with three files (empty on a fresh installation).
 4. Choose a file and confirm. **The naming screen** opens: type a name with the arrow
    keys and ++enter++, pick **END**, then **YES**.
 5. After a flash, **the party is in `room_bedroom`**. (The whole party, for now: the
@@ -270,6 +270,14 @@ you straight back there (`objects/o_ui_save_select/Step_0.gml:133-135`).
     only uses that text when `global.chapter` is `0`, and `o_world` sets it to `1`
     (`objects/o_world/Other_2.gml:55`, `objects/o_ui_chapter_select/Other_10.gml:47-50`).
     So "Continue from Chapter 1?" is what I expect you to see. Tell me if yours differs.
+
+---
+
+## Starting a new game without losing saves
+
+Press ++f2++ to restart, or close the game and run it again. Go through chapter select, choose an **empty save slot**, and name the player. This loads the current chapter defaults rather than an old saved party or room. The in-game menu's return-to-title option also takes you to save select. A new file is only written at a save point.
+
+If you want to reuse one occupied slot, choose **ERASE** in save select and select that file. **Back up any progress you want to keep.** Holding ++tab++ + ++d++ runs *Wipe Save Files*, which removes all save data; use it only for disposable development saves, or when you specifically need to test a first launch. Room Select (++tab++ + ++r++) changes rooms inside the existing session; it does not start a new game or reset chest and encounter memory.
 
 ---
 
@@ -363,7 +371,7 @@ game's title fades in, stays, and fades out. No sprite needed.
     Do not paste a second copy of the block: there is only one chapter list, and you are
     editing it. If you have two, the one further down wins, because it runs last.
 
-**Test:** wipe the saves (++tab++ + ++d++), run, and choose **Yes** in the chapter
+**Test:** with no existing saves for this game (use a disposable test profile or intentionally clear its test saves), run, and choose **Yes** in the chapter
 select. The title fades in and out on black, then the save select appears. Our bedroom
 has no save point yet, so go to the engine's `room_ex_light_world` with ++tab++ + ++r++,
 which has one (`o_ow_save`, `rooms/room_ex_light_world/room_ex_light_world.yy:36`), save
@@ -419,11 +427,11 @@ Do not change `GAME_W_GUI` or `GAME_H_GUI` in the same file unless you also resi
 | Symptom | Likely cause |
 |---|---|
 | The game still opens in the test zone | The last line of `o_world`'s Game Start is still `room_goto_next()` |
-| After naming, the party is in `room_test_main` | You loaded an old file instead of naming a new one, or the save select was reached without going through the chapter select (Step 1's shortcut). Wipe the saves and start from the chapter select |
+| After naming, the party is in `room_test_main` | You loaded an old file instead of naming a new one, or the save select was reached without going through the chapter select (Step 1's shortcut). Choose an empty slot from the chapter select |
 | The chapter select shows the five DELTARUNE chapters | Your `global.registered_chapters` block is not in Game Start, or it is below `room_goto(...)` and never runs |
 | An error about an index out of range in `o_ui_chapter_select` | The two `-1` at the end of the list are missing |
 | An error in `o_ui_save_select` about `registered_chapters` | The chapter number does not match its position in the list |
-| The title card never appears | A save exists (only the first run plays it; wipe the saves), or `o_intro_door` is not in the first-run slot |
+| The title card never appears | A save exists (only the first run plays it; test with no saves in a disposable profile), or `o_intro_door` is not in the first-run slot |
 | The title card appears and the game hangs on black | User Event 0 does not end with `room_goto(target_room)`, or the Create event is missing `event_inherited()` |
 | Every start asks to wipe the save data, then closes | `GAME_LAST_COMPATIBLE_VERSION` is newer than `GAME_VERSION` (Step 5) |
 

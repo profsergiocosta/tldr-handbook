@@ -44,12 +44,14 @@ example Berto from [A new character](berto-sprites.md#an-example-berto). This
 is the room with him in it, enlarged three times:
 
 ![The second Dark World room: the same purple rock with cyan crystals, a dark arch on
-the left, a rough cave mouth on the right, and Berto in his orange hoodie standing on
+the left, a rough cave mouth on the right, and green-haired Berto in his adventurer outfit standing on
 the indigo floor, facing down](../images/dark-world/preview/room_dark_meeting_x3.png)
 
 The wall, at its real size and ready to **Import** in the sprite editor, is
 [`spr_dark_wall_2.png`](../images/dark-world/spr_dark_wall_2.png) (320 × 60). It is an
 original drawing for this book, not taken from DELTARUNE.
+
+[Download the meeting-room wall (.zip)](../downloads/berto-joins.zip){ .md-button }
 
 !!! tip "No drawing yet? Use the first wall"
     `spr_dark_wall` from [The fall](the-fall.md#example-drawings) works too. Its arch is

@@ -187,7 +187,7 @@ Both let you give one instance its own values. They are not the same thing:
 | When it runs | before the instance's Create event | right after the instance's Create event |
 | Used for | settings the engine expects: a warp's target room, the world of a room | text, and functions such as `interaction_code` and `trigger_code` |
 
-When a chapter says "open its Variable Definitions", you fill a form. When it says "open
+When a chapter says "open its Variable Definitions", open **Variables** on the placed instance in the Room Editor; the object editor’s Variable Definitions declares the fields for all its instances. For a String field, enter the text itself; for an Expression field, enter GML such as `new item_lightcandy()` or `WORLD_TYPE.LIGHT`, without adding quotation marks. When it says "open
 its Instance Creation Code", you write code.
 
 Instance Creation Code belongs to **one placed instance**, not to the object, so you will
@@ -200,6 +200,14 @@ their own.
     The game starts in the engine's test zone. To go to any room, use the console's Room
     Select (++tab++ + ++r++, below). To make the game start in your own room, see
     [the quick way](../your-game/how-the-game-starts.md#step-1-the-quick-way-start-in-your-own-room).
+
+---
+
+## Sprite origins and strips
+
+The origin is the local coordinate inside a sprite that GameMaker places at the instance's `(x, y)`. For an actor, it is the ground anchor at the feet. Choose **Bottom Centre**, then check the numeric coordinates: Berto's 20 × 40 walk frames use `(10, 39)` (left: `(9, 39)`). Wider battle frames still use `(10, 39)`, not the centre of the staff's extra space. Use **Top Left** for room art and **Middle Centre** for centred effects or portraits when the chapter specifies it.
+
+A file named `spr_berto_down_strip4.png` contains four equal-width frames side by side. Create the sprite asset **`spr_berto_down`**, without the suffix; import the strip, verify that four frames appear, and check Fps, origin and collision mask. See [Berto's walk](../your-game/berto-sprites.md#step-1-the-down-sprite-size-origin-and-collision-mask) for the exact settings.
 
 ---
 
@@ -229,14 +237,20 @@ many times:
 Every line inside the braces sets one field on that struct.
 
 !!! warning "The rule that avoids 90% of the pain"
-    A bare name such as `spr_ex_e_tasque` is an **asset name**, checked when the game
-    compiles: if no asset has that exact name, the project does not compile, and you find
-    the typo at once.
+    A bare name such as `spr_ex_e_tasque` is intended to refer to an **asset name**. Create the asset first and check its exact name. A missing name may fail during compilation or be treated as an undefined variable at runtime.
 
     A **struct field** with a wrong name never errors. Writing `maxhp` when the engine
     reads `max_hp` simply creates a new field that nothing reads. So when something
     silently does nothing, suspect the spelling of a field first, and copy from a working
     example rather than typing from memory.
+
+---
+
+## When a blank script seems to break compilation
+
+If creating a script (even an empty one) triggers many errors in engine files, do not rewrite those files to silence the messages. Save your work, look at the **first** compiler error and the Output panel, and check that newly referenced objects, scripts and sprites exist with exactly the names in the example. The compiler can report cascading errors far from the original problem.
+
+Check the IDE and selected Runtime against [Installation](installation.md), use **Build → Clean** ([GameMaker manual](https://manual.gamemaker.io/lts/en/IDE_Navigation/Menus/The_Build_Menu.htm)), then build again. If needed, close and reopen the project and try compiling a known-good Git revision in a separate copy. An empty script alone does not establish the cause; compare before and after, and create the resources required by the next step before referring to them in code.
 
 ---
 
@@ -259,7 +273,7 @@ The ones you will use most:
 | ++e++ | Encounter Select: start any battle at once |
 | ++p++ | Party Select: choose who is in the party |
 | ++w++ | End the current battle |
-| ++d++ | Wipe the save files |
+| ++d++ | Wipe **all** save files (destructive) |
 | ++h++ | Show every command |
 
 Inside a picker, ++up++ / ++down++ move, ++enter++ confirms and ++esc++ cancels, and

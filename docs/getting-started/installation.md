@@ -8,11 +8,13 @@
 | **Git** | Not strictly required, but the engine ships as a Git repository and you will want the safety net. Fonts and rooms are binary-ish assets that are painful to undo by hand. |
 | **A code editor** | Optional. GameMaker's built-in editor is fine; an external one is handy for the batch edits this book occasionally suggests. |
 
-The engine is MIT licensed, so you can ship what you build with it.
+The engine code is MIT licensed. When distributing your own game, use art, music, fonts and other assets that you made or have permission to distribute; the engine code license does not automatically license third-party content.
 
 ## Getting the project
 
 The engine's author asks you **not** to just download or clone the repository. Create a repository of your own and pull the engine into it, so that you can take future updates with a normal `git pull` (see [Updating the engine](#updating-the-engine) below).
+
+### Using GitHub Desktop (Windows or macOS)
 
 1. Install [GitHub Desktop](https://desktop.github.com/) if you do not have it.
 2. Create an empty repository on the GitHub website, then clone it with GitHub Desktop.
@@ -23,11 +25,28 @@ The engine's author asks you **not** to just download or clone the repository. C
     git reset --hard FETCH_HEAD
     ```
 
+    **Only run this reset in your new, empty repository.** It discards uncommitted changes.
+
     The official documentation writes the second command with a URL instead of `FETCH_HEAD`; `git reset` needs a commit, so `FETCH_HEAD` (the commit you just fetched) is what actually works.
 
 4. Publish your repository with the big **Publish** button in GitHub Desktop (press *Fetch origin* first if you cannot see it).
 
-Open `tldr-engine.yyp` in GameMaker.
+### Using Git from a terminal (including Ubuntu)
+
+Create a **new empty GitHub repository**, with no README or other initial files. Replace `YOUR-NAME` and `YOUR-GAME` with its actual owner and name:
+
+```bash
+git clone https://github.com/YOUR-NAME/YOUR-GAME.git
+cd YOUR-GAME
+git fetch https://github.com/tweenko/tldr-engine.git main
+git reset --hard FETCH_HEAD
+git branch -M main
+git push -u origin main
+```
+
+Do not run the reset in an existing game with work you want to keep. This procedure imports the engine history into your own repository. If you want to reproduce the version used for this December 2026 review, the engine revision is [`0ae53448`](https://github.com/tweenko/tldr-engine/commit/0ae53448e0f09920233bf82e57302202f22726d4). The newest engine may have changes; record the revision you actually use with `git rev-parse HEAD` before making your own edits.
+
+Open `tldr-engine.yyp` in GameMaker. Check that the selected Runtime is compatible with your IDE and platform; see [GameMaker's Ubuntu setup guide](https://gamemaker.io/en/help/articles/setting-up-for-ubuntu) for Linux-specific requirements.
 
 !!! note "About the repository this book links to"
     Every engine link and line reference in this book points to the official engine, [`tweenko/tldr-engine`](https://github.com/tweenko/tldr-engine), and a weekly check runs them against its latest version. If a line number has drifted after an engine update, search the file for the name in the text: the code is usually a few lines away. The engine's own [documentation](https://docs.google.com/document/d/14SpnU32P-_HLdNS17gwaIe8Z2mO8AG1KUUGMe_hNdzM/edit?tab=t.0) and [Discord](https://discord.gg/x3t8JTyC2p) are the places to ask when this book is silent.
@@ -95,7 +114,7 @@ Updating only works if you set the project up as described above. Commit your wo
 git pull --no-rebase https://github.com/tweenko/tldr-engine.git main
 ```
 
-If an editor opens asking for a commit message, fill it in and close it. Then open GitHub Desktop, resolve any merge conflicts (an editor such as Visual Studio Code makes this easier), and push. Conflicts are most likely in files you edited inside `@Engine`, which is another reason to keep your content in your own scripts.
+If an editor opens asking for a commit message, fill it in and close it. Then open GitHub Desktop or use Git and your code editor, resolve any merge conflicts (an editor such as Visual Studio Code makes this easier), and push. Conflicts are most likely in files you edited inside `@Engine`, which is another reason to keep your content in your own scripts.
 
 ## Next
 
