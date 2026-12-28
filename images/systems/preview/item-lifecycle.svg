@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="327" viewBox="0 0 760 327" role="img" aria-labelledby="title desc">
+<title id="title">Define, register, create, add</title>
+<desc id="desc">An item constructor defines fields. item_register tags the constructor for discovery. new creates one item struct. item_add places it into an inventory array. Two new calls produce separate structs.</desc>
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4.5 0 9Z" fill="#627c92"/></marker></defs>
+<rect x="1" y="1" width="758" height="325" rx="20" fill="#f4f7fb" stroke="#c9d6e2" stroke-width="2"/>
+<text x="30" y="43" font-family="Inter, Arial, sans-serif" font-size="27" font-weight="700" fill="#263238" text-anchor="start">Define, register, create, add</text>
+<rect x="30" y="66" width="340" height="78" rx="10" fill="#fff" stroke="#1565c0" stroke-width="1.5"/>
+<text x="44" y="93" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="700" fill="#1565c0" text-anchor="start">1. Define</text>
+<text x="44" y="116" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="400" fill="#47596b" text-anchor="start">item_star_candy()</text>
+<rect x="390" y="66" width="340" height="78" rx="10" fill="#fff" stroke="#007c91" stroke-width="1.5"/>
+<text x="404" y="93" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="700" fill="#007c91" text-anchor="start">2. Register</text>
+<text x="404" y="116" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="400" fill="#47596b" text-anchor="start">item_register(item_star_candy)</text>
+<rect x="30" y="164" width="340" height="78" rx="10" fill="#fff" stroke="#2e7d32" stroke-width="1.5"/>
+<text x="44" y="191" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="700" fill="#2e7d32" text-anchor="start">3. Construct</text>
+<text x="44" y="214" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="400" fill="#47596b" text-anchor="start">new item_star_candy()</text>
+<rect x="390" y="164" width="340" height="78" rx="10" fill="#fff" stroke="#8a5b14" stroke-width="1.5"/>
+<text x="404" y="191" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="700" fill="#8a5b14" text-anchor="start">4. Add to the bag</text>
+<text x="404" y="214" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="400" fill="#47596b" text-anchor="start">item_add(item_struct)</text>
+<path d="M371 105H388" fill="none" stroke="#627c92" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M560 145V154H200V162" fill="none" stroke="#627c92" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M371 203H388" fill="none" stroke="#627c92" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="30" y="258" width="700" height="49" rx="10" fill="#fff" stroke="#b9cbdc" stroke-width="1.5"/>
+<text x="380" y="279" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="700" fill="#263238" text-anchor="middle">A registered constructor is not an item in the player’s bag.</text>
+<text x="380" y="299" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#47596b" text-anchor="middle">Construct a separate struct for each independent item instance.</text>
+</svg>
