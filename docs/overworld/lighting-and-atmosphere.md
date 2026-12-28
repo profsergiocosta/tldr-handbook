@@ -3,7 +3,7 @@
 !!! note "Optional chapter"
     This chapter is part of *More of the world*: mechanics you can add once the game has rooms, dialogue and a fight. Nothing in Parts 1 to 5 depends on it. I checked its object, variable and function names against the engine source (tlDR Engine, November 2026), but I have not built this section in GameMaker; if a step does not behave as written, treat it as a bug in this chapter.
 
-Atmosphere in DELTARUNE is more than tiles and sprites — it is the golden spotlight illuminating a prophecy mural, the gloomy darkness of an ancient cavern pierced by lanterns, the rippling water reflections under the party's boots, and the rhythm of footsteps echoing in an empty hallway.
+Lighting and atmosphere are more than tiles and sprites: light masks reveal parts of a dark cavern, a room-wide tint can highlight characters, reflections suggest water, and sound gives a place its own mood. These techniques do not depend on familiarity with DELTARUNE.
 
 tlDR Engine implements two distinct lighting systems:
 1. **Dark Lighting System (`dark_lighting_ch4`)** — surface-based dynamic shadows where `o_lb_dl_light_source` cuts glowing holes in the dark overlay using `bm_subtract`.
@@ -15,19 +15,13 @@ This chapter explains both systems in detail, followed by a step-by-step tutoria
 
 ## The two lighting systems in tlDR
 
-```mermaid
-graph TD
-    A["Lighting Systems in tlDR"] --> B["1. Dark Lighting (Caverns / Flashlights)"]
-    A --> C["2. Atmospheric Spotlights (Prophecy / Church)"]
-    B --> D["o_lb_dl_controller (Draws black screen surface)"]
-    B --> E["o_lb_dl_light_source (Cuts light holes with bm_subtract)"]
-    C --> F["o_eff_lighting_controller"]
-    C --> G["lighting_on(color, fade_color) / lighting_off()"]
-```
+![Dark Lighting reveals the scene at light masks; Atmospheric Lighting changes the room-wide fade and character highlights. Both are independent systems.](../images/overworld/preview/lighting-systems-compared.svg)
 
 ---
 
 ## 1. How Dark Lighting works under the hood
+
+![The normal scene, the scene revealed by subtracting a light mask from darkness, and the optional additive warm halo.](../images/overworld/preview/light-mask-and-halo.svg)
 
 The dark lighting system (`folders/@Libraries/dark_lighting_ch4.yy`) consists of two objects:
 
@@ -87,11 +81,11 @@ In the GameMaker Room Editor layer list:
 
 #### A. Selecting the Light Sprite (Shape)
 In the instance Inspector, open **Variables** and set the `sprite_index` field:
-- By default, it uses `spr_default_alt_2` (a soft glowing square/circle).
+- By default, it uses `spr_default_alt_2`, a 20 × 20 placeholder square with a Top Left origin. It is suitable for testing a rectangular cutout, not for a centred, soft torch glow.
 - You can select any light cookie sprite in your project (such as `spr_lb_dl_ex_window` or your own radial gradient sprite `spr_light_circle_soft`).
 
 #### B. Adjusting Light Radius (Scale)
-- Set **`scaleX`** to `2.5` and **`scaleY`** to `2.5` to expand the radius of the light circle.
+- Set **`scaleX`** to `2.5` and **`scaleY`** to `2.5` to enlarge the light mask. For a centred round light, choose or create a circular gradient sprite with a Middle Centre origin first.
 
 #### C. Setting Light Intensity
 - Adjust **Alpha** (`0.8` to `1.0`) to make the light softer or brighter.
@@ -100,6 +94,8 @@ In the instance Inspector, open **Variables** and set the `sprite_index` field:
 ---
 
 ### Step 3 — Create a dynamic lantern that follows Kris
+
+![Facing offsets from the actor midpoint: up (0, -40), right (40, 0), down (0, 40), left (-40, 0). Middle Centre (64, 64) aligns the cookie centre with the instance position.](../images/overworld/preview/lantern-direction-origin.svg)
 
 If Kris should hold a lantern or flashlight that lights up wherever they walk:
 
@@ -197,7 +193,7 @@ This draws a translucent orange halo where the light is; the controller's darkne
 
 1. Place water floor tiles in the cavern.
 2. Drag an instance of **`o_reflection_manager`** onto the `Instances` layer over the water tiles.
-3. Whenever Kris or followers walk within 20 pixels of the manager, their mirrored, semi-transparent reflection renders beneath their feet.
+3. The manager checks reflectable actors (`can_reflect`) within 20 pixels of its bounds and invokes their `reflection_code()` (`objects/o_reflection_manager/Draw_0.gml`). Fit the manager to the water area rather than treating it as an unlimited room-wide effect.
 ---
 
 ### Step 5 — Configure footsteps and music (`o_dev_ambiance`, `o_dev_music`)
@@ -215,7 +211,7 @@ These three objects are not about light, but every finished room uses them. `o_d
 
 ### Step 6 — Add an altar spotlight trigger (`lighting_on`)
 
-To transition smoothly from cavern darkness into a dramatic golden altar:
+To add a room-wide golden highlight and navy fade when entering the altar area (the dark-lighting overlay is still active):
 
 1. Place a prop or altar sign (`o_ow_sign`) at the end of the hall.
 2. Place an **`o_trigger`** in front of the altar.
@@ -248,7 +244,7 @@ Run your game (`F5`) and test the atmosphere:
 - [ ] Walking with Kris moves the lantern circle smoothly across the floor.
 - [ ] Stepping across water puddles renders inverted character reflections.
 - [ ] Footsteps produce rhythmic tapping sound effects.
-- [ ] Stepping onto the altar trigger smoothly illuminates the room with golden light.
+- [ ] Stepping onto the altar trigger fades in the atmospheric highlight and tint, independently of the existing dark-lighting mask.
 - [ ] Stepping away removes the altar spotlight; re-entering activates it again.
 
 ---
