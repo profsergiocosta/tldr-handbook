@@ -17,6 +17,9 @@ sequence built in. It just is not switched on.
 
 ## What happens when you press Run, in short
 
+![Boot diagram: room_init initializes the engine; direct test skips menus, but normal startup selects chapter, intro and save slot, then loads defaults for a new file or existing saved data.](../images/getting-started/preview/chapter-start-paths.svg)
+
+
 1. GameMaker opens the first room of the **Room Order**, `room_init`, which holds the engine's controller, `o_world`.
 2. `o_world` sets everything up in its **Game Start** event and then goes to the *next* room on the list, `room_test_main`. That is why the game opens in the test zone.
 3. The engine also has a complete DELTARUNE start built in, just not switched on: a **chapter select**, an **intro**, a **file select** and a **naming screen**, which then sends a new file to the chapter's first room.
@@ -338,7 +341,8 @@ game's title fades in, stays, and fades out. No sprite needed.
     ```
 
     At 30 frames per second that is: two thirds of a second of black, a one-second fade
-    in, three seconds on screen, a one-second fade out, and then the save select.
+    in, three seconds on screen, a one-second fade out, then another 40 frames of black
+    before the save select. The queued durations add up to 210 frames (about seven seconds).
     `cutscene_func(room_goto, target_room)` is written exactly as the engine's example
     writes it (`objects/o_ex_intro_tldr/Other_10.gml:41`); a single argument that is not
     an array is wrapped into one for you (`scripts/cutscene_events/cutscene_events.gml:116-119`).

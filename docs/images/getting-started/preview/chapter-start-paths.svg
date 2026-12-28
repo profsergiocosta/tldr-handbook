@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="404" viewBox="0 0 760 404" role="img" aria-labelledby="title desc"><title id="title">Two ways to start a game</title><desc id="desc">A direct test starts in a room; the chapter menu selects an intro, then a new or saved game.</desc><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#627c92"/></marker></defs>
+<rect x="0" y="0" width="760" height="404" rx="0" fill="#f4f7fb" stroke="none" stroke-width="1.5"/>
+<text x="22" y="32" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#263238" text-anchor="start">Two ways to start a game</text>
+<rect x="20" y="52" width="220" height="76" rx="8" fill="#fff" stroke="#c9d6e2" stroke-width="1.5"/>
+<text x="32" y="76" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#1565c0" text-anchor="start">room_init</text>
+<text x="32" y="100" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#47596b" text-anchor="start">o_world: Game Start</text>
+<path d="M240 90L270 90" fill="none" stroke="#627c92" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="270" y="52" width="470" height="76" rx="8" fill="#fff" stroke="#c9d6e2" stroke-width="1.5"/>
+<text x="282" y="76" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#1565c0" text-anchor="start">Initialize engine</text>
+<text x="282" y="100" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#47596b" text-anchor="start">Persistent controller, party, save defaults</text>
+<path d="M505 128L505 151" fill="none" stroke="#627c92" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="20" y="151" width="220" height="76" rx="8" fill="#fff" stroke="#c9d6e2" stroke-width="1.5"/>
+<text x="32" y="175" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#8a5b14" text-anchor="start">Direct room test</text>
+<text x="32" y="199" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#47596b" text-anchor="start">room_goto(room_bedroom)</text>
+<rect x="270" y="151" width="470" height="76" rx="8" fill="#fff" stroke="#c9d6e2" stroke-width="1.5"/>
+<text x="282" y="175" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#1565c0" text-anchor="start">room_chapter_select</text>
+<text x="282" y="199" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#47596b" text-anchor="start">Choose chapter → room_intro → room_save_select</text>
+<path d="M310 128L310 139L130 139L130 151" fill="none" stroke="#627c92" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M390 227L390 260" fill="none" stroke="#627c92" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M625 227L625 260" fill="none" stroke="#627c92" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="270" y="260" width="225" height="86" rx="8" fill="#fff" stroke="#c9d6e2" stroke-width="1.5"/>
+<text x="282" y="284" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#2e7d32" text-anchor="start">Empty slot</text>
+<text x="282" y="308" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#47596b" text-anchor="start">Name → load defaults</text>
+<text x="282" y="327" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#47596b" text-anchor="start">Start in room_bedroom</text>
+<rect x="515" y="260" width="225" height="86" rx="8" fill="#fff" stroke="#c9d6e2" stroke-width="1.5"/>
+<text x="527" y="284" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#007c91" text-anchor="start">Existing slot</text>
+<text x="527" y="308" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#47596b" text-anchor="start">Load saved data</text>
+<text x="527" y="327" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#47596b" text-anchor="start">Go to the saved room</text>
+<text x="20" y="377" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#47596b" text-anchor="start">The direct room test skips naming and loading the chapter’s new-file defaults.</text>
+</svg>
