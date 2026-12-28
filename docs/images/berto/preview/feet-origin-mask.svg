@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="336" viewBox="0 0 760 336" role="img" aria-labelledby="title desc"><title id="title">Separate the sprite origin from the mask</title><desc id="desc">Example down frame: 20 by 40, origin 10,39, with suggested 15 by 8 feet mask.</desc><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#627c92"/></marker></defs>
+<rect x="0" y="0" width="760" height="336" rx="0" fill="#f4f7fb" stroke="none" stroke-width="1.5"/>
+<text x="22" y="32" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#263238" text-anchor="start">Separate the sprite origin from the mask</text>
+<rect x="20" y="60" width="108" height="216" rx="2" fill="#fff" stroke="#627c92" stroke-width="1.5"/>
+<rect x="54" y="78" width="40" height="53" rx="8" fill="#b9cbd8" stroke="#627c92" stroke-width="1.5"/>
+<rect x="44" y="139" width="60" height="76" rx="7" fill="#d7e8ff" stroke="#1565c0" stroke-width="1.5"/>
+<rect x="50" y="215" width="20" height="48" rx="3" fill="#92a9bc" stroke="#627c92" stroke-width="1.5"/>
+<rect x="78" y="215" width="20" height="48" rx="3" fill="#92a9bc" stroke="#627c92" stroke-width="1.5"/>
+<rect x="36.2" y="227.4" width="81" height="43.2" rx="0" fill="none" stroke="#ad383b" stroke-width="1.5"/>
+<circle cx="74" cy="270.6" r="5" fill="#2e7d32" stroke="white" stroke-width="1.5"/>
+<text x="74" y="294" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#263238" text-anchor="middle">Frame 0</text>
+<rect x="167" y="60" width="108" height="216" rx="2" fill="#fff" stroke="#627c92" stroke-width="1.5"/>
+<rect x="201" y="78" width="40" height="53" rx="8" fill="#b9cbd8" stroke="#627c92" stroke-width="1.5"/>
+<rect x="191" y="139" width="60" height="76" rx="7" fill="#d7e8ff" stroke="#1565c0" stroke-width="1.5"/>
+<rect x="197" y="225" width="20" height="38" rx="3" fill="#92a9bc" stroke="#627c92" stroke-width="1.5"/>
+<rect x="225" y="215" width="20" height="48" rx="3" fill="#92a9bc" stroke="#627c92" stroke-width="1.5"/>
+<rect x="183.2" y="227.4" width="81" height="43.2" rx="0" fill="none" stroke="#ad383b" stroke-width="1.5"/>
+<circle cx="221" cy="270.6" r="5" fill="#2e7d32" stroke="white" stroke-width="1.5"/>
+<text x="221" y="294" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#263238" text-anchor="middle">Frame 1</text>
+<rect x="314" y="60" width="108" height="216" rx="2" fill="#fff" stroke="#627c92" stroke-width="1.5"/>
+<rect x="348" y="78" width="40" height="53" rx="8" fill="#b9cbd8" stroke="#627c92" stroke-width="1.5"/>
+<rect x="338" y="139" width="60" height="76" rx="7" fill="#d7e8ff" stroke="#1565c0" stroke-width="1.5"/>
+<rect x="344" y="215" width="20" height="48" rx="3" fill="#92a9bc" stroke="#627c92" stroke-width="1.5"/>
+<rect x="372" y="215" width="20" height="48" rx="3" fill="#92a9bc" stroke="#627c92" stroke-width="1.5"/>
+<rect x="330.2" y="227.4" width="81" height="43.2" rx="0" fill="none" stroke="#ad383b" stroke-width="1.5"/>
+<circle cx="368" cy="270.6" r="5" fill="#2e7d32" stroke="white" stroke-width="1.5"/>
+<text x="368" y="294" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#263238" text-anchor="middle">Frame 2</text>
+<rect x="461" y="60" width="108" height="216" rx="2" fill="#fff" stroke="#627c92" stroke-width="1.5"/>
+<rect x="495" y="78" width="40" height="53" rx="8" fill="#b9cbd8" stroke="#627c92" stroke-width="1.5"/>
+<rect x="485" y="139" width="60" height="76" rx="7" fill="#d7e8ff" stroke="#1565c0" stroke-width="1.5"/>
+<rect x="491" y="215" width="20" height="48" rx="3" fill="#92a9bc" stroke="#627c92" stroke-width="1.5"/>
+<rect x="519" y="225" width="20" height="38" rx="3" fill="#92a9bc" stroke="#627c92" stroke-width="1.5"/>
+<rect x="477.2" y="227.4" width="81" height="43.2" rx="0" fill="none" stroke="#ad383b" stroke-width="1.5"/>
+<circle cx="515" cy="270.6" r="5" fill="#2e7d32" stroke="white" stroke-width="1.5"/>
+<text x="515" y="294" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#263238" text-anchor="middle">Frame 3</text>
+<rect x="608" y="60" width="132" height="104" rx="8" fill="#fff" stroke="#c9d6e2" stroke-width="1.5"/>
+<text x="620" y="84" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#2e7d32" text-anchor="start">Origin</text>
+<text x="620" y="108" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#47596b" text-anchor="start">(10, 39)</text>
+<text x="620" y="127" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#47596b" text-anchor="start">Bottom row</text>
+<rect x="608" y="176" width="132" height="100" rx="8" fill="#fff" stroke="#c9d6e2" stroke-width="1.5"/>
+<text x="620" y="200" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#ad383b" text-anchor="start">Mask</text>
+<text x="620" y="224" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#47596b" text-anchor="start">15 × 8</text>
+<text x="620" y="243" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#47596b" text-anchor="start">Feet only</text>
+<text x="20" y="320" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#47596b" text-anchor="start">Frame 0 is the standing pose; all four frames use the same origin and mask (down sprite).</text>
+</svg>

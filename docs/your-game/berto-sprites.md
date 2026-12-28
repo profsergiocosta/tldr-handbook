@@ -109,6 +109,11 @@ Both are explained below. Get these two right and any size works.
 
 ## Step 1 — The `down` sprite: size, origin and collision mask
 
+![Four schematic walking frames with the same feet origin (10, 39) and a 15 by 8 collision mask on the down sprite; frame zero is the standing pose.](../images/berto/preview/feet-origin-mask.svg)
+
+The figure is a schematic, not a replacement for the example artwork. The red rectangle is the suggested mask; the green dot is the instance position.
+
+
 `down` is the most important sprite, because the engine uses it as the character's
 collision shape (more on that in a moment).
 
