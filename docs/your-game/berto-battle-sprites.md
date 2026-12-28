@@ -20,6 +20,9 @@ needs them, testing after each.
 
 ## How the engine finds a battle sprite
 
+![Three entry types: sprite alone loops; sprite with true plays once and freezes; sprite with idle and speed plays once then switches to idle.](../images/berto/preview/battle-animation-entry-types.svg)
+
+
 Overworld sprites are found **by name** (`spr_berto_down`). Battle sprites are not:
 they are listed, directly as assets, in a struct called `battle_sprites` inside the
 party member. Here is Noelle's, trimmed (`scripts/party_init/party_init.gml`, in
