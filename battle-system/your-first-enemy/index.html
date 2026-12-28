@@ -2758,7 +2758,8 @@ button rule?</strong></p>
 </div>
 <hr />
 <h2 id="step-1-where-the-four-pieces-live">Step 1 — Where the four pieces live<a class="headerlink" href="#step-1-where-the-four-pieces-live" title="Permanent link">&para;</a></h2>
-<p>An enemy is not one file. It is four pieces in four places:</p>
+<p>An enemy is not one file. It is four pieces in four places. Think of the sheet as data, the actor as the visible body, the turn as behavior and the encounter as the container that combines them.</p>
+<p><img alt="The encounter constructs enemy data, which references the actor and turn object and their respective parents" src="../../images/battle-system/preview/enemy-pieces.svg" /></p>
 <table>
 <thead>
 <tr>
@@ -2803,7 +2804,7 @@ upstream engine updates later without conflicts.</p>
 <p>We create the actor and the first script right below, the encounter script in Step 3,
 and the turn object from scratch in Step 8.</p>
 <h3 id="create-the-actor-object-o_actor_sonso">Create the actor object: <code>o_actor_sonso</code><a class="headerlink" href="#create-the-actor-object-o_actor_sonso" title="Permanent link">&para;</a></h3>
-<p>Every enemy needs an actor representation in the world and battle. By creating a dedicated object inheriting from <code>o_actor_e</code>, your custom enemy stays cleanly decoupled from engine files and always has a valid sprite from birth:</p>
+<p>Create the actor <strong>before</strong> writing the enemy constructor that references it. If a script names an object or sprite that does not exist in the Asset Browser yet, the compiler may fail even if the function has never been called. For this first pass the attack uses the existing <code>o_turn_default</code>; do not reference <code>o_turn_sonso</code> until you create it in Chapter 11. Every enemy needs an actor representation in the world and battle. By creating a dedicated object inheriting from <code>o_actor_e</code>, your custom enemy stays cleanly decoupled from engine files and always has a valid sprite from birth:</p>
 <ol>
 <li>In the <strong>Asset Browser</strong> (on the right-hand side), right-click <strong>Objects</strong> → <strong>Create</strong> → <strong>Object</strong>.</li>
 <li>Name it <strong><code>o_actor_sonso</code></strong> and press <span class="keys"><kbd class="key-enter">Enter</kbd></span>.</li>
@@ -2977,6 +2978,7 @@ appear by themselves.</p>
 <ol>
 <li>Save (<span class="keys"><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-s">S</kbd></span>).</li>
 </ol>
+<p><img alt="Picker stores the encounter constructor; selecting it creates an encounter, which constructs its enemy data" src="../../images/battle-system/preview/constructor-reference.svg" /></p>
 <div class="admonition danger">
 <p class="admonition-title">No <code>new</code>, no quotes, no parentheses</p>
 <p>Write <code>rpg_enc_set_sonso</code> bare. The picker stores the <strong>function itself</strong> and
@@ -3131,12 +3133,13 @@ already reads differently from the rest.</p>
 <hr />
 <h2 id="step-7-the-acts-the-puzzle">Step 7 — The ACTs: the puzzle<a class="headerlink" href="#step-7-the-acts-the-puzzle" title="Permanent link">&para;</a></h2>
 <h3 id="what-an-act-is">What an ACT is<a class="headerlink" href="#what-an-act-is" title="Permanent link">&para;</a></h3>
-<p>In the battle menu, <strong>ACT</strong> is the second of the five buttons, right after FIGHT — the one that hurts nobody.
+<p>In the battle menu, <strong>ACT</strong> is the second of the five buttons, right after FIGHT, for a character who has the ACT spell. It is a programmable action: Sonso’s three ACTs do not deal damage, but a custom action can do whatever its code defines.
 While <code>FIGHT</code> removes HP and <code>ITEM</code> uses inventory, ACT opens a submenu of
 <strong>actions written specifically for that creature</strong>: Check, Call, Ignore,
 Compliment, Dance, whatever the scene needs.</p>
 <p>That is where the peaceful route runs: the right ACT fills the <strong>MERCY</strong> bar, and
-MERCY at 100 lights up <strong>SPARE</strong>.</p>
+MERCY at 100 makes <strong>SPARE</strong> succeed if the enemy has <code>can_spare = true</code>. In a solo party, pick Ignore in two successive rounds, survive each attack, then choose SPARE. With multiple allies, an ally can select SPARE in the same round as the final ACT because ACTs execute first.</p>
+<p><img alt="A trace of two Ignore actions raising Sonso’s MERCY from zero to 50 and 100, followed by SPARE; Call changes mood without increasing MERCY" src="../../images/battle-system/preview/sonso-act-trace.svg" /></p>
 <h3 id="where-the-code-goes">Where the code goes<a class="headerlink" href="#where-the-code-goes" title="Permanent link">&para;</a></h3>
 <p><code>acts</code> is <strong>a field of the <code>enemy()</code> struct</strong>, like <code>hp</code> or <code>s_idle</code>. It goes
 <strong>inside</strong> the function you wrote in step 2:</p>
@@ -3155,8 +3158,8 @@ MERCY at 100 lights up <strong>SPARE</strong>.</p>
 them. The <code>enemy()</code> base ships with a sample "Check" ACT, and whatever you write
 <strong>replaces the whole array</strong>.</p>
 <div class="admonition warning">
-<p class="admonition-title">Only Kris has the ACT button</p>
-<p>The other characters show MAGIC in that slot. If you test with Susie and cannot
+<p class="admonition-title">Only Kris has ACT in the default party</p>
+<p>The other default characters show MAGIC in that slot. A custom character can use ACT by carrying <code>item_s_act</code> in their spells. If you test with Susie and cannot
 find ACT, that is why (<a href="../../getting-started/what-kind-of-game/#the-menu">The menu</a>
 has the details and the field that gives others an action).</p>
 </div>
@@ -3224,7 +3227,7 @@ is the overworld box and opens in the wrong place. <code>{br}{resetx}</code> is 
 engine uses to break a line and return to the left margin.</p>
 <div class="admonition info">
 <p class="admonition-title">The <code>party</code> field decides who sees the ACT</p>
-<p><code>[]</code> = anyone. <code>["susie"]</code> = Susie only. <code>["susie", "ralsei"]</code> = a joint ACT
+<p><code>[]</code> = no additional required members. <code>["susie"]</code> = requires Susie in the party. <code>["susie", "ralsei"]</code> = a joint ACT
 requiring both in the party. <code>-1</code> = a whole-party ACT. Listing someone who is
 not in the party simply hides it, with no error.</p>
 </div>

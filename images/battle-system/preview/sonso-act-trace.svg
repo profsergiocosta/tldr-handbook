@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="385" viewBox="0 0 760 385" role="img" aria-labelledby="title desc">
+<title id="title">Sonso’s peaceful route: a trace of three rounds</title>
+<desc id="desc">From MERCY 0, Ignore adds 50 and sets mood curious. A second Ignore adds 50 again. A successful Spare ends the encounter at 100, if can_spare. Call increases calls and sets annoyed without adding mercy.</desc>
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4.5 0 9Z" fill="#627c92"/></marker></defs>
+<rect x="1" y="1" width="758" height="383" rx="20" fill="#f4f7fb" stroke="#c9d6e2" stroke-width="2"/>
+<text x="30" y="43" font-family="Inter, Arial, sans-serif" font-size="27" font-weight="700" fill="#263238" text-anchor="start">Sonso’s peaceful route: a trace of three rounds</text>
+<rect x="30" y="69" width="220" height="125" rx="10" fill="#fff" stroke="#b9cbdc" stroke-width="1.5"/>
+<text x="140" y="98" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="700" fill="#263238" text-anchor="middle">Start</text>
+<rect x="50" y="113" width="180" height="23" rx="4" fill="#e3e9ec" stroke="#b9cbdc" stroke-width="1.5"/>
+<text x="140" y="159" font-family="Inter, Arial, sans-serif" font-size="19" font-weight="700" fill="#2e7d32" text-anchor="middle">0% MERCY</text>
+<text x="140" y="182" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="400" fill="#47596b" text-anchor="middle">Calm</text>
+<rect x="270" y="69" width="220" height="125" rx="10" fill="#fff" stroke="#b9cbdc" stroke-width="1.5"/>
+<text x="380" y="98" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="700" fill="#263238" text-anchor="middle">Ignore once</text>
+<rect x="290" y="113" width="180" height="23" rx="4" fill="#e3e9ec" stroke="#b9cbdc" stroke-width="1.5"/>
+<rect x="290" y="113" width="90.0" height="23" rx="4" fill="#46a86d" stroke="#2e7d32" stroke-width="1.5"/>
+<text x="380" y="159" font-family="Inter, Arial, sans-serif" font-size="19" font-weight="700" fill="#2e7d32" text-anchor="middle">50% MERCY</text>
+<text x="380" y="182" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="400" fill="#47596b" text-anchor="middle">Curious</text>
+<rect x="510" y="69" width="220" height="125" rx="10" fill="#fff" stroke="#b9cbdc" stroke-width="1.5"/>
+<text x="620" y="98" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="700" fill="#263238" text-anchor="middle">Ignore twice</text>
+<rect x="530" y="113" width="180" height="23" rx="4" fill="#e3e9ec" stroke="#b9cbdc" stroke-width="1.5"/>
+<rect x="530" y="113" width="180.0" height="23" rx="4" fill="#46a86d" stroke="#2e7d32" stroke-width="1.5"/>
+<text x="620" y="159" font-family="Inter, Arial, sans-serif" font-size="19" font-weight="700" fill="#2e7d32" text-anchor="middle">100% MERCY</text>
+<text x="620" y="182" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="400" fill="#47596b" text-anchor="middle">Sparable</text>
+<path d="M251 132H268" fill="none" stroke="#627c92" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M491 132H508" fill="none" stroke="#627c92" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M620 195V215" fill="none" stroke="#627c92" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="510" y="218" width="220" height="57" rx="10" fill="#e8f4e8" stroke="#2e7d32" stroke-width="1.5"/>
+<text x="620" y="242" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="700" fill="#2e7d32" text-anchor="middle">SPARE</text>
+<text x="620" y="263" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="400" fill="#47596b" text-anchor="middle">End peacefully</text>
+<rect x="30" y="218" width="440" height="57" rx="10" fill="#fff4ce" stroke="#8a5b14" stroke-width="1.5"/>
+<text x="46" y="241" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="700" fill="#8a5b14" text-anchor="start">Call: mood = annoyed, calls++</text>
+<text x="46" y="262" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="400" fill="#47596b" text-anchor="start">No MERCY gain; a denser attack follows.</text>
+<rect x="30" y="294" width="700" height="66" rx="10" fill="#e4f5f7" stroke="#007c91" stroke-width="1.5"/>
+<text x="48" y="320" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="700" fill="#007c91" text-anchor="start">ACT → exec(slot, user) → update enemy fields</text>
+<text x="48" y="344" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="400" fill="#47596b" text-anchor="start">The next dialogue and turn read mood; the SPARE action reads MERCY.</text>
+</svg>
