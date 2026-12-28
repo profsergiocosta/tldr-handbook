@@ -71,6 +71,9 @@ contains two original character strips for the optional setup in
 
 ## How the fall works
 
+![The living room cutscene fades to black and changes room; the persistent fader keeps the screen black, then the destination trigger fades in and animates yoff from minus 200 to zero without changing world position.](../images/dark-world/preview/fall-two-room-flow.svg)
+
+
 The fall is two scenes in two rooms, and it helps to know what carries over between
 them and what does not.
 
