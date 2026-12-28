@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="410" viewBox="0 0 760 410" role="img" aria-labelledby="title desc">
+<title id="title">Bullet colours at contact</title>
+<desc id="desc">Solid bullets hurt on contact whether the soul is still or moving. Blue bullets hurt a moving soul. Orange bullets hurt a still soul. This comparison assumes the soul is vulnerable.</desc>
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4.5 0 9Z" fill="#627c92"/></marker></defs>
+<rect x="1" y="1" width="758" height="408" rx="20" fill="#f4f7fb" stroke="#c9d6e2" stroke-width="2"/>
+<text x="30" y="43" font-family="Inter, Arial, sans-serif" font-size="26" font-weight="700" fill="#263238" text-anchor="start">Bullet colours: what happens on contact?</text>
+<text x="30" y="72" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="400" fill="#47596b" text-anchor="start">Assuming the soul is vulnerable (not in invulnerability frames).</text>
+<text x="334" y="113" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="700" fill="#263238" text-anchor="middle">Soul still</text>
+<text x="595" y="113" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="700" fill="#263238" text-anchor="middle">Soul moving</text>
+<rect x="30" y="130" width="165" height="68" rx="8" fill="#fff" stroke="#515960" stroke-width="1.5"/>
+<circle cx="49" cy="164" r="9" fill="#fff" stroke="#515960" stroke-width="2"/>
+<text x="66" y="171" font-family="Inter, Arial, sans-serif" font-size="19" font-weight="700" fill="#515960" text-anchor="start">SOLID</text>
+<rect x="210" y="130" width="245" height="68" rx="8" fill="#fff0ef" stroke="#ad383b" stroke-width="1.5"/>
+<circle cx="257" cy="164" r="20" fill="#fff" stroke="#515960" stroke-width="2" opacity=".85"/>
+<circle cx="257" cy="164" r="8" fill="#bd393f" stroke="#6e2229" stroke-width="1"/>
+<text x="291" y="170" font-family="Inter, Arial, sans-serif" font-size="21" font-weight="700" fill="#ad383b" text-anchor="start">Hit</text>
+<rect x="470" y="130" width="245" height="68" rx="8" fill="#fff0ef" stroke="#ad383b" stroke-width="1.5"/>
+<circle cx="517" cy="164" r="20" fill="#fff" stroke="#515960" stroke-width="2" opacity=".85"/>
+<circle cx="517" cy="164" r="8" fill="#bd393f" stroke="#6e2229" stroke-width="1"/>
+<path d="M482 156h13M478 164h17M482 172h13" stroke="#47596b" stroke-width="2" stroke-linecap="round"/>
+<text x="551" y="170" font-family="Inter, Arial, sans-serif" font-size="21" font-weight="700" fill="#ad383b" text-anchor="start">Hit</text>
+<rect x="30" y="212" width="165" height="68" rx="8" fill="#fff" stroke="#1565c0" stroke-width="1.5"/>
+<circle cx="49" cy="246" r="9" fill="#bee0ff" stroke="#1565c0" stroke-width="2"/>
+<text x="66" y="253" font-family="Inter, Arial, sans-serif" font-size="19" font-weight="700" fill="#1565c0" text-anchor="start">BLUE</text>
+<rect x="210" y="212" width="245" height="68" rx="8" fill="#e8f4e8" stroke="#2e7d32" stroke-width="1.5"/>
+<circle cx="257" cy="246" r="20" fill="#bee0ff" stroke="#1565c0" stroke-width="2" opacity=".85"/>
+<circle cx="257" cy="246" r="8" fill="#bd393f" stroke="#6e2229" stroke-width="1"/>
+<text x="291" y="252" font-family="Inter, Arial, sans-serif" font-size="21" font-weight="700" fill="#2e7d32" text-anchor="start">Safe</text>
+<rect x="470" y="212" width="245" height="68" rx="8" fill="#fff0ef" stroke="#ad383b" stroke-width="1.5"/>
+<circle cx="517" cy="246" r="20" fill="#bee0ff" stroke="#1565c0" stroke-width="2" opacity=".85"/>
+<circle cx="517" cy="246" r="8" fill="#bd393f" stroke="#6e2229" stroke-width="1"/>
+<path d="M482 238h13M478 246h17M482 254h13" stroke="#47596b" stroke-width="2" stroke-linecap="round"/>
+<text x="551" y="252" font-family="Inter, Arial, sans-serif" font-size="21" font-weight="700" fill="#ad383b" text-anchor="start">Hit</text>
+<rect x="30" y="294" width="165" height="68" rx="8" fill="#fff" stroke="#a45313" stroke-width="1.5"/>
+<circle cx="49" cy="328" r="9" fill="#ffd3a7" stroke="#a45313" stroke-width="2"/>
+<text x="66" y="335" font-family="Inter, Arial, sans-serif" font-size="19" font-weight="700" fill="#a45313" text-anchor="start">ORANGE</text>
+<rect x="210" y="294" width="245" height="68" rx="8" fill="#fff0ef" stroke="#ad383b" stroke-width="1.5"/>
+<circle cx="257" cy="328" r="20" fill="#ffd3a7" stroke="#a45313" stroke-width="2" opacity=".85"/>
+<circle cx="257" cy="328" r="8" fill="#bd393f" stroke="#6e2229" stroke-width="1"/>
+<text x="291" y="334" font-family="Inter, Arial, sans-serif" font-size="21" font-weight="700" fill="#ad383b" text-anchor="start">Hit</text>
+<rect x="470" y="294" width="245" height="68" rx="8" fill="#e8f4e8" stroke="#2e7d32" stroke-width="1.5"/>
+<circle cx="517" cy="328" r="20" fill="#ffd3a7" stroke="#a45313" stroke-width="2" opacity=".85"/>
+<circle cx="517" cy="328" r="8" fill="#bd393f" stroke="#6e2229" stroke-width="1"/>
+<path d="M482 320h13M478 328h17M482 336h13" stroke="#47596b" stroke-width="2" stroke-linecap="round"/>
+<text x="551" y="334" font-family="Inter, Arial, sans-serif" font-size="21" font-weight="700" fill="#2e7d32" text-anchor="start">Safe</text>
+<text x="30" y="394" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="600" fill="#263238" text-anchor="start">Solid: dodge • Blue: stop • Orange: keep moving</text>
+</svg>

@@ -2411,11 +2411,12 @@
 <li>the <strong>Light World</strong>, the ordinary town: school, home, a small menu (ITEM, STAT, CELL), characters in everyday clothes;</li>
 <li>the <strong>Dark World</strong>, the fantasy places: bigger menus, equipment, magic, and the battles this book spends most time on.</li>
 </ul>
+<p><img alt="Light and Dark World settings in two connected rooms of one game" src="../../images/getting-started/preview/two-worlds.svg" /></p>
 <p>The engine treats them as a setting of each room, not as two games. One object in the room says which world it is, and the sprites, the menu and the equipment follow (<a href="../../overworld/your-first-room/#step-1-the-two-essential-objects">Your first room</a> places it; <a href="../../overworld/light-and-dark-world/">Light World and Dark World</a> has the details).</p>
 <hr />
 <h2 id="every-fight-is-a-conversation">Every fight is a conversation<a class="headerlink" href="#every-fight-is-a-conversation" title="Permanent link">&para;</a></h2>
 <p>A tlDR battle is a hybrid of two things that do not normally mix: a <strong>turn-based menu</strong> and a <strong>bullet hell</strong> — a real-time dodging game.</p>
-<p>The important difference from a traditional RPG is that <strong>you are almost never required to kill anything</strong>. Every fight has two endings:</p>
+<p>The important difference from a traditional RPG is that <strong>you are almost never required to kill anything</strong>. Many fights offer two main ways to win:</p>
 <ul>
 <li><strong>Violent</strong> — reduce the enemy's HP to zero (<code>Fight</code>).</li>
 <li><strong>Peaceful</strong> — convince the enemy to stop fighting and spare it (<code>Act</code> + <code>Spare</code>).</li>
@@ -2472,10 +2473,10 @@
 <p class="admonition-title"><code>can_spare</code> must be a bool, not a function</p>
 <p>The engine reads it in direct boolean context, every frame, while drawing the bar (<code>objects/o_enc/Draw_64.gml:229</code>) and again in <code>scripts/enc_actions/enc_actions.gml:369</code>. A method there crashes at runtime. If you want "only sparable when full", that is already the default — leave <code>can_spare = true</code>.</p>
 </div>
-<p>What raises MERCY:</p>
+<p>What makes a peaceful ending possible:</p>
 <ul>
 <li>Using the <strong>right ACT</strong> for that specific enemy, sometimes several in sequence.</li>
-<li>Leaving the enemy at <strong>low HP</strong> without killing it. With <code>low_hp_tired = true</code> (the default) and HP below <code>low_hp_tired_threshold</code> (default <code>1/2</code>), it becomes <strong>TIRED</strong> — a state that mercy spells look for.</li>
+<li>Leaving the enemy at <strong>low HP</strong> without killing it. With <code>low_hp_tired = true</code> (the default) and HP below <code>low_hp_tired_threshold</code> (default <code>1/2</code>), it can become <strong>TIRED</strong> — a separate state that pacifying spells look for, not an automatic increase in MERCY.</li>
 <li>Failing to spare: if <code>can_spare</code> is true, each failed attempt still adds <code>mercy_add_pity_percent</code> (default <strong>20</strong>).</li>
 </ul>
 <h2 id="acts-are-where-the-character-lives">ACTs are where the character lives<a class="headerlink" href="#acts-are-where-the-character-lives" title="Permanent link">&para;</a></h2>
@@ -2518,6 +2519,7 @@
 </tr>
 </tbody>
 </table>
+<p><img alt="Contact outcomes for solid, blue and orange bullets, comparing a stationary and moving soul" src="../../images/getting-started/preview/bullet-colour-rules.svg" /></p>
 <p><code>BLUE</code> and <code>ORANGE</code> are mirror images. The player's mental model is "freeze" versus "never stop", and that gives you rhythm variety without inventing new mechanics.</p>
 <p>Three non-obvious consequences:</p>
 <ul>
@@ -2529,6 +2531,7 @@
 <blockquote>
 <p><em>"Choose an action → see the result → dodge the counterattack → repeat, until the enemy is ready to be spared (or out of HP)."</em></p>
 </blockquote>
+<p><img alt="The battle loop from action selection through resolution and dodging, with victory and game over exits" src="../../images/getting-started/preview/battle-loop.svg" /></p>
 <p>Conscious decision followed by real-time reflex. That is why the genre is sometimes called <strong>turn-based bullet hell</strong>: an RPG in your head, a shooter in your fingers.</p>
 <hr />
 <h2 id="time-is-counted-in-frames">Time is counted in frames<a class="headerlink" href="#time-is-counted-in-frames" title="Permanent link">&para;</a></h2>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="340" viewBox="0 0 760 340" role="img" aria-labelledby="title desc">
+<title id="title">Two worlds, one game</title>
+<desc id="desc">The same game and party cross between rooms whose o_dev_world configuration selects Light World or Dark World. The selected world changes sprites, menu and equipment.</desc>
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4.5 0 9Z" fill="#627c92"/></marker></defs>
+<rect x="1" y="1" width="758" height="338" rx="20" fill="#f4f7fb" stroke="#c9d6e2" stroke-width="2"/>
+<text x="30" y="43" font-family="Inter, Arial, sans-serif" font-size="30" font-weight="700" fill="#263238" text-anchor="start">Two worlds, one game</text>
+<text x="30" y="73" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="400" fill="#47596b" text-anchor="start">The room selects the world; the party crosses between them.</text>
+<rect x="30" y="103" width="320" height="183" rx="10" fill="#fff" stroke="#1565c0" stroke-width="1.5"/>
+<rect x="40" y="113" width="300" height="60" rx="6" fill="#e5efff" stroke="#1565c0" stroke-width="1.5"/>
+<text x="54" y="138" font-family="Inter, Arial, sans-serif" font-size="23" font-weight="700" fill="#1565c0" text-anchor="start">Light World</text>
+<text x="54" y="160" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="400" fill="#47596b" text-anchor="start">WORLD_TYPE.LIGHT</text>
+<circle cx="54" cy="192" r="4" fill="#1565c0"/>
+<text x="68" y="198" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="400" fill="#263238" text-anchor="start">Everyday appearance</text>
+<circle cx="54" cy="221" r="4" fill="#1565c0"/>
+<text x="68" y="227" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="400" fill="#263238" text-anchor="start">Simpler menu</text>
+<circle cx="54" cy="250" r="4" fill="#1565c0"/>
+<text x="68" y="256" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="400" fill="#263238" text-anchor="start">Light equipment / items</text>
+<rect x="410" y="103" width="320" height="183" rx="10" fill="#fff" stroke="#2e7d32" stroke-width="1.5"/>
+<rect x="420" y="113" width="300" height="60" rx="6" fill="#e8f4e8" stroke="#2e7d32" stroke-width="1.5"/>
+<text x="434" y="138" font-family="Inter, Arial, sans-serif" font-size="23" font-weight="700" fill="#2e7d32" text-anchor="start">Dark World</text>
+<text x="434" y="160" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="400" fill="#47596b" text-anchor="start">WORLD_TYPE.DARK</text>
+<circle cx="434" cy="192" r="4" fill="#2e7d32"/>
+<text x="448" y="198" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="400" fill="#263238" text-anchor="start">Fantasy appearance</text>
+<circle cx="434" cy="221" r="4" fill="#2e7d32"/>
+<text x="448" y="227" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="400" fill="#263238" text-anchor="start">Battle-related menu</text>
+<circle cx="434" cy="250" r="4" fill="#2e7d32"/>
+<text x="448" y="256" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="400" fill="#263238" text-anchor="start">Weapons, armour, magic</text>
+<path d="M351 181H407" fill="none" stroke="#627c92" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M409 207H353" fill="none" stroke="#627c92" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="380" y="318" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="600" fill="#47596b" text-anchor="middle">Same game • the party crosses between rooms</text>
+</svg>
