@@ -272,6 +272,9 @@ function party_m_berto(_initialized_name) : party_m(_initialized_name) construct
 
 ## Step 4 — A spell
 
+![Berto’s base and equipment stats feed effective magic, which affects Zap. Selecting an enemy and paying TP runs the spell cutscene and then resumes the battle.](../images/berto/preview/equipment-spell-flow.svg)
+
+
 Spells inherit `item_spell()`. A spell is mostly a **cutscene** that runs in battle. The
 smallest working damage spell I could build from the engine's own, `item_s_iceshock`
 and `item_s_testdmg`, looks like this:
