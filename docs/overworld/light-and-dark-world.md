@@ -19,7 +19,7 @@ To make any room a Light World room:
 2. Open its **Variable Definitions** in the Inspector.
 3. Set **`world`** to **`WORLD_TYPE.LIGHT`**.
 
-When the room loads, `o_dev_world` calls `world_switch(WORLD_TYPE.LIGHT)` (`scripts/misc/misc.gml:287`), which sets `global.world` and converts the **leader's** equipment (`convert_leader_equipment()`). From then on, the rest of the engine reads `global.world`:
+When the room loads, `o_dev_world` calls `world_switch(WORLD_TYPE.LIGHT)` (`scripts/misc/misc.gml:287`), which sets `global.world` and calls `convert_leader_equipment()` only if the world actually changes. From then on, the rest of the engine reads `global.world`:
 
 - Party sprites switch to their `_light` variants, e.g. `spr_kris_down_light` (`scripts/party_scripts/party_scripts.gml:268`).
 - Items with an `lw_counterpart` are converted (`scripts/misc/misc.gml:250`).
@@ -56,6 +56,8 @@ looks for (`party_m_get_cardinal` in `scripts/party_scripts/party_scripts.gml`).
 | `spr_kris_left` | `spr_kris_left_light` |
 | `spr_kris_right` | `spr_kris_right_light` |
 
+![World sprite selection: the room sets global.world, Dark uses the normal sprite and Light first tries the light suffix, falling back to the normal sprite if needed](../images/overworld/preview/world-sprite-lookup.svg)
+
 The engine's other Light World sprites follow the same naming (`spr_noelle_down_light`,
 ...). Per the comment on `asset_get_index_state` (`scripts/custom/custom.gml`), if the
 `_light` sprite **does not exist, the normal sprite is used instead**. So a character of
@@ -82,10 +84,7 @@ World one. Set `world` back to `WORLD_TYPE.DARK` when you are done.
 
 ## Equipment in the Light World
 
-When the **leader** enters the Light World, the engine converts their weapon and armour
-to their `lw_counterpart`. An item whose `lw_counterpart` is `undefined` (the default) has
-no Light World version, and per the engine's comment on that field "nothing appears in the
-light world" for it (`scripts/item/item.gml`).
+When the world changes, `convert_leader_equipment()` reads the **leader's** Dark World weapon and armour and uses their `lw_counterpart` to populate separate Light World equipment slots (`global.lw_weapon` and `global.lw_armor`). It does not delete the Dark World equipped items. An item whose `lw_counterpart` is `undefined` has no conversion defined; an already-populated Light World slot is not necessarily cleared.
 
 This only matters for the leader. When a character of your own leads, give their items a
 counterpart, for example the engine's `item_w_lw_pencil`:
@@ -98,7 +97,11 @@ lw_counterpart = item_w_lw_pencil
 `lw_counterpart` is a **script reference**, not a string: write `item_w_lw_pencil`, not
 `"item_w_lw_pencil"`.
 
-The way back is `dw_counterpart`, on the Light World item:
+The reverse item mapping is `dw_counterpart`, on the Light World item. The engine uses it when converting items in `global.lw_items` on entry into the Dark World. Do not assume that changing the equipped Light World weapon automatically replaces the equipped Dark World weapon: the slots and inventory are separate.
+
+![Two item constructors reference each other through lw_counterpart and dw_counterpart, while the engine uses separate Light World equipment and inventory](../images/overworld/preview/item-counterparts.svg)
+
+The definitions look like this:
 
 ```gml
 // Dark World Item definition
@@ -115,7 +118,7 @@ function item_w_lw_halloween_pencil() : item_weapon() constructor {
     name = ["Halloween Pencil"];
     stats = { attack: 1 };
     
-    // Automatically transforms back when entering the Dark World
+    // Defines the Dark World counterpart for inventory conversion
     dw_counterpart = item_w_spookysword;
 }
 ```
@@ -127,7 +130,7 @@ function item_w_lw_halloween_pencil() : item_weapon() constructor {
 | Symptom | Likely cause |
 |---|---|
 | A character looks the same in the Light World | The `_light` sprites do not exist or are misspelled (this is the fallback, not an error), or the room's `world` variable is not `WORLD_TYPE.LIGHT` |
-| An item vanishes in the Light World | Its `lw_counterpart` is `undefined` |
+| An item does not acquire a Light World version | Its `lw_counterpart` is `undefined` |
 | The big Dark World menu opens in a Light World room | The room's `o_dev_world` still has `world` set to `WORLD_TYPE.DARK` |
 
 ## Next
