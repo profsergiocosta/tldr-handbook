@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="422" viewBox="0 0 760 422" role="img" aria-labelledby="title desc">
+<title id="title">Remembering the guide</title>
+<desc id="desc">An interaction reads a memory key. On first meeting the queued dialogue plays, then memory_set stores true. Later meetings read true and speak a different line. Saving the game persists the memory.</desc>
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4.5 0 9Z" fill="#627c92"/></marker></defs>
+<rect x="1" y="1" width="758" height="420" rx="20" fill="#f4f7fb" stroke="#c9d6e2" stroke-width="2"/>
+<text x="30" y="43" font-family="Inter, Arial, sans-serif" font-size="27" font-weight="700" fill="#263238" text-anchor="start">An NPC remembers a conversation</text>
+<rect x="30" y="63" width="700" height="52" rx="10" fill="#e7effb" stroke="#1565c0" stroke-width="1.5"/>
+<text x="380" y="95" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="700" fill="#1565c0" text-anchor="middle">memory_get(&quot;npcs&quot;, &quot;sanctuary_guide&quot;)</text>
+<path d="M380 115V140H204V160" fill="none" stroke="#627c92" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M380 140H556V160" fill="none" stroke="#627c92" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="30" y="161" width="342" height="70" rx="10" fill="#fff8e5" stroke="#8a5b14" stroke-width="1.5"/>
+<text x="46" y="188" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="700" fill="#8a5b14" text-anchor="start">First meeting</text>
+<text x="46" y="211" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="400" fill="#47596b" text-anchor="start">Missing flag (undefined)</text>
+<rect x="388" y="161" width="342" height="70" rx="10" fill="#e8f4e8" stroke="#2e7d32" stroke-width="1.5"/>
+<text x="404" y="188" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="700" fill="#2e7d32" text-anchor="start">Later meeting</text>
+<text x="404" y="211" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="400" fill="#47596b" text-anchor="start">Flag is true</text>
+<path d="M201 232V252" fill="none" stroke="#627c92" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M559 232V252" fill="none" stroke="#627c92" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="30" y="255" width="342" height="65" rx="10" fill="#fff" stroke="#8a5b14" stroke-width="1.5"/>
+<text x="46" y="282" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="700" fill="#8a5b14" text-anchor="start">Hello, stranger.</text>
+<text x="46" y="305" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="400" fill="#47596b" text-anchor="start">Wait for dialogue to finish</text>
+<rect x="388" y="255" width="342" height="65" rx="10" fill="#fff" stroke="#2e7d32" stroke-width="1.5"/>
+<text x="404" y="282" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="700" fill="#2e7d32" text-anchor="start">You again?</text>
+<text x="404" y="305" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="400" fill="#47596b" text-anchor="start">Choose the shorter dialogue</text>
+<path d="M201 321V342" fill="none" stroke="#627c92" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="30" y="344" width="342" height="50" rx="10" fill="#e8f4e8" stroke="#2e7d32" stroke-width="1.5"/>
+<text x="201" y="375" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="700" fill="#2e7d32" text-anchor="middle">memory_set(…, true)</text>
+<path d="M373 369H393" fill="none" stroke="#627c92" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="410" y="359" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="600" fill="#47596b" text-anchor="start">Save the game to preserve</text>
+<text x="410" y="381" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="400" fill="#47596b" text-anchor="start">the flag across sessions.</text>
+</svg>

@@ -2404,7 +2404,8 @@
 <h1 id="npcs-and-dialogue">NPCs and dialogue<a class="headerlink" href="#npcs-and-dialogue" title="Permanent link">&para;</a></h1>
 <p>Everything the player can talk to, read or open goes through one mechanism. Learn it once and signs, NPCs, chests and examinable scenery all work the same way.</p>
 <h2 id="how-interaction-works">How interaction works<a class="headerlink" href="#how-interaction-works" title="Permanent link">&para;</a></h2>
-<p>When the player presses the confirm key (<span class="keys"><kbd class="key-z">Z</kbd></span> or <span class="keys"><kbd class="key-enter">Enter</kbd></span>), the character looks <strong>ahead of itself</strong>, 2 to 14 pixels in the direction it is facing, for anything it can interact with (<code>objects/o_actor/Step_0.gml:98</code>). If it finds something, it runs that thing's <strong>User Event 0</strong>.</p>
+<p>When the player presses the confirm key (<span class="keys"><kbd class="key-z">Z</kbd></span> or <span class="keys"><kbd class="key-enter">Enter</kbd></span>), the engine tests the character’s collision mask shifted <strong>ahead of itself</strong>, 2 to 14 pixels in the direction it is facing, for anything it can interact with (<code>objects/o_actor/Step_0.gml:98</code>). At the first offset with matches, eligible instances receive <strong>User Event 0</strong>. The character does not physically move during the scan.</p>
+<p><img alt="A directional interaction scan shifts the player mask forward, selects the first matching distance and dispatches User Event 0" src="../../images/overworld/preview/interaction-scan.svg" /></p>
 <details class="note">
 <summary>The engine code, if you are curious</summary>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>if InputPressed(INPUT_VERB.SELECT) {
@@ -2429,8 +2430,8 @@
 </details>
 <p>Three consequences worth internalising:</p>
 <ul>
-<li><strong>It scans forwards, not overlapping.</strong> The player has to be facing the thing. Standing on top of it is not enough.</li>
-<li><strong>The nearest ring wins.</strong> The loop breaks at the first distance that finds anything, so a sign right in front takes priority over an NPC slightly further away.</li>
+<li><strong>It scans forwards.</strong> Face the thing you want to interact with; the engine tests shifted masks, not just the current overlap.</li>
+<li><strong>The first matching offset wins.</strong> The loop stops at the first distance that finds anything. Several instances at that same offset may receive the event.</li>
 <li><strong>User Event 0 is the interaction event.</strong> Everything below is just different ways of filling it in.</li>
 </ul>
 <h2 id="the-two-families">The two families<a class="headerlink" href="#the-two-families" title="Permanent link">&para;</a></h2>
@@ -2482,18 +2483,19 @@
 <a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>interaction_code = function() {
 <a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>    cutscene_create()
 <a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>
-<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>    if memory_get("npcs", id)
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>    if memory_get("npcs", "sanctuary_guide")
 <a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>        cutscene_dialogue("{char(gerson, 1)}* You again?{p}{e}")
 <a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>    else {
 <a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a>        cutscene_dialogue("{char(gerson, 0)}* Hello, stranger.{p}{e}")
-<a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a>        cutscene_func(memory_set, ["npcs", id, true])
+<a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a>        cutscene_func(memory_set, ["npcs", "sanctuary_guide", true])
 <a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a>    }
 <a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a>
 <a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a>    cutscene_play()
 <a id="__codelineno-5-13" name="__codelineno-5-13" href="#__codelineno-5-13"></a>}
 </code></pre></div>
 <p><code>cutscene_create()</code> starts a list of things to happen, each <code>cutscene_*</code> call adds one (a dialogue box, a function call, a pause), and <code>cutscene_play()</code> runs the list in order. <a href="../cutscenes/">Cutscenes and camera</a> builds a full scene with them, and the <a href="../../reference/cutscene-functions/">cutscene reference</a> lists the functions.</p>
-<p><code>memory_get</code> / <code>memory_set</code> give you persistent flags keyed by category and id — the natural way to make an NPC remember it has met you.</p>
+<p><code>memory_get</code> / <code>memory_set</code> read and write flags by category and identifier. A descriptive, unique string such as <code>"sanctuary_guide"</code> keeps the key stable even if you replace the room instance. This flag is set after the first dialogue finishes; it persists across room visits and is included when you save the game.</p>
+<p><img alt="First conversation sets a memory flag after dialogue, later conversations read the same key and take another branch" src="../../images/overworld/preview/npc-memory.svg" /></p>
 <div class="admonition tip">
 <p class="admonition-title">Linking the talking animation</p>
 <p>The <code>{link(...)}</code> markup tag ties the typing text to an NPC so it animates while speaking, and <code>{unlink(...)}</code> stops it. See <code>objects/o_text_typer/Other_10.gml:182</code>.</p>
@@ -2530,7 +2532,9 @@
 </tr>
 </tbody>
 </table>
-<p>So <code>"{col(y)}* Welcome.{col(w)}{p}{e}"</code> is one box with a yellow line. Every tag, the colour names and how to put a comma inside an argument are in the <a href="../../reference/dialogue-markup/">dialogue markup reference</a>.</p>
+<p>So <code>"{col(y)}* Welcome.{col(w)}{p}{e}"</code> is one box with a yellow line.</p>
+<p><img alt="Markup tokens set yellow, print a visible line, restore white, wait for confirm and end the dialogue" src="../../images/overworld/preview/dialogue-markup.svg" /></p>
+<p>Every tag, the colour names and how to put a comma inside an argument are in the <a href="../../reference/dialogue-markup/">dialogue markup reference</a>.</p>
 <div class="admonition tip">
 <p class="admonition-title">Writing with accents?</p>
 <p>If your game is in Portuguese or another language with accents, do <a href="../../getting-started/fonts-and-accents/">Fonts and accents</a> before you write much dialogue: out of the box, accented letters simply vanish.</p>
@@ -2589,7 +2593,7 @@
 <tbody>
 <tr>
 <td>Nothing happens when you press confirm</td>
-<td>the object is not parented to <code>o_ow_interactable</code> or <code>o_actor_interactable</code></td>
+<td>the player is facing away, is too far away, or the object is not in the interactable list (usually through one of the two parents)</td>
 </tr>
 <tr>
 <td>It only works from one side</td>
@@ -2609,7 +2613,7 @@
 </tr>
 <tr>
 <td>The NPC forgets it met you</td>
-<td><code>memory_set</code> was never called, or it ran outside the cutscene queue</td>
+<td>the flag was never set, the identifiers do not match, or the game was reloaded from an earlier save</td>
 </tr>
 <tr>
 <td>Accents missing only in battle bubbles</td>
