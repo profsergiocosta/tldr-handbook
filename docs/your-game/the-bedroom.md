@@ -22,6 +22,9 @@ the pieces together into the first room of *our* game.
 
 ## What we are building
 
+![Room plan showing a 320 by 240 room with 20-pixel grid, collision walls, bed, desk, door, spawn at (100, 140), opening trigger covering (80, 100) to (140, 160).](../images/bedroom/preview/bedroom-layout-plan.svg)
+
+
 A one-screen room called **`room_bedroom`**:
 
 | Piece | Object | Explained in |
@@ -321,7 +324,7 @@ How it behaves, with the reasons:
   during that second (`scripts/cutscene_events/cutscene_events.gml:184-196`).
 - **Only once.** The trigger already fires only once per visit (it sets `triggered` and
   nothing resets it, see [Triggers](../overworld/rooms-and-collision.md#2-o_trigger-fires-once)).
-  The memory flag makes it once per *save file*: when Kris comes back from the living room
+  The memory flag makes it once per playthrough state (and it is preserved when that state is saved): when Kris comes back from the living room
   in [Leaving home](leaving-home.md), the room is created again, the trigger is new, and only the flag
   stops it.
 - **I set the flag first,** before queuing the cutscene, so nothing can make it run twice.
