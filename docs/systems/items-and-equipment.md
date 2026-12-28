@@ -2,24 +2,19 @@
 
 In tlDR Engine, all items (snacks, key items, swords, defensive ribbons and magic spells) inherit from a single structure: the **`item()` constructor** (`scripts/item/item.gml`). Each kind has its own child to start from: `item_consumable()` for snacks, `item_weapon()` and `item_armor()` for equipment, `item_spell()` for spells. Items can be used from the overworld pause menu, selected during turn-based combat, equipped by specific party members, bought/sold in shops, or discovered inside chests.
 
+If you are new to RPGs, distinguish three things: **inventory** is the bag shared by the party, **equipment** is what a particular character is currently wearing or wielding, and **spells** are abilities assigned to a party member. Picking up a weapon does not equip it; using a healing snack consumes it, whereas a spell is normally reusable subject to its rules.
+
+In the Dark World, open the pause menu with ++c++ / ++ctrl++. Choose ITEMS to use a consumable, EQUIP to change a character's equipment, or POWER to inspect available abilities; use ITEM or MAGIC in battle. The Light World uses a separate item list and menu (see [Light World and Dark World](../overworld/light-and-dark-world.md)).
+
 This chapter covers the item architecture, then a step-by-step tutorial to create consumables, a weapon and a treasure chest. Spells are written differently; they are in [Berto's stats, equipment and spell](../your-game/berto-stats.md#step-4-a-spell).
 
 ---
 
 ## How items work in the engine
 
-Every item is an instance of a struct inheriting from `item()`:
+An item is **data**, not a GameMaker instance placed in a room. Each actual item is a struct constructed with `new`. The engine uses `item()` as the base constructor and provides specialized constructors for most item categories. `ITEM_TYPE` also distinguishes inventory destinations: storage is not a separate item class, and equipped gear and spells live on party members.
 
-```mermaid
-graph TD
-    A["item() base struct"] --> B["Consumables (ITEM_TYPE.CONSUMABLE)"]
-    A --> C["Weapons (ITEM_TYPE.WEAPON)"]
-    A --> D["Armors (ITEM_TYPE.ARMOR)"]
-    A --> E["Key Items (ITEM_TYPE.KEY)"]
-    A --> F["Spells (ITEM_TYPE.SPELL)"]
-    A --> G["Storage (ITEM_TYPE.STORAGE)"]
-    A --> H["Light World (ITEM_TYPE.LIGHT)"]
-```
+![The item constructor family, inventory arrays, party gear and spells, and storage destination](../images/systems/preview/item-architecture.svg)
 
 ### The 7 Item Types (`ITEM_TYPE`)
 
@@ -28,10 +23,10 @@ graph TD
 | **`ITEM_TYPE.CONSUMABLE`** | ITEMS | 12 slots | Single-use items (healing, buffs, TP items). Deleted after use (`item_delete`). |
 | **`ITEM_TYPE.WEAPON`** | WEAPONS | 48 slots | Equippable weapons that increase `attack` and weapon elements. |
 | **`ITEM_TYPE.ARMOR`** | ARMOR | 48 slots | Equippable defensive accessories that increase `defense` and `magic`. |
-| **`ITEM_TYPE.KEY`** | KEY ITEMS | 48 slots | Plot items that cannot be dropped or sold to vendors. |
-| **`ITEM_TYPE.SPELL`** | MAGIC | Bound to Party | Spells that consume TP (`tp_cost`) in battle or out-of-battle. |
-| **`ITEM_TYPE.STORAGE`** | STORAGE BOX | 12 slots/page | Items stored in dimensional boxes or Castle Town chests. |
-| **`ITEM_TYPE.LIGHT`** | LIGHT ITEMS | 48 slots | Items held while in the Light World. |
+| **`ITEM_TYPE.KEY`** | KEY ITEMS | 48 slots | Plot items held separately; the default shop excludes key items from its sale categories. |
+| **`ITEM_TYPE.SPELL`** | MAGIC | Bound to Party | Character abilities; battle TP costs are specified by `tp_cost`. Not stored in the shared item arrays. |
+| **`ITEM_TYPE.STORAGE`** | STORAGE BOX | 12 slots/page (2 pages by default) | Separate storage array, also receives consumable overflow. |
+| **`ITEM_TYPE.LIGHT`** | LIGHT ITEMS | 48 slots | Separate Light World item array; see world conversion rules. |
 
 ---
 
@@ -50,6 +45,10 @@ Let's create:
 ### Step 0 — Create your items script
 
 If you already have **`rpg_items`** from [Berto's stats, equipment and spell](../your-game/berto-stats.md), open that script and append the new constructors. Otherwise, create a Script named `rpg_items` in the Asset Browser and clear its default template. Do not delete existing item or spell constructors.
+
+![A constructor is defined, registered, instantiated with new, and added to inventory](../images/systems/preview/item-lifecycle.svg)
+
+`item_register()` adds engine asset tags used for item discovery. It does not put anything in the player's inventory. To give an actual item, instantiate its constructor with `new` and pass the resulting struct to `item_add()` (or put it in a chest). GameMaker provides the constructor and struct syntax; the item types, registration and inventory functions are tlDR Engine conventions.
 
 ---
 
@@ -99,6 +98,12 @@ item_register(item_star_candy);
 
 ---
 
+The item index and target index are different: one selects an inventory slot, the other selects a character in `global.party_names`. Both indices are zero-based. The menu invokes the item's `use` function; `party_heal()` increases HP up to the character's maximum and `item_delete()` consumes that inventory entry. Here the third argument, `caller`, identifies the calling instance for visual feedback.
+
+![Example with item index 0 and target index 1: heal Susie and remove one candy](../images/systems/preview/consumable-target.svg)
+
+The `reactions` field supplies character comments in the Dark World overworld menu. The battle has its own action dialogue; do not assume the exact reactions appear in both contexts.
+
 ### Step 2 — Write a team-wide consumable
 
 If an item should heal or affect the entire party simultaneously (like the Top Cake or Spin Cake), set `use_type = ITEM_USE.EVERYONE` and call `party_heal_all()`:
@@ -131,6 +136,8 @@ item_register(item_star_cake);
 ```
 
 ---
+
+In this case the target selection is the whole party. The code calls `party_heal_all()` once and deletes only one cake, not one cake per ally.
 
 ### Step 3 — Write a custom weapon (`item_weapon`)
 
@@ -182,6 +189,10 @@ item_register(item_w_starlight_sword);
 
 ---
 
+The character has one weapon slot and two armor slots (`weapon`, `armor1`, `armor2`). The EQUIP menu filters allowed weapons using `weapon_whitelist` (armor uses `armor_blacklist`) and applies the new gear's stats after removing the previous gear's stats (`item_deapply` / `item_apply`, `objects/o_ui_menu/Step_0.gml`). A +5 attack weapon is not necessarily a +5 increase relative to the currently equipped weapon.
+
+![Example weapon swap: attack 12 becomes 10 after removing the old +2 bonus and then 15 after applying the new +5 bonus](../images/systems/preview/equipment-swap.svg)
+
 ### Step 4 — Place a treasure chest in your room (`o_ow_chest`)
 
 1. Open your room in the GameMaker Room Editor.
@@ -199,7 +210,9 @@ item_register(item_w_starlight_sword);
 - Adds the item to inventory with `item_add()` and shows the pickup text.
 - Records the chest as opened (`memory_flick(state_group, id, true)`, with `state_group = "chests_open"`) so it stays open when you come back.
 
-Test with room in the inventory: `item_add()` sends a consumable to storage if the bag is full. If both are full, the default chest still records itself as opened; a custom chest that guarantees pickup needs its own capacity check before opening.
+![Chest reward routing: bag, storage, or no space; the default chest records the opened state in every case](../images/systems/preview/chest-inventory-flow.svg)
+
+Test with room in the inventory: `item_add()` sends a consumable to storage if the bag is full. If both are full, the default chest still records itself as opened; a custom chest that guarantees pickup needs its own capacity check before opening. Chest memory survives room visits; save the game to persist it across sessions. If you set `open_override`, it replaces the default interaction, so you are responsible for the opening animation/state, sound and memory as well as the reward.
 
 ---
 
@@ -209,15 +222,15 @@ Run your game (`F5`) and test:
 
 - [ ] Approaching `o_ow_chest` and pressing confirm opens the chest and displays the pickup text.
 - [ ] Opening the pause menu (`[C]` / `[CTRL]`) shows `StarCandy` in your **ITEMS** tab.
-- [ ] Using the item heals the selected character's HP and displays their custom reaction quote. In battle, choose **ITEM**, select the item and its target, and confirm.
+- [ ] With a character below max HP, using the item heals them (up to max HP), removes it from the bag and displays their custom reaction in the Dark World menu. In battle, choose **ITEM**, select the item and its target, and confirm.
 - [ ] Opening the chest a second time shows it remains empty and already opened.
-- [ ] In the **EQUIP** menu, Kris can equip `Starlight Sword` and their attack stat increases by +5. (To get the sword without a shop, put `new item_w_starlight_sword()` in a second chest, or hold ++tab++ + ++i++ for Item Select.)
+- [ ] In the **EQUIP** menu, Kris can equip `Starlight Sword` and their attack includes the new +5 bonus instead of the previous weapon bonus. (To get the sword without a shop, put `new item_w_starlight_sword()` in a second chest, or hold ++tab++ + ++i++ for Item Select.)
 
 ---
 
 ## Giving and managing items via script
 
-You can grant items directly in cutscenes, dialogue scripts, or battle rewards. `item_add()` returns pickup-message text, not a boolean success flag. The default call already redirects a full consumable bag to storage:
+You can grant items directly in cutscenes, dialogue scripts, or battle rewards. `item_add()` returns pickup-message text, not a boolean success flag. The default call already redirects a full consumable bag to storage. If both destinations are full, it returns a no-space message without adding an item. The count below counts occupied item slots rather than the array length; weapons, armor and storage may contain empty slots:
 
 ```gml
 // Add an item to the player's inventory
@@ -227,8 +240,11 @@ item_add(new item_star_candy());
 if item_get_count(ITEM_TYPE.CONSUMABLE) < item_get_maxcount(ITEM_TYPE.CONSUMABLE) {
     item_add(new item_star_candy());
 } else {
-    // Inventory full — send to storage or show dialogue
-    item_add(new item_star_candy(), ITEM_TYPE.STORAGE);
+    if item_get_count(ITEM_TYPE.STORAGE) < item_get_maxcount(ITEM_TYPE.STORAGE) {
+        item_add(new item_star_candy(), ITEM_TYPE.STORAGE);
+    } else {
+        dialogue_start("* There is no room for the candy.");
+    }
 }
 
 // Check if party possesses a specific key item
@@ -241,7 +257,7 @@ if item_inventory_contains(item_key_cell_phone) {
 
 ## Magic spells
 
-Spells are items too, but they inherit from `item_spell()` and their `use` function receives the caster's name instead of an inventory slot. A worked damage spell, Berto's *Zap*, is in [Berto's stats, equipment and spell](../your-game/berto-stats.md#step-4-a-spell).
+Spells are items too, but they inherit from `item_spell()` and their `use` function receives the caster's name instead of an inventory slot. Spells are stored in the character's `spells` array, not granted as ordinary consumables with `item_add()`. Their availability and TP cost are handled by the engine's spell/battle system. A worked damage spell, Berto's *Zap*, is in [Berto's stats, equipment and spell](../your-game/berto-stats.md#step-4-a-spell).
 
 ---
 
