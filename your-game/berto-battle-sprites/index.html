@@ -2565,6 +2565,7 @@ the chapter it links to. The plan for the whole part is in the
 </div>
 <hr />
 <h2 id="how-the-engine-finds-a-battle-sprite">How the engine finds a battle sprite<a class="headerlink" href="#how-the-engine-finds-a-battle-sprite" title="Permanent link">&para;</a></h2>
+<p><img alt="Three entry types: sprite alone loops; sprite with true plays once and freezes; sprite with idle and speed plays once then switches to idle." src="../../images/berto/preview/battle-animation-entry-types.svg" /></p>
 <p>Overworld sprites are found <strong>by name</strong> (<code>spr_berto_down</code>). Battle sprites are not:
 they are listed, directly as assets, in a struct called <code>battle_sprites</code> inside the
 party member. Here is Noelle's, trimmed (<code>scripts/party_init/party_init.gml</code>, in
