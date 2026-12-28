@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="462" viewBox="0 0 760 462" role="img" aria-labelledby="title desc">
+<title id="title">Layers and depth</title>
+<desc id="desc">Smaller depth is closer to the viewer. Foreground at -4000 draws over dynamically sorted actors. At y300 depth is -2300; at y120 depth is -2120. Therefore the actor lower on screen draws in front. Ground and ordinary layers behind them.</desc>
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4.5 0 9Z" fill="#627c92"/></marker></defs>
+<rect x="1" y="1" width="758" height="460" rx="20" fill="#f4f7fb" stroke="#c9d6e2" stroke-width="2"/>
+<text x="30" y="43" font-family="Inter, Arial, sans-serif" font-size="29" font-weight="700" fill="#263238" text-anchor="start">Layer depth and draw order</text>
+<text x="30" y="72" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="400" fill="#47596b" text-anchor="start">Smaller depth = closer to the viewer</text>
+<rect x="76" y="100" width="654" height="62" rx="10" fill="#e4f5f7" stroke="#007c91" stroke-width="1.5"/>
+<text x="92" y="127" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="700" fill="#007c91" text-anchor="start">Foreground canopy</text>
+<text x="92" y="150" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="400" fill="#47596b" text-anchor="start">t_foreground: depth −4000</text>
+<rect x="76" y="176" width="654" height="62" rx="10" fill="#e8f4e8" stroke="#2e7d32" stroke-width="1.5"/>
+<text x="92" y="203" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="700" fill="#2e7d32" text-anchor="start">Actor / prop at y = 300</text>
+<text x="92" y="226" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="400" fill="#47596b" text-anchor="start">−2000 − 300 = −2300</text>
+<rect x="76" y="252" width="654" height="62" rx="10" fill="#e5efff" stroke="#1565c0" stroke-width="1.5"/>
+<text x="92" y="279" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="700" fill="#1565c0" text-anchor="start">Actor / prop at y = 120</text>
+<text x="92" y="302" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="400" fill="#47596b" text-anchor="start">−2000 − 120 = −2120</text>
+<rect x="76" y="328" width="654" height="62" rx="10" fill="#fff" stroke="#1565c0" stroke-width="1.5"/>
+<text x="92" y="355" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="700" fill="#1565c0" text-anchor="start">Ordinary room layers</text>
+<text x="92" y="378" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="400" fill="#47596b" text-anchor="start">Walls, ground, background and other static layers: 0 and above</text>
+<path d="M47 378V112" fill="none" stroke="#627c92" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="30" transform="rotate(-90 30 238)" y="238" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#47596b" text-anchor="middle">FRONT</text>
+<text x="30" y="426" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="400" fill="#47596b" text-anchor="start">Actor depth updates each step; the Instances layer is where you place the actor.</text>
+</svg>

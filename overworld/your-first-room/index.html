@@ -2800,6 +2800,8 @@
 <h2 id="what-we-are-building">What we are building<a class="headerlink" href="#what-we-are-building" title="Permanent link">&para;</a></h2>
 <p>A quiet sanctuary called <strong><code>room_sanctuary</code></strong>.</p>
 <p>The party arrives at the bottom of the room. On the left sits an introductory sign; in the middle, a friendly NPC greets the player and remembers if they speak again. Walking toward the altar at the top of the room triggers an atmospheric shift: the room dims with warm golden light, the camera frames the shrine, and a glowing prophecy mural materializes above the wall. Finally, an archway on the right leads to the next area.</p>
+<p><img alt="Sanctuary plan with the world controller, spawn, sign, guide, mural, altar trigger, collision walls and open right-hand exit" src="../../images/overworld/preview/sanctuary-plan.svg" /></p>
+<p>This is one suggested layout. The coordinates in the steps below match the plan; you may move things later.</p>
 <table>
 <thead>
 <tr>
@@ -2872,6 +2874,7 @@
 <a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>t_ground            Tiles        1000      Walkable floor tiles
 <a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>Background          Background   1200      Solid background color (#161224)
 </code></pre></div>
+<p><img alt="Foreground is drawn in front of y-sorted actors; walls and ground are behind them" src="../../images/overworld/preview/room-depth-order.svg" /></p>
 <div class="admonition tip">
 <p class="admonition-title">What the depth numbers do</p>
 <p><strong>Larger numbers are further back.</strong> GameMaker numbers the layers by their place in the list, so for every layer but one, putting them in this order is all you do; the numbers in the table are roughly what you will see, not values to type.</p>
@@ -2905,7 +2908,7 @@
 <li>Select the <strong><code>t_ground</code></strong> layer (depth <code>1000</code>).</li>
 <li>In the layer's properties, choose its <strong>Tile Set</strong>: <code>tile_ex_church</code> or <code>tile_ex_ow_city</code>. A tile palette with the tile set's squares appears.</li>
 <li>Click a floor tile in the palette, then click and drag in the room to paint with it. Right-click erases.</li>
-<li>Paint a central hall roughly 20 tiles wide and 16 tiles high.</li>
+<li>For the suggested plan, paint a hall from <code>(120, 160)</code> to <code>(600, 420)</code> (24 × 13 tiles), plus a right-hand corridor from <code>(600, 240)</code> to <code>(640, 300)</code>. The coordinate pairs are the top-left and exclusive bottom-right corners.</li>
 </ol>
 <p>GameMaker also has fill and rectangle tools for tiles; the brush is enough here. If the panels are not where I describe them in your GameMaker version, look for the tile palette in the room editor's window list.</p>
 <div class="admonition warning">
@@ -2916,15 +2919,47 @@
 <p>Switch to the <strong><code>collisions</code></strong> layer (depth <code>0</code>):</p>
 <ol>
 <li>Drag <strong><code>o_block</code></strong> from the Asset Browser to the room.</li>
-<li>Stretch the instances along the top, left, right, and bottom boundaries of the walkable hall.</li>
+<li>Stretch the instances along the boundaries of the hall, leaving a gap for the right-hand exit (y = 240 to 299). Use the five rectangles below for the suggested plan. Each <code>o_block</code> starts with a 20 × 20 mask and a top-left origin.</li>
 <li>If your room has diagonal corners, place <strong><code>o_block_diag</code></strong> and rotate or flip them to match the slope.</li>
 </ol>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>    ┌──────────────────[ o_block ]──────────────────┐
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>    │                                               │
-<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>[ o_block ]         (Walkable Area)             [ o_block ]
-<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>    │                                               │
-<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>    └──────────────────[ o_block ]──────────────────┘
-</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Block</th>
+<th>Position (x, y)</th>
+<th>Scale X × Y</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Top</td>
+<td>(120, 140)</td>
+<td>24 × 1</td>
+</tr>
+<tr>
+<td>Left</td>
+<td>(100, 160)</td>
+<td>1 × 13</td>
+</tr>
+<tr>
+<td>Bottom</td>
+<td>(120, 420)</td>
+<td>24 × 1</td>
+</tr>
+<tr>
+<td>Right, above exit</td>
+<td>(600, 160)</td>
+<td>1 × 4</td>
+</tr>
+<tr>
+<td>Right, below exit</td>
+<td>(600, 300)</td>
+<td>1 × 6</td>
+</tr>
+</tbody>
+</table>
+<p>The gap is 60 pixels tall. Do not place a collision block across it: the warp in
+Step 7 will occupy the last 20 pixels of walkable floor immediately before the gap.</p>
 <p><strong>Test:</strong> Run the game. Walk directly into the walls and push diagonally against them. The party should slide along the edges without getting stuck or clipping outside.</p>
 <hr />
 <h2 id="step-3-a-readable-sign">Step 3 — A readable sign<a class="headerlink" href="#step-3-a-readable-sign" title="Permanent link">&para;</a></h2>
@@ -2934,7 +2969,7 @@
 <li>Drag <strong><code>o_ow_sign</code></strong> into the room at <code>(220, 360)</code>.</li>
 <li>Open its <strong>Instance Creation Code</strong> and enter:</li>
 </ol>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>text = "{col(y)}* Sanctuary of the Ancients.{br}{resetx}* Seekers of the prophecy may proceed north.{col(w)}{p}{e}"
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>text = "{col(y)}* Sanctuary of the Ancients.{br}{resetx}* Seekers of the prophecy may proceed north.{col(w)}{p}{e}"
 </code></pre></div>
 <h3 id="how-the-markup-works">How the markup works:<a class="headerlink" href="#how-the-markup-works" title="Permanent link">&para;</a></h3>
 <ul>
@@ -2953,21 +2988,21 @@
 <li>In its inspector properties, set <strong>Sprite</strong> to <code>spr_ralsei_down</code> (or any NPC sprite of your choice).</li>
 <li>Open its <strong>Instance Creation Code</strong> and paste:</li>
 </ol>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>interaction_code = function() {
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>    cutscene_create()
-<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>
-<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>    if memory_get("sanctuary", "guide_met") {
-<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>        cutscene_dialogue("{char(ralsei, 2)}* The prophecy is just ahead of you, Kris.{p}{e}")
-<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>    } else {
-<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>        cutscene_dialogue(
-<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>            "{char(ralsei, 0)}* Welcome to the inner sanctuary!{br}{resetx}"
-<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>          + "* Walk up to the altar to view the sacred mural.{p}{e}"
-<a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a>        )
-<a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a>        cutscene_func(memory_set, ["sanctuary", "guide_met", true])
-<a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a>    }
-<a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a>
-<a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a>    cutscene_play()
-<a id="__codelineno-3-15" name="__codelineno-3-15" href="#__codelineno-3-15"></a>}
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>interaction_code = function() {
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>    cutscene_create()
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>    if memory_get("sanctuary", "guide_met") {
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>        cutscene_dialogue("{char(ralsei, 2)}* The prophecy is just ahead of you, Kris.{p}{e}")
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>    } else {
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>        cutscene_dialogue(
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>            "{char(ralsei, 0)}* Welcome to the inner sanctuary!{br}{resetx}"
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>          + "* Walk up to the altar to view the sacred mural.{p}{e}"
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>        )
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>        cutscene_func(memory_set, ["sanctuary", "guide_met", true])
+<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>    }
+<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>
+<a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a>    cutscene_play()
+<a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a>}
 </code></pre></div>
 <h3 id="why-this-works">Why this works:<a class="headerlink" href="#why-this-works" title="Permanent link">&para;</a></h3>
 <ul>
@@ -2983,7 +3018,7 @@
 <li>On the <strong><code>Instances</code></strong> layer, drag an <strong><code>o_ow_prophecy</code></strong> to the top center wall at <code>(320, 160)</code>.</li>
 <li>In the instance's <strong>Variables</strong> panel (or Creation Code), set:</li>
 <li><code>prophecy_text</code>:
-     <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>THREE HEROES APPEAR AT WORLDS' END.\nTO SEAL THE FOUNTAINS AND ASCEND.
+     <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>THREE HEROES APPEAR AT WORLDS' END.\nTO SEAL THE FOUNTAINS AND ASCEND.
 </code></pre></div></li>
 <li><code>sprite_index</code>: <code>spr_ow_prophecy_heroes</code> (or <code>spr_ex_ow_prophecy_main2</code>).</li>
 </ol>
@@ -2999,26 +3034,26 @@
 <li><strong>Stretch the trigger</strong> across the entire walkway (e.g. set <code>scaleX = 7.0</code> and <code>scaleY = 2.0</code> in the inspector, making it 140 × 40 px).</li>
 <li>Open the trigger's <strong>Instance Creation Code</strong> and paste:</li>
 </ol>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>trigger_code = function() {
-<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>    // Lock vertical camera follow and pan up to frame the mural
-<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>    o_camera.follow_y = false
-<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>    camera_pan(undefined, y - 34, 40, "sine_out", true)
-<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>
-<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>    // Turn on the mystic golden lighting
-<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>    lighting_on(0xFFD042, 0xFF392A)
-<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a>}
-<a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a>
-<a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a>trigger_exit_code = function() {
-<a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a>    // Turn off lighting (smooth automatic fade out)
-<a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a>    lighting_off()
-<a id="__codelineno-5-13" name="__codelineno-5-13" href="#__codelineno-5-13"></a>
-<a id="__codelineno-5-14" name="__codelineno-5-14" href="#__codelineno-5-14"></a>    // Restore camera tracking to the party leader
-<a id="__codelineno-5-15" name="__codelineno-5-15" href="#__codelineno-5-15"></a>    o_camera.follow_y = true
-<a id="__codelineno-5-16" name="__codelineno-5-16" href="#__codelineno-5-16"></a>    camera_unpan(get_leader(), 40, "cubic_out")
-<a id="__codelineno-5-17" name="__codelineno-5-17" href="#__codelineno-5-17"></a>
-<a id="__codelineno-5-18" name="__codelineno-5-18" href="#__codelineno-5-18"></a>    // Allow re-activation when the player steps back in
-<a id="__codelineno-5-19" name="__codelineno-5-19" href="#__codelineno-5-19"></a>    triggered = false
-<a id="__codelineno-5-20" name="__codelineno-5-20" href="#__codelineno-5-20"></a>}
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>trigger_code = function() {
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>    // Lock vertical camera follow and pan up to frame the mural
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>    o_camera.follow_y = false
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>    camera_pan(undefined, y - 34, 40, "sine_out", true)
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>    // Turn on the mystic golden lighting
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>    lighting_on(0xFFD042, 0xFF392A)
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>}
+<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>
+<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a>trigger_exit_code = function() {
+<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a>    // Turn off lighting (smooth automatic fade out)
+<a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a>    lighting_off()
+<a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a>
+<a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a>    // Restore camera tracking to the party leader
+<a id="__codelineno-4-15" name="__codelineno-4-15" href="#__codelineno-4-15"></a>    o_camera.follow_y = true
+<a id="__codelineno-4-16" name="__codelineno-4-16" href="#__codelineno-4-16"></a>    camera_unpan(get_leader(), 40, "cubic_out")
+<a id="__codelineno-4-17" name="__codelineno-4-17" href="#__codelineno-4-17"></a>
+<a id="__codelineno-4-18" name="__codelineno-4-18" href="#__codelineno-4-18"></a>    // Allow re-activation when the player steps back in
+<a id="__codelineno-4-19" name="__codelineno-4-19" href="#__codelineno-4-19"></a>    triggered = false
+<a id="__codelineno-4-20" name="__codelineno-4-20" href="#__codelineno-4-20"></a>}
 </code></pre></div>
 <h3 id="the-result">The result:<a class="headerlink" href="#the-result" title="Permanent link">&para;</a></h3>
 <ul>
@@ -3086,7 +3121,7 @@
 <p><code>enter_sound</code>: <em>(leave empty)</em>.</p>
 </li>
 <li><code>exit_sound</code>: <em>(leave empty)</em>.</li>
-<li><code>exit_direction</code>: <code>DIR.RIGHT</code> (the leader keeps walking right).</li>
+<li><code>exit_direction</code>: <code>DIR.RIGHT</code> (the leader arrives facing right).</li>
 </ol>
 <div class="admonition warning">
 <p class="admonition-title">The destination needs a landing marker</p>
@@ -3113,6 +3148,7 @@
 <hr />
 <h3 id="setting-up-the-destination-landing-marker-o_dev_marker_land">Setting up the destination landing marker (<code>o_dev_marker_land</code>)<a class="headerlink" href="#setting-up-the-destination-landing-marker-o_dev_marker_land" title="Permanent link">&para;</a></h3>
 <p>Whichever transition style you use, the destination room <strong>must</strong> know where the party should land:</p>
+<p><img alt="A source warp targets another room and chooses a landing marker whose m_id matches target_marker; the player marker creates the party separately" src="../../images/overworld/preview/warp-and-landing.svg" /></p>
 <ol>
 <li>Open your destination room in the Room Editor.</li>
 <li>On the <strong><code>Instances</code></strong> layer, place an <strong><code>o_dev_marker_land</code></strong> right outside the doorway/corridor where the party should appear.</li>
@@ -3159,7 +3195,7 @@
 </tr>
 <tr>
 <td>The player walks through the wall</td>
-<td><code>o_block</code> is on an inactive layer, or its <code>collide</code> variable was set to <code>false</code></td>
+<td>Missing or mis-scaled <code>o_block</code>, or its <code>collide</code> variable was set to <code>false</code> (the layer name does not determine collision)</td>
 </tr>
 <tr>
 <td>The trigger never activates</td>

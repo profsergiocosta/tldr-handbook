@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="690" viewBox="0 0 760 690" role="img" aria-labelledby="title desc">
+<title id="title">Sanctuary room plan</title>
+<desc id="desc">A suggested 640 by 480 room with 20 pixel grid. The walkable hall spans x120 to600 and y160 to420, and a corridor at x600 to640 and y240 to300. Collision walls leave the right opening. Markers and props match the text.</desc>
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4.5 0 9Z" fill="#627c92"/></marker></defs>
+<rect x="1" y="1" width="758" height="688" rx="20" fill="#f4f7fb" stroke="#c9d6e2" stroke-width="2"/>
+<text x="30" y="43" font-family="Inter, Arial, sans-serif" font-size="29" font-weight="700" fill="#263238" text-anchor="start">Sanctuary: a room plan</text>
+<text x="30" y="71" font-family="Inter, Arial, sans-serif" font-size="19" font-weight="400" fill="#47596b" text-anchor="start">640 × 480 px room • one grid square = 20 px</text>
+<g transform="translate(67 103)">
+<rect x="0" y="0" width="640" height="480" rx="0" fill="#192237" stroke="#667e99" stroke-width="1.5"/>
+<rect x="120" y="160" width="480" height="260" rx="0" fill="#dce9e8" stroke="#7fa5a8" stroke-width="1.5"/>
+<rect x="600" y="240" width="40" height="60" rx="0" fill="#dce9e8" stroke="#7fa5a8" stroke-width="1.5"/>
+<defs><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#9bb9c3" stroke-opacity=".32"/></pattern><pattern id="walls" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M-2 2L2 -2M0 8L8 0M6 10L10 6" stroke="#e0effb" stroke-width="1.8" stroke-opacity=".55"/></pattern></defs>
+<rect width="640" height="480" fill="url(#grid)"/>
+<rect x="120" y="140" width="480" height="20" rx="0" fill="#397395" stroke="#c4e5f4" stroke-width="1.5"/>
+<rect x="120" y="140" width="480" height="20" fill="url(#walls)"/>
+<rect x="100" y="160" width="20" height="260" rx="0" fill="#397395" stroke="#c4e5f4" stroke-width="1.5"/>
+<rect x="100" y="160" width="20" height="260" fill="url(#walls)"/>
+<rect x="120" y="420" width="480" height="20" rx="0" fill="#397395" stroke="#c4e5f4" stroke-width="1.5"/>
+<rect x="120" y="420" width="480" height="20" fill="url(#walls)"/>
+<rect x="600" y="160" width="20" height="80" rx="0" fill="#397395" stroke="#c4e5f4" stroke-width="1.5"/>
+<rect x="600" y="160" width="20" height="80" fill="url(#walls)"/>
+<rect x="600" y="300" width="20" height="120" rx="0" fill="#397395" stroke="#c4e5f4" stroke-width="1.5"/>
+<rect x="600" y="300" width="20" height="120" fill="url(#walls)"/>
+<rect x="245" y="70" width="150" height="90" rx="4" fill="#796a9e" stroke="#c1b0ef" stroke-width="1.5"/>
+<text x="320" y="105" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="700" fill="#fff" text-anchor="middle">Mural</text>
+<text x="320" y="130" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="400" fill="#fff" text-anchor="middle">(320, 160)</text>
+<circle cx="320" cy="160" r="4" fill="#fff" stroke="#564586" stroke-width="2"/>
+<rect x="250" y="180" width="140" height="40" rx="0" fill="#ffe3a0" stroke="#a46e15" stroke-width="1.5"/>
+<text x="320" y="205" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700" fill="#5d3a08" text-anchor="middle">Altar trigger</text>
+<text x="400" y="205" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#486273" text-anchor="start">(250, 180)</text>
+<rect x="580" y="240" width="20" height="60" rx="0" fill="#d4f1dd" stroke="#2e7d32" stroke-width="1.5"/>
+<path d="M527 270H635" stroke="#2e7d32" stroke-width="3" marker-end="url(#arrow)"/>
+<text x="525" y="251" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="700" fill="#2e7d32" text-anchor="end">Warp</text>
+<text x="525" y="290" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="600" fill="#2e7d32" text-anchor="end">(580, 240)</text>
+<circle cx="220" cy="360" r="7" fill="#ad773b" stroke="#754918" stroke-width="2"/>
+<text x="205" y="343" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700" fill="#8a5b14" text-anchor="middle">Sign</text>
+<text x="205" y="379" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#263238" text-anchor="middle">(220, 360)</text>
+<circle cx="400" cy="320" r="9" fill="#715ca3" stroke="#473264" stroke-width="2"/>
+<text x="414" y="303" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="700" fill="#64488b" text-anchor="start">Guide NPC</text>
+<text x="414" y="342" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#263238" text-anchor="start">(400, 320)</text>
+<circle cx="320" cy="380" r="9" fill="#1565c0" stroke="#fff" stroke-width="2"/>
+<text x="336" y="378" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700" fill="#1565c0" text-anchor="start">Player spawn</text>
+<text x="336" y="398" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#263238" text-anchor="start">(320, 380)</text>
+<rect x="10" y="10" width="20" height="20" rx="3" fill="#75b6ee" stroke="#fff"/>
+<text x="38" y="24" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="600" fill="#fff" text-anchor="start">World (20, 20)</text>
+<text x="80" y="463" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="400" fill="#afc7e0" text-anchor="start">Outside walkable hall</text>
+</g>
+<text x="67" y="96" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#47596b" text-anchor="middle">0</text>
+<text x="187" y="96" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#47596b" text-anchor="middle">120</text>
+<text x="387" y="96" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#47596b" text-anchor="middle">320</text>
+<text x="667" y="96" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#47596b" text-anchor="middle">600</text>
+<text x="707" y="96" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#47596b" text-anchor="middle">640</text>
+<text x="59" y="108" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#47596b" text-anchor="end">0</text>
+<text x="59" y="268" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#47596b" text-anchor="end">160</text>
+<text x="59" y="348" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#47596b" text-anchor="end">240</text>
+<text x="59" y="408" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#47596b" text-anchor="end">300</text>
+<text x="59" y="528" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#47596b" text-anchor="end">420</text>
+<text x="59" y="588" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#47596b" text-anchor="end">480</text>
+<rect x="30" y="608" width="22" height="18" rx="2" fill="#397395" stroke="#397395" stroke-width="1.5"/>
+<text x="61" y="622" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="400" fill="#263238" text-anchor="start">Collision block (invisible in play)</text>
+<rect x="380" y="608" width="22" height="18" rx="2" fill="#ffe3a0" stroke="#a46e15" stroke-width="1.5"/>
+<text x="411" y="622" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="400" fill="#263238" text-anchor="start">Altar trigger</text>
+<rect x="30" y="640" width="22" height="18" rx="2" fill="#dce9e8" stroke="#7fa5a8" stroke-width="1.5"/>
+<text x="61" y="654" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="400" fill="#263238" text-anchor="start">Walkable ground</text>
+<rect x="380" y="640" width="22" height="18" rx="2" fill="#d4f1dd" stroke="#2e7d32" stroke-width="1.5"/>
+<text x="411" y="654" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="400" fill="#263238" text-anchor="start">Warp trigger; keep exit clear</text>
+</svg>
