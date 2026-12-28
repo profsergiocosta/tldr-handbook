@@ -50,7 +50,9 @@ Two uses of `Ignore` (+50 MERCY each) and he sits down. Peaceful ending.
 
 ## Step 1 — Where the four pieces live
 
-An enemy is not one file. It is four pieces in four places:
+An enemy is not one file. It is four pieces in four places. Think of the sheet as data, the actor as the visible body, the turn as behavior and the encounter as the container that combines them.
+
+![The encounter constructs enemy data, which references the actor and turn object and their respective parents](../images/battle-system/preview/enemy-pieces.svg)
 
 | Piece | What it is | Where you write it | Name we will use |
 |---|---|---|---|
@@ -70,7 +72,7 @@ and the turn object from scratch in Step 8.
 
 ### Create the actor object: `o_actor_sonso`
 
-Every enemy needs an actor representation in the world and battle. By creating a dedicated object inheriting from `o_actor_e`, your custom enemy stays cleanly decoupled from engine files and always has a valid sprite from birth:
+Create the actor **before** writing the enemy constructor that references it. If a script names an object or sprite that does not exist in the Asset Browser yet, the compiler may fail even if the function has never been called. For this first pass the attack uses the existing `o_turn_default`; do not reference `o_turn_sonso` until you create it in Chapter 11. Every enemy needs an actor representation in the world and battle. By creating a dedicated object inheriting from `o_actor_e`, your custom enemy stays cleanly decoupled from engine files and always has a valid sprite from birth:
 
 1. In the **Asset Browser** (on the right-hand side), right-click **Objects** → **Create** → **Object**.
 2. Name it **`o_actor_sonso`** and press ++enter++.
@@ -263,6 +265,8 @@ item_list = [
 
 5. Save (++ctrl+s++).
 
+![Picker stores the encounter constructor; selecting it creates an encounter, which constructs its enemy data](../images/battle-system/preview/constructor-reference.svg)
+
 !!! danger "No `new`, no quotes, no parentheses"
     Write `rpg_enc_set_sonso` bare. The picker stores the **function itself** and
     calls `new _item()._start()` when you confirm
@@ -417,13 +421,15 @@ function rpg_enemy_sonso() : enemy() constructor {
 
 ### What an ACT is
 
-In the battle menu, **ACT** is the second of the five buttons, right after FIGHT — the one that hurts nobody.
+In the battle menu, **ACT** is the second of the five buttons, right after FIGHT, for a character who has the ACT spell. It is a programmable action: Sonso’s three ACTs do not deal damage, but a custom action can do whatever its code defines.
 While `FIGHT` removes HP and `ITEM` uses inventory, ACT opens a submenu of
 **actions written specifically for that creature**: Check, Call, Ignore,
 Compliment, Dance, whatever the scene needs.
 
 That is where the peaceful route runs: the right ACT fills the **MERCY** bar, and
-MERCY at 100 lights up **SPARE**.
+MERCY at 100 makes **SPARE** succeed if the enemy has `can_spare = true`. In a solo party, pick Ignore in two successive rounds, survive each attack, then choose SPARE. With multiple allies, an ally can select SPARE in the same round as the final ACT because ACTs execute first.
+
+![A trace of two Ignore actions raising Sonso’s MERCY from zero to 50 and 100, followed by SPARE; Call changes mood without increasing MERCY](../images/battle-system/preview/sonso-act-trace.svg)
 
 ### Where the code goes
 
@@ -447,8 +453,8 @@ It is an **array of structs**: each `{ ... }` is a button, in the order you writ
 them. The `enemy()` base ships with a sample "Check" ACT, and whatever you write
 **replaces the whole array**.
 
-!!! warning "Only Kris has the ACT button"
-    The other characters show MAGIC in that slot. If you test with Susie and cannot
+!!! warning "Only Kris has ACT in the default party"
+    The other default characters show MAGIC in that slot. A custom character can use ACT by carrying `item_s_act` in their spells. If you test with Susie and cannot
     find ACT, that is why ([The menu](../getting-started/what-kind-of-game.md#the-menu)
     has the details and the field that gives others an action).
 
@@ -523,7 +529,7 @@ is the overworld box and opens in the wrong place. `{br}{resetx}` is the pair th
 engine uses to break a line and return to the left margin.
 
 !!! info "The `party` field decides who sees the ACT"
-    `[]` = anyone. `["susie"]` = Susie only. `["susie", "ralsei"]` = a joint ACT
+    `[]` = no additional required members. `["susie"]` = requires Susie in the party. `["susie", "ralsei"]` = a joint ACT
     requiring both in the party. `-1` = a whole-party ACT. Listing someone who is
     not in the party simply hides it, with no error.
 

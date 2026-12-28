@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="376" viewBox="0 0 760 376" role="img" aria-labelledby="title desc">
+<title id="title">Four pieces make one enemy encounter</title>
+<desc id="desc">The encounter constructor creates the enemy data. The enemy data references its actor and turn object. The actor extends o_actor_e, the turn object extends o_turn. The picker stores the encounter constructor reference.</desc>
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4.5 0 9Z" fill="#627c92"/></marker></defs>
+<rect x="1" y="1" width="758" height="374" rx="20" fill="#f4f7fb" stroke="#c9d6e2" stroke-width="2"/>
+<text x="30" y="43" font-family="Inter, Arial, sans-serif" font-size="27" font-weight="700" fill="#263238" text-anchor="start">Four pieces make one enemy encounter</text>
+<rect x="30" y="66" width="700" height="64" rx="10" fill="#e5efff" stroke="#1565c0" stroke-width="1.5"/>
+<text x="44" y="93" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="700" fill="#1565c0" text-anchor="start">Encounter — rpg_enc_set_sonso()</text>
+<text x="44" y="116" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="400" fill="#47596b" text-anchor="start">enemies = [new rpg_enemy_sonso()] • music, positions and victory condition</text>
+<path d="M380 131V156" fill="none" stroke="#627c92" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="30" y="158" width="700" height="64" rx="10" fill="#e8f4e8" stroke="#2e7d32" stroke-width="1.5"/>
+<text x="44" y="185" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="700" fill="#2e7d32" text-anchor="start">Enemy data — rpg_enemy_sonso()</text>
+<text x="44" y="208" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="400" fill="#47596b" text-anchor="start">HP, MERCY, ACTs, dialogue, sprite references, obj and turn_object</text>
+<path d="M380 223V243H200V264" fill="none" stroke="#627c92" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M380 243H560V264" fill="none" stroke="#627c92" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="30" y="266" width="340" height="72" rx="10" fill="#fff" stroke="#8a5b14" stroke-width="1.5"/>
+<text x="44" y="293" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="700" fill="#8a5b14" text-anchor="start">Actor — o_actor_sonso</text>
+<text x="44" y="316" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="400" fill="#47596b" text-anchor="start">Parent: o_actor_e • appearance</text>
+<rect x="390" y="266" width="340" height="72" rx="10" fill="#fff" stroke="#007c91" stroke-width="1.5"/>
+<text x="404" y="293" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="700" fill="#007c91" text-anchor="start">Turn — o_turn_sonso</text>
+<text x="404" y="316" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="400" fill="#47596b" text-anchor="start">Parent: o_turn • attack logic</text>
+<text x="380" y="363" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="600" fill="#47596b" text-anchor="middle">Define referenced assets before compiling code that names them.</text>
+</svg>
