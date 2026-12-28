@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="292" viewBox="0 0 760 292" role="img" aria-labelledby="title desc"><title id="title">A missing grip changes how you move</title><desc id="desc">One normal movement travels toward an adjacent tile; crossing a gap needs a charged jump and a reachable grip.</desc><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#627c92"/></marker><radialGradient id="light"><stop stop-color="#fff" stop-opacity="1"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><radialGradient id="warm"><stop stop-color="#fcb342" stop-opacity=".75"/><stop offset="1" stop-color="#fcb342" stop-opacity="0"/></radialGradient></defs>
+<rect x="0" y="0" width="760" height="292" rx="0" fill="#f4f7fb" stroke="none" stroke-width="1.5"/>
+<text x="20" y="32" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#263238" text-anchor="start">A missing grip changes how you move</text>
+<rect x="20" y="52" width="340" height="193" rx="8" fill="#fff" stroke="#c9d6e2" stroke-width="1.5"/>
+<text x="32" y="77" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#1565c0" text-anchor="start">Continuous surface</text>
+<text x="32" y="101" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#47596b" text-anchor="start">20 px to the next grip</text>
+<rect x="94" y="124" width="55" height="55" rx="0" fill="#cce2f7" stroke="#1565c0" stroke-width="1.5"/>
+<circle cx="121.5" cy="151.5" r="4" fill="#1565c0" stroke="none" stroke-width="1.5"/>
+<rect x="149" y="124" width="55" height="55" rx="0" fill="#cce2f7" stroke="#1565c0" stroke-width="1.5"/>
+<circle cx="176.5" cy="151.5" r="4" fill="#1565c0" stroke="none" stroke-width="1.5"/>
+<rect x="204" y="124" width="55" height="55" rx="0" fill="#cce2f7" stroke="#1565c0" stroke-width="1.5"/>
+<circle cx="231.5" cy="151.5" r="4" fill="#1565c0" stroke="none" stroke-width="1.5"/>
+<path d="M121.5 151L176.5 151" fill="none" stroke="#627c92" stroke-width="2.5" marker-end="url(#arrow)"/>
+<text x="190" y="213" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#2e7d32" text-anchor="middle">Arrow key (reach = 23)</text>
+<rect x="400" y="52" width="340" height="193" rx="8" fill="#fff" stroke="#c9d6e2" stroke-width="1.5"/>
+<text x="412" y="77" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#1565c0" text-anchor="start">One missing grip</text>
+<text x="412" y="101" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#47596b" text-anchor="start">40 px between valid grips</text>
+<rect x="474" y="124" width="55" height="55" rx="0" fill="#cce2f7" stroke="#1565c0" stroke-width="1.5"/>
+<circle cx="501.5" cy="151.5" r="4" fill="#1565c0" stroke="none" stroke-width="1.5"/>
+<rect x="529" y="124" width="55" height="55" rx="0" fill="#fff" stroke="#ad383b" stroke-width="1.5"/>
+<path d="M537 132L576 171M576 132L537 171" fill="none" stroke="#ad383b" stroke-width="2"/>
+<rect x="584" y="124" width="55" height="55" rx="0" fill="#cce2f7" stroke="#1565c0" stroke-width="1.5"/>
+<circle cx="611.5" cy="151.5" r="4" fill="#1565c0" stroke="none" stroke-width="1.5"/>
+<path d="M501.5 151Q556.5 96 611.5 151" fill="none" stroke="#627c92" stroke-width="2.5" marker-end="url(#arrow)"/>
+<text x="570" y="213" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#8a5b14" text-anchor="middle">Aim + hold/release Z</text>
+<text x="20" y="274" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#47596b" text-anchor="start">Charged reach grows up to 50, with a search margin. The tile search still needs a valid target.</text>
+</svg>

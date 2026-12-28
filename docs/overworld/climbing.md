@@ -3,7 +3,7 @@
 !!! note "Optional chapter"
     This chapter is part of *More of the world*: mechanics you can add once the game has rooms, dialogue and a fight. Nothing in Parts 1 to 5 depends on it. I checked its object, variable and function names against the engine source (tlDR Engine, November 2026), but I have not built this section in GameMaker; if a step does not behave as written, treat it as a bug in this chapter.
 
-DELTARUNE Chapter 2 introduced vertical climbing sections — Kris scaling towering book shelves, castle spires, and wire fences while followers wait or cheer from below. tlDR Engine includes a dedicated, physics-based **Climbing System** (`scripts/climb/climb.gml`, `objects/o_dev_climb_controller/`) that handles vertical movement, wall hopping, falling physics, and smooth entry/exit transitions.
+A climbing section is a change of movement rules: the player can move along a vertical surface instead of a walkable floor. In DELTARUNE, these sections let the leader climb while followers wait below. tlDR Engine includes a dedicated, physics-based **Climbing System** (`scripts/climb/climb.gml`, `objects/o_dev_climb_controller/`) that handles vertical movement, wall hopping, falling physics, and smooth entry/exit transitions.
 
 This chapter explains how the climbing system works, followed by a step-by-step tutorial to build a complete vertical climbing section from scratch.
 
@@ -36,12 +36,7 @@ When the player enters climbing mode, the engine shifts movement rules from top-
 
 Let's build a 200-pixel vertical wall climb with a floor entry trigger, climbable grip tiles, a gap to leap over, and a summit landing where Susie and followers rejoin you.
 
-```mermaid
-graph TD
-    A["Floor Entry: o_dev_climb_auto"] -->|Hop onto wall| B["Grip Surface: o_dev_climb_tile"]
-    B -->|Climb & Leap Gaps| C["Summit Trigger: o_dev_climb_auto"]
-    C -->|Auto-Jump & Land| D["Upper Floor: o_dev_marker_climb"]
-```
+![A climbing wall with individual 20 by 20 grips, bottom automatic trigger, summit trigger overlapping the top row, and separate ground landing markers outside both triggers.](../images/overworld/preview/climbing-wall-layout.svg)
 
 ### Step 0 — Prepare the room layers
 
@@ -55,7 +50,7 @@ graph TD
 ### Step 1 — Place the climbable tiles (`o_dev_climb_tile`)
 
 1. Select the **`collisions`** layer (depth `0`).
-2. Place individual, unscaled **`o_dev_climb_tile`** instances in a 20 × 20 grid across the climbable wall. The controller searches for nearby tiles and moves towards their positions, so one giant stretched instance is not a grid of grips.
+2. Place individual, unscaled **`o_dev_climb_tile`** instances in a 20 × 20 grid across the climbable wall. Their sprite origin is **Middle Centre (10, 10)** (`sprites/spr_dev_climb_tile/spr_dev_climb_tile.yy`), so align their centres rather than their upper-left corners. The controller searches for nearby tiles and moves towards their positions, so one giant stretched instance is not a grid of grips.
 3. First test a continuous grid. Then remove one tile to create a small gap and test a charged jump.
 
 Each climb tile has default properties in `objects/o_dev_climb_tile/Create_0.gml`:
@@ -85,7 +80,7 @@ When Kris reaches this trigger while climbing, `climb_stop_nearest()` initiates 
 ### Step 4 — Place the landing marker (`o_dev_marker_climb`)
 
 1. Drag **`o_dev_marker_climb`** onto the solid floor just above the ledge where you want Kris to stand.
-2. Add another `o_dev_marker_climb` on walkable floor at the bottom for the return journey. Keep both landing spots clear of `o_block` walls. An optional `o_dev_climb_catcher` at the bottom stops climbing at the current position if a falling player reaches it.
+2. Add another `o_dev_marker_climb` on walkable floor at the bottom for the return journey. Keep both landing spots clear of `o_block` walls and outside the auto triggers so landing does not immediately start another climb. An optional `o_dev_climb_catcher` at the bottom stops climbing at the current position if a falling player reaches it.
 
 When the summit trigger detects the climber:
 - Kris leaps from the wall onto `o_dev_marker_climb` with `actor_movement_jump_into`.
@@ -119,6 +114,10 @@ Run your game (`F5`) and test the climbing sequence:
 ---
 
 ## Climbing controls & mechanics
+
+![Centres of adjacent grips are 20 pixels apart; with one grip missing, the next valid centre is 40 pixels away. Use a charged jump to reach a valid grip.](../images/overworld/preview/climbing-grip-gap.svg)
+
+Start with a complete grid, then remove one interior tile. Do not put the missing or disabled grip at the entry: the initial jump uses the nearest tile, without checking `can_climb` (`scripts/climb/climb.gml`).
 
 The climbing controller (`objects/o_dev_climb_controller/`) manages physics while on the wall:
 

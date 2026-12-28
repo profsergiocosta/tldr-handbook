@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="485" viewBox="0 0 760 485" role="img" aria-labelledby="title desc"><title id="title">Climbing wall: grips, triggers and landing points</title><desc id="desc">A schematic wall section with ten rows of individual grip tiles; automatic triggers at either end and markers on walkable floors.</desc><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#627c92"/></marker><radialGradient id="light"><stop stop-color="#fff" stop-opacity="1"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><radialGradient id="warm"><stop stop-color="#fcb342" stop-opacity=".75"/><stop offset="1" stop-color="#fcb342" stop-opacity="0"/></radialGradient></defs>
+<rect x="0" y="0" width="760" height="485" rx="0" fill="#f4f7fb" stroke="none" stroke-width="1.5"/>
+<text x="20" y="32" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#263238" text-anchor="start">Climbing wall: grips, triggers and landing points</text>
+<rect x="20" y="52" width="375" height="411" rx="8" fill="#fff" stroke="#627c92" stroke-width="1.5"/>
+<rect x="40" y="70" width="335" height="50" rx="0" fill="#dfeadf" stroke="#2e7d32" stroke-width="1.5"/>
+<rect x="40" y="390" width="335" height="55" rx="0" fill="#dfeadf" stroke="#2e7d32" stroke-width="1.5"/>
+<rect x="132" y="120" width="126" height="270" rx="0" fill="#dce7f2" stroke="#627c92" stroke-width="1.5"/>
+<rect x="155" y="120" width="27" height="27" rx="0" fill="#b8d7f4" stroke="#1565c0" stroke-width="1.5"/>
+<circle cx="168.5" cy="133.5" r="2.5" fill="#1565c0" stroke="none" stroke-width="1.5"/>
+<rect x="182" y="120" width="27" height="27" rx="0" fill="#b8d7f4" stroke="#1565c0" stroke-width="1.5"/>
+<circle cx="195.5" cy="133.5" r="2.5" fill="#1565c0" stroke="none" stroke-width="1.5"/>
+<rect x="209" y="120" width="27" height="27" rx="0" fill="#b8d7f4" stroke="#1565c0" stroke-width="1.5"/>
+<circle cx="222.5" cy="133.5" r="2.5" fill="#1565c0" stroke="none" stroke-width="1.5"/>
+<rect x="155" y="147" width="27" height="27" rx="0" fill="#b8d7f4" stroke="#1565c0" stroke-width="1.5"/>
+<circle cx="168.5" cy="160.5" r="2.5" fill="#1565c0" stroke="none" stroke-width="1.5"/>
+<rect x="182" y="147" width="27" height="27" rx="0" fill="#b8d7f4" stroke="#1565c0" stroke-width="1.5"/>
+<circle cx="195.5" cy="160.5" r="2.5" fill="#1565c0" stroke="none" stroke-width="1.5"/>
+<rect x="209" y="147" width="27" height="27" rx="0" fill="#b8d7f4" stroke="#1565c0" stroke-width="1.5"/>
+<circle cx="222.5" cy="160.5" r="2.5" fill="#1565c0" stroke="none" stroke-width="1.5"/>
+<rect x="155" y="174" width="27" height="27" rx="0" fill="#b8d7f4" stroke="#1565c0" stroke-width="1.5"/>
+<circle cx="168.5" cy="187.5" r="2.5" fill="#1565c0" stroke="none" stroke-width="1.5"/>
+<rect x="182" y="174" width="27" height="27" rx="0" fill="#b8d7f4" stroke="#1565c0" stroke-width="1.5"/>
+<circle cx="195.5" cy="187.5" r="2.5" fill="#1565c0" stroke="none" stroke-width="1.5"/>
+<rect x="209" y="174" width="27" height="27" rx="0" fill="#b8d7f4" stroke="#1565c0" stroke-width="1.5"/>
+<circle cx="222.5" cy="187.5" r="2.5" fill="#1565c0" stroke="none" stroke-width="1.5"/>
+<rect x="155" y="201" width="27" height="27" rx="0" fill="#b8d7f4" stroke="#1565c0" stroke-width="1.5"/>
+<circle cx="168.5" cy="214.5" r="2.5" fill="#1565c0" stroke="none" stroke-width="1.5"/>
+<rect x="182" y="201" width="27" height="27" rx="0" fill="#b8d7f4" stroke="#1565c0" stroke-width="1.5"/>
+<circle cx="195.5" cy="214.5" r="2.5" fill="#1565c0" stroke="none" stroke-width="1.5"/>
+<rect x="209" y="201" width="27" height="27" rx="0" fill="#b8d7f4" stroke="#1565c0" stroke-width="1.5"/>
+<circle cx="222.5" cy="214.5" r="2.5" fill="#1565c0" stroke="none" stroke-width="1.5"/>
+<rect x="155" y="228" width="27" height="27" rx="0" fill="#b8d7f4" stroke="#1565c0" stroke-width="1.5"/>
+<circle cx="168.5" cy="241.5" r="2.5" fill="#1565c0" stroke="none" stroke-width="1.5"/>
+<rect x="182" y="228" width="27" height="27" rx="0" fill="#b8d7f4" stroke="#1565c0" stroke-width="1.5"/>
+<circle cx="195.5" cy="241.5" r="2.5" fill="#1565c0" stroke="none" stroke-width="1.5"/>
+<rect x="209" y="228" width="27" height="27" rx="0" fill="#b8d7f4" stroke="#1565c0" stroke-width="1.5"/>
+<circle cx="222.5" cy="241.5" r="2.5" fill="#1565c0" stroke="none" stroke-width="1.5"/>
+<rect x="155" y="255" width="27" height="27" rx="0" fill="#b8d7f4" stroke="#1565c0" stroke-width="1.5"/>
+<circle cx="168.5" cy="268.5" r="2.5" fill="#1565c0" stroke="none" stroke-width="1.5"/>
+<rect x="182" y="255" width="27" height="27" rx="0" fill="#b8d7f4" stroke="#1565c0" stroke-width="1.5"/>
+<circle cx="195.5" cy="268.5" r="2.5" fill="#1565c0" stroke="none" stroke-width="1.5"/>
+<rect x="209" y="255" width="27" height="27" rx="0" fill="#b8d7f4" stroke="#1565c0" stroke-width="1.5"/>
+<circle cx="222.5" cy="268.5" r="2.5" fill="#1565c0" stroke="none" stroke-width="1.5"/>
+<rect x="155" y="282" width="27" height="27" rx="0" fill="#b8d7f4" stroke="#1565c0" stroke-width="1.5"/>
+<circle cx="168.5" cy="295.5" r="2.5" fill="#1565c0" stroke="none" stroke-width="1.5"/>
+<rect x="182" y="282" width="27" height="27" rx="0" fill="#b8d7f4" stroke="#1565c0" stroke-width="1.5"/>
+<circle cx="195.5" cy="295.5" r="2.5" fill="#1565c0" stroke="none" stroke-width="1.5"/>
+<rect x="209" y="282" width="27" height="27" rx="0" fill="#b8d7f4" stroke="#1565c0" stroke-width="1.5"/>
+<circle cx="222.5" cy="295.5" r="2.5" fill="#1565c0" stroke="none" stroke-width="1.5"/>
+<rect x="155" y="309" width="27" height="27" rx="0" fill="#b8d7f4" stroke="#1565c0" stroke-width="1.5"/>
+<circle cx="168.5" cy="322.5" r="2.5" fill="#1565c0" stroke="none" stroke-width="1.5"/>
+<rect x="182" y="309" width="27" height="27" rx="0" fill="#b8d7f4" stroke="#1565c0" stroke-width="1.5"/>
+<circle cx="195.5" cy="322.5" r="2.5" fill="#1565c0" stroke="none" stroke-width="1.5"/>
+<rect x="209" y="309" width="27" height="27" rx="0" fill="#b8d7f4" stroke="#1565c0" stroke-width="1.5"/>
+<circle cx="222.5" cy="322.5" r="2.5" fill="#1565c0" stroke="none" stroke-width="1.5"/>
+<rect x="155" y="336" width="27" height="27" rx="0" fill="#b8d7f4" stroke="#1565c0" stroke-width="1.5"/>
+<circle cx="168.5" cy="349.5" r="2.5" fill="#1565c0" stroke="none" stroke-width="1.5"/>
+<rect x="182" y="336" width="27" height="27" rx="0" fill="#b8d7f4" stroke="#1565c0" stroke-width="1.5"/>
+<circle cx="195.5" cy="349.5" r="2.5" fill="#1565c0" stroke="none" stroke-width="1.5"/>
+<rect x="209" y="336" width="27" height="27" rx="0" fill="#b8d7f4" stroke="#1565c0" stroke-width="1.5"/>
+<circle cx="222.5" cy="349.5" r="2.5" fill="#1565c0" stroke="none" stroke-width="1.5"/>
+<rect x="155" y="363" width="27" height="27" rx="0" fill="#b8d7f4" stroke="#1565c0" stroke-width="1.5"/>
+<circle cx="168.5" cy="376.5" r="2.5" fill="#1565c0" stroke="none" stroke-width="1.5"/>
+<rect x="182" y="363" width="27" height="27" rx="0" fill="#b8d7f4" stroke="#1565c0" stroke-width="1.5"/>
+<circle cx="195.5" cy="376.5" r="2.5" fill="#1565c0" stroke="none" stroke-width="1.5"/>
+<rect x="209" y="363" width="27" height="27" rx="0" fill="#b8d7f4" stroke="#1565c0" stroke-width="1.5"/>
+<circle cx="222.5" cy="376.5" r="2.5" fill="#1565c0" stroke="none" stroke-width="1.5"/>
+<rect x="155" y="120" width="81" height="27" rx="0" fill="none" stroke="#8a5b14" stroke-width="3"/>
+<rect x="155" y="390" width="81" height="27" rx="0" fill="#f6dcb0" stroke="#8a5b14" stroke-width="2"/>
+<circle cx="195" cy="93" r="6" fill="#2e7d32" stroke="white" stroke-width="1.5"/>
+<path d="M184 93H206M195 82V104" fill="none" stroke="#2e7d32" stroke-width="1.5"/>
+<circle cx="195" cy="433" r="6" fill="#2e7d32" stroke="white" stroke-width="1.5"/>
+<path d="M184 433H206M195 422V444" fill="none" stroke="#2e7d32" stroke-width="1.5"/>
+<path d="M195 424V419" fill="none" stroke="#2e7d32" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M242 384V149" fill="none" stroke="#627c92" stroke-width="2" marker-end="url(#arrow)" stroke-dasharray="5 4"/>
+<path d="M195 120V105" fill="none" stroke="#627c92" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="50" y="102" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#2e7d32" text-anchor="start">Upper floor</text>
+<text x="50" y="432" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#2e7d32" text-anchor="start">Lower floor</text>
+<path d="M236 132H405L416 109" fill="none" stroke="#8a5b14" stroke-width="1.5"/>
+<path d="M236 403H405L416 394" fill="none" stroke="#8a5b14" stroke-width="1.5"/>
+<rect x="416" y="56" width="324" height="104" rx="8" fill="#fff" stroke="#c9d6e2" stroke-width="1.5"/>
+<text x="428" y="81" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#8a5b14" text-anchor="start">Summit trigger</text>
+<text x="428" y="105" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#47596b" text-anchor="start">o_dev_climb_auto</text>
+<text x="428" y="125" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#47596b" text-anchor="start">Overlaps the top grip row;</text>
+<text x="428" y="145" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#47596b" text-anchor="start">climbing → exit to nearest marker.</text>
+<rect x="416" y="175" width="324" height="110" rx="8" fill="#fff" stroke="#c9d6e2" stroke-width="1.5"/>
+<text x="428" y="200" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#1565c0" text-anchor="start">Wall</text>
+<text x="428" y="224" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#47596b" text-anchor="start">o_dev_climb_tile</text>
+<text x="428" y="244" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#47596b" text-anchor="start">20 × 20, one instance per grip.</text>
+<text x="428" y="264" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#47596b" text-anchor="start">Dots show the centred tile origins.</text>
+<path d="M259 242H416" fill="none" stroke="#1565c0" stroke-width="1.5"/>
+<rect x="416" y="300" width="324" height="147" rx="8" fill="#fff" stroke="#c9d6e2" stroke-width="1.5"/>
+<text x="428" y="325" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#2e7d32" text-anchor="start">Entry and landing</text>
+<text x="428" y="349" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#47596b" text-anchor="start">Bottom auto trigger starts climb.</text>
+<text x="428" y="369" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#47596b" text-anchor="start">Green crosses: o_dev_marker_climb.</text>
+<text x="428" y="389" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#47596b" text-anchor="start">Keep both landing points outside</text>
+<text x="428" y="409" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#47596b" text-anchor="start">the triggers and collision walls.</text>
+<text x="20" y="477" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#47596b" text-anchor="start">Schematic — arrange the floor, wall and trigger bounds for your own room.</text>
+</svg>
