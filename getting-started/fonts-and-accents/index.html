@@ -2631,6 +2631,7 @@
 <a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="p">]</span>
 </code></pre></div>
 <p><code>á</code> is 225. <code>ç</code> is 231. <code>ã</code> is 227. All above 127, so they are simply <strong>not in the atlas</strong>. GameMaker has nothing to draw and draws nothing.</p>
+<p><img alt="The string still contains ê; the font lacks its glyph until the accent range is added and the atlas regenerated" src="../../images/getting-started/preview/missing-glyph.svg" /></p>
 <div class="admonition info">
 <p class="admonition-title">This is not a UTF-8 problem</p>
 <p>Your <code>.gml</code> is fine, the encoding is fine, GameMaker read the right string. The gap is at draw time only. Changing file encodings will not help.</p>
@@ -2690,10 +2691,12 @@
 </div>
 </div>
 <h3 id="confirm-the-system-sees-it">Confirm the system sees it<a class="headerlink" href="#confirm-the-system-sees-it" title="Permanent link">&para;</a></h3>
+<p>On Linux, use the fontconfig command below. On Windows or macOS, inspect the installed font in the system’s font manager instead.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>fc-list<span class="w"> </span>:<span class="w"> </span>family<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-i<span class="w"> </span><span class="s2">"8bitoperator"</span>
 </code></pre></div>
 <p>It must print <code>8bitoperator JVE</code>. <strong>That exact name matters</strong> — it is what you will select inside GameMaker.</p>
 <h3 id="confirm-it-actually-has-the-accents">Confirm it actually has the accents<a class="headerlink" href="#confirm-it-actually-has-the-accents" title="Permanent link">&para;</a></h3>
+<p>On Linux:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>fc-list<span class="w"> </span><span class="s2">":lang=pt"</span><span class="w"> </span>family<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-i<span class="w"> </span><span class="s2">"8bitoperator"</span>
 </code></pre></div>
 <p>If the name appears, the font covers the language. A more thorough checker is in <a href="../../appendix/fonts/#tool-does-this-font-have-the-glyphs-i-need">More about fonts</a>.</p>
@@ -2733,6 +2736,7 @@
 </tbody>
 </table>
 <p>Which key maps to which asset lives in <code>datafiles/loc/fonts.json</code>.</p>
+<p><img alt="Signs and dialogue, enemy speech, and menus resolve through different localization keys to three font assets" src="../../images/getting-started/preview/text-font-mapping.svg" /></p>
 <p><strong>Your test sign</strong> takes this path:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>o_ow_sign → dialogue_start()            objects/o_ow_sign/Other_10.gml:1
 <a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>          → o_ui_dialogue
@@ -2746,7 +2750,7 @@
 <ol>
 <li>Open <strong><code>font_main_mono</code></strong> in the Asset Browser.</li>
 <li>In the <strong>Font</strong> field, replace <code>Monospaced JVE</code> with <strong><code>8bitoperator JVE</code></strong>.</li>
-<li>Under <strong>Character Range</strong>, click <strong>Add</strong> and enter <em>lower</em> = <strong>192</strong>, <em>upper</em> = <strong>255</strong>. That covers <code>À</code>–<code>ÿ</code>, every accented character in Portuguese, Spanish, French and German. Use 160 instead of 192 if you also want <code>º ª « » ¿</code>.</li>
+<li>Under <strong>Character Range</strong>, click <strong>Add</strong> and enter <em>lower</em> = <strong>192</strong>, <em>upper</em> = <strong>255</strong>. That covers <code>À</code>–<code>ÿ</code>, including the usual Portuguese accents and many Spanish, French and German characters. For characters outside Latin-1 (for example French œ), add their Unicode code points separately. Use 160 instead of 192 if you also want <code>º ª « » ¿</code>.</li>
 <li><strong>Force regeneration.</strong> GameMaker only redraws the bitmap when something changes — nudge <strong>Size</strong> from <code>12</code> to <code>13</code> and back to <code>12</code>.</li>
 <li><strong>Ctrl+S.</strong></li>
 </ol>
@@ -2778,6 +2782,7 @@
 <h2 id="step-5-restore-the-original-spacing">Step 5 — Restore the original spacing<a class="headerlink" href="#step-5-restore-the-original-spacing" title="Permanent link">&para;</a></h2>
 <p>tlDR dialogue is <strong>monospaced</strong>: every character advances exactly 8 pixels. That is what gives the text its typewriter rhythm.</p>
 <p><code>8bitoperator</code> is proportional — <code>.</code> advances 3px, <code>i</code> advances 7, <code>W</code> advances 8. Regenerating from it in step 4 gave the dialogue that variable spacing. This step puts the fixed advance back.</p>
+<p><img alt="Proportional text spaces the next glyph at different distances; setting each glyph advance to eight pixels creates regular spacing without stretching the glyphs" src="../../images/getting-started/preview/glyph-advance.svg" /></p>
 <p>It is safe because no glyph in the font is drawn wider than 8px, so nothing can bleed into the next character.</p>
 <ol>
 <li><strong>Close the project</strong> in GameMaker. The IDE rewrites the <code>.yy</code> when it saves, so it must not have the file open.</li>
