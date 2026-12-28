@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="328" viewBox="0 0 760 328" role="img" aria-labelledby="title desc"><title id="title">Two doors, two directions</title><desc id="desc">Two room excerpts, with each warp pointing to the other room’s numbered landing marker.</desc><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#627c92"/></marker></defs>
+<rect x="0" y="0" width="760" height="328" rx="0" fill="#f4f7fb" stroke="none" stroke-width="1.5"/>
+<text x="22" y="32" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#263238" text-anchor="start">Two doors, two directions</text>
+<rect x="20" y="52" width="340" height="220" rx="8" fill="#fff" stroke="#c9d6e2" stroke-width="1.5"/>
+<text x="32" y="76" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#1565c0" text-anchor="start">room_bedroom</text>
+<rect x="30" y="87" width="320" height="150" rx="0" fill="#edf3fa" stroke="#627c92" stroke-width="1.5"/>
+<rect x="30" y="87" width="320" height="60" rx="0" fill="#cdd9e5" stroke="#627c92" stroke-width="1.5"/>
+<rect x="170" y="107" width="40" height="40" rx="2" fill="#fff" stroke="#627c92" stroke-width="1.5"/>
+<rect x="170" y="147" width="40" height="20" rx="0" fill="#b8ddf3" stroke="#1565c0" stroke-width="1.5"/>
+<circle cx="190" cy="187" r="6" fill="#2e7d32" stroke="white" stroke-width="1.5"/>
+<text x="190" y="219" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#263238" text-anchor="middle">warp (140, 60)  •  land (160, 100)</text>
+<text x="190" y="257" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#47596b" text-anchor="middle">target_marker = 0   •   m_id = 0</text>
+<rect x="400" y="52" width="340" height="220" rx="8" fill="#fff" stroke="#c9d6e2" stroke-width="1.5"/>
+<text x="412" y="76" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#1565c0" text-anchor="start">room_living_room</text>
+<rect x="410" y="87" width="320" height="150" rx="0" fill="#edf3fa" stroke="#627c92" stroke-width="1.5"/>
+<rect x="410" y="87" width="320" height="60" rx="0" fill="#cdd9e5" stroke="#627c92" stroke-width="1.5"/>
+<rect x="450" y="107" width="40" height="40" rx="2" fill="#fff" stroke="#627c92" stroke-width="1.5"/>
+<rect x="450" y="147" width="40" height="20" rx="0" fill="#b8ddf3" stroke="#1565c0" stroke-width="1.5"/>
+<circle cx="470" cy="187" r="6" fill="#2e7d32" stroke="white" stroke-width="1.5"/>
+<text x="570" y="219" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#263238" text-anchor="middle">warp (40, 60)  •  land (60, 100)</text>
+<text x="570" y="257" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#47596b" text-anchor="middle">target_marker = 0   •   m_id = 0</text>
+<path d="M360 106L400 106" fill="none" stroke="#627c92" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M400 246L360 246" fill="none" stroke="#627c92" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="20" y="294" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#47596b" text-anchor="start">Blue strip: exit trigger (2 × 1). Green dot: arrival, outside the trigger.</text>
+<text x="20" y="314" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#47596b" text-anchor="start">Each warp targets the other room; the marker ID is local to that destination.</text>
+</svg>

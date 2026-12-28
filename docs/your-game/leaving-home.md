@@ -223,6 +223,9 @@ room, below the bedroom door, facing down.
 
 ## Step 3 — The way back
 
+![room_bedroom: warp (140, 60), land (160, 100); room_living_room: warp (40, 60), land (60, 100). Both warps target the opposite room and marker 0.](../images/living-room/preview/bedroom-living-warps.svg)
+
+
 The same thing, in the other direction.
 
 1. In **`room_living_room`**, on **`Instances`**, place an **`o_trigger_warp`** at
@@ -420,7 +423,7 @@ Kris passes behind her head and stops at the armchair.
 
 ## Step 6 — A front door that knows about Grandma
 
-The front door is the first object that changes because of **another** object: it
+The key is represented by a memory flag here, not by an inventory item. The front door is the first object that changes because of **another** object: it
 reads the flag that Grandma sets. Nothing new is needed for that, since memory flags
 belong to the save file and not to any one object.
 
