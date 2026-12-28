@@ -3,7 +3,7 @@
 !!! note "Optional chapter"
     This chapter is part of *More of the world*: mechanics you can add once the game has rooms, dialogue and a fight. Nothing in Parts 1 to 5 depends on it. I checked its object, variable and function names against the engine source (tlDR Engine, November 2026), but I have not built this section in GameMaker; if a step does not behave as written, treat it as a bug in this chapter.
 
-Overworld exploration in DELTARUNE features physical, tactile environmental mechanisms: fast-travel shortcut doors, steep dust slopes that slide the whole party downhill, timed traffic switches, and endless looping rooms.
+Room mechanisms make exploration more interactive: a shortcut door offers fast travel, a slope changes movement, a switch opens a passage, and a looping room wraps the camera and party to the opposite side. DELTARUNE uses versions of these ideas.
 
 This chapter explains how each mechanism works, followed by a step-by-step tutorial to build a functioning fast-travel door, a cliff dust slide, and an interactive switch puzzle.
 
@@ -11,15 +11,10 @@ This chapter explains how each mechanism works, followed by a step-by-step tutor
 
 ## How overworld mechanisms work
 
-```mermaid
-graph TD
-    A["Interact with o_ow_shortcut_door"] --> B["Dialogue Choice: [Test City, Test Forest, Test Church]"]
-    B -->|Select Target Room| C["snd_dooropen & Fade Out"]
-    C --> D["room_goto(target_room) & Fade In"]
-```
+![Shortcut door uses a menu and room_goto, so the party spawns at the player marker; a warp trigger selects a numbered landing marker in its destination.](../images/overworld/preview/shortcut-versus-warp.svg)
 
 1. **Shortcut Doors:** An `o_ow_shortcut_door` displays animated flaming borders (`spr_ow_shortcut_door_fire`). When investigated, it queries its room list, opens a formatted dialogue choice, plays door sound effects, and transitions cleanly between rooms.
-2. **Dust Sliders:** Stepping onto `o_trigger_slide` pulls the leader downward at `global.slide_speed`, forces followers into their sliding poses (`s_slide`), and continuously spawns dust particles (`spr_eff_slidedust`).
+2. **Dust Sliders:** Stepping onto `o_trigger_slide` pulls the leader downward at `global.slide_speed`, switches party members to their sliding poses (`s_slide`), and continuously spawns dust particles (`spr_eff_slidedust`).
 3. **Interactive Switches:** Triggers and NPCs toggle variables at runtime (e.g. flipping `collide = false` on an `o_block` to open a locked gate).
 
 ---
@@ -71,7 +66,7 @@ This shortcut calls `room_goto` without the landing-marker warp used by `o_trigg
 4. Stretch its bounding box so it spans the entire width of the ledge and the full height down to the lower floor.
 
 `o_trigger_slide` requires **zero code**:
-- As soon as Kris steps onto it, the leader is locked into downward movement.
+- As soon as Kris steps onto it, the trigger adds downward movement each step. Left/right steering remains available; up/down input is disabled by default while sliding (`objects/o_actor/Step_0.gml:76-90`).
 - Susie, Ralsei, and other party members automatically switch to their sliding sprites (`spr_susie_slide`).
 - Slidedust particles (`spr_eff_slidedust`) emit under everyone's feet.
 - When reaching the bottom, followers smoothly interpolate back into following line (`party_member_interpolate()`).
@@ -79,6 +74,8 @@ This shortcut calls `room_goto` without the landing-marker warp used by `o_trigg
 ---
 
 ### Step 4 — Add an interactive switch that opens a gate
+
+![Before interacting, the gate collision blocks the passage and the switch is frame zero; after interacting, collide is false and the switch is frame one. Gate artwork and persisted memory are separate.](../images/overworld/preview/switch-gate-collision.svg)
 
 Let's place a switch that unlocks a passage by removing collision:
 
@@ -106,7 +103,7 @@ interaction_code = function() {
 
 ---
 
-#The switch changes this instance in the current room session. To keep a gate open after leaving and re-entering, store its state in memory (see [NPCs and dialogue](npcs-and-dialogue.md)) and restore the gate from that state.
+The switch changes this instance in the current room session. To keep a gate open after leaving and re-entering, store its state in memory (see [NPCs and dialogue](npcs-and-dialogue.md)) and restore the gate from that state. If you drew a gate on another layer or object, also update its artwork: setting `collide = false` only changes whether movement is blocked.
 
 ## Step 5 — Test and verify checklist
 
@@ -122,6 +119,8 @@ Run your game (`F5`) and test the mechanisms:
 ---
 
 ## Endless looping rooms (`room_ex_infinity_room`)
+
+![Before and after a leftward room wrap, party members keep their relative positions and the camera is shifted by the same room_width minus 80 offset.](../images/overworld/preview/looping-room-transpose.svg)
 
 To create an infinite wrapping room where crossing the left border wraps smoothly to the right (you can add the reverse afterward):
 

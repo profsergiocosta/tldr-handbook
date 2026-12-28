@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="326" viewBox="0 0 760 326" role="img" aria-labelledby="title desc"><title id="title">Shortcut door or warp trigger?</title><desc id="desc">Shortcut door chooses a destination and enters at player marker; standard warp selects a numbered landing marker.</desc><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#627c92"/></marker><radialGradient id="light"><stop stop-color="#fff" stop-opacity="1"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><radialGradient id="warm"><stop stop-color="#fcb342" stop-opacity=".75"/><stop offset="1" stop-color="#fcb342" stop-opacity="0"/></radialGradient></defs>
+<rect x="0" y="0" width="760" height="326" rx="0" fill="#f4f7fb" stroke="none" stroke-width="1.5"/>
+<text x="20" y="32" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#263238" text-anchor="start">Shortcut door or warp trigger?</text>
+<rect x="20" y="52" width="350" height="76" rx="8" fill="#fff" stroke="#c9d6e2" stroke-width="1.5"/>
+<text x="32" y="77" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#8a5b14" text-anchor="start">Shortcut door</text>
+<text x="32" y="101" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#47596b" text-anchor="start">Interact → select destination in menu</text>
+<rect x="390" y="52" width="350" height="76" rx="8" fill="#fff" stroke="#c9d6e2" stroke-width="1.5"/>
+<text x="402" y="77" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#1565c0" text-anchor="start">Warp trigger</text>
+<text x="402" y="101" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#47596b" text-anchor="start">Walk into o_trigger_warp</text>
+<path d="M195 128L195 147" fill="none" stroke="#627c92" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="20" y="147" width="350" height="67" rx="8" fill="#fff" stroke="#c9d6e2" stroke-width="1.5"/>
+<text x="32" y="172" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#8a5b14" text-anchor="start">room_goto(room)</text>
+<text x="32" y="196" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#47596b" text-anchor="start">Destination room asset only</text>
+<path d="M565 128L565 147" fill="none" stroke="#627c92" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="390" y="147" width="350" height="67" rx="8" fill="#fff" stroke="#c9d6e2" stroke-width="1.5"/>
+<text x="402" y="172" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#1565c0" text-anchor="start">Destination + target_marker</text>
+<text x="402" y="196" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#47596b" text-anchor="start">Destination room and landing ID</text>
+<path d="M195 214L195 233" fill="none" stroke="#627c92" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="20" y="233" width="350" height="67" rx="8" fill="#fff" stroke="#c9d6e2" stroke-width="1.5"/>
+<text x="32" y="258" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#2e7d32" text-anchor="start">o_dev_playermarker</text>
+<text x="32" y="282" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#47596b" text-anchor="start">Spawn at the normal player marker</text>
+<path d="M565 214L565 233" fill="none" stroke="#627c92" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="390" y="233" width="350" height="67" rx="8" fill="#fff" stroke="#c9d6e2" stroke-width="1.5"/>
+<text x="402" y="258" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#2e7d32" text-anchor="start">o_dev_marker_land</text>
+<text x="402" y="282" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#47596b" text-anchor="start">Warp moves party to matching m_id</text>
+<text x="20" y="316" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#47596b" text-anchor="start">Selecting the shortcut’s current-room choice shows a message and does not change rooms.</text>
+</svg>
