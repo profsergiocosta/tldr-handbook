@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="310" viewBox="0 0 760 310" role="img" aria-labelledby="title desc"><title id="title">Replace the picture, keep the footprint</title><desc id="desc">A 20 by 20 placeholder scaled 2 by 3 and a 40 by 60 native sprite cover identical room space.</desc><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#627c92"/></marker></defs>
+<rect x="0" y="0" width="760" height="310" rx="0" fill="#f4f7fb" stroke="none" stroke-width="1.5"/>
+<text x="22" y="32" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#263238" text-anchor="start">Replace the picture, keep the footprint</text>
+<rect x="20" y="52" width="340" height="225" rx="8" fill="#fff" stroke="#c9d6e2" stroke-width="1.5"/>
+<text x="32" y="76" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#1565c0" text-anchor="start">Before</text>
+<text x="32" y="100" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#47596b" text-anchor="start">20 × 20 source sprite</text>
+<text x="32" y="119" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#47596b" text-anchor="start">Instance scale: 2 × 3</text>
+<rect x="400" y="52" width="340" height="225" rx="8" fill="#fff" stroke="#c9d6e2" stroke-width="1.5"/>
+<text x="412" y="76" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#2e7d32" text-anchor="start">After</text>
+<text x="412" y="100" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#47596b" text-anchor="start">40 × 60 source sprite</text>
+<text x="412" y="119" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#47596b" text-anchor="start">Instance scale: 1 × 1</text>
+<rect x="42" y="124" width="80" height="120" rx="0" fill="#d7e8ff" stroke="#1565c0" stroke-width="1.5"/>
+<circle cx="42" cy="124" r="5" fill="#2e7d32" stroke="white" stroke-width="1.5"/>
+<path d="M42 164L122 164" fill="none" stroke="#89a8c9" stroke-width="1"/>
+<path d="M42 204L122 204" fill="none" stroke="#89a8c9" stroke-width="1"/>
+<path d="M82 124L82 244" fill="none" stroke="#89a8c9" stroke-width="1"/>
+<rect x="422" y="124" width="80" height="120" rx="0" fill="#d7e8ff" stroke="#1565c0" stroke-width="1.5"/>
+<circle cx="422" cy="124" r="5" fill="#2e7d32" stroke="white" stroke-width="1.5"/>
+<path d="M422 164L502 164" fill="none" stroke="#89a8c9" stroke-width="1"/>
+<path d="M422 204L502 204" fill="none" stroke="#89a8c9" stroke-width="1"/>
+<path d="M462 124L462 244" fill="none" stroke="#89a8c9" stroke-width="1"/>
+<text x="138" y="155" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#263238" text-anchor="start">40 × 60</text>
+<text x="138" y="176" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#47596b" text-anchor="start">in the room</text>
+<text x="138" y="198" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#47596b" text-anchor="start">o_block unchanged</text>
+<rect x="430" y="132" width="64" height="22" rx="3" fill="#fff" stroke="#627c92" stroke-width="1.5"/>
+<rect x="430" y="162" width="64" height="74" rx="3" fill="#83acc5" stroke="#1565c0" stroke-width="1.5"/>
+<text x="518" y="155" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#263238" text-anchor="start">40 × 60</text>
+<text x="518" y="176" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#47596b" text-anchor="start">in the room</text>
+<text x="518" y="198" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#47596b" text-anchor="start">o_block unchanged</text>
+<path d="M365 160L395 160" fill="none" stroke="#627c92" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="20" y="297" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#47596b" text-anchor="start">Green dot: same top-left origin. The separate collision block still covers the full footprint.</text>
+</svg>

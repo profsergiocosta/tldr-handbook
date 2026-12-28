@@ -129,6 +129,9 @@ gives their names and sizes.
 
 ## Step 2 — Swap it into the room
 
+![A 20 by 20 placeholder scaled 2 by 3 occupies the same 40 by 60 room footprint as the new sprite at scale 1 by 1. Origin and separate collision block stay fixed.](../images/bedroom/preview/sprite-scale-swap.svg)
+
+
 1. Open **`o_bedroom_bed`** and set its **Sprite** to **`spr_bedroom_bed`** instead of
    `spr_default_alt_3`. That is all the object needs.
 2. Open **`room_bedroom`**, select the bed instance on the **`Instances`** layer, and set
