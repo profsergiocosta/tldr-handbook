@@ -87,6 +87,9 @@ original drawings for this book, not taken from DELTARUNE.
 
 ## How a fight on the map works
 
+![Map actor holds an encounter instance; encounter contains the instantiated enemy and win hook; enemy references its actor and turn object.](../images/lumo/preview/encounter-asset-relationships.svg)
+
+
 This is the canonical way from
 [The enemy's attack, Step 11](../battle-system/the-enemys-attack.md#a-from-an-actor-on-the-map-the-canonical-way),
 followed from start to end:
