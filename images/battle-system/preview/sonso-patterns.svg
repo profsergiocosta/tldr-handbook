@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="395" viewBox="0 0 760 395" role="img" aria-labelledby="title desc">
+<title id="title">Three moods, three attack patterns</title>
+<desc id="desc">Calm: three solid projectiles travel horizontally from outside the arena, alternating sides. Annoyed: falling solid projectiles and a blue wall crossing from left. Curious: ten orange projectiles spawn around the arena and move inward. Arena and projectile size are schematic.</desc>
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4.5 0 9Z" fill="#627c92"/></marker></defs>
+<rect x="1" y="1" width="758" height="393" rx="20" fill="#f4f7fb" stroke="#c9d6e2" stroke-width="2"/>
+<text x="30" y="43" font-family="Inter, Arial, sans-serif" font-size="27" font-weight="700" fill="#263238" text-anchor="start">Three moods, three attack patterns</text>
+<rect x="30" y="65" width="220" height="296" rx="10" fill="#fff" stroke="#b9cbdc" stroke-width="1.5"/>
+<text x="140" y="92" font-family="Inter, Arial, sans-serif" font-size="19" font-weight="700" fill="#1565c0" text-anchor="middle">CALM</text>
+<text x="140" y="115" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="400" fill="#47596b" text-anchor="middle">Swipes • solid</text>
+<rect x="74" y="154" width="132" height="132" rx="2" fill="#edf3f4" stroke="#007c91" stroke-width="1.5"/>
+<rect x="270" y="65" width="220" height="296" rx="10" fill="#fff" stroke="#b9cbdc" stroke-width="1.5"/>
+<text x="380" y="92" font-family="Inter, Arial, sans-serif" font-size="19" font-weight="700" fill="#8a5b14" text-anchor="middle">ANNOYED</text>
+<text x="380" y="115" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="400" fill="#47596b" text-anchor="middle">Hiss • solid + blue</text>
+<rect x="314" y="154" width="132" height="132" rx="2" fill="#edf3f4" stroke="#007c91" stroke-width="1.5"/>
+<rect x="510" y="65" width="220" height="296" rx="10" fill="#fff" stroke="#b9cbdc" stroke-width="1.5"/>
+<text x="620" y="92" font-family="Inter, Arial, sans-serif" font-size="19" font-weight="700" fill="#2e7d32" text-anchor="middle">CURIOUS</text>
+<text x="620" y="115" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="400" fill="#47596b" text-anchor="middle">Purr • orange</text>
+<rect x="554" y="154" width="132" height="132" rx="2" fill="#edf3f4" stroke="#007c91" stroke-width="1.5"/>
+<circle cx="140" cy="222" r="7" fill="#ad383b"/>
+<circle cx="60" cy="175" r="6" fill="#47596b"/>
+<path d="M70 175H112" fill="none" stroke="#627c92" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<circle cx="60" cy="220" r="6" fill="#47596b"/>
+<path d="M70 220H112" fill="none" stroke="#627c92" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<circle cx="60" cy="265" r="6" fill="#47596b"/>
+<path d="M70 265H112" fill="none" stroke="#627c92" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="140" y="306" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700" fill="#1565c0" text-anchor="middle">Alternate sides</text>
+<text x="140" y="329" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#47596b" text-anchor="middle">Move through the gaps</text>
+<circle cx="330" cy="141" r="6" fill="#47596b"/>
+<path d="M330 151V181" fill="none" stroke="#627c92" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<circle cx="380" cy="141" r="6" fill="#47596b"/>
+<path d="M380 151V181" fill="none" stroke="#627c92" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<circle cx="421" cy="141" r="6" fill="#47596b"/>
+<path d="M421 151V181" fill="none" stroke="#627c92" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="294" y="163" width="18" height="116" rx="2" fill="#70b4f4" stroke="#1565c0" stroke-width="1.5"/>
+<path d="M313 223H345" fill="none" stroke="#627c92" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<circle cx="380" cy="222" r="7" fill="#ad383b"/>
+<text x="380" y="306" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#1565c0" text-anchor="middle">Stop for the blue wall</text>
+<text x="380" y="329" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#47596b" text-anchor="middle">Dodge the falling solids</text>
+<circle cx="706.0" cy="220.0" r="6" fill="#d98223" stroke="#9b5914"/>
+<path d="M696.4 220.0L677.0 220.0" fill="none" stroke="#627c92" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<circle cx="689.6" cy="270.5" r="6" fill="#d98223" stroke="#9b5914"/>
+<path d="M681.8 264.9L666.1 253.5" fill="none" stroke="#627c92" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<circle cx="646.6" cy="301.8" r="6" fill="#d98223" stroke="#9b5914"/>
+<path d="M643.6 292.7L637.6 274.2" fill="none" stroke="#627c92" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<circle cx="593.4" cy="301.8" r="6" fill="#d98223" stroke="#9b5914"/>
+<path d="M596.4 292.7L602.4 274.2" fill="none" stroke="#627c92" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<circle cx="550.4" cy="270.5" r="6" fill="#d98223" stroke="#9b5914"/>
+<path d="M558.2 264.9L573.9 253.5" fill="none" stroke="#627c92" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<circle cx="534.0" cy="220.0" r="6" fill="#d98223" stroke="#9b5914"/>
+<path d="M543.6 220.0L563.0 220.0" fill="none" stroke="#627c92" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<circle cx="550.4" cy="169.5" r="6" fill="#d98223" stroke="#9b5914"/>
+<path d="M558.2 175.1L573.9 186.5" fill="none" stroke="#627c92" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<circle cx="593.4" cy="138.2" r="6" fill="#d98223" stroke="#9b5914"/>
+<path d="M596.4 147.3L602.4 165.8" fill="none" stroke="#627c92" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<circle cx="646.6" cy="138.2" r="6" fill="#d98223" stroke="#9b5914"/>
+<path d="M643.6 147.3L637.6 165.8" fill="none" stroke="#627c92" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<circle cx="689.6" cy="169.5" r="6" fill="#d98223" stroke="#9b5914"/>
+<path d="M681.8 175.1L666.1 186.5" fill="none" stroke="#627c92" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<circle cx="620" cy="220" r="7" fill="#ad383b"/>
+<text x="620" y="317" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#8a5b14" text-anchor="middle">10 bullets • inward</text>
+<text x="620" y="338" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#47596b" text-anchor="middle">Keep moving on contact</text>
+<text x="380" y="382" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#47596b" text-anchor="middle">Dots and arrows show positions and travel directions, not the actual game artwork.</text>
+</svg>

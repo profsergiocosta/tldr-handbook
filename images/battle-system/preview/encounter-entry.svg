@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="320" viewBox="0 0 760 320" role="img" aria-labelledby="title desc">
+<title id="title">From a room to an encounter</title>
+<desc id="desc">Three ways to start the same encounter: touching an actor with encounter data, walking into a trigger whose code runs enc_start, or calling it from script. The debug picker tests without placing an actor.</desc>
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4.5 0 9Z" fill="#627c92"/></marker></defs>
+<rect x="1" y="1" width="758" height="318" rx="20" fill="#f4f7fb" stroke="#c9d6e2" stroke-width="2"/>
+<text x="30" y="43" font-family="Inter, Arial, sans-serif" font-size="27" font-weight="700" fill="#263238" text-anchor="start">From a room to an encounter</text>
+<rect x="30" y="65" width="220" height="72" rx="10" fill="#fff" stroke="#1565c0" stroke-width="1.5"/>
+<text x="44" y="92" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="700" fill="#1565c0" text-anchor="start">Actor contact</text>
+<text x="44" y="115" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="400" fill="#47596b" text-anchor="start">o_actor_sonso</text>
+<path d="M140 138V162H380V183" fill="none" stroke="#627c92" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="270" y="65" width="220" height="72" rx="10" fill="#fff" stroke="#8a5b14" stroke-width="1.5"/>
+<text x="284" y="92" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="700" fill="#8a5b14" text-anchor="start">Room trigger</text>
+<text x="284" y="115" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="400" fill="#47596b" text-anchor="start">o_trigger</text>
+<path d="M380 138V162H380V183" fill="none" stroke="#627c92" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="510" y="65" width="220" height="72" rx="10" fill="#fff" stroke="#007c91" stroke-width="1.5"/>
+<text x="524" y="92" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="700" fill="#007c91" text-anchor="start">Script / debug</text>
+<text x="524" y="115" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="400" fill="#47596b" text-anchor="start">enc_start / picker</text>
+<path d="M620 138V162H380V183" fill="none" stroke="#627c92" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="176" y="185" width="408" height="59" rx="10" fill="#e8f4e8" stroke="#2e7d32" stroke-width="1.5"/>
+<text x="380" y="210" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="700" fill="#2e7d32" text-anchor="middle">rpg_enc_set_sonso()</text>
+<text x="380" y="230" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="400" fill="#47596b" text-anchor="middle">The same encounter definition</text>
+<path d="M380 245V262" fill="none" stroke="#627c92" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="380" y="287" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="700" fill="#263238" text-anchor="middle">Battle controller starts the fight</text>
+</svg>

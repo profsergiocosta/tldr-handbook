@@ -2890,6 +2890,7 @@ is the engine's code.</p>
 the turn for <strong>every</strong> enemy in the game.</p>
 </div>
 <h3 id="82-the-events-one-at-a-time">8.2 The events, one at a time<a class="headerlink" href="#82-the-events-one-at-a-time" title="Permanent link">&para;</a></h3>
+<p><img alt="Timeline of turn object creation, initialization, box creation, attack start, counting frames and cleanup" src="../../images/battle-system/preview/turn-object-timeline.svg" /></p>
 <p>Four events. In the object editor there is an <strong>Add Event</strong> button; each event
 you add opens its own code tab.</p>
 <p>Because <code>o_turn</code> already has these events, GameMaker will notice you are
@@ -2934,7 +2935,7 @@ still <code>undefined</code></strong> (<code>objects/o_turn/Other_12.gml:11</cod
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>event_inherited()          // ← THIS is what makes timer_end work
 <a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>
 <a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>if timer == 0
-<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>    exit                   // the box and soul do not exist yet
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>    exit                   // wait until the attack starts
 <a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>
 <a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>// (bullet patterns arrive in step 9)
 <a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>
@@ -2953,7 +2954,7 @@ the whole time. It is the engine's own idiom — see
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>event_inherited()               // returns the enemy to its idle sprite
 <a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>instance_destroy(o_enc_bullet)  // and collects orphaned bullets
 </code></pre></div>
-<p><strong>Cleaning up bullets is not optional.</strong> Nothing in the engine collects them —
+<p><strong>Cleaning up bullets is not optional. This tutorial currently has one attack controller: <code>instance_destroy(o_enc_bullet)</code> removes all bullets of that parent type. If several independent turns run together later, track the IDs of the bullets each turn creates and destroy only its own.</strong> Nothing in the engine collects them —
 they fly out of the box and keep existing. Without this line, round two starts
 with round one's litter crossing the screen. The engine does this in
 <code>o_ex_turn_complex_box/Destroy_0.gml</code>.</p>
@@ -2987,6 +2988,8 @@ struct of values you pass is applied after the bullet's Create event, and a fiel
 bullet does not already have is silently ignored
 (<a href="../advanced-patterns/#the-engines-own-instance_create">details</a>). The game runs at <strong>30 frames per second</strong>
 (<code>options/main/options_main.yy:13</code>), so <strong>30 frames is one second</strong>.</p>
+<p><img alt="Three representative patterns with directions: alternating horizontal solids, falling solids with a blue wall, and ten orange bullets converging" src="../../images/battle-system/preview/sonso-patterns.svg" /></p>
+<p>The shapes below are illustrated schematically. Think in terms of <strong>spawn position</strong>, <strong>direction</strong>, <strong>speed</strong>, <strong>frequency</strong> and <strong>contact rule</strong>, not individual frames of a character animation. GameMaker’s native direction convention is 0° right, 90° up, 180° left and 270° down.</p>
 <h3 id="mood-calm-the-swipes">Mood <code>calm</code> — the Swipes<a class="headerlink" href="#mood-calm-the-swipes" title="Permanent link">&para;</a></h3>
 <p>Three parallel claw marks entering from one side, then the other. The <strong>gap
 between the claws</strong> is the path — the player has to read where it is and position
@@ -2994,7 +2997,7 @@ for it.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>if pattern == "calm" {
 <a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>    if timer % 30 == 0 &amp;&amp; timer &lt; timer_end - 30 {
 <a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>        _side *= -1                              // alternate left/right
-<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>        var _gap = irandom_range(-20, 20)        // where the hole is
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>        var _gap = irandom_range(-20, 20)        // where the row group is centred
 <a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>
 <a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>        for (var i = -1; i &lt;= 1; i ++) {
 <a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>            instance_create(o_enc_bullet,
@@ -3044,10 +3047,9 @@ to see it coming.</p>
 <p>In tlDR, <strong><code>BLUE</code> only hurts a soul that is moving</strong>
 (<code>objects/o_enc_bullet/Other_10.gml:4</code>). There is no platforming, no jump —
 the soul is always red and always moves the same. The correct response to a
-blue bullet is to <strong>let go of the stick</strong>.</p>
+blue bullet is to <strong>release the movement keys or stick</strong>.</p>
 <p>And that is why the wall is 90px tall in a 75px box: if it can be dodged, the
-player dodges it and never learns the rule. A blue bullet <strong>must</strong> be
-impossible to avoid.</p>
+player dodges it and never learns the rule. A teaching pattern <strong>can</strong> span the entire arena, so the intended response is standing still rather than running around it. Telegraph it clearly, and test whether the earlier falling bullets have cleared the path.</p>
 </div>
 <h3 id="mood-curious-the-purr">Mood <code>curious</code> — the Purr<a class="headerlink" href="#mood-curious-the-purr" title="Permanent link">&para;</a></h3>
 <p>You ignored him and he came closer. The attack becomes a slow orange
@@ -3072,19 +3074,22 @@ encirclement: he circles you, and you cannot freeze.</p>
 <p><code>ORANGE</code> mirrors blue: <strong>it only hurts a soul that is standing still</strong>
 (<code>objects/o_enc_bullet/Other_10.gml:7</code>). A slowly closing ring is the perfect
 setting, because the player's instinct is to shrink toward the centre and wait —
-exactly what kills them.</p>
+exactly what can cause a hit. The orange rule checks actual movement, not merely whether a direction key is held.</p>
 <div class="admonition info">
 <p class="admonition-title">Why does the friendly mood get the harder attack?</p>
 <p>It is not harder, it is <strong>slower</strong>. <code>curious</code> lasts 3 seconds with 10 bullets
 at speed 1; <code>annoyed</code> lasts 5 seconds and spits one bullet every 10 frames.
 The emotional reading still holds: the annoyed cat is a storm, the curious one
-is a lazy circling. Difficulty in a bullet hell is <strong>density × time</strong>, not
-speed alone.</p>
+is a lazy circling. Difficulty depends on density, time, speed, available space and whether the player can understand the rule.</p>
 </div>
 <p><strong>Test all three.</strong> Enter the fight and watch the Swipes. Use <code>Call</code> and take a
 beating. Use <code>Ignore</code> and watch the encirclement. This is the moment the enemy
 stops being a table of numbers and becomes a character.</p>
 <hr />
+<div class="admonition tip">
+<p class="admonition-title">A note on exact timer comparisons</p>
+<p>The Hiss uses <code>timer == timer_end - 45</code>. Grazing can change <code>timer_end</code>, including by fractional amounts, so that exact equality can be missed. For a scripted, guaranteed one-shot event use a one-time flag and a threshold check, or disable shortening with <code>shorten_by_tension = false</code> for that attack.</p>
+</div>
 <h2 id="step-10-polish">Step 10 — Polish<a class="headerlink" href="#step-10-polish" title="Permanent link">&para;</a></h2>
 <h3 id="101-the-cat-reacts-to-being-hit">10.1 The cat reacts to being hit<a class="headerlink" href="#101-the-cat-reacts-to-being-hit" title="Permanent link">&para;</a></h3>
 <p><strong>Where:</strong> inside <code>rpg_enemy_sonso()</code>, in <code>rpg_enc_enemies</code> — it is a struct field
@@ -3281,8 +3286,9 @@ other.</p>
 <hr />
 <h2 id="step-11-putting-the-cat-in-the-world">Step 11 — Putting the cat in the world<a class="headerlink" href="#step-11-putting-the-cat-in-the-world" title="Permanent link">&para;</a></h2>
 <p>Only now is it worth returning to <strong><code>room_sanctuary</code></strong>, the room we built in
-<a href="../../overworld/your-first-room/">Your first room</a>. There are three ways to place
-Sonso in the sanctuary hall.</p>
+<a href="../../overworld/your-first-room/">Your first room</a>. There are three ways to start
+Sonso’s encounter from the world or code.</p>
+<p><img alt="Actor contact, room trigger and direct script or debug picker each start the same encounter definition" src="../../images/battle-system/preview/encounter-entry.svg" /></p>
 <h3 id="a-from-an-actor-on-the-map-the-canonical-way">A. From an actor on the map (the canonical way)<a class="headerlink" href="#a-from-an-actor-on-the-map-the-canonical-way" title="Permanent link">&para;</a></h3>
 <p>In the <strong>Asset Browser</strong> → <strong>Rooms</strong>, double-click <strong><code>room_sanctuary</code></strong> to open
 the Room Editor:</p>

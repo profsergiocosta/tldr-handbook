@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="398" viewBox="0 0 760 398" role="img" aria-labelledby="title desc">
+<title id="title">A turn object lives longer than the attack</title>
+<desc id="desc">Create and User Event 0 run while the enemy dialogue phase is active. The parent Step may run before the box exists; timer is 0. User Event 2 runs when the box is created. User Event 1 sets turn_started; parent Step increments the timer. When timer exceeds timer_end, Destroy cleans up.</desc>
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4.5 0 9Z" fill="#627c92"/></marker></defs>
+<rect x="1" y="1" width="758" height="396" rx="20" fill="#f4f7fb" stroke="#c9d6e2" stroke-width="2"/>
+<text x="30" y="43" font-family="Inter, Arial, sans-serif" font-size="27" font-weight="700" fill="#263238" text-anchor="start">A turn object lives longer than the attack</text>
+<rect x="30" y="65" width="279" height="50" rx="10" fill="#fff4ce" stroke="#8a5b14" stroke-width="1.5"/>
+<text x="169" y="95" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="700" fill="#8a5b14" text-anchor="middle">DIALOGUE</text>
+<rect x="321" y="65" width="409" height="50" rx="10" fill="#e4f5f7" stroke="#007c91" stroke-width="1.5"/>
+<text x="526" y="95" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="700" fill="#007c91" text-anchor="middle">TURN</text>
+<rect x="30" y="130" width="125" height="78" rx="10" fill="#fff" stroke="#1565c0" stroke-width="1.5"/>
+<text x="92.5" y="158" font-family="Inter, Arial, sans-serif" font-size="19" font-weight="700" fill="#1565c0" text-anchor="middle">Create</text>
+<text x="92.5" y="183" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#47596b" text-anchor="middle">Set defaults</text>
+<rect x="172" y="130" width="125" height="78" rx="10" fill="#fff" stroke="#8a5b14" stroke-width="1.5"/>
+<text x="234.5" y="158" font-family="Inter, Arial, sans-serif" font-size="19" font-weight="700" fill="#8a5b14" text-anchor="middle">User 0</text>
+<text x="234.5" y="183" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#47596b" text-anchor="middle">Choose mood</text>
+<rect x="321" y="130" width="125" height="78" rx="10" fill="#fff" stroke="#007c91" stroke-width="1.5"/>
+<text x="383.5" y="158" font-family="Inter, Arial, sans-serif" font-size="19" font-weight="700" fill="#007c91" text-anchor="middle">User 2</text>
+<text x="383.5" y="183" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#47596b" text-anchor="middle">Box exists</text>
+<rect x="463" y="130" width="125" height="78" rx="10" fill="#fff" stroke="#2e7d32" stroke-width="1.5"/>
+<text x="525.5" y="158" font-family="Inter, Arial, sans-serif" font-size="19" font-weight="700" fill="#2e7d32" text-anchor="middle">User 1</text>
+<text x="525.5" y="183" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#47596b" text-anchor="middle">Start timer</text>
+<rect x="605" y="130" width="125" height="78" rx="10" fill="#fff" stroke="#ad383b" stroke-width="1.5"/>
+<text x="667.5" y="158" font-family="Inter, Arial, sans-serif" font-size="19" font-weight="700" fill="#ad383b" text-anchor="middle">Destroy</text>
+<text x="667.5" y="183" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#47596b" text-anchor="middle">Remove bullets</text>
+<path d="M156 168h15" fill="none" stroke="#627c92" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M298 168h15" fill="none" stroke="#627c92" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M447 168h15" fill="none" stroke="#627c92" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M589 168h15" fill="none" stroke="#627c92" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="30" y="233" width="395" height="54" rx="10" fill="#fff4ce" stroke="#8a5b14" stroke-width="1.5"/>
+<text x="227" y="266" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700" fill="#8a5b14" text-anchor="middle">timer = 0 → skip custom attack logic</text>
+<rect x="440" y="233" width="290" height="54" rx="10" fill="#e8f4e8" stroke="#2e7d32" stroke-width="1.5"/>
+<text x="585" y="255" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="700" fill="#2e7d32" text-anchor="middle">timer counts up</text>
+<text x="585" y="277" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#47596b" text-anchor="middle">parent Step runs every frame</text>
+<rect x="30" y="309" width="700" height="65" rx="10" fill="#fff" stroke="#1565c0" stroke-width="1.5"/>
+<text x="48" y="334" font-family="Inter, Arial, sans-serif" font-size="21" font-weight="700" fill="#1565c0" text-anchor="start">At 30 FPS: 90 frames ≈ 3 s • 120 ≈ 4 s • 150 ≈ 5 s</text>
+<text x="48" y="358" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="400" fill="#47596b" text-anchor="start">Grazing may shorten these nominal durations. Destroy when timer &gt; timer_end.</text>
+</svg>
