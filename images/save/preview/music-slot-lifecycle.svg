@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="310" viewBox="0 0 760 310" role="img" aria-labelledby="title desc"><title id="title">One music player across rooms</title><desc id="desc">Room music slot 0 plays and pauses in battle; battle music uses slot 1; after victory the room song resumes.</desc><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#627c92"/></marker></defs>
+<rect x="0" y="0" width="760" height="310" rx="0" fill="#f4f7fb" stroke="none" stroke-width="1.5"/>
+<text x="22" y="32" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#263238" text-anchor="start">One music player across rooms</text>
+<text x="170" y="64" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#263238" text-anchor="middle">Room A</text>
+<text x="350" y="64" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#263238" text-anchor="middle">Room B</text>
+<text x="530" y="64" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#263238" text-anchor="middle">Battle</text>
+<text x="650" y="64" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#263238" text-anchor="middle">After win</text>
+<path d="M260 76L260 260" fill="none" stroke="#c9d6e2" stroke-width="1"/>
+<path d="M440 76L440 260" fill="none" stroke="#c9d6e2" stroke-width="1"/>
+<path d="M590 76L590 260" fill="none" stroke="#c9d6e2" stroke-width="1"/>
+<text x="20" y="124" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#1565c0" text-anchor="start">Slot 0</text>
+<text x="20" y="207" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#007c91" text-anchor="start">Slot 1</text>
+<rect x="104" y="90" width="336" height="50" rx="5" fill="#d7e8ff" stroke="#1565c0" stroke-width="1.5"/>
+<text x="272" y="120" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#1565c0" text-anchor="middle">Same room song continues</text>
+<rect x="440" y="90" width="150" height="50" rx="5" fill="#e3e8ef" stroke="#627c92" stroke-width="1.5"/>
+<text x="515" y="120" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#47596b" text-anchor="middle">Paused</text>
+<rect x="590" y="90" width="150" height="50" rx="5" fill="#d7e8ff" stroke="#1565c0" stroke-width="1.5"/>
+<text x="665" y="120" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#1565c0" text-anchor="middle">Resumed</text>
+<rect x="104" y="173" width="336" height="50" rx="5" fill="#fff" stroke="#627c92" stroke-width="1.5"/>
+<text x="272" y="203" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#47596b" text-anchor="middle">Empty</text>
+<rect x="440" y="173" width="150" height="50" rx="5" fill="#ccece8" stroke="#007c91" stroke-width="1.5"/>
+<text x="515" y="203" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#007c91" text-anchor="middle">Battle song</text>
+<rect x="590" y="173" width="150" height="50" rx="5" fill="#fff" stroke="#627c92" stroke-width="1.5"/>
+<text x="665" y="203" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#47596b" text-anchor="middle">Empty</text>
+<text x="20" y="283" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#47596b" text-anchor="start">Loading a save stops all slots. Put an o_dev_music instance in each room to restart its song.</text>
+</svg>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="340" viewBox="0 0 760 340" role="img" aria-labelledby="title desc"><title id="title">How the encounter assets fit together</title><desc id="desc">The map actor holds an encounter constructor, the encounter contains an enemy, and the enemy specifies its attack object and actions.</desc><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#627c92"/></marker></defs>
+<rect x="0" y="0" width="760" height="340" rx="0" fill="#f4f7fb" stroke="none" stroke-width="1.5"/>
+<text x="22" y="32" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#263238" text-anchor="start">How the encounter assets fit together</text>
+<rect x="20" y="52" width="340" height="88" rx="8" fill="#fff" stroke="#c9d6e2" stroke-width="1.5"/>
+<text x="32" y="76" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#1565c0" text-anchor="start">Map actor: o_actor_lumo</text>
+<text x="32" y="100" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#47596b" text-anchor="start">Child of o_actor_e</text>
+<text x="32" y="119" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#47596b" text-anchor="start">encounter = new rpg_enc_set_lumo()</text>
+<rect x="400" y="52" width="340" height="88" rx="8" fill="#fff" stroke="#c9d6e2" stroke-width="1.5"/>
+<text x="412" y="76" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#2e7d32" text-anchor="start">Encounter: rpg_enc_set_lumo</text>
+<text x="412" y="100" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#47596b" text-anchor="start">new rpg_enemy_lumo()</text>
+<text x="412" y="119" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#47596b" text-anchor="start">ev_win sets lumo_met</text>
+<path d="M360 96L400 96" fill="none" stroke="#627c92" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="400" y="176" width="340" height="110" rx="8" fill="#fff" stroke="#c9d6e2" stroke-width="1.5"/>
+<text x="412" y="200" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#007c91" text-anchor="start">Enemy: rpg_enemy_lumo</text>
+<text x="412" y="224" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#47596b" text-anchor="start">HP, sprites, ACTs</text>
+<text x="412" y="243" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#47596b" text-anchor="start">obj = o_actor_lumo</text>
+<text x="412" y="262" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#47596b" text-anchor="start">turn_object = attack controller</text>
+<path d="M570 140L570 176" fill="none" stroke="#627c92" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="20" y="176" width="340" height="110" rx="8" fill="#fff" stroke="#c9d6e2" stroke-width="1.5"/>
+<text x="32" y="200" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#8a5b14" text-anchor="start">Attack controller</text>
+<text x="32" y="224" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#47596b" text-anchor="start">Creates battle patterns</text>
+<text x="32" y="243" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#47596b" text-anchor="start">Ends the enemy turn</text>
+<path d="M400 230L360 230" fill="none" stroke="#627c92" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="20" y="311" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#47596b" text-anchor="start">Create referenced assets before using their names; a script asset is not an object or a constructor call.</text>
+</svg>

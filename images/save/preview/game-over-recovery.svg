@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="322" viewBox="0 0 760 322" role="img" aria-labelledby="title desc"><title id="title">Game over: what happens to progress?</title><desc id="desc">If all party members are down, game over offers Continue or Give Up. Continue restores the last saved data or chapter defaults.</desc><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#627c92"/></marker></defs>
+<rect x="0" y="0" width="760" height="322" rx="0" fill="#f4f7fb" stroke="none" stroke-width="1.5"/>
+<text x="22" y="32" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#263238" text-anchor="start">Game over: what happens to progress?</text>
+<rect x="20" y="52" width="220" height="76" rx="8" fill="#fff" stroke="#c9d6e2" stroke-width="1.5"/>
+<text x="32" y="76" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#ad383b" text-anchor="start">All HP ≤ 0</text>
+<text x="32" y="100" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#47596b" text-anchor="start">enc_gameover()</text>
+<path d="M240 90L270 90" fill="none" stroke="#627c92" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="270" y="52" width="470" height="76" rx="8" fill="#fff" stroke="#c9d6e2" stroke-width="1.5"/>
+<text x="282" y="76" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#1565c0" text-anchor="start">room_gameover</text>
+<text x="282" y="100" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#47596b" text-anchor="start">Choose CONTINUE or GIVE UP</text>
+<path d="M390 128L390 162" fill="none" stroke="#627c92" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M625 128L625 162" fill="none" stroke="#627c92" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="20" y="162" width="475" height="112" rx="8" fill="#fff" stroke="#c9d6e2" stroke-width="1.5"/>
+<text x="32" y="186" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#2e7d32" text-anchor="start">CONTINUE</text>
+<text x="32" y="210" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#47596b" text-anchor="start">Saved slot exists → restore room, party, memories</text>
+<text x="32" y="229" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#47596b" text-anchor="start">No file → chapter defaults (bedroom, Kris alone)</text>
+<text x="32" y="248" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#47596b" text-anchor="start">Spawn at the destination’s player marker</text>
+<rect x="515" y="162" width="225" height="112" rx="8" fill="#fff" stroke="#c9d6e2" stroke-width="1.5"/>
+<text x="527" y="186" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#ad383b" text-anchor="start">GIVE UP</text>
+<text x="527" y="210" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#47596b" text-anchor="start">Ending text and song</text>
+<text x="527" y="229" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#47596b" text-anchor="start">Close game</text>
+<text x="20" y="302" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#47596b" text-anchor="start">Saving before Lumo gives the player a nearby recovery point; unsaved progress is lost.</text>
+</svg>
