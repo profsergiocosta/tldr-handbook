@@ -4,7 +4,9 @@ Everything the player can talk to, read or open goes through one mechanism. Lear
 
 ## How interaction works
 
-When the player presses the confirm key (++z++ or ++enter++), the character looks **ahead of itself**, 2 to 14 pixels in the direction it is facing, for anything it can interact with (`objects/o_actor/Step_0.gml:98`). If it finds something, it runs that thing's **User Event 0**.
+When the player presses the confirm key (++z++ or ++enter++), the engine tests the character’s collision mask shifted **ahead of itself**, 2 to 14 pixels in the direction it is facing, for anything it can interact with (`objects/o_actor/Step_0.gml:98`). At the first offset with matches, eligible instances receive **User Event 0**. The character does not physically move during the scan.
+
+![A directional interaction scan shifts the player mask forward, selects the first matching distance and dispatches User Event 0](../images/overworld/preview/interaction-scan.svg)
 
 ??? note "The engine code, if you are curious"
     ```gml
@@ -30,8 +32,8 @@ When the player presses the confirm key (++z++ or ++enter++), the character look
 
 Three consequences worth internalising:
 
-- **It scans forwards, not overlapping.** The player has to be facing the thing. Standing on top of it is not enough.
-- **The nearest ring wins.** The loop breaks at the first distance that finds anything, so a sign right in front takes priority over an NPC slightly further away.
+- **It scans forwards.** Face the thing you want to interact with; the engine tests shifted masks, not just the current overlap.
+- **The first matching offset wins.** The loop stops at the first distance that finds anything. Several instances at that same offset may receive the event.
 - **User Event 0 is the interaction event.** Everything below is just different ways of filling it in.
 
 ## The two families
@@ -86,11 +88,11 @@ For anything beyond a single line, open a **cutscene**:
 interaction_code = function() {
     cutscene_create()
 
-    if memory_get("npcs", id)
+    if memory_get("npcs", "sanctuary_guide")
         cutscene_dialogue("{char(gerson, 1)}* You again?{p}{e}")
     else {
         cutscene_dialogue("{char(gerson, 0)}* Hello, stranger.{p}{e}")
-        cutscene_func(memory_set, ["npcs", id, true])
+        cutscene_func(memory_set, ["npcs", "sanctuary_guide", true])
     }
 
     cutscene_play()
@@ -99,7 +101,9 @@ interaction_code = function() {
 
 `cutscene_create()` starts a list of things to happen, each `cutscene_*` call adds one (a dialogue box, a function call, a pause), and `cutscene_play()` runs the list in order. [Cutscenes and camera](cutscenes.md) builds a full scene with them, and the [cutscene reference](../reference/cutscene-functions.md) lists the functions.
 
-`memory_get` / `memory_set` give you persistent flags keyed by category and id — the natural way to make an NPC remember it has met you.
+`memory_get` / `memory_set` read and write flags by category and identifier. A descriptive, unique string such as `"sanctuary_guide"` keeps the key stable even if you replace the room instance. This flag is set after the first dialogue finishes; it persists across room visits and is included when you save the game.
+
+![First conversation sets a memory flag after dialogue, later conversations read the same key and take another branch](../images/overworld/preview/npc-memory.svg)
 
 !!! tip "Linking the talking animation"
     The `{link(...)}` markup tag ties the typing text to an NPC so it animates while speaking, and `{unlink(...)}` stops it. See `objects/o_text_typer/Other_10.gml:182`.
@@ -116,7 +120,11 @@ Text is not plain: it is a small language that the text typer reads as it types.
 | `{col(y)}` … `{col(w)}` | yellow text, then back to white |
 | `{char(name, n)}` | the speaking character's face, expression `n` |
 
-So `"{col(y)}* Welcome.{col(w)}{p}{e}"` is one box with a yellow line. Every tag, the colour names and how to put a comma inside an argument are in the [dialogue markup reference](../reference/dialogue-markup.md).
+So `"{col(y)}* Welcome.{col(w)}{p}{e}"` is one box with a yellow line.
+
+![Markup tokens set yellow, print a visible line, restore white, wait for confirm and end the dialogue](../images/overworld/preview/dialogue-markup.svg)
+
+Every tag, the colour names and how to put a comma inside an argument are in the [dialogue markup reference](../reference/dialogue-markup.md).
 
 !!! tip "Writing with accents?"
     If your game is in Portuguese or another language with accents, do [Fonts and accents](../getting-started/fonts-and-accents.md) before you write much dialogue: out of the box, accented letters simply vanish.
@@ -154,12 +162,12 @@ If the prop should also block movement or animate like a character, parent it to
 
 | Symptom | Cause |
 |---|---|
-| Nothing happens when you press confirm | the object is not parented to `o_ow_interactable` or `o_actor_interactable` |
+| Nothing happens when you press confirm | the player is facing away, is too far away, or the object is not in the interactable list (usually through one of the two parents) |
 | It only works from one side | expected — the scan is directional; the player must face it |
 | The dialogue box opens in the wrong place during a fight | used `dialogue_start()` instead of `encounter_scene_dialogue()` |
 | The NPC does not animate while talking | `talking` is never set — give the NPC a `link_id` and put the matching `{link(...)}` tag in the text ([Leaving home](../your-game/leaving-home.md#her-object) does it step by step) |
 | The text prints the tags literally | a typo in the tag name; unknown commands are not errors |
-| The NPC forgets it met you | `memory_set` was never called, or it ran outside the cutscene queue |
+| The NPC forgets it met you | the flag was never set, the identifiers do not match, or the game was reloaded from an earlier save |
 | Accents missing only in battle bubbles | `{preset(enemy_text)}` uses a different font — see [More about fonts](../appendix/fonts.md#font_dotumche-the-enemy-bubble) |
 
 ## Next

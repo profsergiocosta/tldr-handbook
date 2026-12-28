@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="430" viewBox="0 0 760 430" role="img" aria-labelledby="title desc">
+<title id="title">Directional interaction</title>
+<desc id="desc">On confirm the collision mask is hypothetically shifted forward from 2 to 14 pixels in single-pixel increments. The search stops at the first offset with matching instances. A sign is selected before an NPC farther away. User Event 0 runs on eligible matches.</desc>
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4.5 0 9Z" fill="#627c92"/></marker></defs>
+<rect x="1" y="1" width="758" height="428" rx="20" fill="#f4f7fb" stroke="#c9d6e2" stroke-width="2"/>
+<text x="30" y="42" font-family="Inter, Arial, sans-serif" font-size="26" font-weight="700" fill="#263238" text-anchor="start">How the player finds something to interact with</text>
+<text x="30" y="71" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="400" fill="#47596b" text-anchor="start">Top view • confirm (Z / Enter) • facing right</text>
+<rect x="30" y="94" width="700" height="190" rx="10" fill="#fff" stroke="#c9d6e2" stroke-width="1.5"/>
+<rect x="128" y="161" width="48" height="48" fill="#1565c0" fill-opacity=".04" stroke="#1565c0" stroke-opacity=".55" stroke-dasharray="4 3"/>
+<rect x="140" y="161" width="48" height="48" fill="#1565c0" fill-opacity=".04" stroke="#1565c0" stroke-opacity=".55" stroke-dasharray="4 3"/>
+<rect x="152" y="161" width="48" height="48" fill="#1565c0" fill-opacity=".04" stroke="#1565c0" stroke-opacity=".55" stroke-dasharray="4 3"/>
+<rect x="164" y="161" width="48" height="48" fill="#1565c0" fill-opacity=".04" stroke="#1565c0" stroke-opacity=".55" stroke-dasharray="4 3"/>
+<rect x="176" y="161" width="48" height="48" fill="#1565c0" fill-opacity=".04" stroke="#1565c0" stroke-opacity=".55" stroke-dasharray="4 3"/>
+<rect x="120" y="161" width="48" height="48" rx="3" fill="#cee4fa" stroke="#1565c0" stroke-width="1.5"/>
+<text x="144" y="150" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="700" fill="#1565c0" text-anchor="middle">Player</text>
+<path d="M140 230H220" fill="none" stroke="#627c92" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="180" y="253" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="600" fill="#1565c0" text-anchor="middle">Scan this way</text>
+<rect x="192" y="164" width="42" height="42" rx="3" fill="#fff0b9" stroke="#8a5b14" stroke-width="1.5"/>
+<text x="213" y="150" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="700" fill="#8a5b14" text-anchor="middle">Sign</text>
+<rect x="323" y="163" width="50" height="48" rx="4" fill="#e9def7" stroke="#70549a" stroke-width="1.5"/>
+<text x="348" y="150" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="700" fill="#70549a" text-anchor="middle">NPC</text>
+<text x="348" y="233" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="400" fill="#47596b" text-anchor="middle">Farther away</text>
+<text x="486" y="135" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="700" fill="#263238" text-anchor="start">Search offsets</text>
+<text x="486" y="164" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="700" fill="#1565c0" text-anchor="start">2, 3, 4, …, 14 px</text>
+<text x="486" y="193" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="400" fill="#47596b" text-anchor="start">Dashed outlines =</text>
+<text x="486" y="216" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="400" fill="#47596b" text-anchor="start">shifted player mask</text>
+<text x="486" y="251" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="600" fill="#47596b" text-anchor="start">Not a point or a ray.</text>
+<rect x="30" y="309" width="214" height="76" rx="10" fill="#fff" stroke="#1565c0" stroke-width="1.5"/>
+<text x="46" y="336" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="700" fill="#1565c0" text-anchor="start">1. Match</text>
+<text x="46" y="359" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="400" fill="#47596b" text-anchor="start">First offset with hits</text>
+<path d="M245 347H268" fill="none" stroke="#627c92" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="272" y="309" width="216" height="76" rx="10" fill="#fff" stroke="#2e7d32" stroke-width="1.5"/>
+<text x="288" y="336" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="700" fill="#2e7d32" text-anchor="start">2. Dispatch</text>
+<text x="288" y="359" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="400" fill="#47596b" text-anchor="start">User Event 0</text>
+<path d="M489 347H512" fill="none" stroke="#627c92" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="516" y="309" width="214" height="76" rx="10" fill="#fff" stroke="#007c91" stroke-width="1.5"/>
+<text x="532" y="336" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="700" fill="#007c91" text-anchor="start">3. Interact</text>
+<text x="532" y="359" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="400" fill="#47596b" text-anchor="start">Dialogue or code</text>
+<text x="380" y="411" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="400" fill="#47596b" text-anchor="middle">All eligible instances at the matching offset may receive the event.</text>
+</svg>
