@@ -43,7 +43,9 @@ lot of confusion:
   piece of code that runs at a different moment.
 
 A thing placed in a room from an object is an **instance**. One object, `o_ow_sign`, can
-have twenty instances in a room, each with its own text.
+have twenty instances in a room, each with its own text. A sprite defines an appearance, while the object defines the behavior; an object can also have no sprite.
+
+![The sign sprite supplies the object’s appearance, and two instances of that object have separate positions and text](../images/gamemaker/preview/objects-and-instances.svg)
 
 ### Events
 
@@ -212,6 +214,8 @@ the parent's code and add to it, put this as the first line:
 ```gml
 event_inherited()
 ```
+
+![A child with no Create inherits it, while a child overriding Create must call event_inherited to run the parent code as well](../images/gamemaker/preview/inherited-events.svg)
 
 GameMaker usually offers to write it for you when you add an inherited event; accept.
 Forgetting it is one of the most common reasons something "does nothing" in this engine.
