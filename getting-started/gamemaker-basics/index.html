@@ -499,6 +499,39 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#the-game-loop" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The game loop
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-small-experiment-move-an-instance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A small experiment: move an instance
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-happens-when-a-room-starts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What happens when a room starts?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#alarms" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2383,6 +2416,39 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#the-game-loop" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The game loop
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-small-experiment-move-an-instance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A small experiment: move an instance
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-happens-when-a-room-starts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What happens when a room starts?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#alarms" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2715,18 +2781,68 @@ the book gives when it points at the engine's code.</p>
 </tr>
 </tbody>
 </table>
-<p>The game runs at 30 frames per second, so a Step event runs 30 times a second.</p>
-<p><strong>One frame, in order.</strong> Every frame, GameMaker runs the <strong>Begin Step</strong> of every
-instance, then every <strong>Step</strong>, then every <strong>End Step</strong>, and then draws: every <strong>Draw</strong>,
-then every <strong>Draw GUI</strong>. That is why "follow what already moved" goes in End Step: by
-then, every Step of that frame has run.</p>
-<p><strong>Create, then the room's own code.</strong> When a room opens, each placed instance gets its
-Variable Definitions, then its <strong>Create</strong> event, then its <strong>Instance Creation Code</strong>
-(next section). <strong>Room Start</strong> runs after all of them exist, so it is the place for code
-that needs the other instances.</p>
+<h4 id="the-game-loop">The game loop<a class="headerlink" href="#the-game-loop" title="Permanent link">&para;</a></h4>
+<p>Unlike a command-line program, a game does not normally run from the first line of
+your code to the last and then exit. GameMaker owns the <strong>game loop</strong>: it repeatedly
+updates the active instances and renders the result. Your event code is called at
+the appropriate phase. You do not write a <code>while</code> loop to keep the game running.</p>
+<p><img alt="The GameMaker game loop: Begin Step, alarms, Step, automatic motion and collisions, End Step, Draw, Draw GUI, then repeat" src="../../images/gamemaker/preview/game-loop.svg" /></p>
+<p>The tlDR Engine targets <strong>30 steps per second</strong>. At that rate, a step lasts roughly
+33 milliseconds. Each active instance with a Step event runs it once per update.
+Draw events render visible instances; the diagram leaves out optional event phases
+such as time sources and the additional Draw events.</p>
+<p><strong>Order matters.</strong> All Begin Step events run before the main Step events, and End
+Step follows them. If you need an object to follow another object's newly updated
+position, use End Step rather than relying on which instance gets its Step first.
+GameMaker does not guarantee the execution order of instances within the same
+Step event. Alarms count down after Begin Step and before Step.</p>
+<p>See the <a href="https://manual.gamemaker.io/lts/en/The_Asset_Editors/Object_Properties/Event_Order.htm">GameMaker manual: Event Order</a>
+for the full sequence.</p>
+<h4 id="a-small-experiment-move-an-instance">A small experiment: move an instance<a class="headerlink" href="#a-small-experiment-move-an-instance" title="Permanent link">&para;</a></h4>
+<p>Create a temporary object with a visible sprite of your own, put it in a test room,
+and add the following two events. This example uses GameMaker's built-in input
+function to explain its event model; the tlDR actors use the engine's own input and
+movement system.</p>
+<p><strong>Create</strong> (once per new instance):</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>move_speed = 2;
+</code></pre></div>
+<p><strong>Step</strong> (once per update):</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>if keyboard_check(vk_right) {
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>    x += move_speed;
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>}
+</code></pre></div>
+<p>Hold the right arrow. If the instance starts at x = 20, the first update moves it
+to 22, the second to 24, and the third to 26. Release the key and those updates stop
+changing x, but the Step event keeps running.</p>
+<p><img alt="Four snapshots of an instance moving two pixels per Step, with a calculation of 60 pixels per second at 30 steps per second" src="../../images/gamemaker/preview/step-movement.svg" /></p>
+<p>At the target rate of 30 steps per second, 2 pixels per step means 60 pixels per
+second. At 60 steps per second, the very same code moves 120 pixels per second.
+This is why the tutorial expresses many engine timings in steps. Sprite animation
+Fps is a separate setting; it does not change how often Step runs. Use this
+temporary object only to learn the event model, not to replace the party actor.</p>
+<h4 id="what-happens-when-a-room-starts">What happens when a room starts?<a class="headerlink" href="#what-happens-when-a-room-starts" title="Permanent link">&para;</a></h4>
+<p>For each new room-placed instance, GameMaker initializes its object variables,
+runs <strong>Create</strong>, and then executes that instance's <strong>Instance Creation Code</strong>.
+It then moves on to the next instance in the room's creation order. After the
+new instances are ready, Game Start runs if this is the first room of the game,
+then Room Creation Code, and finally <strong>Room Start</strong>.</p>
+<p><img alt="Room entry: instance A is initialized, then instance B; Game Start only on the first room, followed by Room Creation Code and Room Start" src="../../images/gamemaker/preview/room-event-order.svg" /></p>
+<p>This explains why Create should initialize the instance's own values, while
+Room Start is a better place for code that needs the other room instances.
+A persistent instance is not recreated when it travels to a new room, but it
+still receives Room Start. Restarting the game begins a new game run.</p>
+<p>Think of the events in three groups:</p>
+<ul>
+<li><strong>Lifecycle events:</strong> Create, Game Start, Room Start, Destroy and Clean Up.
+  They run at particular points in the lifetime of a game, room or instance.</li>
+<li><strong>Recurring events:</strong> Begin Step, Step, End Step and Draw phases run as
+  GameMaker updates and renders the game.</li>
+<li><strong>Triggered events:</strong> an Alarm runs when its countdown reaches zero, Animation
+  End when the animation finishes, and a User Event when your code calls it.</li>
+</ul>
 <h4 id="alarms">Alarms<a class="headerlink" href="#alarms" title="Permanent link">&para;</a></h4>
 <p>An alarm is a countdown in frames. <code>alarm[0] = 30</code> starts alarm 0 at 30; GameMaker
-takes one off every frame, and when it reaches zero it runs that instance's
+takes one off per step after Begin Step and before the main Step, and when it reaches zero it runs that instance's
 <strong>Alarm 0</strong> event, once. A value of <code>-1</code> means the alarm is off. Each instance has
 twelve, <code>alarm[0]</code> to <code>alarm[11]</code>.</p>
 <p>The engine uses them for short delays. The door warp is one: when the party walks in, it
@@ -2771,7 +2887,7 @@ engine lets you make a sign by writing almost nothing: your object's parent is
 <code>o_ow_sign</code>, and the sign's behaviour comes with it.</p>
 <p>When you add an event that the parent also has, yours <strong>replaces</strong> the parent's. To keep
 the parent's code and add to it, put this as the first line:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>event_inherited()
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>event_inherited()
 </code></pre></div>
 <p>GameMaker usually offers to write it for you when you add an inherited event; accept.
 Forgetting it is one of the most common reasons something "does nothing" in this engine.</p>
@@ -2860,11 +2976,11 @@ Select (<span class="keys"><kbd class="key-tab">Tab</kbd></span> + <span class="
 <h2 id="structs-and-constructors">Structs and constructors<a class="headerlink" href="#structs-and-constructors" title="Permanent link">&para;</a></h2>
 <p>Enemies, encounters, items and party members are not objects. They are <strong>structs</strong>: a bag
 of named fields. Every one starts like this:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>// scripts/rpg_enc_enemies/rpg_enc_enemies.gml
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>function rpg_enemy_sonso() : enemy() constructor {
-<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>    name = "Sonso"
-<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>    max_hp = 400
-<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>}
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>// scripts/rpg_enc_enemies/rpg_enc_enemies.gml
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>function rpg_enemy_sonso() : enemy() constructor {
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>    name = "Sonso"
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>    max_hp = 400
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>}
 </code></pre></div>
 <p>Three things are happening, and they are worth naming because you will write this shape
 many times:</p>
