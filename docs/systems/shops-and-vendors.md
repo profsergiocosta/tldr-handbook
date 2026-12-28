@@ -1,10 +1,12 @@
 # Shops and vendors
 
-Shops in DELTARUNE are memorable character moments: cozy theme music, animated shopkeeper portraits, interactive item catalogs, and rich conversational dialogue.
+A shop is a place where players exchange their in-game money (Dark Dollars, D$) for items. Selling exchanges owned items back for money; talking does not normally change money or inventory. A shopkeeper can also be a character who reveals information about the world.
+
+Before programming a store, distinguish **catalog** (what the store offers), **stock** (how many are left), **inventory** (what the party owns) and **money** (the balance in the active save). Buying a weapon puts it in the weapon inventory; the player still needs to equip it, as in [Items and equipment](items-and-equipment.md).
 
 tlDR Engine implements two distinct shopping systems:
 1. **Full Dedicated Shop Rooms** (`shop_start()`) — transitions to the dedicated shop screen (`o_shop`) with an animated shopkeeper, buy/sell menus, conversation topics, and contextual dialogue reactions.
-2. **Overworld Quick Shops / Vending Machines** (`shop_ow_start()`) — opens a lightweight purchasing overlay directly in the overworld without leaving the current room.
+2. **Overworld Shops / Vending Machines** (`shop_ow_start()`) — opens the same shop menu controller as an overlay in the current room, without a room transition. Configure the options to make it a simple vending machine if desired.
 
 This chapter covers the shop architecture, followed by a step-by-step tutorial to create a custom vendor and vending machine.
 
@@ -12,25 +14,19 @@ This chapter covers the shop architecture, followed by a step-by-step tutorial t
 
 ## How the shop system works
 
-A shop is defined as a struct inheriting from **`shop()`** (`scripts/shops/shops.gml`):
+A shop is defined as a struct inheriting from **`shop()`** (`scripts/shops/shops.gml`). The shop data is independent of the NPC or room used to open it. Both entry points eventually create an `o_shop` instance, which delegates each menu's input and drawing to the selected option.
 
-```mermaid
-graph TD
-    A["shop() Struct Definition"] --> B["Full Shop Room: shop_start()"]
-    A --> C["Overworld Vending: shop_ow_start()"]
-    B --> D["Buy Menu (shop_option_buy)"]
-    B --> E["Sell Menu (shop_option_sell)"]
-    B --> F["Talk Menu (shop_option_talk)"]
-    B --> G["Exit (shop_option_exit)"]
-```
+![One shop definition can open a full room or an overlay; both use o_shop and its buy, sell, talk and exit options](../images/systems/preview/shop-entry-points.svg)
+
+GameMaker provides the room transitions, instances and structs. The catalog, stock, option constructors and return-marker convention are implemented by the tlDR Engine.
 
 ### The 4 Standard Shop Options
 
 | Option Constructor | Purpose |
 |---|---|
 | **`new shop_option_buy(items, callback)`** | Catalog of items for sale, with dynamic dialogue reactions when purchasing, lacking funds, or when inventory is full. |
-| **`new shop_option_sell([callback])`** | Allows the player to sell consumables, weapons, or armor for Dark Dollars ($). |
-| **`new shop_option_talk(topics, [callback])`** | A submenu of lore topics and conversations that develop the shopkeeper's personality. |
+| **`new shop_option_sell([sell_options], [callback], [refuse_items])`** | Default categories: consumables, unequipped weapons, unequipped armor and storage. The callback supplies contextual dialogue. |
+| **`new shop_option_talk(topics, callback)`** | A submenu of lore topics and conversations that develop the shopkeeper's personality. |
 | **`new shop_option_exit(leave_text)`** | Closes the shop and returns the player to the overworld. |
 
 ---
@@ -44,7 +40,7 @@ Let's build a custom vendor — the **Starlight Cafe** — complete with items f
 ### Step 0 — Create your shop script
 
 1. In the GameMaker **Asset Browser**, right-click `scripts` → **Create** → **Script**.
-2. Name it **`rpg_shops`**. It uses the items from [Items and equipment](items-and-equipment.md), so make those first.
+2. Name it **`rpg_shops`**. It uses the items from [Items and equipment](items-and-equipment.md), so make those first. Delete only the new script’s default template. Steps 1–3 are consecutive fragments of **one constructor**: paste them in order without closing the constructor early, then compile after Step 3.
 
 ---
 
@@ -74,6 +70,10 @@ function shop_starlight_cafe() : shop() constructor {
 
 ---
 
+`shop_catalog` contains example structs describing the available items, not items the party already owns. Buying reconstructs a fresh item from its constructor.
+
+Stock for a limited item is read from `shop_in_stock` the first time and then tracked in the active save's `SHOP_DATA` by **shop constructor name and item constructor name** (`shop_get_in_stock`, `shop_data_item_eval`). Leaving and returning does not reset it; save the game to persist stock between sessions. Two vendors using the same shop constructor share that stock, even if each calls `new shop_starlight_cafe()`.
+
 ### Step 2 — Configure contextual buy and sell dialogue
 
 Shopkeepers react dynamically to the player's actions via `SHOP_TALK_CONTEXT` enum values:
@@ -99,7 +99,7 @@ Shopkeepers react dynamically to the player's actions via `SHOP_TALK_CONTEXT` en
         }),
         
         // --- SELL MENU ---
-        new shop_option_sell(function(context) {
+        new shop_option_sell(, function(context) {
             switch context {
                 case SHOP_TALK_CONTEXT.IDLE:
                     return "* Got something rare to trade in?";
@@ -107,8 +107,14 @@ Shopkeepers react dynamically to the player's actions via `SHOP_TALK_CONTEXT` en
                     return "* Pleasure doing business with you!";
                 case SHOP_TALK_CONTEXT.NO_ITEMS:
                     return "* You don't have anything to sell.";
+                case SHOP_TALK_CONTEXT.SELL_CONSUMABLE:
+                    return "* Which snack would you like to sell?";
+                case SHOP_TALK_CONTEXT.SELL_WEAPON:
+                    return "* Which weapon would you like to sell?";
+                case SHOP_TALK_CONTEXT.SELL_ARMOR:
+                    return "* Which armor would you like to sell?";
                 case SHOP_TALK_CONTEXT.REFUSE:
-                    return "* I cannot buy key items from you.";
+                    return "* I cannot buy that item.";
                 case SHOP_TALK_CONTEXT.CANCELED:
                     return "* Keeping your gear? Smart.";
             }
@@ -116,6 +122,19 @@ Shopkeepers react dynamically to the player's actions via `SHOP_TALK_CONTEXT` en
 ```
 
 ---
+
+The comma immediately after `shop_option_sell(` is intentional: it leaves the first parameter (the array of sell categories) at its default, so the function you supply occupies the second parameter, `_talk_gen`. Passing the callback as the first argument would replace the categories with a function. You can pass an explicit array instead if you need custom sale categories.
+
+For a consumable, the engine checks the price and routes a successful purchase to the bag or storage. The returned context controls the vendor's response:
+
+![The purchase decision branches on money and available consumable bag or storage space, then updates money and stock on success](../images/systems/preview/shop-buy-flow.svg)
+
+For example, with 500 D$ and room in the weapon inventory, buying the 450 D$ sword leaves 50 D$, adds one sword to the weapon inventory and reduces the available stock to zero. Selling it for 150 D$ leaves 200 D$; the sale removes the item but does not replenish the store's catalog.
+
+![Illustrative balance, equipment inventory and shop stock before buying the sword, after buying, and after selling it](../images/systems/preview/shop-transaction.svg)
+
+!!! warning "Check equipment capacity before testing purchases"
+    The diagram describes the consumable branch. In the engine revision used by this book, the separate non-consumable branch in `scripts/shop_options/shop_options.gml` can report `NO_SPACE` but still attempt `item_add()`, decrement stock and subtract money when its count check fails. Test weapon and armor purchases with free inventory slots. Before releasing a custom game, correct or guard that branch so an unsuccessful equipment purchase cannot charge the player. The book does not modify the engine itself.
 
 ### Step 3 — Add conversational talk topics
 
@@ -166,7 +185,11 @@ interaction_code = function() {
 };
 ```
 
-Make sure there is an **`o_dev_marker_land`** with `m_id = 1` in your room so Kris lands in front of the counter when leaving the shop!
+Place an **`o_dev_marker_land`** in the return room on its Instances layer, at a free walkable position in front of the counter. Set its `m_id = 1` (match `return_marker` in the code). It is a landing location, not an NPC or an exit trigger.
+
+![The full store moves to room_shop and uses the original room and marker ID to return; the overlay never changes rooms](../images/systems/preview/shop-return-marker.svg)
+
+The full shop always opens the engine's `room_shop`. The exit option uses the stored return room and marker ID; it faces the leader down by default unless you pass a different `return_direction` to `shop_start()`.
 
 ---
 
@@ -181,10 +204,12 @@ interaction_code = function() {
     quick_shop.bgm = undefined;        // Don't interrupt room music
     quick_shop.shopkeeper = undefined; // No shopkeeper portrait
     
-    // Open lightweight overworld shopping overlay
+    // Open the shop menu without changing rooms
     shop_ow_start(quick_shop);
 };
 ```
+
+This example deliberately uses the same catalog and stock as the cafe, but removes the presentation assets. To make a vending-only menu, write a separate shop constructor with just `shop_option_buy` and `shop_option_exit`; that also gives it its own stock record. On EXIT the overlay destroys `o_shop`, restoring the leader's movement without a room warp.
 
 ---
 
@@ -194,9 +219,9 @@ Run your game (`F5`) and test your new shop:
 
 - [ ] Interacting with the shopkeeper transitions cleanly to the shop screen with `mus_ex_hip_shop`.
 - [ ] The **BUY** menu displays the 3 items with their respective prices.
-- [ ] Buying the `Starlight Sword` reduces stock to `0` and shows `SOLD OUT`.
-- [ ] Attempting to buy without enough money displays the custom `NOT_ENOUGH` message.
-- [ ] The **TALK** menu displays your 3 topics and renders the formatted dialogue.
+- [ ] With 450 D$ or more and a free slot in the shared weapon inventory, buying the sword adds one weapon, deducts 450 D$ and shows SOLD OUT. Closing and reopening this store does not reset its stock.
+- [ ] Attempting to buy an in-stock item without enough money displays the custom `NOT_ENOUGH` message without removing money. Test full consumable bag with room in storage, then full bag and storage.
+- [ ] The **SELL** menu lists the categories and selling a candy credits 40 D$ and removes it. The TALK menu displays your 3 topics and renders the formatted dialogue.
 - [ ] Selecting **EXIT** returns the party to `o_dev_marker_land` in the overworld.
 
 ---
@@ -209,6 +234,7 @@ The base object `o_shop_shopkeep` is deliberately small: its Create event only s
 2. Create an object, set its **Sprite** to it and its **Parent** to **`o_shop_shopkeep`**.
 3. Add a **Step** event that animates only while talking:
    ```gml
+   image_speed = 0; // Step drives the animation, not automatic sprite playback
    if talking
        image_index = (image_index + 0.25) mod image_number;
    else
@@ -222,7 +248,9 @@ The base object `o_shop_shopkeep` is deliberately small: its Create event only s
    flavor_prefix = "{link(0, true, `o_shop_shopkeep`)}";
    ```
 
-Without the `{link(...)}` in `flavor_prefix`, `talking` never becomes `true` and the mouth never moves.
+![The text link activates the shopkeeper’s talking flag; the child Step chooses animated frames or the closed-mouth frame](../images/systems/preview/shopkeeper-animation.svg)
+
+The `flavor_prefix` link is used for the greeting and small-talk sidebar. For other dialogue, explicitly include the appropriate link tag if you want the portrait to animate. Without an appropriate link the text typer will not animate that portrait.
 
 ---
 
@@ -232,8 +260,11 @@ Without the `{link(...)}` in `flavor_prefix`, `talking` never becomes `true` and
 |---|---|
 | Exiting the shop puts Kris on the room's `o_dev_playermarker`, not at the counter | Missing `o_dev_marker_land` with matching `m_id` in the return room |
 | Shop items show cost 0 | `buy_price` was omitted or set to 0 in the item struct definition |
-| Shop crashes on talk option | Topic dialogue array was not formatted as string array or string |
-| Vending machine crashes | Used `shop_start()` instead of `shop_ow_start()` without setting return room |
+| Shop crashes on talk option | Check that each topic is a `__shop_talk_option` with a string or array answer and that the menu has a dialogue callback |
+| Vending machine changes rooms | Used `shop_start()` rather than `shop_ow_start()` |
+| SELL crashes or does not list categories | The callback was provided as the first parameter rather than the second of `shop_option_sell` |
+| Stock remains sold out after reopening | Intended: stock is stored by constructor names in the active save |
+| Portrait cycles even when silent | Set `image_speed = 0` when manually controlling `image_index` |
 
 ## Next
 
