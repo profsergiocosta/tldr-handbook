@@ -318,6 +318,9 @@ appear right in front of the crystal, move the marker to `(160, 140)`.
 
 ## How the engine plays music
 
+![Music slot 0 continues through rooms with identical music, pauses when battle starts, and resumes after victory; slot 1 carries battle music and is then emptied.](../images/save/preview/music-slot-lifecycle.svg)
+
+
 Before putting our songs in, this is how music works in the engine. It is short.
 
 - **One music player for the whole game.** `o_dev_musiccontrol` is **persistent**
