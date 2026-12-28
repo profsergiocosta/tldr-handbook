@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="377" viewBox="0 0 760 377" role="img" aria-labelledby="title desc"><title id="title">The fall spans two rooms</title><desc id="desc">The local cutscene ends at a room change; the persistent fader remains; the destination triggers the landing.</desc><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#627c92"/></marker></defs>
+<rect x="0" y="0" width="760" height="377" rx="0" fill="#f4f7fb" stroke="none" stroke-width="1.5"/>
+<text x="22" y="32" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#263238" text-anchor="start">The fall spans two rooms</text>
+<rect x="20" y="50" width="340" height="128" rx="8" fill="#fff" stroke="#c9d6e2" stroke-width="1.5"/>
+<text x="32" y="74" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#1565c0" text-anchor="start">Living room: local scene</text>
+<text x="32" y="98" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#47596b" text-anchor="start">Unlock door → move to (280, 62)</text>
+<text x="32" y="117" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#47596b" text-anchor="start">Fade screen to black</text>
+<text x="32" y="136" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#47596b" text-anchor="start">room_goto(room_dark_arrival)</text>
+<rect x="400" y="50" width="340" height="128" rx="8" fill="#fff" stroke="#c9d6e2" stroke-width="1.5"/>
+<text x="412" y="74" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#2e7d32" text-anchor="start">Dark arrival: new scene</text>
+<text x="412" y="98" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#47596b" text-anchor="start">Create Dark World actor</text>
+<text x="412" y="117" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#47596b" text-anchor="start">Trigger at (140, 120), scale 2 × 2</text>
+<text x="412" y="136" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#47596b" text-anchor="start">Spawn at (160, 150)</text>
+<path d="M360 115L400 115" fill="none" stroke="#627c92" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="20" y="194" width="720" height="45" rx="8" fill="#263238" stroke="#263238" stroke-width="1.5"/>
+<text x="380" y="222" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#fff" text-anchor="middle">Persistent o_fader carries the black screen across the room change</text>
+<rect x="20" y="254" width="220" height="93" rx="8" fill="#fff" stroke="#c9d6e2" stroke-width="1.5"/>
+<text x="32" y="278" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#007c91" text-anchor="start">Above the screen</text>
+<text x="32" y="302" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#47596b" text-anchor="start">yoff = −200</text>
+<text x="32" y="321" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#47596b" text-anchor="start">World y stays 150</text>
+<rect x="270" y="254" width="220" height="93" rx="8" fill="#fff" stroke="#c9d6e2" stroke-width="1.5"/>
+<text x="282" y="278" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#007c91" text-anchor="start">Fall</text>
+<text x="282" y="302" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#47596b" text-anchor="start">Animate −200 → 0</text>
+<text x="282" y="321" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#47596b" text-anchor="start">Only drawing moves</text>
+<rect x="520" y="254" width="220" height="93" rx="8" fill="#fff" stroke="#c9d6e2" stroke-width="1.5"/>
+<text x="532" y="278" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#2e7d32" text-anchor="start">Land</text>
+<text x="532" y="302" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#47596b" text-anchor="start">s_landed → get up</text>
+<text x="532" y="321" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#47596b" text-anchor="start">Unlock controls</text>
+<path d="M240 300L270 300" fill="none" stroke="#627c92" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M490 300L520 300" fill="none" stroke="#627c92" stroke-width="2" marker-end="url(#arrow)"/>
+</svg>
