@@ -1,6 +1,6 @@
 # Cutscenes and camera
 
-In tlDR Engine, cinematic sequences are not hardcoded timers or complex timeline assets. They are built using an asynchronous **event queue** (`scripts/cutscenes/cutscenes.gml`). You queue up a list of actions — dialogues, actor movements, sound effects, camera pans, variable changes — and the engine executes them sequentially frame-by-frame.
+In tlDR Engine, cinematic sequences are not hardcoded timers or complex timeline assets. They are built using an asynchronous **event queue** (`scripts/cutscenes/cutscenes.gml`). You queue up a list of actions — dialogues, actor movements, sound effects, camera pans, variable changes — and the engine starts them in queue order, waiting for events that have a resume condition. Instantaneous events can finish within the same callback.
 
 This chapter covers how the cutscene queue works, then a step-by-step tutorial for your first scripted scene, and then the building blocks for bigger ones. The full lists of functions and arguments are in the [cutscene reference](../reference/cutscene-functions.md).
 
@@ -12,29 +12,21 @@ When you call `cutscene_create()`, the engine instantiates a `cutscene` struct (
 
 When you call `cutscene_play()`, the engine starts a continuous `time_source` loop:
 
-```mermaid
-graph LR
-    A["cutscene_create()"] --> B["Queue Events: move, dialogue, camera..."]
-    B --> C["cutscene_play()"]
-    C --> D["Execute Event 0"]
-    D --> E{"Resume condition met?"}
-    E -- No --> D
-    E -- Yes --> F["Destroy Event 0 & Pop next"]
-    F --> D
-    F -- Queue empty --> G["Destroy Cutscene & Resume normal play"]
-```
+![The cutscene is built before playback; each event calls once, checks its resume condition, steps while waiting, and finishes before the next event starts](../images/overworld/preview/cutscene-queue.svg)
 
 Each event has four optional stages (`scripts/cutscene_events/cutscene_events.gml:6`):
 1. **`call`**: Executed immediately when the event begins.
-2. **`step`**: Executed every single frame while the event is active.
+2. **`step`**: Executed on subsequent callbacks while the active event’s resume condition remains false.
 3. **`resume_condition`**: A function returning `true` when the event is finished (e.g. when a dialogue window closes or an actor arrives at its destination).
-4. **`finish`**: Executed right before the event is deleted from memory.
+4. **`finish`**: Executed when the event finishes, before the queue moves on.
+
+When no condition is defined (or it is already true), the event finishes immediately. Several such events can run in the same callback. Ending the queue does not automatically restore movement or following; queue those actions explicitly.
 
 ---
 
 ## The fundamental rule: always open and close cleanly
 
-Every cutscene trigger follows this mandatory structure:
+For a scene that locks player input and moves party members independently, use this structure. A simple dialogue-only scene need not detach the party:
 
 ```gml
 cutscene_create();
@@ -59,7 +51,7 @@ cutscene_play();                // 6. Launch the queue
 A character walks in a cutscene with `cutscene_actor_move(who, movement)`. The *movement* says where to go and how long to take, and you build it with `new actor_movement(x, y, frames)`:
 
 ```gml
-// walk to room position (240, 180) in 30 frames (one second)
+// walk to room position (240, 180) in 30 frames (half a second at 60 FPS)
 cutscene_actor_move(susie, new actor_movement(240, 180, 30))
 ```
 
@@ -69,15 +61,11 @@ By default the cutscene waits until the character arrives. A few more arguments 
 
 ## Tutorial: Your first cutscene in 6 steps
 
-Let's build a simple, classic DELTARUNE scene: as Kris walks down a hallway, Susie spots something, breaks formation, sprints ahead, turns around to face Kris, says a line with an emotion portrait, and then rejoins the party. The scene will only play once per save file.
+Let's build a simple, classic DELTARUNE scene: as Kris walks down a hallway, Susie spots something, breaks formation, sprints ahead, turns around to face Kris, says a line with an emotion portrait, and then rejoins the party. The memory flag prevents replay during the session and is preserved when you save the game.
 
-```mermaid
-graph LR
-    A["Kris steps on Trigger"] --> B["Freeze Input & Detach Followers"]
-    B --> C["Susie sprints forward (snd_exclamation)"]
-    C --> D["Susie faces Kris: Dialogue with portrait"]
-    D --> E["Reattach party & Restore control"]
-```
+Before testing, ensure Susie is in the active party (use ++tab++ + ++p++ if needed) and place the trigger where there are at least 60 free pixels of floor to the right of the leader.
+
+![Storyboard of a trigger locking input, moving a companion ahead of the leader, waiting for dialogue, then restoring the party and player control](../images/overworld/preview/cutscene-storyboard.svg)
 
 ### Step 0 — Place the trigger object in your room
 
@@ -94,7 +82,7 @@ Add a check at the very top using the engine's memory system (`scripts/memories/
 
 ```gml
 // If this cutscene already triggered in this save file, destroy the trigger immediately
-if memory_get("cutscenes", id) {
+if memory_get("cutscenes", "sanctuary_susie_scene") {
     instance_destroy();
     exit;
 }
@@ -102,12 +90,12 @@ if memory_get("cutscenes", id) {
 
 ### Step 2 — Define `trigger_code` and lock controls
 
-When Kris walks into the trigger, we record the memory flag and lock the player's movement:
+When Kris walks into the trigger, we record the memory flag and queue actions to lock the player’s movement. Use the same unique key in the check and the write:
 
 ```gml
 trigger_code = function() {
-    // 1. Mark as completed in save memory
-    memory_set("cutscenes", id, true);
+    // 1. Mark as started in game memory
+    memory_set("cutscenes", "sanctuary_susie_scene", true);
     
     // 2. Open the cutscene queue
     cutscene_create();
@@ -166,13 +154,13 @@ Here is the entire script inside your `o_trigger` Creation Code:
 
 ```gml
 // Instance Creation Code of o_trigger in your room
-if memory_get("cutscenes", id) {
+if memory_get("cutscenes", "sanctuary_susie_scene") {
     instance_destroy();
     exit;
 }
 
 trigger_code = function() {
-    memory_set("cutscenes", id, true);
+    memory_set("cutscenes", "sanctuary_susie_scene", true);
     
     cutscene_create();
     cutscene_player_canmove(false);
@@ -259,12 +247,14 @@ for (var i = 0; i < party_length(true); i++) {
     var target_y = 150;
     var is_last = (i == party_length(true) - 1);
     
-    // Only the last member has wait = true, synchronizing group arrival
+    // Only the last member has wait = true; all moves use 30 frames
     cutscene_actor_move(member, new actor_movement(target_x, target_y, 30,,, DIR.DOWN), is_last);
 }
 ```
 
-This pattern (used in `room_test_cutscene`, `rooms/room_test_cutscene/InstanceCreationCode_inst_172DAEE9.gml`) triggers all movements on the exact same frame, while keeping the cutscene queue paused until the full party reaches formation.
+This pattern (used in `room_test_cutscene`, `rooms/room_test_cutscene/InstanceCreationCode_inst_172DAEE9.gml`) starts the non-waiting moves without pausing the queue, then waits for the final actor’s movement instance to finish. With equal durations and uninterrupted movements, they can arrive together. The last wait does not check all the other actors: if their durations differ, add an explicit wait for the longest movement or a condition that checks all movers.
+
+![Two movement timelines compare waiting for each actor in sequence with starting both concurrently and waiting for actor B](../images/overworld/preview/movement-timelines.svg)
 
 ---
 
@@ -291,7 +281,9 @@ cutscene_actor_override(party_get_inst("susie"), false);
 
 ### 4. Camera choreography
 
-By default, the global camera (`o_camera`) locks onto `get_leader()`. In cutscenes, you can detach the camera and glide it anywhere across the room.
+By default, the global camera (`o_camera`) locks onto `get_leader()`. In cutscenes, you can detach the camera and glide it across the room, subject to camera confinement. This changes the visible region, not the positions of actors or scenery.
+
+![Camera follows the leader, detaches to pan toward a landmark, then returns to the leader in the same room](../images/overworld/preview/camera-pan.svg)
 
 ```gml
 // 1. Detach target so camera doesn't fight the pan
@@ -338,7 +330,7 @@ cutscene_func(party_heal, ["kris", 50]);
 | Player can walk away during dialogue | Missing `cutscene_player_canmove(false)` |
 | Actor walks in place forever | The `target_x` or `target_y` in `actor_movement` is inside an `o_block` collision |
 | Sprite change is ignored by the character | Did not call `cutscene_actor_override(inst, true)` before setting `sprite_index` |
-| Cutscene repeats every time you walk into the room | Did not save memory state with `memory_set("cutscenes", id, true)` and check `memory_get(...)` |
+| Cutscene repeats every time you walk into the room | Did not save memory state with `memory_set("cutscenes", "sanctuary_susie_scene", true)` and check `memory_get(...)` |
 | Camera snaps violently instead of panning smoothly | Forgot to set `o_camera.target = noone` before calling `cutscene_camera_pan()` |
 
 ## Next
