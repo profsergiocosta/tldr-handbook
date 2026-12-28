@@ -16,6 +16,8 @@ Create an object with **Parent: `o_enc_bullet`**, then override one of three eve
 | `Other_11.gml` | **how it looks** | this is the draw event, not `Draw` |
 | `Other_10.gml` | **what happens on hit** | this is where colour, i-frames and damage are handled |
 
+![Custom bullets inherit the base and selectively override Step, User Event 1 for drawing, or User Event 0 for hits](../images/battle-system/preview/custom-bullet-events.svg)
+
 The base's `Draw_0` decides *where* to draw — screen or box surface — and then calls `event_user(1)`. That is why custom visuals go in `Other_11`.
 
 ### A minimal custom bullet
@@ -45,9 +47,9 @@ draw_self()
 
 ### Homing done properly
 
-The naive version — recalculating `direction` toward the soul every frame — makes a bullet that is impossible to dodge, which is not a difficulty setting, it is a broken fight.
+Recalculating `direction` directly toward the soul every frame can make a fast projectile nearly impossible to dodge. If you want a tracking attack, give the player an opportunity to react and limit the projectile’s speed or turn rate.
 
-The engine's own homing bullet, `o_enc_bullet_dark`, does something better: it accepts a `homing_target` in its creation struct and steers with `friction` and a shrinking scale, so it curves rather than snaps. Read its Create event for the full technique.
+The engine's own homing bullet, `o_enc_bullet_dark`, does something better: it accepts a `homing_target` in its creation struct and limits heading changes in Step (adjusting by four degrees when the angular difference exceeds two). Read its Create and Step events; the exact direction calculation is specific to that attack. A generic homing bullet can use the same idea of limiting the turn rate.
 
 For most cases, **aim once at spawn**:
 
@@ -79,6 +81,8 @@ a._start()
 anime_set_loop(a, true)
 ```
 
+![Three alternatives: aim once at the initial target position, gradually steer a path, or animate x across timed keyframes](../images/battle-system/preview/bullet-paths.svg)
+
 The pattern is: `animate(...)` with `start = false`, chain more keyframes with `_add`, then `_start()`. `anime_set_loop` makes it repeat.
 
 Available curves are in `anime_curve` (`scripts/anime_functions/anime_functions.gml`): `linear`, `quad_*`, `cubic_*`, `quart_*`, `quint_*`, `expo_*`, `sine_*`, `circ_*`, `back_*`, `elastic_*`, `bounce_*`, `hold` — each with `_in`, `_out` and `_in_out` variants.
@@ -101,6 +105,8 @@ assign_unique_patterns = true      // default
 ```
 
 The base's **User Event 2** shuffles the pool and assigns `pattern` — using `??=`, so it only fills a pattern you have not already set. With `assign_unique_patterns` on, several enemies of the same type try to get *different* patterns rather than all rolling the same one.
+
+![Pattern selection uses a preassigned state value when present or chooses from the pool when undefined](../images/battle-system/preview/pattern-selection.svg)
 
 Then branch in the Step, exactly as Sonso branches on mood:
 
@@ -130,7 +136,15 @@ Some enemies should not have their own turn — they augment someone else's. Tha
 
 `__support_init_default()` marks this turn as support if any non-support turn object already exists. `__support_destroy_check()` then destroys it once no main turn remains. The net effect: **a support enemy adds bullets to whatever the main enemy is doing, and disappears when the main attack ends.**
 
-The template is `o_turn_default_dark`:
+The template is `o_turn_default_dark`. It sets `timer_end = undefined` in Create — an important step because the base default is 60. Here is a shorter main-turn version (the engine example uses a longer limit):
+
+![Timeline of a main attack and a support attack that ends after checking that the last main turn ended](../images/battle-system/preview/support-lifetime.svg)
+
+```gml
+// Create_0.gml
+event_inherited()
+timer_end = undefined
+```
 
 ```gml
 // Other_10.gml
@@ -157,7 +171,7 @@ if timer % _period == 0 {
 __support_destroy_check();
 ```
 
-Note the shape: the support turn has **no timer of its own**. It lives exactly as long as the main attack does.
+Note the shape: the support turn has **no automatic timer limit** (its elapsed `timer` still counts up). It lives exactly as long as the main attack does.
 
 ---
 
@@ -268,6 +282,8 @@ if timer > 30 && !instance_exists(o_enc_bullet)
 __support_destroy_check()
 ```
 
+This example assumes only one controller creates bullets. Give projectiles an explicit lifetime or an offscreen cleanup rule so the condition can become true. In a multi-controller fight, track each turn’s own bullet IDs instead of waiting for all bullets of the parent type.
+
 !!! danger "The most common way to freeze a battle"
     `timer_end = undefined` with no exit condition means the turn never ends and the fight locks up. If you use it, write the `instance_destroy()` in the same sitting. The console command `encounter_end` gets you out while testing.
 
@@ -287,7 +303,7 @@ Turning these up on wide, slow bullets invites the player into the pattern. Turn
 `time_points` only applies to turn objects with `shorten_by_tension = true` (the default). Set it to `false` on a scripted attack whose timing must not change.
 
 !!! info "The design test"
-    If a pattern cannot be grazed at all, the player earns no TP, cannot cast, and the fight flattens out. Ask of every attack: **where is the reward for playing close?**
+    If a pattern cannot be grazed, it provides no TP through that route. The player can still gain TP through DEFEND or other mechanics. Plan where TP should come from rather than accidentally starving spell users. Ask of every attack: **where is the reward for playing close?**
 
 ---
 
@@ -328,6 +344,8 @@ Two things differ from what you might expect, and both matter:
 
 1. The struct is applied **after** the Create event runs, so it overrides defaults instead of being overwritten by them.
 2. It only assigns fields that **already exist** on the instance. Inventing a new field in the struct is **silently ignored**.
+
+![The wrapper invokes native creation and the Create event first, then applies existing fields and ignores undeclared fields](../images/battle-system/preview/post-create-values.svg)
 
 That second rule catches everyone once. If you need to attach your own data to an instance, either declare the variable in that object's Create event first, or assign it after creation:
 
@@ -383,7 +401,7 @@ Before you call a pattern finished:
 - [ ] Can it be dodged cleanly once the player understands it?
 - [ ] Does the first second give time to react — nothing spawns on top of the soul?
 - [ ] Is there somewhere worth grazing?
-- [ ] If it uses `BLUE` or `ORANGE`, is the bullet big or dense enough to force the rule? A small blue bullet just gets dodged and teaches nothing.
+- [ ] If it uses `BLUE` or `ORANGE`, does the pattern clearly teach the contact rule, with enough warning and a fair response window?
 - [ ] Does it look like it came from *this* creature, and not from a bullet library?
 - [ ] Does the turn object clean up everything it spawned?
 - [ ] Does the turn actually end — every path, including the ones you did not plan?
