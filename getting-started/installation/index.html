@@ -2418,6 +2418,8 @@
 <p>The engine code is MIT licensed. When distributing your own game, use art, music, fonts and other assets that you made or have permission to distribute; the engine code license does not automatically license third-party content.</p>
 <h2 id="getting-the-project">Getting the project<a class="headerlink" href="#getting-the-project" title="Permanent link">&para;</a></h2>
 <p>The engine's author asks you <strong>not</strong> to just download or clone the repository. Create a repository of your own and pull the engine into it, so that you can take future updates with a normal <code>git pull</code> (see <a href="#updating-the-engine">Updating the engine</a> below).</p>
+<p><img alt="The upstream engine repository is fetched into a local working copy, and the local project is pushed to the student’s own GitHub repository" src="../../images/getting-started/preview/repository-workflow.svg" /></p>
+<p>Both methods below give you the same layout. The local project is where you open the <code>.yyp</code> file and make changes; your own GitHub repository stores your progress. The upstream engine remains a separate source of updates.</p>
 <h3 id="using-github-desktop-windows-or-macos">Using GitHub Desktop (Windows or macOS)<a class="headerlink" href="#using-github-desktop-windows-or-macos" title="Permanent link">&para;</a></h3>
 <ol>
 <li>Install <a href="https://desktop.github.com/">GitHub Desktop</a> if you do not have it.</li>
@@ -2431,7 +2433,7 @@
 <p>The official documentation writes the second command with a URL instead of <code>FETCH_HEAD</code>; <code>git reset</code> needs a commit, so <code>FETCH_HEAD</code> (the commit you just fetched) is what actually works.</p>
 </li>
 <li>
-<p>Publish your repository with the big <strong>Publish</strong> button in GitHub Desktop (press <em>Fetch origin</em> first if you cannot see it).</p>
+<p>Push the imported history to your own repository using <strong>Push origin</strong> in GitHub Desktop. If you have not created a remote repository yet, publish it first. Check the repository name before pushing; it should be your repository, not the engine’s.</p>
 </li>
 </ol>
 <h3 id="using-git-from-a-terminal-including-ubuntu">Using Git from a terminal (including Ubuntu)<a class="headerlink" href="#using-git-from-a-terminal-including-ubuntu" title="Permanent link">&para;</a></h3>
