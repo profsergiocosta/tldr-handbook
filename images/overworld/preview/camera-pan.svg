@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="303" viewBox="0 0 760 303" role="img" aria-labelledby="title desc">
+<title id="title">Camera pan</title>
+<desc id="desc">Three views of the same room: camera follows the leader; detached camera pans to landmark; camera pans back and reattaches to the leader. The room and actors do not move during a camera-only pan.</desc>
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4.5 0 9Z" fill="#627c92"/></marker></defs>
+<rect x="1" y="1" width="758" height="301" rx="20" fill="#f4f7fb" stroke="#c9d6e2" stroke-width="2"/>
+<text x="30" y="43" font-family="Inter, Arial, sans-serif" font-size="28" font-weight="700" fill="#263238" text-anchor="start">Camera movement is not actor movement</text>
+<text x="30" y="72" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="400" fill="#47596b" text-anchor="start">Three views of the same room</text>
+<text x="138" y="109" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="700" fill="#263238" text-anchor="middle">Follow leader</text>
+<rect x="30" y="122" width="226" height="106" rx="5" fill="#dce9e8" stroke="#7fa5a8" stroke-width="1.5"/>
+<rect x="190" y="150" width="37" height="43" rx="5" fill="#d5c9ec" stroke="#70549a" stroke-width="1.5"/>
+<text x="208" y="144" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="600" fill="#70549a" text-anchor="middle">Landmark</text>
+<circle cx="79" cy="182" r="8" fill="#1565c0"/>
+<rect x="42" y="132" width="102" height="86" rx="2" fill="none" stroke="#007c91" stroke-width="3"/>
+<text x="143" y="251" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#007c91" text-anchor="middle">target = leader</text>
+<text x="375" y="109" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="700" fill="#263238" text-anchor="middle">Pan to landmark</text>
+<rect x="267" y="122" width="226" height="106" rx="5" fill="#dce9e8" stroke="#7fa5a8" stroke-width="1.5"/>
+<rect x="427" y="150" width="37" height="43" rx="5" fill="#d5c9ec" stroke="#70549a" stroke-width="1.5"/>
+<text x="445" y="144" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="600" fill="#70549a" text-anchor="middle">Landmark</text>
+<circle cx="316" cy="182" r="8" fill="#1565c0"/>
+<rect x="379" y="132" width="102" height="86" rx="2" fill="none" stroke="#007c91" stroke-width="3"/>
+<text x="380" y="251" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#007c91" text-anchor="middle">target = noone</text>
+<text x="612" y="109" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="700" fill="#263238" text-anchor="middle">Pan back &amp; follow</text>
+<rect x="504" y="122" width="226" height="106" rx="5" fill="#dce9e8" stroke="#7fa5a8" stroke-width="1.5"/>
+<rect x="664" y="150" width="37" height="43" rx="5" fill="#d5c9ec" stroke="#70549a" stroke-width="1.5"/>
+<text x="682" y="144" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="600" fill="#70549a" text-anchor="middle">Landmark</text>
+<circle cx="553" cy="182" r="8" fill="#1565c0"/>
+<rect x="516" y="132" width="102" height="86" rx="2" fill="none" stroke="#007c91" stroke-width="3"/>
+<text x="617" y="251" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#007c91" text-anchor="middle">target = leader</text>
+<path d="M257 175H265" fill="none" stroke="#627c92" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M494 175H502" fill="none" stroke="#627c92" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="380" y="285" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="400" fill="#47596b" text-anchor="middle">The outline is the camera’s visible region; the room stays in place.</text>
+</svg>

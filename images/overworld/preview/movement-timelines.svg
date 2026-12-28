@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="395" viewBox="0 0 760 395" role="img" aria-labelledby="title desc">
+<title id="title">Sequential and concurrent movement</title>
+<desc id="desc">With wait=true on both moves, the second begins after the first completes. With wait=false on A, B can start without waiting. B has wait=true, so the queue waits for B only. Equal-duration uninterrupted movements can arrive together.</desc>
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4.5 0 9Z" fill="#627c92"/></marker></defs>
+<rect x="1" y="1" width="758" height="393" rx="20" fill="#f4f7fb" stroke="#c9d6e2" stroke-width="2"/>
+<text x="30" y="43" font-family="Inter, Arial, sans-serif" font-size="28" font-weight="700" fill="#263238" text-anchor="start">Two actors: sequential or concurrent?</text>
+<text x="30" y="72" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="400" fill="#47596b" text-anchor="start">Idealized timeline • both moves last 30 frames</text>
+<text x="30" y="102" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="700" fill="#263238" text-anchor="start">Both moves wait = true</text>
+<path d="M195 115v79" stroke="#c9d6e2" stroke-dasharray="4 3"/>
+<text x="195" y="212" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#47596b" text-anchor="middle">0</text>
+<path d="M439 115v79" stroke="#c9d6e2" stroke-dasharray="4 3"/>
+<text x="439" y="212" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#47596b" text-anchor="middle">30</text>
+<path d="M683 115v79" stroke="#c9d6e2" stroke-dasharray="4 3"/>
+<text x="683" y="212" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#47596b" text-anchor="middle">60</text>
+<text x="30" y="149" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="700" fill="#1565c0" text-anchor="start">Actor A</text>
+<text x="30" y="186" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="700" fill="#70549a" text-anchor="start">Actor B</text>
+<rect x="195" y="127" width="244" height="26" rx="5" fill="#cbe2fa" stroke="#1565c0" stroke-width="1.5"/>
+<rect x="439" y="164" width="244" height="26" rx="5" fill="#eadff8" stroke="#70549a" stroke-width="1.5"/>
+<text x="317" y="146" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#1565c0" text-anchor="middle">Moving</text>
+<text x="561" y="183" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#70549a" text-anchor="middle">Moving</text>
+<path d="M683 121V194" stroke="#2e7d32" stroke-width="2.5"/>
+<text x="675" y="123" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="700" fill="#2e7d32" text-anchor="end">Queue resumes</text>
+<text x="30" y="241" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="700" fill="#263238" text-anchor="start">A: wait = false   •   B: wait = true</text>
+<path d="M195 254v79" stroke="#c9d6e2" stroke-dasharray="4 3"/>
+<text x="195" y="351" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#47596b" text-anchor="middle">0</text>
+<path d="M439 254v79" stroke="#c9d6e2" stroke-dasharray="4 3"/>
+<text x="439" y="351" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#47596b" text-anchor="middle">30</text>
+<path d="M683 254v79" stroke="#c9d6e2" stroke-dasharray="4 3"/>
+<text x="683" y="351" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#47596b" text-anchor="middle">60</text>
+<text x="30" y="288" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="700" fill="#1565c0" text-anchor="start">Actor A</text>
+<text x="30" y="325" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="700" fill="#70549a" text-anchor="start">Actor B</text>
+<rect x="195" y="266" width="244" height="26" rx="5" fill="#cbe2fa" stroke="#1565c0" stroke-width="1.5"/>
+<rect x="195" y="303" width="244" height="26" rx="5" fill="#eadff8" stroke="#70549a" stroke-width="1.5"/>
+<text x="317" y="285" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#1565c0" text-anchor="middle">Moving</text>
+<text x="317" y="322" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#70549a" text-anchor="middle">Moving</text>
+<path d="M439 260V333" stroke="#2e7d32" stroke-width="2.5"/>
+<text x="431" y="262" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="700" fill="#2e7d32" text-anchor="end">Queue resumes</text>
+<text x="30" y="380" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="400" fill="#47596b" text-anchor="start">Only the last waiting actor is checked; unequal durations may finish at different times.</text>
+</svg>

@@ -2680,29 +2680,22 @@
 
 
 <h1 id="cutscenes-and-camera">Cutscenes and camera<a class="headerlink" href="#cutscenes-and-camera" title="Permanent link">&para;</a></h1>
-<p>In tlDR Engine, cinematic sequences are not hardcoded timers or complex timeline assets. They are built using an asynchronous <strong>event queue</strong> (<code>scripts/cutscenes/cutscenes.gml</code>). You queue up a list of actions — dialogues, actor movements, sound effects, camera pans, variable changes — and the engine executes them sequentially frame-by-frame.</p>
+<p>In tlDR Engine, cinematic sequences are not hardcoded timers or complex timeline assets. They are built using an asynchronous <strong>event queue</strong> (<code>scripts/cutscenes/cutscenes.gml</code>). You queue up a list of actions — dialogues, actor movements, sound effects, camera pans, variable changes — and the engine starts them in queue order, waiting for events that have a resume condition. Instantaneous events can finish within the same callback.</p>
 <p>This chapter covers how the cutscene queue works, then a step-by-step tutorial for your first scripted scene, and then the building blocks for bigger ones. The full lists of functions and arguments are in the <a href="../../reference/cutscene-functions/">cutscene reference</a>.</p>
 <hr />
 <h2 id="how-the-cutscene-queue-works">How the cutscene queue works<a class="headerlink" href="#how-the-cutscene-queue-works" title="Permanent link">&para;</a></h2>
 <p>When you call <code>cutscene_create()</code>, the engine instantiates a <code>cutscene</code> struct (<code>scripts/cutscenes/cutscenes.gml:3</code>) and binds it as <code>global.current_cutscene</code>. Every subsequent <code>cutscene_*</code> helper pushes an event into its internal <code>queue</code> array.</p>
 <p>When you call <code>cutscene_play()</code>, the engine starts a continuous <code>time_source</code> loop:</p>
-<pre class="mermaid"><code>graph LR
-    A["cutscene_create()"] --&gt; B["Queue Events: move, dialogue, camera..."]
-    B --&gt; C["cutscene_play()"]
-    C --&gt; D["Execute Event 0"]
-    D --&gt; E{"Resume condition met?"}
-    E -- No --&gt; D
-    E -- Yes --&gt; F["Destroy Event 0 &amp; Pop next"]
-    F --&gt; D
-    F -- Queue empty --&gt; G["Destroy Cutscene &amp; Resume normal play"]</code></pre>
+<p><img alt="The cutscene is built before playback; each event calls once, checks its resume condition, steps while waiting, and finishes before the next event starts" src="../../images/overworld/preview/cutscene-queue.svg" /></p>
 <p>Each event has four optional stages (<code>scripts/cutscene_events/cutscene_events.gml:6</code>):
 1. <strong><code>call</code></strong>: Executed immediately when the event begins.
-2. <strong><code>step</code></strong>: Executed every single frame while the event is active.
+2. <strong><code>step</code></strong>: Executed on subsequent callbacks while the active event’s resume condition remains false.
 3. <strong><code>resume_condition</code></strong>: A function returning <code>true</code> when the event is finished (e.g. when a dialogue window closes or an actor arrives at its destination).
-4. <strong><code>finish</code></strong>: Executed right before the event is deleted from memory.</p>
+4. <strong><code>finish</code></strong>: Executed when the event finishes, before the queue moves on.</p>
+<p>When no condition is defined (or it is already true), the event finishes immediately. Several such events can run in the same callback. Ending the queue does not automatically restore movement or following; queue those actions explicitly.</p>
 <hr />
 <h2 id="the-fundamental-rule-always-open-and-close-cleanly">The fundamental rule: always open and close cleanly<a class="headerlink" href="#the-fundamental-rule-always-open-and-close-cleanly" title="Permanent link">&para;</a></h2>
-<p>Every cutscene trigger follows this mandatory structure:</p>
+<p>For a scene that locks player input and moves party members independently, use this structure. A simple dialogue-only scene need not detach the party:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>cutscene_create();
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>cutscene_player_canmove(false); // 1. Freeze player input
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>cutscene_party_follow(false);   // 2. Detach followers so they don't fight custom movement
@@ -2721,18 +2714,15 @@
 <hr />
 <h2 id="moving-characters-actor_movement">Moving characters: <code>actor_movement</code><a class="headerlink" href="#moving-characters-actor_movement" title="Permanent link">&para;</a></h2>
 <p>A character walks in a cutscene with <code>cutscene_actor_move(who, movement)</code>. The <em>movement</em> says where to go and how long to take, and you build it with <code>new actor_movement(x, y, frames)</code>:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>// walk to room position (240, 180) in 30 frames (one second)
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>// walk to room position (240, 180) in 30 frames (half a second at 60 FPS)
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>cutscene_actor_move(susie, new actor_movement(240, 180, 30))
 </code></pre></div>
 <p>By default the cutscene waits until the character arrives. A few more arguments can set the facing direction, make the position relative, or make it a jump; you will see <code>,,, DIR.RIGHT</code> in the tutorial, which skips two arguments and sets the direction. Every argument and the movement patterns (relative, waypoints, jumps) are in the <a href="../../reference/cutscene-functions/#actor_movement">cutscene reference</a>.</p>
 <hr />
 <h2 id="tutorial-your-first-cutscene-in-6-steps">Tutorial: Your first cutscene in 6 steps<a class="headerlink" href="#tutorial-your-first-cutscene-in-6-steps" title="Permanent link">&para;</a></h2>
-<p>Let's build a simple, classic DELTARUNE scene: as Kris walks down a hallway, Susie spots something, breaks formation, sprints ahead, turns around to face Kris, says a line with an emotion portrait, and then rejoins the party. The scene will only play once per save file.</p>
-<pre class="mermaid"><code>graph LR
-    A["Kris steps on Trigger"] --&gt; B["Freeze Input &amp; Detach Followers"]
-    B --&gt; C["Susie sprints forward (snd_exclamation)"]
-    C --&gt; D["Susie faces Kris: Dialogue with portrait"]
-    D --&gt; E["Reattach party &amp; Restore control"]</code></pre>
+<p>Let's build a simple, classic DELTARUNE scene: as Kris walks down a hallway, Susie spots something, breaks formation, sprints ahead, turns around to face Kris, says a line with an emotion portrait, and then rejoins the party. The memory flag prevents replay during the session and is preserved when you save the game.</p>
+<p>Before testing, ensure Susie is in the active party (use <span class="keys"><kbd class="key-tab">Tab</kbd></span> + <span class="keys"><kbd class="key-p">P</kbd></span> if needed) and place the trigger where there are at least 60 free pixels of floor to the right of the leader.</p>
+<p><img alt="Storyboard of a trigger locking input, moving a companion ahead of the leader, waiting for dialogue, then restoring the party and player control" src="../../images/overworld/preview/cutscene-storyboard.svg" /></p>
 <h3 id="step-0-place-the-trigger-object-in-your-room">Step 0 — Place the trigger object in your room<a class="headerlink" href="#step-0-place-the-trigger-object-in-your-room" title="Permanent link">&para;</a></h3>
 <ol>
 <li>Open your room in the GameMaker Room Editor (e.g. the sanctuary you built in <a href="../your-first-room/">Your first room</a>).</li>
@@ -2744,16 +2734,16 @@
 <p>Double-click the <code>o_trigger</code> instance to open its <strong>Instance Creation Code</strong>.</p>
 <p>Add a check at the very top using the engine's memory system (<code>scripts/memories/memories.gml</code>):</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>// If this cutscene already triggered in this save file, destroy the trigger immediately
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>if memory_get("cutscenes", id) {
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>if memory_get("cutscenes", "sanctuary_susie_scene") {
 <a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>    instance_destroy();
 <a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>    exit;
 <a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>}
 </code></pre></div>
 <h3 id="step-2-define-trigger_code-and-lock-controls">Step 2 — Define <code>trigger_code</code> and lock controls<a class="headerlink" href="#step-2-define-trigger_code-and-lock-controls" title="Permanent link">&para;</a></h3>
-<p>When Kris walks into the trigger, we record the memory flag and lock the player's movement:</p>
+<p>When Kris walks into the trigger, we record the memory flag and queue actions to lock the player’s movement. Use the same unique key in the check and the write:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>trigger_code = function() {
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>    // 1. Mark as completed in save memory
-<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>    memory_set("cutscenes", id, true);
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>    // 1. Mark as started in game memory
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>    memory_set("cutscenes", "sanctuary_susie_scene", true);
 <a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>
 <a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>    // 2. Open the cutscene queue
 <a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>    cutscene_create();
@@ -2796,13 +2786,13 @@
 <h3 id="step-6-the-complete-trigger-code-test-checklist">Step 6 — The complete trigger code &amp; test checklist<a class="headerlink" href="#step-6-the-complete-trigger-code-test-checklist" title="Permanent link">&para;</a></h3>
 <p>Here is the entire script inside your <code>o_trigger</code> Creation Code:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>// Instance Creation Code of o_trigger in your room
-<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>if memory_get("cutscenes", id) {
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>if memory_get("cutscenes", "sanctuary_susie_scene") {
 <a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>    instance_destroy();
 <a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>    exit;
 <a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>}
 <a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a>
 <a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a>trigger_code = function() {
-<a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a>    memory_set("cutscenes", id, true);
+<a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a>    memory_set("cutscenes", "sanctuary_susie_scene", true);
 <a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a>
 <a id="__codelineno-7-10" name="__codelineno-7-10" href="#__codelineno-7-10"></a>    cutscene_create();
 <a id="__codelineno-7-11" name="__codelineno-7-11" href="#__codelineno-7-11"></a>    cutscene_player_canmove(false);
@@ -2871,11 +2861,12 @@
 <a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a>    var target_y = 150;
 <a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a>    var is_last = (i == party_length(true) - 1);
 <a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a>
-<a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a>    // Only the last member has wait = true, synchronizing group arrival
+<a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a>    // Only the last member has wait = true; all moves use 30 frames
 <a id="__codelineno-10-9" name="__codelineno-10-9" href="#__codelineno-10-9"></a>    cutscene_actor_move(member, new actor_movement(target_x, target_y, 30,,, DIR.DOWN), is_last);
 <a id="__codelineno-10-10" name="__codelineno-10-10" href="#__codelineno-10-10"></a>}
 </code></pre></div>
-<p>This pattern (used in <code>room_test_cutscene</code>, <code>rooms/room_test_cutscene/InstanceCreationCode_inst_172DAEE9.gml</code>) triggers all movements on the exact same frame, while keeping the cutscene queue paused until the full party reaches formation.</p>
+<p>This pattern (used in <code>room_test_cutscene</code>, <code>rooms/room_test_cutscene/InstanceCreationCode_inst_172DAEE9.gml</code>) starts the non-waiting moves without pausing the queue, then waits for the final actor’s movement instance to finish. With equal durations and uninterrupted movements, they can arrive together. The last wait does not check all the other actors: if their durations differ, add an explicit wait for the longest movement or a condition that checks all movers.</p>
+<p><img alt="Two movement timelines compare waiting for each actor in sequence with starting both concurrently and waiting for actor B" src="../../images/overworld/preview/movement-timelines.svg" /></p>
 <hr />
 <h3 id="3-sprite-overrides-custom-animations">3. Sprite overrides &amp; custom animations<a class="headerlink" href="#3-sprite-overrides-custom-animations" title="Permanent link">&para;</a></h3>
 <p>Actors automatically try to update their sprite based on walk cycles. To display a custom pose (e.g. crossing arms, kneeling, or casting a spell), set <code>s_override</code> using <code>cutscene_actor_override()</code>:</p>
@@ -2894,7 +2885,8 @@
 </code></pre></div>
 <hr />
 <h3 id="4-camera-choreography">4. Camera choreography<a class="headerlink" href="#4-camera-choreography" title="Permanent link">&para;</a></h3>
-<p>By default, the global camera (<code>o_camera</code>) locks onto <code>get_leader()</code>. In cutscenes, you can detach the camera and glide it anywhere across the room.</p>
+<p>By default, the global camera (<code>o_camera</code>) locks onto <code>get_leader()</code>. In cutscenes, you can detach the camera and glide it across the room, subject to camera confinement. This changes the visible region, not the positions of actors or scenery.</p>
+<p><img alt="Camera follows the leader, detaches to pan toward a landmark, then returns to the leader in the same room" src="../../images/overworld/preview/camera-pan.svg" /></p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>// 1. Detach target so camera doesn't fight the pan
 <a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>cutscene_set_variable(o_camera, "target", noone);
 <a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>
@@ -2954,7 +2946,7 @@
 </tr>
 <tr>
 <td>Cutscene repeats every time you walk into the room</td>
-<td>Did not save memory state with <code>memory_set("cutscenes", id, true)</code> and check <code>memory_get(...)</code></td>
+<td>Did not save memory state with <code>memory_set("cutscenes", "sanctuary_susie_scene", true)</code> and check <code>memory_get(...)</code></td>
 </tr>
 <tr>
 <td>Camera snaps violently instead of panning smoothly</td>
