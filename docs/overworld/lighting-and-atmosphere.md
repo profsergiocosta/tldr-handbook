@@ -1,7 +1,7 @@
 # Lighting and atmosphere
 
 !!! info "Before you begin"
-    Keep your working game from Chapter 20. Return to Glowing Caves through the shortcut and save in a test slot. If you skipped the optional expansion, you can also do this chapter directly after Chapter 17: you need only the save room from Chapter 16.
+    Keep your working game from Chapter 20. In Forgotten Gate, cross the opened partition, face the shortcut door beneath the right arch at (270, 80), press ++z++ and choose **Glowing Caves**. Save at the crystal in a test slot. If you skipped the optional expansion, you can also do this chapter directly after Chapter 17: you need only the save room from Chapter 16.
 
 This time we will **improve an existing room**, rather than build another cave. Glowing Caves already has a save crystal, golden crystals on its back wall, and a comfortable space to rest. Let us make those crystals emit soft light, give the party a light that follows them, and add a little reflective pool that changes the atmosphere when approached.
 

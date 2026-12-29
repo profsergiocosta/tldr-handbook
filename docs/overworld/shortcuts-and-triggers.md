@@ -3,13 +3,20 @@
 !!! info "Before you begin"
     Chapter 19's Corridor of Lights must connect to Crystal Cliff in both directions. Keep its right arch closed until Step 2. Use a separate test save, chosen through your own chapter's menus. If you jump straight to a room with Room Select, [CONTINUE may load the engine's default room instead](../your-game/game-over-and-export.md#what-continue-brings-back). Load or save a test file first.
 
-Beyond the Corridor of Lights, an old gate blocks the party. A nearby switch opens it, revealing a slope and a shortcut to the save crystal in Glowing Caves. We will use ordinary collision, one persistent flag, and an engine-provided travel menu.
+Beyond the Corridor of Lights, an old gate blocks the party. A nearby switch opens it, revealing a slope and a shortcut door at the right arch, leading back to the save crystal in Glowing Caves. We will use ordinary collision, one persistent flag, and an engine-provided travel menu.
 
 ![The route through the caves, with the unlockable shortcut from Forgotten Gate to the save crystal in Glowing Caves.](../images/expansion/preview/expansion-route.svg)
 
 ## Why build a shortcut?
 
-The first time through these caves, the player follows the long route: climbing the cliff, crossing the corridor and opening the gate. Once the gate is open, the shortcut doors connect the Forgotten Gate directly to the familiar save room. From then on, the party can return in either direction without repeating those challenges.
+The first time through these caves, the player follows the long route: climbing the cliff, crossing the corridor and opening the gate. Once the gate is open, the shortcut doors connect the Forgotten Gate directly to the familiar save room. From then on, the party can return in either direction without repeating those challenges. This completes a loop through the caves: the right arch of Forgotten Gate is the shortcut itself, not an unfinished passage to a fifth room. Chapter 21 takes place back in Glowing Caves.
+
+| Exit from Forgotten Gate | How to use it | Destination |
+|---|---|---|
+| Left arch | Walk into the ordinary warp | Corridor of Lights (`room_dark_crossing`), marker 1 at (270, 100) |
+| Right arch, beyond the gate | Face the shortcut door, press ++z++, choose Glowing Caves | `room_dark_rest`, player marker at (50, 100) |
+
+The return shortcut in Glowing Caves leads to Forgotten Gate's player marker at (60, 100). There is no separate normal warp beneath the right arch in Forgotten Gate.
 
 This is a **level-design** technique as well as a programming exercise. Unlocking a useful new connection rewards exploration and changes how the existing world can be traversed. In this chapter, the switch changes the gate's appearance and collision, a memory flag remembers that it is open, and the shortcut provides fast travel between rooms.
 
@@ -19,7 +26,7 @@ This is a **level-design** technique as well as a programming exercise. Unlockin
 
 The new room is **Forgotten Gate**, `room_dark_gate`. This is the complete Room Editor layout at the end of the chapter (with the optional slide). It shows the exact coordinates of all placed objects, the six ordinary collision blocks and the special gate instance.
 
-![Complete Forgotten Gate room plan: 320 by 240 pixels, four outside collision blocks and two partition blocks, a gate in the gap, a switch on the left, the optional slide and shortcut door on the right, the left warp and the entry markers.](../images/expansion/preview/gate.svg)
+![Complete Forgotten Gate room plan: 320 by 240 pixels, four outside collision blocks and two partition blocks, a gate in the gap, a switch on the left, the optional slide and shortcut door directly beneath the right arch, the left warp and the entry markers.](../images/expansion/preview/gate.svg)
 
 **Do not place everything at once.** Use the complete plan as a reference, then follow Steps 1–6 in order. Build and test the empty room, connect the ordinary warps, make the gate work, optionally add the slide, and finally install and test the two shortcut doors. You will also extend two existing rooms without changing their existing exits:
 
@@ -91,7 +98,7 @@ The partition PNG is **one 20 × 160 sprite** with a transparent gap in its midd
 !!! important "Leave the middle gap empty"
     Unlike the continuous collision beneath the climb grips in Chapter 18, **split the partition collision here**. The upper block covers y = 60 to 140, the lower block covers y = 180 to 220. The gap at **(160, 140)** is 20 × 40 pixels. Do not place an ordinary `o_block` inside it. Step 3 adds a different object that will be able to enable and disable its own collision.
 
-**Test the empty room:** Run, choose your chapter and load your test slot, then use ++tab++ + ++r++ to visit `room_dark_gate`. The party should appear at (60, 100). Check that the room's four sides and both sections of the partition block movement, but that you can walk east and west through the gap. The two arches are still closed. There is no switch, sliding or shortcut yet.
+**Test the empty room:** Run, choose your chapter and load your test slot, then use ++tab++ + ++r++ to visit `room_dark_gate`. The party should appear at (60, 100). Check that the room's four sides and both sections of the partition block movement, but that you can walk east and west through the gap. The two arches are still inactive. The left one will receive its ordinary warp in Step 2 and the right one will receive its shortcut door in Step 5. There is no switch, sliding or shortcut yet.
 
 ## Step 2 — Connect the corridor and the gate room
 
@@ -118,7 +125,7 @@ In each room, select **`Instances`**, place one existing `o_trigger_warp`, and s
 
 A warp's `target_marker` always refers to the **destination** room. Keep the back-wall collision in both rooms: the triggers lie on the walkable floor immediately below the arches.
 
-**Test the passage both ways:** from the corridor, walk into its right arch. You arrive at (60, 100) in Forgotten Gate. Walk back north through the left arch and you should arrive at (270, 100) on the eastern side of the corridor, not at its left entry. Return to Forgotten Gate. The partition gap should still be walkable, and its right arch still closed.
+**Test the passage both ways:** from the corridor, walk into its right arch. You arrive at (60, 100) in Forgotten Gate. Walk back north through the left arch and you should arrive at (270, 100) on the eastern side of the corridor, not at its left entry. Return to Forgotten Gate. The partition gap should still be walkable, and its right arch still inactive until Step 5.
 
 ## Step 3 — Make a gate that can open
 
@@ -238,7 +245,7 @@ Leave the trigger's Variables and Creation Code at their defaults. Do not place 
 
 ## Step 5 — Add a two-way shortcut
 
-The ordinary arch warps remain in place. We will add a new travel option: one door on the eastern side of Forgotten Gate and a matching door in the existing save room. Neither replaces the arch that connects back through Crystal Cliff.
+The ordinary arch warps remain in place. We will add one door **at the right arch of Forgotten Gate**, beyond the locked partition, and a matching door in the existing save room. These doors finish the loop. The left arch continues to lead back to the Corridor of Lights, then Crystal Cliff.
 
 ### 5A — Create the shortcut door object
 
@@ -272,13 +279,18 @@ The parent's Create event builds the list of destinations from the instance's Va
 
 ### 5B — Place one instance in each room
 
-Open **`room_dark_gate`** and add **one instance** on **`Instances`** at **(260, 190)**, scale 1 × 1. This is the door on the far side of the locked partition, shown in the finished room plan at the beginning of the chapter. Placing it farther right leaves the optional slide’s landing area clear. If you followed an earlier version of this chapter, move the gate-room door from (240, 190) to (260, 190).
+Open **`room_dark_gate`** and add **one instance** on **`Instances`** at **(270, 80)**, scale **1 × 1**, directly in front of the right arch. The door's bottom-centre origin puts its base on the walkable floor, below the back wall (which ends at y = 60). This door is the exit to Glowing Caves. Leave the back-wall collision in place and **do not add an `o_trigger_warp` below this arch**: the door's interaction handles the transition.
+
+![Right arch placement in Forgotten Gate: the shortcut door's feet origin is (270, 80), its base is on the walkable floor below the back wall, and it leads to Glowing Caves through the confirm menu.](../images/expansion/preview/gate-shortcut-arch.svg)
+
+!!! note "If you built the earlier layout"
+    Move your existing gate-room shortcut door from (240, 190) or (260, 190) to (270, 80). Keep its Variables and object code. If you also installed the earlier ordinary right-arch warp to the separate lantern room, remove that warp at (250, 60) from Forgotten Gate and its now-unused marker 1 at (270, 100), but retain marker 0 and the left warp. You do not have to delete the old lantern room or any custom work. The revised route does not use it.
 
 Then open **`room_dark_rest`** — this is **Glowing Caves**, the save room from Chapter 16, extended in Chapter 18, **not** `room_dark_glowcave` (the earlier mushroom cave). Add **one instance of the same object** on **`Instances`** at **(240, 190)**, scale 1 × 1.
 
 ![Glowing Caves after Step 5: keep the two existing arch warps, both landing markers and the save crystal; add only the new shortcut door at (240, 190).](../images/expansion/preview/rest-shortcut.svg)
 
-Both instances use the sprite's **bottom-centre origin (20, 39)**, so turn off snapping or enter Y = 190 in the Inspector. Leave all earlier collision blocks, the crystal and both ordinary warps untouched.
+Both instances use the sprite's **bottom-centre origin (20, 39)**. Disable snapping or type X = 270 for Forgotten Gate and Y = 190 for Glowing Caves in the Inspector. Leave all earlier collision blocks, the crystal and both ordinary warps untouched.
 
 Select each placed **instance** in its own room, open its **Variables** and set the following values. The two name fields are Strings: enter the display text, without GML quotation marks. For `room_1`, select the actual Room asset, not a string.
 
@@ -309,7 +321,7 @@ The rest room has no shortcut before the gate is unlocked. When you visit it aft
 ### 5D — Test the two directions
 
 1. With a fresh test file before unlocking, visit Glowing Caves: the matching door must not be present yet. Follow the long route to Forgotten Gate.
-2. Use the switch, cross the opened partition and approach the door from below. Face it, press ++z++, and choose **Glowing Caves** from its menu. Choosing the current room leaves you there.
+2. Use the switch, cross the opened partition and approach the right-arch door from below. Face up, press ++z++, and choose **Glowing Caves** from its menu. Choosing the current room leaves you there.
 3. You arrive at Glowing Caves' player marker. The new door now exists near the crystal. Approach the crystal, confirm **Save** in your test slot, and close the save menu; healing alone does not save the flag.
 4. Walk to the new door, face it and press ++z++. Choose **Forgotten Gate**. You arrive at its player marker, on the left side, and can walk through the still-open gate to the eastern side.
 5. Close and restart the game. Choose your chapter and load the test slot you saved after unlocking. Check the door is present in Glowing Caves, and that the gate stays open when you return through it.
@@ -324,7 +336,7 @@ Compare the completed room against the [finished room plan](#room-plan-finished-
 - [ ] The optional slope (if added) restores normal movement when you leave it.
 - [ ] Both shortcut doors lead to their respective player markers after unlocking.
 - [ ] Saving at the crystal and reloading preserves the flag and keeps the shortcut available.
-- [ ] The far right arch of Forgotten Gate remains closed.
+- [ ] The right arch contains the shortcut door; it returns to Glowing Caves without a separate warp or additional room.
 
 ### If something does not work
 
@@ -349,8 +361,10 @@ Looping a room is a separate mechanic, not needed for this route. See the engine
 !!! success "Checkpoint — Chapter 20"
     Approach the closed partition, use the switch and verify that collision changes with the artwork. Reach the rest cave via the new shortcut and return using its room menu. Save, reload and verify that the flag keeps the gate open.
 
+    Finish the chapter back at the Glowing Caves crystal, ready to add lighting to that room in Chapter 21.
+
     Once this passes, [save a progress checkpoint](../getting-started/installation.md#saving-your-progress).
 
 ## Next
 
-[Lighting and atmosphere →](lighting-and-atmosphere.md): return to Glowing Caves and add atmospheric effects to the existing save room, without creating another cave.
+[Lighting and atmosphere →](lighting-and-atmosphere.md): take the right-arch shortcut back to Glowing Caves and add atmospheric effects to the existing save room, without creating another cave.
