@@ -158,6 +158,10 @@ the cave mouth, and the save menu it opens says **Mushroom Cave**.
 
 ---
 
+**Check the new save point.** The rest of the mushroom cave stays unchanged.
+
+![Complete glowcave plan with both warps and landing markers, Lumo at (250,130), and the new save crystal at (110,150).](../images/dark-world/preview/glowcave-save-layout.svg)
+
 ## Step 2 — Losing on purpose
 
 Lumo's spores have base damage 10 per hit ([The first fight, Step 4](the-first-fight.md#step-4-lumos-attack)),
