@@ -2,9 +2,9 @@
 
 Part 6 continues **Beyond the Door**, the game you built in Part 5. We will extend its Dark World rather than start a new test project:
 
-![Map of the complete expansion. The existing Glowing Caves leads to Crystal Cliff (this chapter), then Corridor of Lights, Forgotten Gate and Luminous Sanctuary. An unlockable two-way shortcut connects Forgotten Gate back to Glowing Caves.](../images/expansion/preview/expansion-route.svg)
+![The route for Part 6, with Crystal Cliff highlighted. This chapter opens the passage from Glowing Caves; the dashed connections are built in later chapters.](../images/expansion/preview/climbing-route.svg)
 
-*The planned route for Part 6. Start with Crystal Cliff; the later chapters open the remaining passages and finally the shortcut.*
+*In this chapter, connect Glowing Caves to Crystal Cliff and learn how to climb. Later chapters extend the route.*
 
 !!! note "Before you begin"
     Keep your working Part 5 project and make a backup. The original rooms, Berto, Lumo, inventory, and save system stay in place. These optional chapters are checked against the engine source, but the new room layouts have not yet been play-tested in GameMaker. Use each test before moving on. If you followed the export chapter, the console remains available when running from the editor (see [Step 6](../your-game/game-over-and-export.md#step-6-the-console-only-while-you-build)).
