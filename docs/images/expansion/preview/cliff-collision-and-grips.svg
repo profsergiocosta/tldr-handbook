@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 285" role="img" aria-labelledby="title desc">
+  <title id="title">One continuous collision block, with twelve individual climbing grips on top</title>
+  <desc id="desc">A 280 by 80 pixel cliff collision block at room position 20,140. Its outline extends beneath the twelve 20 by 20 grip instances arranged in three columns and four rows in the central 60 by 80 pixels. No gap is cut in the collision block.</desc>
+  <defs>
+    <pattern id="hatch" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="12" height="12" fill="#385274"/><path d="M0 0V12" stroke="#84bcdf" stroke-width="1" opacity=".6"/></pattern>
+    <g id="grip"><rect width="40" height="40" fill="#267978" fill-opacity=".84" stroke="#aff5df" stroke-width="1.5"/><circle cx="20" cy="20" r="5" fill="#d7fff0"/></g>
+  </defs>
+  <rect x="0" y="0" width="640" height="285" rx="14" fill="#191724"/>
+  <g font-family="Arial,sans-serif">
+    <text x="40" y="32" font-size="22" font-weight="bold" fill="#f7f2ff">Cliff collision: one block, no gap</text>
+    <text x="40" y="55" font-size="16" fill="#bedfff">o_block at (20, 140) · scale 14 × 4 · 280 × 80 px</text>
+    <g transform="translate(40 76)">
+      <rect width="560" height="160" fill="url(#hatch)" stroke="#8ad0ef" stroke-width="3"/>
+      <g transform="translate(220 0)">
+        <use href="#grip" x="0" y="0"/><use href="#grip" x="40" y="0"/><use href="#grip" x="80" y="0"/>
+        <use href="#grip" x="0" y="40"/><use href="#grip" x="40" y="40"/><use href="#grip" x="80" y="40"/>
+        <use href="#grip" x="0" y="80"/><use href="#grip" x="40" y="80"/><use href="#grip" x="80" y="80"/>
+        <use href="#grip" x="0" y="120"/><use href="#grip" x="40" y="120"/><use href="#grip" x="80" y="120"/>
+      </g>
+      <g font-size="17" fill="#f5f8ff" text-anchor="middle">
+        <text x="110" y="62" font-weight="bold">Single collision</text>
+        <text x="110" y="83" font-weight="bold">rectangle</text>
+        <text x="110" y="106" font-size="15">extends under grips</text>
+        <text x="450" y="62" font-weight="bold">12 grip objects</text>
+        <text x="450" y="83">3 columns × 4 rows</text>
+        <text x="450" y="106" font-size="15">scale 1 × 1 each</text>
+      </g>
+      <path d="M216 80H180 M344 80H371" stroke="#aff5df" stroke-width="2" stroke-dasharray="4 3"/>
+    </g>
+    <text x="320" y="263" text-anchor="middle" font-size="17" fill="#aff5df" font-weight="bold">Step 4: add the cyan grips on top — keep the blue block.</text>
+  </g>
+</svg>

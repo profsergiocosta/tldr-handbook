@@ -53,6 +53,10 @@ Place five `o_block` instances on **collisions** (positions are top-left; scales
 | Bottom | (0, 300) | 16 × 1 |
 | Cliff | (20, 140) | 14 × 4 |
 
+![Collision setup: one continuous o_block at (20, 140), scale 14 × 4, covering the entire 280 × 80 cliff. The twelve grip objects will overlap its centre in Step 4; do not split the block or cut a hole through it.](../images/expansion/preview/cliff-collision-and-grips.svg)
+
+**Keep the cliff as one continuous collision block.** The whole rock blocks normal walking, including the central route. In Step 4 you will place twelve separate grip objects **on top of** this same block; do not create a gap or add additional blocks around the grips.
+
 The player marker and land marker are **two separate instances**, even though they have the same position. The climb exit is a third object that you will add at this position in Step 4.
 
 The bottom exit is artwork above the bottom boundary; the warp will be on the walkable row above it. The cliff's collision prevents walking straight through the rock. Leave the top arch closed until the next chapter.
@@ -122,7 +126,7 @@ Do not create new object resources or import sprites for these; the engine alrea
 | 3 | (140, 190) | (160, 190) | (180, 190) |
 | Bottom | (140, 210) | (160, 210) | (180, 210) |
 
-Check the layer's instances: there must be **12 actual `o_dev_climb_tile` objects**, not just twelve visible grips drawn in `spr_p6_cliff`. The usual `o_block` instances remain in place. The engine searches for the objects themselves, rather than pixels in the artwork.
+Check the layer's instances: there must be **12 actual `o_dev_climb_tile` objects**, not just twelve visible grips drawn in `spr_p6_cliff`. Keep the single cliff `o_block` at (20, 140), scale 14 × 4, underneath all twelve grip instances. The 3 × 4 grip array occupies only the central 60 × 80 pixels of that continuous 280 × 80 collision rectangle. The engine searches for the objects themselves, not for pixels in the artwork.
 
 ### 4B — Place the two climb landing markers
 
@@ -174,7 +178,7 @@ The spelling `item_key_claimbclaws` is the engine's existing constructor. This l
 
 ![Complete room_dark_climb after Step 4: twelve cyan grip objects, two pink trigger rectangles, top and bottom climb markers and the three coincident markers at the bottom.](../images/expansion/preview/climb.svg)
 
-Compare the diagram with your Room Editor. The grips are on the cliff; the markers are on the walkable floor, outside the trigger rectangles. The bottom warp still returns to the save cave. The north arch remains closed until Chapter 19.
+Compare the diagram with your Room Editor. The blue outline marks the **single, uninterrupted cliff collision block**; each cyan square is one grip instance placed over it. The markers are on the walkable floor, outside the trigger rectangles. The bottom warp still returns to the save cave. The north arch remains closed until Chapter 19.
 
 ## Step 5 — Test the traversal
 
