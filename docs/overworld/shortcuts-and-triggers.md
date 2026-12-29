@@ -324,7 +324,7 @@ Compare the completed room against the [finished room plan](#room-plan-finished-
 - [ ] The optional slope (if added) restores normal movement when you leave it.
 - [ ] Both shortcut doors lead to their respective player markers after unlocking.
 - [ ] Saving at the crystal and reloading preserves the flag and keeps the shortcut available.
-- [ ] The far right arch of Forgotten Gate remains closed for now.
+- [ ] The far right arch of Forgotten Gate remains closed.
 
 ### If something does not work
 
@@ -353,4 +353,4 @@ Looping a room is a separate mechanic, not needed for this route. See the engine
 
 ## Next
 
-[Lighting and atmosphere →](lighting-and-atmosphere.md): open that final arch and create a luminous sanctuary.
+[Lighting and atmosphere →](lighting-and-atmosphere.md): return to Glowing Caves and add atmospheric effects to the existing save room, without creating another cave.

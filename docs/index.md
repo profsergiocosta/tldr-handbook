@@ -116,12 +116,12 @@ After each successful checkpoint, save all assets, test from a fresh slot and co
 
 ### 🧭 Part 3 — Expand Your Game (optional)
 
-Continue from the save crystal in Glowing Caves. Each chapter opens a new connected cave, with downloadable sprites and placement diagrams. Work through them in order. Test the complete expanded route before exporting it again.
+Continue from the save crystal in Glowing Caves. The first three chapters open connected caves, with downloadable sprites and placement diagrams. The fourth revisits the existing save room to add atmosphere instead of building another cave. Work through them in order. Test the complete expanded route before exporting it again.
 
 * **[Climbing and traversal](overworld/climbing.md)** — open a second tunnel in Glowing Caves, and climb the Crystal Cliff
 * **[Hazards, chases, and dodging](overworld/hazards-and-chases.md)** — a second mushroom patrols the Corridor of Lights, where falling crystals turn exploration into real-time dodging
 * **[Shortcut doors and mechanisms](overworld/shortcuts-and-triggers.md)** — unlock the Forgotten Gate and open a two-way shortcut to the save crystal
-* **[Lighting and atmosphere](overworld/lighting-and-atmosphere.md)** — the Luminous Sanctuary: torches, a mobile light, water reflections, footsteps and an altar
+* **[Lighting and atmosphere](overworld/lighting-and-atmosphere.md)** — upgrade Glowing Caves: static crystal lights, a mobile light, water reflections, footsteps and a repeatable atmosphere trigger
 
 <span id="part-2-the-overworld"></span>
 

@@ -1,7 +1,7 @@
 # A larger room: the sanctuary { #your-first-room }
 
 !!! info "Before you begin"
-    Keep the Part 2 game; Part 3 is optional. The sanctuary workshop is separate from Luminous Sanctuary. Use the save cave's free bottom passage; keep its existing marker IDs and shortcut.
+    Keep the Part 2 game; Part 3 is optional. Use the save cave's free bottom passage; keep its existing marker IDs and shortcut. If you followed Chapter 21, leave its lights and pool intact.
 
 From an empty canvas to a living overworld area, in eight steps. Every step ends with something you can **run and walk through**, bringing together collision, signs, an NPC with memory, a glowing prophecy mural with atmospheric lighting, and a doorway to the next area.
 
@@ -14,7 +14,7 @@ This is a larger, optional workshop room in the game you already built. It intro
 A quiet sanctuary called **`room_sanctuary`**, a separate workshop room accessible
 from the save cave (`room_dark_rest`). Finish Part 2 before starting here.
 Part 3 is optional; the connection below works whether you expanded the caves or not.
-This room is distinct from the Luminous Sanctuary of Part 3 (`room_dark_lantern`).
+Chapter 21 added lighting to Glowing Caves; this workshop teaches a different set of skills in a larger room.
 
 The party arrives at the bottom of the room. On the left sits an introductory sign; in the middle, a friendly NPC greets the player and remembers if they speak again. Walking toward the altar at the top of the room triggers an atmospheric shift: the room dims with warm golden light, the camera frames the shrine, and a glowing prophecy mural materializes above the wall. Finally, the passage on the right returns to Glowing Caves.
 
@@ -284,7 +284,7 @@ Finally, let us connect your sanctuary to the rest of the world. In tlDR Engine,
 
 Connect this room to the existing **Glowing Caves** save room, `room_dark_rest`.
 Do not change its left return, the save crystal or the optional right-hand passage
-from Part 3.
+from Part 3. If you added the pool in Chapter 21, keep it at (40, 160); the central bottom passage remains clear.
 
 On the `walls` layer of `room_dark_rest` place
 [`spr_p6_bottom_exit.png`](../images/expansion/spr_p6_bottom_exit.png) at (140, 220),

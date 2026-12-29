@@ -1,24 +1,24 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 288" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 238" role="img" aria-labelledby="title desc">
   <title id="title">The Dark World expansion: Crystal Cliff</title>
-  <desc id="desc">Chapter 18 opens the passage between the existing Glowing Caves and Crystal Cliff. Later chapters extend the route through Corridor of Lights, Forgotten Gate and Luminous Sanctuary.</desc>
+  <desc id="desc">Chapter 18 opens the passage between the existing Glowing Caves and Crystal Cliff. Later chapters extend the route through Corridor of Lights and Forgotten Gate. Chapter 21 improves the existing Glowing Caves.</desc>
   <defs>
     <marker id="normal" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L8 4L0 8Z" fill="#a8a4b8"/></marker>
   </defs>
-  <rect x="1" y="1" width="338" height="286" rx="11" fill="#191624"/>
+  <rect x="1" y="1" width="338" height="236" rx="11" fill="#191624"/>
   <g font-family="system-ui, sans-serif" text-anchor="middle">
     <g fill="none" stroke="#a8a4b8" stroke-width="1.7" marker-start="url(#normal)" marker-end="url(#normal)">
       <path d="M157 44H184"/>
       <g stroke-dasharray="3 3" opacity=".7">
         <path d="M256 77V107"/>
         <path d="M184 142H157"/>
-        <path d="M84 175V208"/>
+
       </g>
     </g>
     <g fill="#322747" stroke="#9177b6" stroke-width="1.2">
       <rect x="12" y="11" width="144" height="65" rx="6"/>
       <rect x="12" y="109" width="144" height="65" rx="6"/>
       <rect x="184" y="109" width="144" height="65" rx="6"/>
-      <rect x="12" y="210" width="144" height="65" rx="6"/>
+
     </g>
     <rect x="184" y="11" width="144" height="65" rx="6" fill="#45351d" stroke="#e4b85e" stroke-width="1.2"/>
     <g fill="#f8f2ff" font-size="12" font-weight="700">
@@ -26,25 +26,22 @@
       <text x="256" y="31" fill="#fff0cb">Crystal Cliff</text>
       <text x="256" y="129">Corridor of Lights</text>
       <text x="84" y="129">Forgotten Gate</text>
-      <text x="84" y="230">Luminous Sanctuary</text>
     </g>
     <g fill="#dcd1e9" font-size="10.5">
-      <text x="84" y="47">Save crystal</text>
-      <text x="84" y="63">Part 2</text>
+      <text x="84" y="47">Save crystal · Part 2</text>
+      <text x="84" y="63" fill="#ffdd8b">Lighting · Chapter 21</text>
       <text x="256" y="47" fill="#fff0cb">Climbing</text>
       <text x="256" y="63" fill="#fff0cb">Chapter 18 · here</text>
       <text x="256" y="145">Chases and dodging</text>
       <text x="256" y="161">Chapter 19</text>
       <text x="84" y="145">Switch and gate</text>
       <text x="84" y="161">Chapter 20</text>
-      <text x="84" y="246">Lighting and atmosphere</text>
-      <text x="84" y="262">Chapter 21</text>
     </g>
     <g text-anchor="start" font-size="10.5" fill="#e5deed">
-      <path d="M184 220H207" stroke="#a8a4b8" stroke-width="1.8" marker-start="url(#normal)" marker-end="url(#normal)"/>
-      <text x="214" y="224">This chapter</text>
-      <path d="M184 246H207" stroke="#a8a4b8" stroke-width="1.7" stroke-dasharray="3 3" marker-start="url(#normal)" marker-end="url(#normal)" opacity=".7"/>
-      <text x="214" y="250">Later chapters</text>
+      <path d="M24 198H48" stroke="#a8a4b8" stroke-width="1.8" marker-start="url(#normal)" marker-end="url(#normal)"/>
+      <text x="55" y="202">This chapter</text>
+      <path d="M174 198H198" stroke="#a8a4b8" stroke-width="1.7" stroke-dasharray="3 3" marker-start="url(#normal)" marker-end="url(#normal)" opacity=".7"/>
+      <text x="205" y="202">Later chapters</text>
     </g>
   </g>
 </svg>
