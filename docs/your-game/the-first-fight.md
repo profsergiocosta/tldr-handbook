@@ -155,7 +155,7 @@ as it, and the marker in the next room two tiles below that room's opening.
     instance in the Room Editor and open its **Variables** panel to set `m_id`.
     Do not change the object asset's default, or the overlapping player marker.
 
-**From the second cave to the third.** Open **`room_dark_meeting`**.
+**From the second cave to the third.** Open **`room_dark_meeting`**. If you used the borrowed single-arch wall from Chapter 23, replace it with `spr_dark_wall_2` now and move the old warp back to `(40, 60)` and both old markers (P, L0) back to `(60, 100)`. A right-hand warp with no visible right-hand opening would be confusing.
 
 6. On **`Instances`**, place an **`o_trigger_warp`** at **`(250, 60)`**, scale **`2`**
    × **`1`**, under the cave mouth on the right: `target_room`
@@ -173,11 +173,9 @@ as it, and the marker in the next room two tiles below that room's opening.
    below the cave mouth, and set its **`m_id`** to **`1`**.
 
 **Check the room in the editor.** In the example layout, the second cave should
-look like this. The gold rectangles are the exit warps; the teal crosses are the
-landing markers. The left marker is also where the room's single
-`o_dev_playermarker` stands.
+look like this. The gold rectangles are the exit warps; the teal crosses are the landing markers. The blue ring shows the separate player marker (P), sharing the position of L0.
 
-![Diagram of room_dark_meeting, with the left warp at (40, 60), right warp at (250, 60), landing marker 0 at (60, 100) and landing marker 1 at (270, 100). The left marker receives the party from room_dark_arrival and the right marker from room_dark_glowcave.](../images/dark-world/preview/meeting-landing-markers.svg)
+![Diagram of room_dark_meeting, with the left warp at (40, 60), right warp at (250, 60), landing marker 0 at (60, 100) and landing marker 1 at (270, 100). The left marker receives the party from room_dark_arrival and the right marker from room_dark_glowcave. An optional chest is marked at (120, 160).](../images/dark-world/preview/meeting-landing-markers.svg)
 
 All four warps follow the same rule: **`target_room`** chooses the destination room,
 and **`target_marker`** chooses the `o_dev_marker_land` whose `m_id` matches it in
@@ -462,6 +460,10 @@ FIGHT until Lumo runs away: the battle ends and you are back in the cave, where 
 started the fight, and Lumo is gone.
 
 ---
+
+**Check the third cave after placing Lumo.** The only warp goes back to the second cave, where it selects landing marker **1** (not 0).
+
+![Glowcave plan: left warp (30,60) targets meeting marker 1, player and landing marker 0 at (50,100), Lumo at (250,130), right tunnel closed.](../images/dark-world/preview/glowcave-first-fight-layout.svg)
 
 ## Step 6 — Staying beaten
 
