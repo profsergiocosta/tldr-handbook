@@ -12,6 +12,9 @@ How it works:
 * That zip gets every real-size example file the same page links to under
   `../images/` or `../audio/` (the enlarged pictures under `preview/` are
   left out), inside a folder with the zip's name.
+* A page with multiple zips must mark each group using
+  `<!-- example-zip: zip-name -->`; subsequent asset links belong to that
+  group until the next marker. Each linked zip needs its own group.
 * `all-example-files.zip` is special: it gets every example file of the
   book, one folder per zip (or per page, for a page with no zip of its own).
 
@@ -38,6 +41,7 @@ DOCS = os.path.normpath(os.path.join(HERE, "..", "docs"))
 ALL = "all-example-files"
 ZIP_LINK = re.compile(r"\]\((?:\.\./)*downloads/([a-z0-9-]+)\.zip\)")
 ASSET_LINK = re.compile(r"\]\(((?:\.\./)+(?:images|audio)/[^)\s]+)\)")
+GROUP = re.compile(r"<!--\s*example-zip:\s*([a-z0-9-]+)\s*-->")
 FIXED_TIME = (1980, 1, 1, 0, 0, 0)
 
 
@@ -74,10 +78,33 @@ def plan(docs=DOCS):
                 continue
             if not assets:
                 raise SystemExit(f"{rel} links to a zip but to no example file")
-            for zname in wanted:
+            groups = {zname: assets for zname in wanted}
+            if len(wanted) > 1:
+                # Split only explicitly grouped multi-download chapters.
+                # Single-download chapters keep their original behavior.
+                chunks = GROUP.split(text)
+                if len(chunks) == 1 or any("/preview/" not in link
+                        for link in ASSET_LINK.findall(chunks[0])):
+                    raise SystemExit(f"{rel}: mark every asset group with example-zip")
+                groups = {}
+                for zname, section in zip(chunks[1::2], chunks[2::2]):
+                    if zname in groups or zname not in wanted:
+                        raise SystemExit(f"{rel}: invalid example-zip group {zname}")
+                    paths = []
+                    for link in ASSET_LINK.findall(section):
+                        if "/preview/" not in link:
+                            path = os.path.normpath(os.path.join(root, link))
+                            if path not in paths:
+                                paths.append(path)
+                    if not paths:
+                        raise SystemExit(f"{rel}: empty example-zip group {zname}")
+                    groups[zname] = paths
+                if set(groups) != wanted:
+                    raise SystemExit(f"{rel}: every linked zip must have a group")
+            for zname, paths in groups.items():
                 if zname in zips:
                     raise SystemExit(f"{zname}.zip is linked from two pages")
-                zips[zname] = [(p, f"{zname}/{os.path.basename(p)}") for p in assets]
+                zips[zname] = [(p, f"{zname}/{os.path.basename(p)}") for p in paths]
     if wanted_all:
         folders = {z: [p for p, _ in e] for z, e in zips.items()}
         for stem, assets in loose.items():

@@ -14,6 +14,8 @@ Part 3 continues **Beyond the Door**, the game you built in Part 2. We will exte
 
 ## Step 1 — Import the Crystal Cliff artwork
 
+<!-- example-zip: expansion-climbing -->
+
 [Download the Crystal Cliff sprites (ZIP)](../downloads/expansion-climbing.zip){ .md-button .md-button--primary }
 
 | PNG / GameMaker sprite name (without .png) | Size | Origin |
@@ -249,42 +251,42 @@ Do not change the main game's story or save this temporary test over your progre
 
 Open the **Create** event of `o_actor_berto`, which you made in [Chapter 11](../your-game/berto-party-member.md). The climbing fields belong to the actor instance, **not** the battle-sprite struct or the `party_m_berto` constructor. Keep `event_inherited()`, `name = "berto"`, `is_party = true` and any other custom setup.
 
-For a quick visual prototype using only the existing assets, append these lines after `event_inherited()` and the existing actor setup. They make every climbing state use Berto's four-frame upward walking sprite:
+<!-- example-zip: berto-climbing -->
 
-```gml
-// Temporary visual prototype, not finished climbing animation.
-s_climb              = spr_berto_up;
-s_climb_charge       = spr_berto_up;
-s_climb_charge_left  = spr_berto_up;
-s_climb_charge_right = spr_berto_up;
-s_climb_jump_left    = spr_berto_up;
-s_climb_jump_right   = spr_berto_up;
-s_climb_jump_up      = spr_berto_up;
-s_climb_land_left    = spr_berto_up;
-s_climb_land_right   = spr_berto_up;
-s_climb_slip_fall    = spr_berto_up;
-```
+[Download Berto's climbing sprites (ZIP)](../downloads/berto-climbing.zip){ .md-button .md-button--primary }
 
-This is enough to test the mechanics with recognizable Berto artwork rather than Kris's climbing poses. The walking sprite has its origin at the feet, not at the climbing contact point, and does not depict the correct climbing, charging or landing poses. Treat it only as a temporary stand-in.
+The ZIP contains ten transparent, real-size horizontal PNG strips, with **27 frames in total**. These original animations use Berto's green hair, jacket, backpack and boots. They replace the inherited climbing artwork only; keep his existing walking, ball and battle sprites.
 
-For finished animations, draw and import separate original sprites for Berto. The following sizes, frame counts, playback speeds and custom origins are reference values from the engine's default climbing sprite assets; they give you a compatible starting point, not mandatory dimensions for every character. They are specifications for your own artwork rather than a ready-to-import Berto climbing pack.
+![Berto's ten new climbing animations, showing every frame at four times the native pixel size.](../images/berto/preview/climbing-poses.png)
 
-| New GameMaker Sprite asset | Frame size | Frames | FPS | Origin (X, Y) |
-|---|---:|---:|---:|---|
-| `spr_berto_climb` | 29 × 42 | 4 | 4 | (15, 25) |
-| `spr_berto_climb_charge` | 26 × 40 | 3 | 0 | (14, 22) |
-| `spr_berto_climb_charge_left` | 25 × 40 | 3 | 0 | (14, 22) |
-| `spr_berto_climb_charge_right` | 25 × 40 | 3 | 0 | (14, 22) |
-| `spr_berto_climb_jump_left` | 30 × 39 | 2 | 8 | (16, 23) |
-| `spr_berto_climb_jump_right` | 30 × 39 | 2 | 8 | (14, 23) |
-| `spr_berto_climb_jump_up` | 26 × 41 | 3 | 8 | (14, 23) |
-| `spr_berto_climb_land_left` | 30 × 39 | 2 | 0 | (14, 23) |
-| `spr_berto_climb_land_right` | 30 × 39 | 2 | 0 | (14, 23) |
-| `spr_berto_climb_slip_fall` | 26 × 44 | 3 | 6 | (13, 24) |
+*From top to bottom: moving on the wall, three charge directions, three jump directions, two landing directions, and slipping.*
 
-Unlike ordinary walking sprites, climbing poses have a **custom origin around the contact point** rather than Bottom Centre. Keep the grip alignment consistent across poses. The three charge frames represent the progress of a charge; the controller selects their image indices directly, so leave those playback speeds at 0.
+#### Import the ten strips
 
-**Only after all ten new Sprite assets exist**, replace the ten temporary assignments with these:
+1. Extract the ZIP. In the Asset Browser, create a separate **Sprite** for each row of the table. Use the Sprite asset name exactly as written (without `_stripN.png`).
+2. Open each Sprite and click **Import**. Select the matching PNG. GameMaker recognizes the `_stripN` suffix and splits the horizontal strip into N frames. Check the frame count and individual frame size; do not resize the image.
+3. In the Sprite Editor, choose **Custom** origin, type the X and Y coordinates in the table, and set the animation speed in **frames per second** (not frames per game frame). The charge and landing sprites use 0 FPS because the controller selects or holds their frames.
+4. Leave the Collision Mask of **`o_actor_berto`** set to `spr_berto_down` as in Chapter 11. These new sprites are for drawing Berto, not for replacing his overworld collision mask.
+
+| GameMaker Sprite asset | PNG to import | Frame size | Frames | FPS | Origin (X, Y) |
+|---|---|---:|---:|---:|---|
+| `spr_berto_climb` | [PNG strip](../images/berto/spr_berto_climb_strip4.png) | 29 × 42 | 4 | 4 | (15, 25) |
+| `spr_berto_climb_charge` | [PNG strip](../images/berto/spr_berto_climb_charge_strip3.png) | 26 × 40 | 3 | 0 | (14, 22) |
+| `spr_berto_climb_charge_left` | [PNG strip](../images/berto/spr_berto_climb_charge_left_strip3.png) | 25 × 40 | 3 | 0 | (14, 22) |
+| `spr_berto_climb_charge_right` | [PNG strip](../images/berto/spr_berto_climb_charge_right_strip3.png) | 25 × 40 | 3 | 0 | (14, 22) |
+| `spr_berto_climb_jump_left` | [PNG strip](../images/berto/spr_berto_climb_jump_left_strip2.png) | 30 × 39 | 2 | 8 | (16, 23) |
+| `spr_berto_climb_jump_right` | [PNG strip](../images/berto/spr_berto_climb_jump_right_strip2.png) | 30 × 39 | 2 | 8 | (14, 23) |
+| `spr_berto_climb_jump_up` | [PNG strip](../images/berto/spr_berto_climb_jump_up_strip3.png) | 26 × 41 | 3 | 8 | (14, 23) |
+| `spr_berto_climb_land_left` | [PNG strip](../images/berto/spr_berto_climb_land_left_strip2.png) | 30 × 39 | 2 | 0 | (14, 23) |
+| `spr_berto_climb_land_right` | [PNG strip](../images/berto/spr_berto_climb_land_right_strip2.png) | 30 × 39 | 2 | 0 | (14, 23) |
+| `spr_berto_climb_slip_fall` | [PNG strip](../images/berto/spr_berto_climb_slip_fall_strip3.png) | 26 × 44 | 3 | 6 | (13, 24) |
+
+!!! important "The origin is not Bottom Centre"
+    Unlike Berto's walking sprite, these climbing sprites are drawn around the contact point on the wall. The controller places the leader at the grip position (with a two-pixel vertical offset). Use the **custom origin from each row**, even when two frames look similar; otherwise Berto can appear to jump sideways or vertically when changing states. Do not change the grip positions to compensate for an incorrect sprite origin.
+
+#### Connect the sprites to Berto
+
+**Only after all ten new Sprite assets exist**, append these assignments to the Create event of `o_actor_berto`. If you previously used the walking sprite as a temporary substitute, replace those ten assignments rather than keeping both sets:
 
 ```gml
 // o_actor_berto — Create (after the inherited event and actor setup)
@@ -304,7 +306,7 @@ Use the previously supplied [Berto ball sprite in Chapter 9](../your-game/the-fa
 
 **Test:** replay the ascent and descent with Berto as leader, including charge and directional jump when there is a safe destination. Check that the correct animation remains in use, that his contact point stays aligned with a grip, and that he returns to ordinary walking on both floors. No changes to the twelve grips, the two triggers or the two climb landing markers are required.
 
-These actor fields and reference sprite settings were checked against the engine source; the custom-art exercise has not been play-tested in GameMaker.
+The actor fields and sprite settings were checked against the engine source; the PNGs were checked for frame dimensions, count and transparent borders. The new animations have not yet been play-tested in GameMaker.
 
 ## Next
 
