@@ -1090,6 +1090,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#2a-create-one-extra-layer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        First — Create the lighting layer
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#room-plan-upgrade-glowing-caves" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1124,21 +1135,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#2a-create-one-extra-layer" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        2A — Create one extra layer
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
   <a href="#2b-add-the-two-static-lights" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2B — Add the two static lights
+        Add the two static lights
       
     </span>
   </a>
@@ -2359,6 +2359,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#2a-create-one-extra-layer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        First — Create the lighting layer
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#room-plan-upgrade-glowing-caves" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2393,21 +2404,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#2a-create-one-extra-layer" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        2A — Create one extra layer
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
   <a href="#2b-add-the-two-static-lights" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2B — Add the two static lights
+        Add the two static lights
       
     </span>
   </a>
@@ -2576,8 +2576,54 @@
 </div>
 <p>This time we will <strong>improve an existing room</strong>, rather than build another cave. Glowing Caves already has a save crystal, golden crystals on its back wall, and a comfortable space to rest. Let us make those crystals emit soft light, give the party a light that follows them, and add a little reflective pool that changes the atmosphere when approached.</p>
 <p>No new Room asset, wall, collision block, warp, landing marker or save point is needed. The new feature is lighting, not room construction.</p>
+<h2 id="2a-create-one-extra-layer">First — Create the lighting layer<a class="headerlink" href="#2a-create-one-extra-layer" title="Permanent link">&para;</a></h2>
+<p>Before importing or placing anything, open <strong><code>room_dark_rest</code></strong> (Glowing Caves), not <code>room_dark_glowcave</code> (the mushroom cave). This is the same 320 × 240 room you built in <a href="../../your-game/save-and-music/">Chapter 16</a>, extended in Chapters 18 and 20.</p>
+<ol>
+<li>In the <strong>Room Editor</strong>, find the <strong>Layers</strong> panel and select the existing <strong>Instances</strong> layer.</li>
+<li>Use the add-layer control and choose <strong>Instance Layer</strong> (the same layer type as Instances and collisions). <strong>Do not create an Asset Layer, Background Layer or Tile Layer.</strong></li>
+<li>Rename the new layer <strong><code>lighting</code></strong>.</li>
+<li>Reorder it if necessary so it sits immediately above <strong>Instances</strong> and below <strong>collisions</strong>. Keep all four original layers, their contents and their order.</li>
+</ol>
+<p>Your layer list should now look like this, from top to bottom:</p>
+<table>
+<thead>
+<tr>
+<th>Layer name</th>
+<th>Layer type</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>collisions</td>
+<td>Instance Layer</td>
+<td>Existing four boundary blocks; unchanged</td>
+</tr>
+<tr>
+<td><strong>lighting</strong></td>
+<td><strong>Instance Layer (new)</strong></td>
+<td>The fixed lights and moving light</td>
+</tr>
+<tr>
+<td>Instances</td>
+<td>Instance Layer</td>
+<td>Existing gameplay objects; reflection and trigger later</td>
+</tr>
+<tr>
+<td>walls</td>
+<td>Asset Layer</td>
+<td>Existing walls and the new pool</td>
+</tr>
+<tr>
+<td>Background</td>
+<td>Background Layer</td>
+<td>Existing tiled floor</td>
+</tr>
+</tbody>
+</table>
+<p>Leave the new layer empty for now. The name <strong>lighting</strong> is only for organization; it does not turn on a lighting effect. The engine's controller draws the darkness when light-source object instances are added in Step 2.</p>
 <h2 id="room-plan-upgrade-glowing-caves">Room plan — upgrade Glowing Caves<a class="headerlink" href="#room-plan-upgrade-glowing-caves" title="Permanent link">&para;</a></h2>
-<p>Open <strong><code>room_dark_rest</code></strong> (Glowing Caves), not <code>room_dark_glowcave</code> (the mushroom cave). This is the same 320 × 240 room you built in <a href="../../your-game/save-and-music/">Chapter 16</a>, extended in Chapters 18 and 20. The familiar right arch and shortcut door are shown below; if you skipped those chapters, leave them absent.</p>
+<p>The familiar right arch and shortcut door are shown below; if you skipped Chapters 18 and 20, leave them absent.</p>
 <p><img alt="Finished Glowing Caves upgrade: existing warps, player marker, save crystal and shortcut; two static lights on the crystals, one moving light, water in the lower-left corner with a reflection manager and atmosphere trigger. The central bottom path stays clear." src="../../images/expansion/preview/lantern.svg" /></p>
 <p><strong>Keep everything already in the room.</strong> In particular, do not move the crystal at (160, 120), the left warp and marker 0, the optional right warp and marker 1, or the shortcut door from Chapter 20. If you built the separate lantern room from an earlier version of this chapter, you do not need it for the revised exercise.</p>
 <p>Here is everything we will add, in order:</p>
@@ -2667,46 +2713,8 @@
 <h2 id="step-2-make-the-existing-crystals-emit-light">Step 2 — Make the existing crystals emit light<a class="headerlink" href="#step-2-make-the-existing-crystals-emit-light" title="Permanent link">&para;</a></h2>
 <p>The golden crystals on the wall and the save point are already drawn. They do not emit light simply because they look bright. The engine provides <strong>Dark Lighting</strong>, which draws a dark overlay and uses separate light sources to reveal the scene beneath it.</p>
 <p><img alt="The engine has separate darkness cutouts and room-wide atmospheric lighting." src="../../images/overworld/preview/lighting-systems-compared.svg" /></p>
-<h3 id="2a-create-one-extra-layer">2A — Create one extra layer<a class="headerlink" href="#2a-create-one-extra-layer" title="Permanent link">&para;</a></h3>
-<p>In the Room Editor of <code>room_dark_rest</code>, add an <strong>Instance Layer</strong> named <strong><code>lighting</code></strong>, immediately above <code>Instances</code>. Your layers should now be, top to bottom:</p>
-<table>
-<thead>
-<tr>
-<th>Layer</th>
-<th>Type</th>
-<th>Purpose</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>collisions</td>
-<td>Instance Layer</td>
-<td>Existing four boundary blocks; unchanged</td>
-</tr>
-<tr>
-<td>lighting</td>
-<td>Instance Layer</td>
-<td>The light sources added here</td>
-</tr>
-<tr>
-<td>Instances</td>
-<td>Instance Layer</td>
-<td>Existing gameplay objects; reflection and trigger later</td>
-</tr>
-<tr>
-<td>walls</td>
-<td>Asset Layer</td>
-<td>Existing walls and the new pool</td>
-</tr>
-<tr>
-<td>Background</td>
-<td>Background Layer</td>
-<td>Existing tiled floor</td>
-</tr>
-</tbody>
-</table>
-<p>The layer is a convenient way to organize the light-source instances. The engine's controller itself draws the final darkness at its own depth; the layer name does not turn lighting on.</p>
-<h3 id="2b-add-the-two-static-lights">2B — Add the two static lights<a class="headerlink" href="#2b-add-the-two-static-lights" title="Permanent link">&para;</a></h3>
+<h3 id="2b-add-the-two-static-lights">Add the two static lights<a class="headerlink" href="#2b-add-the-two-static-lights" title="Permanent link">&para;</a></h3>
+<p>Select the <strong>lighting</strong> Instance Layer you created at the <a href="#2a-create-one-extra-layer">start of this chapter</a>.</p>
 <p>Find the existing object <strong><code>o_lb_dl_light_source</code></strong> in the Asset Browser. Drag it into the <strong>lighting</strong> layer <strong>twice</strong>. Enter the exact positions and scales in each instance's Inspector. For Y = 110, turn off snapping or type the value directly.</p>
 <table>
 <thead>
