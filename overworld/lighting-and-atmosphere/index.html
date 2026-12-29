@@ -2715,7 +2715,7 @@
 <p><img alt="The engine has separate darkness cutouts and room-wide atmospheric lighting." src="../../images/overworld/preview/lighting-systems-compared.svg" /></p>
 <h3 id="2b-add-the-two-static-lights">Add the two static lights<a class="headerlink" href="#2b-add-the-two-static-lights" title="Permanent link">&para;</a></h3>
 <p>Select the <strong>lighting</strong> Instance Layer you created at the <a href="#2a-create-one-extra-layer">start of this chapter</a>.</p>
-<p>Find the existing object <strong><code>o_lb_dl_light_source</code></strong> in the Asset Browser. Drag it into the <strong>lighting</strong> layer <strong>twice</strong>. Enter the exact positions and scales in each instance's Inspector. For Y = 110, turn off snapping or type the value directly.</p>
+<p>Find the existing object <strong><code>o_lb_dl_light_source</code></strong> in the Asset Browser. Drag it into the <strong>lighting</strong> layer <strong>twice</strong>. Enter the exact positions in each instance's Inspector. For Y = 110, turn off snapping or type the value directly. The Instance Creation Code below sets the sprite and scale when the room runs.</p>
 <table>
 <thead>
 <tr>
@@ -2740,13 +2740,23 @@
 </tr>
 </tbody>
 </table>
-<p>In the <strong>Variables</strong> panel of <strong>each placed instance</strong>, set <code>sprite_index</code> to the asset <code>spr_p6_light_soft</code>. Leave <code>parallax_x = 1</code> and <code>parallax_y = 1</code>, and keep the default white colour and full alpha. The visible circle will be centered on the specified coordinates, even if the editor initially shows the helper's default square sprite.</p>
-<p>If you prefer to enter the settings in code, the equivalent <strong>Instance Creation Code</strong> for the wall light is:</p>
+<p><strong>Configure both lights through Instance Creation Code.</strong> Select or double-click the first placed instance in the Room Editor, then open its <strong>Creation Code</strong> editor (the selected room instance's code, not a new Create event on the object itself).</p>
+<p><strong>Wall crystal cluster — instance at (160, 40):</strong></p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>sprite_index = spr_p6_light_soft;
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>image_xscale = 0.7;
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>image_yscale = 0.7;
 </code></pre></div>
-<p>For the save crystal light, use <code>1</code> for both scales. Use either the Inspector or the instance code; no new object or additional Create event is required.</p>
+<p>Select the second instance and open <strong>its own</strong> Creation Code.</p>
+<p><strong>Save crystal — instance at (160, 110):</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>sprite_index = spr_p6_light_soft;
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>image_xscale = 1;
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>image_yscale = 1;
+</code></pre></div>
+<p>Leave <code>parallax_x = 1</code> and <code>parallax_y = 1</code> in Variables, and keep the default white colour and full alpha. No new object or additional Create event is required. The light sprite's centred origin puts the circle around the instance's position.</p>
+<div class="admonition warning">
+<p class="admonition-title">Use Creation Code, not just Variables</p>
+<p>During testing, setting <code>sprite_index</code> only in the Variables panel left the light using the default square helper sprite at runtime, revealing a small square around the crystal instead of a soft circle. Assigning the sprite explicitly in Instance Creation Code fixed it. The exact initialization cause may depend on the GameMaker version; the important distinction is that the assignment above runs when the placed instance is created. A square helper icon in the Room Editor is normal; a square cutout in the running game is not.</p>
+</div>
 <p><img alt="Static light placement: the first source is centered on the wall crystals, and the second just above the existing save point's feet-origin. The dashed circles show their approximate extent, not a hard boundary." src="../../images/expansion/preview/rest-static-lights.svg" /></p>
 <p>The first light source automatically creates <code>o_lb_dl_controller</code>. Other sources use that same controller. The light source object is deliberately invisible; the controller draws using its sprite, position, scale and alpha. <strong>Do not add a second controller or enable the source's Visible checkbox.</strong></p>
 <p><strong>Test:</strong> enter Glowing Caves. The areas around the crystals should be lighter, while the surrounding cave is darker. Face the save crystal and press <span class="keys"><kbd class="key-z">Z</kbd></span>; it must still behave exactly as before. Test leaving the room and coming back. The other caves should retain their own original lighting.</p>
@@ -2781,21 +2791,21 @@
 </tbody>
 </table>
 <p>Add <strong>Event → Create</strong>:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>event_inherited();
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>sprite_index = spr_p6_light_soft;
-<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>image_xscale = 1.2;
-<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>image_yscale = 1.2;
-<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>image_blend = c_white;
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>event_inherited();
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>sprite_index = spr_p6_light_soft;
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>image_xscale = 1.2;
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>image_yscale = 1.2;
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>image_blend = c_white;
 </code></pre></div>
 <p>The parent is responsible for initializing the darkness controller. Our code selects the light image and makes it about 154 pixels wide (128 × 1.2).</p>
 <h3 id="3b-update-the-position-after-movement">3B — Update the position after movement<a class="headerlink" href="#3b-update-the-position-after-movement" title="Permanent link">&para;</a></h3>
 <p>Add <strong>Event → Step → End Step</strong>, a separate event in the same object:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>var _leader = get_leader();
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>if instance_exists(_leader) {
-<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>    var _rad = degtorad(_leader.dir);
-<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>    x = _leader.x + 40 * sin(_rad);
-<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>    y = _leader.s_get_middle_y() - 40 * cos(_rad);
-<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>}
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>var _leader = get_leader();
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>if instance_exists(_leader) {
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>    var _rad = degtorad(_leader.dir);
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>    x = _leader.x + 40 * sin(_rad);
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>    y = _leader.s_get_middle_y() - 40 * cos(_rad);
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>}
 </code></pre></div>
 <p>End Step runs after ordinary Step movement. <code>get_leader()</code> retrieves the current party leader and <code>s_get_middle_y()</code> finds the vertical middle of their sprite rather than their feet. The engine's direction convention is clockwise from up, with positive room Y pointing down.</p>
 <p><img alt="Offsets of the light relative to the leader, and why its origin is the middle of the 128-by-128 sprite." src="../../images/overworld/preview/lantern-direction-origin.svg" /></p>
@@ -2844,14 +2854,14 @@
 <p>On <strong>Instances</strong>, add <strong>one existing <code>o_trigger</code></strong> at <strong>(40, 160)</strong>, scale <strong>4 × 2</strong>, matching the pool. It is a separate instance from the reflection manager, although both occupy the same rectangle in the editor. Leave the trigger's Variables at their defaults.</p>
 <p><img alt="Two invisible gameplay helpers cover the same pool: a reflection manager and an entry/exit trigger. The remaining room is unaffected by those trigger bounds." src="../../images/expansion/preview/rest-pool-trigger.svg" /></p>
 <p>Select <strong>the trigger instance</strong>, open its <strong>Instance Creation Code</strong>, and add:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>trigger_code = function() {
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>    lighting_on(c_yellow, c_navy);
-<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>};
-<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>
-<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>trigger_exit_code = function() {
-<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>    lighting_off();
-<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>    triggered = false;
-<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>};
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>trigger_code = function() {
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>    lighting_on(c_yellow, c_navy);
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>};
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>trigger_exit_code = function() {
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>    lighting_off();
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>    triggered = false;
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>};
 </code></pre></div>
 <p>Here is the sequence:</p>
 <ol>
@@ -2882,8 +2892,8 @@
 </thead>
 <tbody>
 <tr>
-<td>A light shows as a white square</td>
-<td>Ensure the source uses <code>spr_p6_light_soft</code>, has a transparent background and stays invisible; do not place the light cookie on walls.</td>
+<td>A light reveals a small square instead of a soft circle</td>
+<td>Check the <strong>Instance Creation Code</strong> on each placed light: explicitly assign <code>sprite_index = spr_p6_light_soft;</code> and set its scale. Do not rely only on the Variables panel. Keep the light cookie transparent and the source object invisible.</td>
 </tr>
 <tr>
 <td>The fixed light is offset</td>
