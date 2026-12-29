@@ -94,6 +94,7 @@ spr_berto_right_light
 spr_berto_right_strip4
 spr_berto_right
 spr_berto_slide
+spr_berto_surprised_left
 spr_berto_up_light
 spr_berto_up_strip4
 spr_berto_up
