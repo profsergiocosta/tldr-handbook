@@ -2414,6 +2414,10 @@
 
 
 <h1 id="making-berto-a-party-member">Making Berto a party member<a class="headerlink" href="#making-berto-a-party-member" title="Permanent link">&para;</a></h1>
+<div class="admonition info">
+<p class="admonition-title">Before you begin</p>
+<p>All four <code>spr_berto_*</code> directional sprites have been imported. Keep the manual down-facing collision mask from Chapter 10 and the existing chapter configuration.</p>
+</div>
 <p>In <a href="../berto-sprites/">the last chapter</a> you drew Berto and checked him with a plain
 test object in the first Dark World room. That object just stands there. This chapter
 makes him a real <strong>party member</strong>: the engine will know who he is, he can be added to
@@ -2421,12 +2425,6 @@ and removed from the party, he follows the character around the room with the sp
 you drew, and he has a <strong>face and a voice</strong> for the text box. In the
 <a href="../berto-joins/">next chapter</a> the story puts him in the party; here you only test him
 with the console.</p>
-<div class="admonition info">
-<p class="admonition-title">How Part 2 works</p>
-<p>Each chapter adds one piece to the same game. Follow the steps here; links to
-the later chapters provide optional explanations, not prerequisites. Keep the
-working project from the previous chapter. See the <a href="../../#part-2-build-your-first-game">learning path</a>.</p>
-</div>
 <p>A party member is three things that must agree with each other:</p>
 <table>
 <thead>
@@ -2750,6 +2748,11 @@ then expression 1, with the default blip. Delete the sign afterwards.</p>
 <p>I have checked each step against the engine's source, but have not run a custom
 character through it in GameMaker. If one of the table's causes does not match what
 you see, treat it as a bug in this chapter.</p>
+<div class="admonition success">
+<p class="admonition-title">Checkpoint — Chapter 11</p>
+<p>Enter a DARK room, add and remove Berto using Party Select, walk near walls, then preview the two face frames. He should follow correctly and appear in the party selector. Use a fresh file when changing party data.</p>
+<p>Once this passes, <a href="../../getting-started/installation/#saving-your-progress">save a progress checkpoint</a>.</p>
+</div>
 <h2 id="next">Next<a class="headerlink" href="#next" title="Permanent link">&para;</a></h2>
 <p><a href="../berto-joins/">Berto joins the party</a>: the arch of the first Dark World room opens,
 and Berto is waiting on the other side.</p>

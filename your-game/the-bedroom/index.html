@@ -2446,21 +2446,16 @@
 
 
 <h1 id="the-bedroom">The bedroom<a class="headerlink" href="#the-bedroom" title="Permanent link">&para;</a></h1>
+<div class="admonition info">
+<p class="admonition-title">Before you begin</p>
+<p>Start with the unmodified working engine from Part 1. Do not change the chapter-select or default party code yet. This chapter introduces rooms, layers, instances, interaction and memory. Keep <code>room_init</code> first in Room Order. Use <a href="../../getting-started/gamemaker-basics/">GameMaker basics</a> if object, sprite and instance are unfamiliar.</p>
+</div>
 <p>Your first playable room in <strong>Beyond the Door</strong> is a bedroom in the ordinary
 <strong>Light World</strong>. Start with a greybox: simple coloured shapes that let you
 test gameplay before drawing finished artwork.</p>
 <p>You will create a room, place the player, make walls solid, add a bed and a desk
 the player can examine, and play a short opening scene. Nothing beyond
 <a href="../../#part-1-getting-started">Getting Started</a> is required.</p>
-<div class="admonition info">
-<p class="admonition-title">Before you begin</p>
-<p>Open the engine project you ran in Part 1. Keep <code>room_init</code> first in Room Order.
-You will use the engine's debug console to visit the bedroom while building it;
-the game's real chapter selection and title screen are built later.
-A <strong>room</strong> is a level, a <strong>sprite</strong> is a picture, an <strong>object</strong> defines behaviour,
-and an <strong>instance</strong> is one placed object. See <a href="../../getting-started/gamemaker-basics/">GameMaker basics</a>
-if those terms are new.</p>
-</div>
 <hr />
 <h2 id="what-we-are-building">What we are building<a class="headerlink" href="#what-we-are-building" title="Permanent link">&para;</a></h2>
 <p><img alt="Room plan showing a 320 by 240 room with 20-pixel grid, collision walls, bed, desk, door, spawn at (100, 140), opening trigger covering (80, 100) to (140, 160)." src="../../images/bedroom/preview/bedroom-layout-plan.svg" /></p>
@@ -2913,6 +2908,11 @@ does not match, treat it as a bug in this chapter and please tell me.</p>
   needs a sprite of the character lying down, and a cutscene that swaps it, like the
   engine's couch test does with sitting sprites (<code>objects/o_ow_test_couch/Create_0.gml:86-97</code>).</li>
 </ul>
+<div class="admonition success">
+<p class="admonition-title">Checkpoint — Chapter 4</p>
+<p>From Run, use Room Select to enter <code>room_bedroom</code>. Verify collision on all four walls, read the bed and desk, and verify that the opening plays just once per run. Use Party Select to test with Kris alone. Save all assets before drawing them.</p>
+<p>Once this passes, <a href="../../getting-started/installation/#saving-your-progress">save a progress checkpoint</a>.</p>
+</div>
 <h2 id="next">Next<a class="headerlink" href="#next" title="Permanent link">&para;</a></h2>
 <p><a href="../drawing-the-bedroom/">Drawing the bedroom</a>: replace the coloured squares with real furniture, walls and floor without changing their behaviour.</p>
 

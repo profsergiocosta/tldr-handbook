@@ -2424,6 +2424,10 @@
 
 
 <h1 id="how-the-game-starts">How the game starts<a class="headerlink" href="#how-the-game-starts" title="Permanent link">&para;</a></h1>
+<div class="admonition info">
+<p class="admonition-title">Before you begin</p>
+<p>The furnished bedroom must pass Chapter 5; Chapter 6 is optional. Preserve any real save files. All changes below belong to the existing project and keep <code>room_init</code> first.</p>
+</div>
 <p>You have already created and furnished the bedroom. Until now you tested it using
 Room Select; pressing <strong>Run</strong> on its own usually starts the engine's demo. Now replace
 that startup with the beginning of <strong>Beyond the Door</strong>: chapter select, title card,
@@ -2893,6 +2897,11 @@ written here, treat it as a bug in this chapter and please tell me.</p>
 <li><strong>A second chapter</strong>, and carrying a file over from the first one (the save select's
   <em>Ch 1 Files</em> button, <code>objects/o_ui_save_select/Step_0.gml:499-508</code>).</li>
 </ul>
+<div class="admonition success">
+<p class="admonition-title">Checkpoint — Chapter 7</p>
+<p>Run without the console, choose an unused save slot, enter a name and reach the bedroom with Kris alone. In a clean test profile the title appears; with an existing save it is skipped. Verify the final Game Start block is present exactly once.</p>
+<p>Once this passes, <a href="../../getting-started/installation/#saving-your-progress">save a progress checkpoint</a>.</p>
+</div>
 <h2 id="next">Next<a class="headerlink" href="#next" title="Permanent link">&para;</a></h2>
 <p><a href="../leaving-home/">Leaving home</a>: turn the bedroom door into a passage to the living room, meet Grandma and make the game remember what she gives you.</p>
 

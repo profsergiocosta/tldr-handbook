@@ -2314,6 +2314,10 @@
 
 
 <h1 id="bertos-stats-equipment-and-spell">Berto's stats, equipment and spell<a class="headerlink" href="#bertos-stats-equipment-and-spell" title="Permanent link">&para;</a></h1>
+<div class="admonition info">
+<p class="admonition-title">Before you begin</p>
+<p>Keep the registered <code>party_m_berto</code> and the complete battle_sprites helper from Chapter 13. Append item constructors to your own script rather than replacing existing resources.</p>
+</div>
 <p>Berto is in the party and has his own battle sprites. His numbers are the few you set in
 <a href="../berto-party-member/#step-2-the-data-struct">Making Berto a party member</a> (80 HP, attack 10, the borrowed
 <code>item_w_wood_blade</code>), and everything else is still the base <code>party_m</code>'s: no armour and
@@ -2324,12 +2328,6 @@ and the <code>berto_battle_sprites()</code> helper from <a href="../berto-battle
 Keep that helper: the full set includes the MAGIC ready and casting poses. Put the new item constructors in
 <strong>another</strong> script of your own, for example <strong><code>rpg_items</code></strong>, so that the party data and
 the items stay separate.</p>
-<div class="admonition info">
-<p class="admonition-title">How Part 2 works</p>
-<p>Each chapter adds one piece to the same game. Follow the steps here; links to
-the later chapters provide optional explanations, not prerequisites. Keep the
-working project from the previous chapter. See the <a href="../../#part-2-build-your-first-game">learning path</a>.</p>
-</div>
 <div class="admonition warning">
 <p class="admonition-title">Use a fresh test save while you iterate</p>
 <p>Party data is part of the save: when a save file exists, the game <strong>loads Berto's
@@ -2709,6 +2707,11 @@ and test with fresh party data.</p>
 purpose. I read each step in the engine's code, but did not run a custom character
 through all of it in GameMaker. If one does not behave as written, treat it as a bug
 in this chapter.</p>
+<div class="admonition success">
+<p class="admonition-title">Checkpoint — Chapter 14</p>
+<p>Use a fresh slot, add Berto and check the POWER/EQUIP pages; start a DARK-world encounter, fill TP for this temporary test, cast Zap and verify Berto's ready/casting poses and damage. Reopen a fresh test file to confirm defaults.</p>
+<p>Once this passes, <a href="../../getting-started/installation/#saving-your-progress">save a progress checkpoint</a>.</p>
+</div>
 <h2 id="next">Next<a class="headerlink" href="#next" title="Permanent link">&para;</a></h2>
 <p><a href="../the-first-fight/">The first fight</a>: the cave mouth opens, and Berto fights at the
 character's side.</p>

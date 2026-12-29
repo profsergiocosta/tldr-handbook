@@ -2614,6 +2614,10 @@
 
 
 <h1 id="fonts-and-accents">Fonts and accents<a class="headerlink" href="#fonts-and-accents" title="Permanent link">&para;</a></h1>
+<div class="admonition info">
+<p class="admonition-title">Before you begin</p>
+<p>Optional: do this only when the dialogue needs accented glyphs. Start with the working bedroom, commit before changing font resources, and use the temporary sign described below.</p>
+</div>
 <p>If your game is in English, you can skip this chapter. If it is in Portuguese, Spanish, French, German, Turkish or anything else with diacritics, read it before you write dialogue — the fix is easy, but the failure mode is silent and the wrong fix wastes an afternoon.</p>
 <h2 id="the-symptom">The symptom<a class="headerlink" href="#the-symptom" title="Permanent link">&para;</a></h2>
 <p>Write a line with an accent and run it:</p>
@@ -2779,18 +2783,28 @@ font, then delete that instance (not the engine's sign object).</p>
 <ol>
 <li><strong>Close the project</strong> in GameMaker. The IDE rewrites the <code>.yy</code> when it saves, so it must not have the file open.</li>
 <li>
-<p>From the project root:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>python3<span class="w"> </span>-<span class="w"> </span><span class="s">&lt;&lt;'EOF'</span>
-<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="s">import re</span>
-<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="s">p = 'fonts/font_main_mono/font_main_mono.yy'</span>
-<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="s">s = open(p).read()</span>
-<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a><span class="s">def fix(m):</span>
-<a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a><span class="s">    return f'{m.group(1)}"shift":{16 if int(m.group(2)) &gt; 9000 else 8},'</span>
-<a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a><span class="s">s2, n = re.subn(r'("(\d+)":\{"character":\d+,"h":\d+,"offset":\d+,)"shift":\d+,', fix, s)</span>
-<a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a><span class="s">open(p, 'w').write(s2)</span>
-<a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a><span class="s">print("glyphs set to a fixed advance of 8:", n)</span>
-<a id="__codelineno-8-10" name="__codelineno-8-10" href="#__codelineno-8-10"></a><span class="s">EOF</span>
+<p>Download <a href="../../examples/fix_font_spacing.py">fix_font_spacing.py</a> to your game
+   project root (next to <code>tldr-engine.yyp</code>). It only edits the generated
+   <code>fonts/font_main_mono/font_main_mono.yy</code> advances, and stops without changing
+   the file if the expected format is not found. Python 3 is required for this
+   optional chapter. Run it from that directory:</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">Ubuntu / macOS</label><label for="__tabbed_2_2">Windows</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>python3<span class="w"> </span>fix_font_spacing.py
 </code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="n">py</span> <span class="p">-</span><span class="n">3</span> <span class="n">fix_font_spacing</span><span class="p">.</span><span class="n">py</span>
+</code></pre></div>
+<p>If your installation uses <code>python</code> rather than the launcher, run
+<code>python fix_font_spacing.py</code>.</p>
+</div>
+</div>
+</div>
+<p>Check the reported count and inspect the Git diff before reopening the
+project. Keep the script outside your permanent game resources, or remove
+it after it succeeds.</p>
 </li>
 <li>
 <p>Reopen the project.</p>
@@ -2879,27 +2893,32 @@ font, then delete that instance (not the engine's sign object).</p>
 </tbody>
 </table>
 <h3 id="undoing-everything">Undoing everything<a class="headerlink" href="#undoing-everything" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>git<span class="w"> </span>restore<span class="w"> </span>--source<span class="o">=</span>HEAD<span class="w"> </span>--<span class="w"> </span>fonts/
-<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>git<span class="w"> </span>clean<span class="w"> </span>-f<span class="w"> </span>fonts/
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>git<span class="w"> </span>restore<span class="w"> </span>--source<span class="o">=</span>HEAD<span class="w"> </span>--<span class="w"> </span>fonts/
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>git<span class="w"> </span>clean<span class="w"> </span>-f<span class="w"> </span>fonts/
 </code></pre></div>
 <p>The first line puts back every font file Git knows, including the <code>.old.png</code> and <code>.old.yy</code> backups that the engine itself ships (they are part of the repository, so do not delete them by hand). The second removes only files Git does not know, such as new backups GameMaker made while regenerating. Then <strong>close and reopen the project</strong> so the IDE rereads the bitmaps from disk.</p>
 <hr />
 <h2 id="quick-reference">Quick reference<a class="headerlink" href="#quick-reference" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>Accent range:        192–255       (or 160–255 to include º ª « » ¿)
-<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>á=225  ã=227  ç=231  é=233  í=237  ó=243  õ=245  ú=250
-<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>
-<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>The THREE text fonts:
-<a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a>  signs / cutscenes / ACT text   loc_font("text")  -&gt; font_main_mono
-<a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a>  enemy bubble (in battle)       loc_font("enc")   -&gt; font_dotumche
-<a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a>  menus / names / HP / TP        loc_font("main")  -&gt; font_main
-<a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a>Font map:            datafiles/loc/fonts.json
-<a id="__codelineno-10-9" name="__codelineno-10-9" href="#__codelineno-10-9"></a>
-<a id="__codelineno-10-10" name="__codelineno-10-10" href="#__codelineno-10-10"></a>Order that works:
-<a id="__codelineno-10-11" name="__codelineno-10-11" href="#__codelineno-10-11"></a>  install ttf -&gt; restart IDE -&gt; change Font -&gt; widen range
-<a id="__codelineno-10-12" name="__codelineno-10-12" href="#__codelineno-10-12"></a>  -&gt; force regen (Size 12-&gt;13-&gt;12) -&gt; save -&gt; close project -&gt; advance script
-<a id="__codelineno-10-13" name="__codelineno-10-13" href="#__codelineno-10-13"></a>
-<a id="__codelineno-10-14" name="__codelineno-10-14" href="#__codelineno-10-14"></a>Undo:                git restore --source=HEAD -- fonts/
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>Accent range:        192–255       (or 160–255 to include º ª « » ¿)
+<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>á=225  ã=227  ç=231  é=233  í=237  ó=243  õ=245  ú=250
+<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>
+<a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>The THREE text fonts:
+<a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a>  signs / cutscenes / ACT text   loc_font("text")  -&gt; font_main_mono
+<a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a>  enemy bubble (in battle)       loc_font("enc")   -&gt; font_dotumche
+<a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a>  menus / names / HP / TP        loc_font("main")  -&gt; font_main
+<a id="__codelineno-11-8" name="__codelineno-11-8" href="#__codelineno-11-8"></a>Font map:            datafiles/loc/fonts.json
+<a id="__codelineno-11-9" name="__codelineno-11-9" href="#__codelineno-11-9"></a>
+<a id="__codelineno-11-10" name="__codelineno-11-10" href="#__codelineno-11-10"></a>Order that works:
+<a id="__codelineno-11-11" name="__codelineno-11-11" href="#__codelineno-11-11"></a>  install ttf -&gt; restart IDE -&gt; change Font -&gt; widen range
+<a id="__codelineno-11-12" name="__codelineno-11-12" href="#__codelineno-11-12"></a>  -&gt; force regen (Size 12-&gt;13-&gt;12) -&gt; save -&gt; close project -&gt; advance script
+<a id="__codelineno-11-13" name="__codelineno-11-13" href="#__codelineno-11-13"></a>
+<a id="__codelineno-11-14" name="__codelineno-11-14" href="#__codelineno-11-14"></a>Undo:                git restore --source=HEAD -- fonts/
 </code></pre></div>
+<div class="admonition success">
+<p class="admonition-title">Checkpoint — Chapter 6</p>
+<p>Read the Portuguese test sentence with all four accented glyphs, check ordinary ASCII text in the bedroom, then delete the temporary sign. Save only the intended font changes. If skipped, no asset or code is needed by the next chapter.</p>
+<p>Once this passes, <a href="../installation/#saving-your-progress">save a progress checkpoint</a>.</p>
+</div>
 <h2 id="next">Next<a class="headerlink" href="#next" title="Permanent link">&para;</a></h2>
 <p>Remove the temporary sign, save the font changes, and commit. Continue to <a href="../../your-game/how-the-game-starts/">How the game starts</a> to replace the demo startup. If you skipped font changes, go there directly.</p>
 

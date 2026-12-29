@@ -2548,6 +2548,10 @@
 
 
 <h1 id="bertos-battle-sprites-and-icons">Berto's battle sprites and icons<a class="headerlink" href="#bertos-battle-sprites-and-icons" title="Permanent link">&para;</a></h1>
+<div class="admonition info">
+<p class="admonition-title">Before you begin</p>
+<p>Berto can join and follow in DARK rooms. Use the battle-sprite and icon ZIP, keeping the original names and frame counts. Test with an engine encounter if Lumo does not exist yet.</p>
+</div>
 <p>Berto has joined the party, and the next cave holds the first fight. Right now he would
 fight <strong>as Susie</strong>: you registered him in
 <a href="../berto-party-member/">Making Berto a party member</a>, and everything you did not set in
@@ -2557,12 +2561,6 @@ ACT, ITEM, SPARE or DEFEND no longer switches him to an inherited character.</p>
 <p>It is the biggest art job in this part, so it is done <strong>one piece at a time</strong>: first you
 see him fight with the borrowed sprites, then you replace them in the order the battle
 needs them, testing after each.</p>
-<div class="admonition info">
-<p class="admonition-title">How Part 2 works</p>
-<p>Each chapter adds one piece to the same game. Follow the steps here; links to
-the later chapters provide optional explanations, not prerequisites. Keep the
-working project from the previous chapter. See the <a href="../../#part-2-build-your-first-game">learning path</a>.</p>
-</div>
 <hr />
 <h2 id="how-the-engine-finds-a-battle-sprite">How the engine finds a battle sprite<a class="headerlink" href="#how-the-engine-finds-a-battle-sprite" title="Permanent link">&para;</a></h2>
 <p><img alt="Three entry types: sprite alone loops; sprite with true plays once and freezes; sprite with idle and speed plays once then switches to idle." src="../../images/berto/preview/battle-animation-entry-types.svg" /></p>
@@ -3311,6 +3309,11 @@ tested what happens when it is missing, so create it.</p>
 <p>I have read each of these steps in the engine's code, but have not run a custom
 character through a full fight in GameMaker. If a step does not behave as written,
 treat it as a bug in this chapter.</p>
+<div class="admonition success">
+<p class="admonition-title">Checkpoint — Chapter 13</p>
+<p>Add Berto, enter a DARK room, start a console test encounter and inspect idle, hurt, attack, defend, ACT, item, spell and victory poses where applicable. The speaker/party icons must match Berto. Finish or cancel the test fight; the spell is tested next.</p>
+<p>Once this passes, <a href="../../getting-started/installation/#saving-your-progress">save a progress checkpoint</a>.</p>
+</div>
 <h2 id="next">Next<a class="headerlink" href="#next" title="Permanent link">&para;</a></h2>
 <p><a href="../berto-stats/">Berto's stats, equipment and spell</a> gives Berto his <strong>own stats, weapon, armour and a spell</strong>, instead of
 the values he inherited from the base party member. Then comes the first fight.</p>

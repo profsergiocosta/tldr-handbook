@@ -2658,6 +2658,10 @@
 
 
 <h1 id="game-over-and-exporting-the-game">Game over, and exporting the game<a class="headerlink" href="#game-over-and-exporting-the-game" title="Permanent link">&para;</a></h1>
+<div class="admonition info">
+<p class="admonition-title">Before you begin</p>
+<p>The crystal saves/loads successfully. Use a test slot because the next exercise deliberately loses a fight. Preserve a working build before editing game-over behavior.</p>
+</div>
 <p>At the end of the last chapter the game could save, and a player could close it and
 come back. This chapter finishes the first version of the game in two halves.</p>
 <p>The first half is <strong>losing</strong>. When the spores take everyone's HP, the engine already
@@ -2676,12 +2680,6 @@ to someone else.</p>
 <a href="../save-and-music/#step-2-the-save-crystal">A save point and music</a>, and the game over
 song goes in the way the songs of that chapter did. What is new is the engine's game
 over object, <strong><code>o_gameover</code></strong>, and GameMaker's <strong>Create Executable</strong>.</p>
-<div class="admonition info">
-<p class="admonition-title">How Part 2 works</p>
-<p>Each chapter adds one piece to the same game. Follow the steps here; links to
-the later chapters provide optional explanations, not prerequisites. Keep the
-working project from the previous chapter. See the <a href="../../#part-2-build-your-first-game">learning path</a>.</p>
-</div>
 <hr />
 <h2 id="what-we-are-building">What we are building<a class="headerlink" href="#what-we-are-building" title="Permanent link">&para;</a></h2>
 <table>
@@ -3316,6 +3314,11 @@ as a bug in this chapter and please tell me.</p>
   easy to remove something the engine still needs, so do it with a copy of the project.</li>
 <li><strong>Other computers.</strong> GameMaker can also export for other platforms, including macOS. This chapter covers Windows and Ubuntu.</li>
 </ul>
+<div class="admonition success">
+<p class="admonition-title">Checkpoint — Chapter 17</p>
+<p>Test defeat before and after saving. CONTINUE must load the expected room; restore Lumo's normal damage after deliberate loss tests. Export to your target, run outside the IDE, and check that the developer console is unavailable in that export. Keep the editable build and exported release separately.</p>
+<p>Once this passes, <a href="../../getting-started/installation/#saving-your-progress">save a progress checkpoint</a>.</p>
+</div>
 <h2 id="next">Next<a class="headerlink" href="#next" title="Permanent link">&para;</a></h2>
 <p>The first playable version is ready. Continue to <a href="../../overworld/climbing/">Climbing and traversal</a> to expand the caves, or skip optional Part 3 and go to <a href="../../overworld/your-first-room/">The sanctuary</a> for deeper overworld techniques. Keep the exported version and a Git checkpoint.</p>
 
