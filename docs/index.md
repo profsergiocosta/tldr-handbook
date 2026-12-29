@@ -126,12 +126,12 @@ Useful checkpoints: [start a new file](your-game/how-the-game-starts.md#starting
 
 ### 🧭 Part 6 — More of the World (optional)
 
-Mechanics to add once the game has rooms, dialogue and a fight.
+Continue **Beyond the Door** from the save crystal built in Part 5. Each chapter opens a new connected cave with downloadable sprites, a scaled Room Editor plan and exact placement tables. Work through them in order; the existing rooms and party are reused.
 
-* **[Climbing and traversal](overworld/climbing.md)** — Chapter-2-style climbing walls
-* **[Hazards, chases, and dodging](overworld/hazards-and-chases.md)** — roaming overworld enemies and real-time SOUL dodging
-* **[Shortcut doors and mechanisms](overworld/shortcuts-and-triggers.md)** — fast-travel doors, slides, switches and looping rooms
-* **[Lighting and atmosphere](overworld/lighting-and-atmosphere.md)** — dark rooms, torches, reflections, footsteps and music objects
+* **[Climbing and traversal](overworld/climbing.md)** — open a second tunnel in Glowing Caves, and climb the Crystal Cliff
+* **[Hazards, chases, and dodging](overworld/hazards-and-chases.md)** — a second mushroom patrols the Corridor of Lights, where falling crystals turn exploration into real-time dodging
+* **[Shortcut doors and mechanisms](overworld/shortcuts-and-triggers.md)** — unlock the Forgotten Gate and open a two-way shortcut to the save crystal
+* **[Lighting and atmosphere](overworld/lighting-and-atmosphere.md)** — the Luminous Sanctuary: torches, a mobile light, water reflections, footsteps and an altar
 
 ### 📎 Appendices
 
