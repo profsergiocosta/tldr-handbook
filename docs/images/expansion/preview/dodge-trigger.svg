@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 444" role="img" aria-labelledby="title desc">
+  <title id="title">Step 4A — one dodge trigger, no projectiles yet</title>
+  <desc id="desc">A crop of the center of the room with the walkable 80 by 160 pixel lane. One 20 by 20 trigger is scaled by four horizontally and eight vertically, placed at 120,60. Walking in activates dodge mode; walking out deactivates it.</desc>
+  <defs>
+    <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" stroke="#9d8db5" opacity=".55" fill="none" stroke-width="1"/></pattern>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4 0 8Z" fill="#a5efb1"/></marker>
+  </defs>
+  <rect width="640" height="444" rx="14" fill="#191724"/>
+  <g font-family="Arial,sans-serif">
+    <text x="25" y="34" fill="#f7f1ff" font-size="23" font-weight="bold">Step 4A — activate the lane</text>
+    <text x="25" y="58" fill="#c9bedc" font-size="15">Middle of the corridor · each square = 20 × 20 px</text>
+    <g transform="translate(48 96)">
+      <rect width="240" height="300" fill="#302842" stroke="#74668b"/>
+      <rect width="240" height="300" fill="url(#grid)"/>
+      <rect x="60" y="30" width="120" height="240" fill="#91557d" fill-opacity=".55" stroke="#ffabd9" stroke-width="2.5" stroke-dasharray="5 3"/>
+      <path d="M0 30H240 M0 270H240" stroke="#8ad0ef" stroke-width="1.8"/>
+      <circle cx="60" cy="30" r="4" fill="#ffabd9" stroke="white" stroke-width="1"/>
+      <text x="60" y="-5" text-anchor="middle" fill="#ffabd9" font-size="13" font-weight="bold">X = 120</text>
+      <text x="180" y="-5" text-anchor="middle" fill="#ffabd9" font-size="13" font-weight="bold">X = 200</text>
+      <text x="53" y="24" text-anchor="end" fill="#c9bedc" font-size="13">Y = 60</text>
+      <text x="53" y="286" text-anchor="end" fill="#c9bedc" font-size="13">Y = 220</text>
+      <text x="120" y="101" fill="#f7f1ff" text-anchor="middle" font-size="15" font-weight="bold">DODGE</text>
+      <text x="120" y="120" fill="#ffe7f8" text-anchor="middle" font-size="13">4 × 8 cells</text>
+      <path d="M13 151H226" stroke="#a5efb1" stroke-width="2.2" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+      <text x="14" y="145" fill="#a5efb1" font-size="12" font-weight="bold">Enter</text>
+      <text x="190" y="145" fill="#a5efb1" font-size="12" font-weight="bold">Leave</text>
+      <path d="M181 67H268" fill="none" stroke="#ffabd9" stroke-width="1.5"/>
+    </g>
+    <text x="335" y="110" fill="#ffabd9" font-size="19" font-weight="bold">One o_trigger_dodge</text>
+    <text x="335" y="138" fill="#f7f1ff" font-size="16">Position: (120, 60)</text>
+    <text x="335" y="160" fill="#f7f1ff" font-size="16">Scale: 4 × 8</text>
+    <text x="335" y="182" fill="#f7f1ff" font-size="16">Area: 80 × 160 px</text>
+    <text x="335" y="220" fill="#a5efb1" font-size="18" font-weight="bold">Test this by itself</text>
+    <text x="335" y="246" fill="#f7f1ff" font-size="16">Enter: SOUL appears.</text>
+    <text x="335" y="270" fill="#f7f1ff" font-size="16">Leave: SOUL fades away.</text>
+    <text x="335" y="310" fill="#ffdd8b" font-size="16" font-weight="bold">No spawner or motes yet.</text>
+    <text x="25" y="424" fill="#e5dcf7" font-size="15">The pink area is a single non-blocking trigger, not a wall or 32 instances.</text>
+  </g>
+</svg>

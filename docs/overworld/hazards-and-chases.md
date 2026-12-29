@@ -3,7 +3,7 @@
 !!! info "Before you begin"
     Crystal Cliff must be traversable in both directions; keep the existing Lumo definitions. Use a disposable test file for damage and patrol tests.
 
-The top of Crystal Cliff leads into the **Corridor of Lights**. This time the party meets another mushroom like Lumo, then crosses a glowing lane where crystal fragments fall. These are two different ways of creating danger: a chase starts a separate battle; a dodge zone keeps the action on the map.
+The top of Crystal Cliff leads into the **Corridor of Lights**. This time the party meets another mushroom like Lumo, then crosses a glowing lane where crystal fragments fall. These are two different ways of creating danger: a chase starts a separate battle; a dodge zone keeps the action on the map. Build and test each stage in order: the empty room, the two-way passage, the patrol, then the dodge trigger and its falling crystals.
 
 ![A chase leads to a battle, while a dodge zone reduces party HP directly on the map.](../images/overworld/preview/patrol-versus-dodge.svg)
 
@@ -22,7 +22,7 @@ The top of Crystal Cliff leads into the **Corridor of Lights**. This time the pa
 
 Extract the ZIP. In the Asset Browser, create two new **Sprite** assets named `spr_p6_crossing` and `spr_p6_mote`. Import the corresponding PNGs and set the origins in the table. Both are single-frame sprites; do not stretch or import them as a strip. The wall and floor already exist from Part 2; reuse those assets.
 
-The crossing sprite is simply the artwork painted on the floor. The mote sprite represents each small falling crystal. Unlike the floor artwork, the crystal needs a collision mask:
+The crossing sprite is simply the artwork painted on the floor. The mote sprite represents each small falling crystal. Unlike the floor artwork, the crystal needs a collision mask. Set it up now so the projectile object in Step 4B can reuse this Sprite directly:
 
 1. Open **`spr_p6_mote`** in the Sprite Editor. Check its size is 16 × 16 and its origin is **Middle Centre (8, 8)**.
 2. Expand **Collision Mask**. Set **Mode = Manual**, **Type = Rectangle**, and enter **Left 3**, **Right 12**, **Top 3**, **Bottom 12**.
@@ -34,7 +34,13 @@ The crossing sprite is simply the artwork painted on the floor. The mote sprite 
 
 Create **Room** → **`room_dark_crossing`**, width **320**, height **240**, grid **20 × 20**. Create or rename the four layers in this order, top to bottom: **`collisions`** (Instance Layer), **`Instances`** (Instance Layer), **`walls`** (Asset Layer), **`Background`** (Background Layer). These are the same layer types as Crystal Cliff.
 
-Place only the artwork, controllers and markers in this table for now. The patrol, path and dodge objects will be added and tested in later steps.
+Use this room plan as a reference while placing the artwork, collision blocks and initial markers. It shows the room **at the end of Step 1B**, before adding any warps, patrols or dodge triggers.
+
+![Initial room_dark_crossing layout: the dark floor, two arches, walkable glowing lane at (120, 60), four wall collision blocks, the World and Music instances and both entry markers at (60, 100).](../images/expansion/preview/crossing-shell.svg)
+
+*P / L0 represents two separate instances at the same position. The yellow outline identifies the glowing artwork, not a collision mask. The [completed room plan in Step 4D](#4d-test-the-complete-dodge-challenge) shows the additional objects you will build and test later.*
+
+Place only the artwork, controllers and markers in this table for now.
 
 | Layer | Sprite or object | Position | Settings |
 |---|---|---|---|
@@ -58,7 +64,6 @@ On **`collisions`**, drag in four separate **`o_block`** objects. Each has a 20 
 **Do not add any collision blocks over the glowing lane.** It extends from x = 120 to 200 and y = 60 to 220 (80 × 160 pixels), covering the full walkable height. Unlike the climb wall in Chapter 18, this is walkable ground: the party must be able to walk across it normally. Keep the continuous back wall collision, even though both arches are drawn in the artwork. Each passage is opened by adding a warp just below its arch, not by deleting part of the collision block.
 
 **Test the empty room:** run the game, use Room Select (++tab++ + ++r++) to enter `room_dark_crossing`, and walk across the glowing floor in both directions. You should spawn at (60, 100), hear the cave music, and be stopped by all four walls. There should be no enemy, red SOUL or falling fragment yet. If the lane is impassable, check that you placed the sprite on `walls`, not an extra `o_block`.
-
 
 
 ## Step 2 — Connect Crystal Cliff and the corridor
@@ -121,20 +126,24 @@ Winning against the first Lumo does not defeat this one. This chapter creates a 
 
 1. In the Asset Browser, right-click the **Paths** group → **Create → Path**. Name the new Path asset **`path_cave_patrol`**.
 2. Open the Path Editor. Set the connection to **Straight Lines**, and enable **Closed** so the end connects back to the start.
-3. Add two points in this order. Click in the grid or edit the point coordinates to match the table precisely. Speed is the point's percentage, not the actor's movement speed.
+3. Add two points in this order. The points are not on the room's 20-pixel grid: disable snapping in the Path Editor or edit each point's coordinates to match the table precisely. Speed is the point's percentage, not the actor's movement speed.
 
 | Point | X | Y | Speed (%) |
 |---|---:|---:|---:|
 | 0 | 70 | 150 | 100 |
 | 1 | 90 | 190 | 100 |
 
-![Path layout in the western part of the corridor: two connected points at (70, 150) and (90, 190), with the actor initially at (80, 170).](../images/expansion/preview/patrol-path.svg)
+![Path layout in the western part of the corridor: two connected points at (70, 150) and (90, 190). The actor is not placed until Step 3C.](../images/expansion/preview/patrol-path.svg)
 
-The path is an asset, not a sprite or instance, so do not drag it onto a room layer. The actor will be linked to it in Step 3C. The two-point closed path returns along the same line. The engine starts the path with absolute room coordinates and continues it; a closed path returns to its start without moving the route across the room.
+The path is an asset, not a sprite or instance, so do not drag it onto a room layer. The actor will be linked to it in Step 3C. The two-point closed path returns along the same line. The engine starts the path with absolute room coordinates, so the points go at exactly these room positions. A closed path returns to its start without shifting the route across the map.
 
 ### 3C — Place and configure the actor
 
-Open `room_dark_crossing`. From the Asset Browser, drag **the existing `o_actor_lumo` object** (the parent remains `o_actor_e`) onto **`Instances`** at **(80, 170)**. Double-click this newly placed **instance**, not the global object, and open **Variables**.
+Open `room_dark_crossing`. From the Asset Browser, drag **the existing `o_actor_lumo` object** (the parent remains `o_actor_e`) onto **`Instances`** at **(80, 170)**. Turn off grid snapping or type the coordinates in the Inspector: Y = 170 is halfway between two 20-pixel grid lines.
+
+![Corridor after placing the patrol: the left warp and entry markers remain, and one Lumo actor is added at (80, 170) between the two patrol points. No dodge trigger or spawner has been placed.](../images/expansion/preview/crossing-patrol.svg)
+
+The gold line illustrates the Path asset, not a new object to place in the room. Double-click this newly placed **instance**, not the global object, and open **Variables**.
 
 | Variable | Value | What it does |
 |---|---|---|
@@ -195,7 +204,7 @@ In **`room_dark_crossing`**, select **`Instances`** and drag the existing object
 
 Its editor sprite is 20 × 20 pixels, so its area exactly matches the `spr_p6_crossing` artwork. Unlike the twelve climb grip objects in the previous chapter, **this is one scaled trigger**, not 32 separate instances. The trigger has default code that calls `dodge_on()` and `dodge_off()`; leave its Variables and Creation Code unchanged. It does not block movement.
 
-![One scaled pink trigger covers the full 80 by 160 lane. The invisible spawner at (160, 55) creates individual motes at x 160; nothing needs to be placed in the lane as a collision block.](../images/expansion/preview/dodge-lane-layout.svg)
+![Step 4A: exactly one pink dodge trigger covers the full 80 by 160 walkable lane. No spawner or falling motes yet.](../images/expansion/preview/dodge-trigger.svg)
 
 **Test now, before writing the spawner:** walk onto the lane. The room darkens and the SOUL appears over the leader. You still walk with the normal direction controls. Walk out through either side; the SOUL and darkening fade away. No damage or falling mote should appear yet — the trigger only changes the mode.
 
@@ -246,7 +255,7 @@ The room's Y axis increases downward. This moves the mote straight down; no path
 
 ```gml
 // The SOUL can remain visible briefly while dodge mode is fading out.
-if instance_exists(o_dodge_controller) && o_dodge_controller.dodge_mode {
+if (instance_exists(o_dodge_controller) && o_dodge_controller.dodge_mode) {
     event_inherited();
 }
 else {
@@ -255,6 +264,8 @@ else {
 ```
 
 The engine's `o_dodge_soul` checks collisions against children of `o_dodge_bullet` and calls User Event 1. The parent event damages the party and destroys the bullet; our check preserves that behavior only while dodge mode is active. This is **not** a separate Collision event with the player. Without the inherited call, the mote would look correct but do no damage.
+
+You have now defined a projectile asset, but there is still nothing new to drag into the room. The next step creates and places its spawner.
 
 ### 4C — Create the object that spawns the motes
 
@@ -269,10 +280,10 @@ alarm[0] = 40;
 **Event 2 — Alarm 0** (Add Event → Alarm → Alarm 0):
 
 ```gml
-if instance_exists(o_dodge_controller)
+if (instance_exists(o_dodge_controller)
     && o_dodge_controller.dodge_mode
     && !instance_exists(o_enc)
-    && !instance_exists(o_enc_anim) {
+    && !instance_exists(o_enc_anim)) {
     instance_create(o_p6_mote, x, y, depth);
 }
 
@@ -282,6 +293,8 @@ alarm[0] = 40;
 The Create event starts a countdown. When Alarm 0 fires, it creates a mote only if dodge mode is active and no battle is starting or running. Setting `alarm[0] = 40` again restarts the timer. At the reference project's 30 game steps per second, that is approximately 1.33 seconds between attempts. The new mote uses the spawner's position; it then moves independently because of its own Step event.
 
 Place **one instance of `o_p6_mote_spawner`** in `room_dark_crossing` on **`Instances`**, at **(160, 55)**, scale 1 × 1. Y = 55 is five pixels above the lane, so turn off Snap to Grid and type the exact position. Leave its instance Variables and Creation Code unchanged.
+
+![Step 4C: one invisible spawner at (160, 55) above the existing pink trigger. The diamonds and downward arrow illustrate motes at run time, not instances to place in the editor.](../images/expansion/preview/dodge-lane-layout.svg)
 
 **Do not place `o_p6_mote` itself in the room.** The spawner creates all of those instances while the game is running. No mote should fall while the SOUL is off. If you see one permanent mote in the editor, remove that placed projectile, not the spawner.
 
@@ -299,7 +312,7 @@ Use an expendable test save and defeat the patrol first to isolate the dodge sys
 
 The lane itself is walkable. You do not need to defeat every mote or create a separate encounter. Vary `spd`, `dmg` and the alarm interval only after the basic version works.
 
-## Overworld Game Over (`dodge_gameover`)
+### 4E — Overworld Game Over (`dodge_gameover`)
 
 An overworld hazard attacks the party, not just its leader. The defeat condition is every active party member at 1 HP or less; as long as another member has more than 1 HP, a downed member is held at 1 HP. The engine's `dodge_gameover()` transitions to the game-over room. Your save and CONTINUE work as described in [Game over, and exporting the game](../your-game/game-over-and-export.md).
 
@@ -321,7 +334,6 @@ An overworld hazard attacks the party, not just its leader. The defeat condition
 
 ### Check the whole route
 
-
 - [ ] Return from the corridor to Crystal Cliff and descend to the crystal.
 - [ ] The patrol starts a battle; its independent memory flag survives leaving the room.
 - [ ] The red SOUL only appears when you enter the lane.
@@ -329,7 +341,6 @@ An overworld hazard attacks the party, not just its leader. The defeat condition
 - [ ] The right arch is closed for now.
 
 For a custom prop that should darken during dodge mode, use `draw_self()` followed by `dodge_darken_self()` in its Draw event. The floor artwork does not need a Draw event.
-
 
 !!! success "Checkpoint — Chapter 19"
     Cross the corridor in both directions. Trigger the patrol's encounter, win/spare it, verify that original Lumo still has independent memory, and confirm the red SOUL/damage only functions in the dodge zone.
