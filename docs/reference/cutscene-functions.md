@@ -14,7 +14,7 @@ A cutscene is a queue: `cutscene_create()` starts it, each `cutscene_*` call add
 | `cutscene_func(fn, [args])` | queues a function call |
 | `cutscene_sleep(frames)` | queues a pause |
 | `cutscene_set_variable(inst, "name", value)` | queues a change to a variable |
-| `cutscene_animate(from, to, frames, curve, inst, "name")` | queues an animation of a variable |
+| `cutscene_animate(from, to, frames, curve, inst, "name")` | queues an animation of a variable; the queue **does not wait** for the tween to finish |
 | `cutscene_audio_play(sound)` | queues a sound |
 | `cutscene_player_canmove(bool)` | freezes or frees the player |
 | `cutscene_party_follow(bool)` | detaches or reattaches the followers |
@@ -39,6 +39,9 @@ Before creating your first cutscene, it is essential to understand how character
 - **`actor_move(_actor, movement)`** (`scripts/actors_scr/actors_scr.gml:128`): The core engine function. It spawns an `o_actor_mover` helper instance that handles step-by-step path interpolation, walking animations, and sound effects. You can use it anywhere in the game, even during regular gameplay or puzzle triggers.
 - **`cutscene_actor_move(target, movement, wait = true)`** (`scripts/cutscene_events/cutscene_events.gml:353`): The cutscene wrapper. When called during `cutscene_create()`, it schedules `actor_move` to execute when its turn arrives in the queue. If `wait` is `true`, the cutscene pauses until the character reaches its destination. If `wait` is `false`, subsequent cutscene events (like dialogue or camera pans) execute concurrently while the character walks.
 
+
+!!! note "Actors and NPCs are different"
+    `actor_move` and `cutscene_actor_move` require an actor with the movement fields supplied by `o_actor`. For a stationary `o_ow_npc`, animate its `x` or `y` using `cutscene_animate` and manage its sprite frames separately. Neither method finds a collision-free path. [The Berto meeting exercise](../overworld/cutscenes.md#tutorial-your-first-cutscene-in-6-steps) shows both approaches working side by side.
 
 ## The `actor_movement` constructor
 

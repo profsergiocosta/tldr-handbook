@@ -1,11 +1,11 @@
 # Cutscenes and camera
 
 !!! info "Before you begin"
-    The sanctuary room and its guide are working. Bring Berto as an active follower. Use the planned trigger position and a fresh test flag.
+    Keep your working game, including the meeting cave from Chapter 12 and the sanctuary from Chapters 22–23. We will upgrade the original recruitment scene using a separate fresh test slot with Berto absent. The sanctuary is available for optional practice with camera movement.
 
 In tlDR Engine, cinematic sequences are not hardcoded timers or complex timeline assets. They are built using an asynchronous **event queue** (`scripts/cutscenes/cutscenes.gml`). You queue up a list of actions — dialogues, actor movements, sound effects, camera pans, variable changes — and the engine starts them in queue order, waiting for events that have a resume condition. Instantaneous events can finish within the same callback.
 
-This chapter covers how the cutscene queue works, then a step-by-step tutorial for your first scripted scene, and then the building blocks for bigger ones. The full lists of functions and arguments are in the [cutscene reference](../reference/cutscene-functions.md).
+This chapter explains the queue, revisits Berto's first meeting to build a more cinematic version, and then explores building blocks for bigger scenes. The full lists of functions and arguments are in the [cutscene reference](../reference/cutscene-functions.md).
 
 ---
 
@@ -57,159 +57,226 @@ A character walks in a cutscene with `cutscene_actor_move(who, movement)`. The *
 
 ```gml
 // walk to room position (240, 180) in 30 frames (one second at the engine’s default 30 FPS)
-cutscene_actor_move(susie, new actor_movement(240, 180, 30))
+cutscene_actor_move(get_leader(), new actor_movement(240, 180, 30))
 ```
 
 By default the cutscene waits until the character arrives. A few more arguments can set the facing direction, make the position relative, or make it a jump; you will see `,,, DIR.RIGHT` in the tutorial, which skips two arguments and sets the direction. Every argument and the movement patterns (relative, waypoints, jumps) are in the [cutscene reference](../reference/cutscene-functions.md#actor_movement).
 
 ---
 
-## Tutorial: Your first cutscene in 6 steps
+## Tutorial — Make Berto's first meeting cinematic { #tutorial-your-first-cutscene-in-6-steps }
 
-Let's build a new scene in Beyond the Door: as Kris enters the sanctuary hall, Berto spots something, breaks formation, walks ahead, speaks, and rejoins the party. The memory flag prevents replay during the session and is preserved when you save the game.
+In [Chapter 12, Berto joins the party](../your-game/berto-joins.md#step-4-the-talk-and-the-join), the player walks up to a stationary Berto and presses ++z++. That version is deliberately simple. Now we will **replace that interaction with an automatic, staged encounter in the same room**. Berto notices Kris, calls out, walks towards him while Kris moves into position, asks to join, and becomes a party member where he stops. The scene ends by restoring the music, following and controls. No new room, character artwork or engine edits are required.
 
-Before testing, ensure Berto is in the active party (use ++tab++ + ++p++ if needed) and use the specific position below. Use a fresh test slot or remove the old scene flag only in a disposable test.
+!!! warning "Test before Berto joins"
+    An existing save with Berto already in its party will correctly skip this scene. Start a **separate fresh test slot** and reach the meeting cave from the arrival cave, or use Room Select (++tab++ + ++r++) after starting that slot. Do not remove Berto from your main save or reset the entire game memory. Keep the original Chapter 12 version in your project backup.
 
-![Storyboard of a trigger locking input, moving a companion ahead of the leader, waiting for dialogue, then restoring the party and player control](../images/overworld/preview/cutscene-storyboard.svg)
+### Step 1 — Prepare the existing meeting cave
 
-### Step 0 — Place the trigger object in your room
+Open **`room_dark_meeting`**, not the sanctuary. Keep its wall, floor, four outer collision blocks, chest (if placed in Chapter 15), music and both entrances and markers. In particular, keep the NPC `o_dark_berto` at **(240, 130)** on **Instances** and its asset's parent **`o_ow_npc`**. He is not yet an `o_actor` party member.
 
-1. Open your room in the GameMaker Room Editor (e.g. the sanctuary you built in [The sanctuary](your-first-room.md)).
-2. Select your **`Instances`** layer (depth `300`).
-3. Drag an instance of **`o_trigger`** to (280, 360).
-4. Set scale 2 × 1. It covers (280, 360) to (320, 380); the space 60 pixels east is clear of the guide and altar. Approach it on foot rather than using a warp into the scene.
+Add **one existing `o_trigger`** on **Instances**, position **(140, 60)**, scale **1 × 8**. Its 20 × 20 sprite covers the vertical strip x = 140–159, y = 60–219 (below the wall, above the bottom collision). A player walking across from either entrance cannot get past this strip without starting the scene, unless Berto has already joined. The strip is invisible in the running game. This X coordinate leaves a tile of clearance from the chest at (120, 160).
 
-### Step 1 — Prevent repeat execution with memory
+| Instance | Position | Scale | What to do |
+|---|---|---|---|
+| `o_dark_berto` | (240, 130) | 1 × 1 | Keep; replace its Instance Creation Code below |
+| **`o_trigger`** | **(140, 60)** | **1 × 8** | Add; put the scene code in this instance |
+| Existing `o_dev_playermarker` and land marker 0 | (60, 100) | 1 × 1 | Keep |
+| Existing land marker 1 | (270, 100) | 1 × 1 | Keep |
+| Existing chest (if added) | (120, 160) | 1 × 1 | Keep |
+| Existing `o_trigger_warp` instances | (40, 60), (250, 60) | 2 × 1 | Keep |
 
-Double-click the `o_trigger` instance to open its **Instance Creation Code**.
+![Meeting cave plan: the purple trigger strip spans the walkable floor, the player moves to (150,130), Berto moves from (240,130) to (180,130), and the existing chest, warps and landing markers stay in place.](../images/overworld/preview/berto-meeting-cutscene.svg)
 
-Add a check at the very top using the engine's memory system (`scripts/memories/memories.gml`):
+### Step 2 — Keep the NPC separate from the trigger
+
+Select the **`o_dark_berto` instance** in the room; replace its **Instance Creation Code** (including the old `interaction_code = function() { ... }` from Chapter 12) with just:
 
 ```gml
-// If this cutscene already triggered in this save file, destroy the trigger immediately
-if memory_get("cutscenes", "sanctuary_berto_scene") {
+if party_contains("berto", true) {
     instance_destroy();
     exit;
 }
 ```
 
-### Step 2 — Define `trigger_code` and lock controls
+This removes the stationary NPC on later visits. It also removes the earlier press-Z scene so there is only one way to recruit Berto. The parent still supplies a stationary, four-frame NPC. Do not delete him from the Room Editor.
 
-When Kris walks into the trigger, we record the memory flag and queue actions to lock the player’s movement. Use the same unique key in the check and the write:
+Now select **the purple `o_trigger` instance**, open its own **Instance Creation Code**, and paste the full code in Step 3. It is **not** the NPC's Creation Code, nor a Create event on either Object asset. Both instances have the same restart check, so they can be created in either order. There is no need to use an editor-generated name such as `inst_...`: it may be different in every student's project.
+
+### Step 3 — The complete automatic encounter
 
 ```gml
+// room_dark_meeting: Instance Creation Code of o_trigger
+if party_contains("berto", true) {
+    instance_destroy();
+    exit;
+}
+
 trigger_code = function() {
-    var berto = party_get_inst("berto");
-    if !instance_exists(berto) {
-        triggered = false;
+    // Look up the actual instances at the moment we enter the trigger.
+    if party_contains("berto", true) {
+        instance_destroy();
         return;
     }
-    // 1. Mark as started in game memory
-    memory_set("cutscenes", "sanctuary_berto_scene", true);
-    
-    // 2. Open the cutscene queue
-    cutscene_create();
-    cutscene_player_canmove(false); // Lock arrow keys
-    cutscene_party_follow(false);   // Detach Berto from automatic following
-```
 
-<span id="step-3-move-susie-and-play-an-alert-sound"></span>
-
-### Step 3 — Move Berto and play an alert sound
-
-We already located Berto in the preceding step with `party_get_inst("berto")`. Now play an exclamation sound, and command him to sprint 60 pixels ahead of Kris:
-
-```gml
+    var npc = instance_find(o_dark_berto, 0);
     var leader = get_leader();
-    
-    // Play alert sound and move Berto forward
-    cutscene_audio_play(snd_exclamation);
-    cutscene_actor_move(berto, new actor_movement(leader.x + 60, leader.y, 20,,, DIR.RIGHT));
-    cutscene_sleep(10); // Brief pause when he stops
-```
-
-### Step 4 — Turn around and deliver dialogue
-
-Once Berto arrives, he turns around to face Kris (`DIR.LEFT`) and delivers a dialogue box with his portrait:
-
-```gml
-    // Turn Berto to face left towards Kris
-    cutscene_set_variable(berto, "dir", DIR.LEFT);
-    
-    // Deliver dialogue with portrait 0
-    cutscene_dialogue([
-        "{char(berto, 0)}* Did you hear that, Kris?",
-        "{char(berto, 1)}* The crystals sound like music up here!"
-    ]);
-```
-
-### Step 5 — Reassemble the party and start playback
-
-Finally, re-enable party following, snap their history trail cleanly, restore movement, and call `cutscene_play()`:
-
-```gml
-    // 3. Clean wrap-up
-    cutscene_party_follow(true);
-    cutscene_party_interpolate();   // Critical: prevents followers from snapping/teleporting
-    cutscene_player_canmove(true);  // Restore player movement
-    cutscene_play();                // Execute the entire queue!
-    
-    // Destroy the trigger instance so it won't fire again in this room visit
-    instance_destroy();
-};
-```
-
-### Step 6 — The complete trigger code & test checklist
-
-Here is the entire script inside your `o_trigger` Creation Code:
-
-```gml
-// Instance Creation Code of o_trigger in your room
-if memory_get("cutscenes", "sanctuary_berto_scene") {
-    instance_destroy();
-    exit;
-}
-
-trigger_code = function() {
-    var berto = party_get_inst("berto");
-    if !instance_exists(berto) {
-        triggered = false;
+    if !instance_exists(npc) || !instance_exists(leader) {
+        show_debug_message("Berto meeting: missing NPC or leader");
         return;
     }
-    memory_set("cutscenes", "sanctuary_berto_scene", true);
-    
+
+    var meet_x = 180;
+    var meet_y = npc.y;
+    var walk_frames = 40;
+
+    // A — Take control, create an original moment of surprise.
     cutscene_create();
     cutscene_player_canmove(false);
     cutscene_party_follow(false);
-    
-    var leader = get_leader();
-    
+    cutscene_func(music_fade, [0, 0.35, 20]);
     cutscene_audio_play(snd_exclamation);
-    cutscene_actor_move(berto, new actor_movement(leader.x + 60, leader.y, 20,,, DIR.RIGHT));
+    cutscene_sleep(8);
+
+    // B — Berto speaks as he approaches. This box does NOT block the queue.
+    cutscene_dialogue(
+        "{char(berto, 0)}* Hey! Wait up!",
+        "{p}{e}", false, false
+    );
+
+    // Berto is an NPC, so animate his x and play his walking frames.
+    cutscene_set_variable(npc, "sprite_index", spr_berto_left);
+    cutscene_set_variable(npc, "image_index", 0);
+    cutscene_set_variable(npc, "talking", true);
+    cutscene_animate(npc.x, meet_x, walk_frames, "linear", npc, "x");
+
+    // Kris is a real actor. The two walks overlap in time.
+    cutscene_actor_move(leader,
+        new actor_movement(150, meet_y, walk_frames,,, DIR.RIGHT));
+
+    // The actor move waits. Allow the NPC's independent tween to settle.
+    cutscene_sleep(2);
+    cutscene_set_variable(npc, "x", meet_x);
+    cutscene_set_variable(npc, "talking", false);
+    cutscene_set_variable(npc, "image_speed", 0);
+    cutscene_set_variable(npc, "image_index", 0);
+    cutscene_set_variable(leader, "dir", DIR.RIGHT);
+    cutscene_wait_dialogue_finish();
+
+    // C — Stop, exchange a few words, then make the decision.
     cutscene_sleep(10);
-    
+    cutscene_dialogue([
+        "{char(berto, 0)}* Whoa! Did you fall from up there too?",
+        "* I'm Berto. I landed here this morning.",
+        "* Every way out of this cave is dark.",
+        "{char(berto, 1)}* Can I come with you? Nobody should walk in here alone."
+    ]);
+
+    // D — Replace the NPC with the party actor at his NEW position.
+    cutscene_func(instance_destroy, [npc]);
+    cutscene_func(party_member_add, ["berto", meet_x, meet_y, false]);
+    cutscene_party_follow(true);
+    cutscene_party_interpolate();
+
+    cutscene_audio_play(mus_charjoin);
+    cutscene_dialogue("* (Berto joined your party.)");
+    cutscene_dialogue("{char(berto, 1)}* Let's find a way out of here!");
+
+    // E — Restore the normal room state, then remove this trigger.
+    cutscene_func(music_fade, [0, 1, 30]);
+    cutscene_player_canmove(true);
+    cutscene_func(instance_destroy, [id]);
+    cutscene_play();
+};
+```
+
+### Step 4 — Read the scene in order
+
+![Timeline: lock input and soften music, start the first dialogue and both walks concurrently, wait for the movement and dialogue, then recruit Berto and restore controls.](../images/overworld/preview/berto-meeting-timeline.svg)
+
+| Stage | What the player sees | What the engine does |
+|---|---|---|
+| A — Notice | A sound, lower cave music, a short pause | Locks input, detaches followers, fades slot 0 |
+| B — Approach | Berto calls out and both characters move towards each other | Starts a non-blocking dialogue and NPC tween; waits for Kris's actor movement, then closes the timing gap |
+| C — Conversation | They face each other and talk | Explicit dialogue wait, short beat, then normal blocking dialogue |
+| D — Join | Berto joins with the familiar jingle | Destroys the NPC, creates the party actor at (180, 130), rebuilds the following trail |
+| E — Return control | The cave music returns and the party can explore | Fades music back up, unlocks input, destroys only the trigger |
+
+There are several details worth understanding:
+
+- **Two kinds of character.** `o_dark_berto` inherits from `o_ow_npc`, not `o_actor`. Its Step event uses `talking` to start its sprite animation, so here we deliberately borrow that switch for the walking frames. `cutscene_animate()` moves its X coordinate; it does not walk around collisions or wait for completion. Kris is an actual actor, so `cutscene_actor_move()` sets his walking animation and waits by default. Neither scripted movement is a pathfinder; keep the paths clear. The planned trigger is away from the chest.
+- **Events are queued, not executed as the code is read.** The arguments `npc.x` and `npc.y` are evaluated while the queue is built. The NPC will still be at his old coordinates then, which is why the join uses `meet_x` and `meet_y`, not the old X position. The 40-frame motion is one stage, rather than separate walks. At the engine's 30 FPS, 40 frames is about 1.33 seconds.
+- **Dialogue can overlap movement.** The third argument `false` to `cutscene_dialogue()` lets the queue continue while the first box is on screen; the fourth `false` puts the box at the top. `cutscene_wait_dialogue_finish()` ensures the first box is gone before starting the next conversation, even if the player read slowly. If it is already closed, the wait finishes at once.
+- **One source of truth.** `party_contains("berto", true)` is our durable completion check: the party list is saved by the engine. The trigger's own `triggered` flag is set when entered, so it cannot start again while the scene is playing. Its destruction is queued at the end, not done immediately after `cutscene_play()`. No separate memory flag is needed for this recruitment, because party membership already records it.
+- **Music and controls.** This example assumes the existing cave music uses slot 0 and gain 1, as in Chapter 16. Adjust the final fade target if you selected another gain, or omit both fade calls if you do not want to change the room music. There is no need to pause or restart the song.
+
+### Step 5 — Test the upgrade
+
+1. Start a fresh test slot with **Kris only**. Enter from the arrival cave and walk towards the middle. Both the NPC and trigger should exist before recruitment.
+2. Cross the trigger at the top, middle or bottom of the walkable floor (repeat using separate test slots if needed). The player should stop responding to movement; Berto calls out and walks left, and Kris approaches the meeting point.
+3. Try reading the first dialogue slowly and quickly. The next lines must never replace it early. Berto stops on frame 0, faces Kris and delivers his introduction.
+4. Confirm all dialogue. Berto joins exactly once, follows Kris, and the sound and movement return to normal. Press ++c++ to confirm the party list.
+5. Exit via each arch and return. The purple trigger and standing NPC no longer exist at runtime, and Berto remains in the party. Save at Glowing Caves and reload that slot; the meeting must not replay.
+6. If the cave is empty but Berto is already a follower, that is correct — it is not a missing sprite. If neither NPC nor follower exists in a fresh slot, check the Chapter 12 NPC asset and its creation code.
+
+!!! tip "Want to keep the first version?"
+    Restore the NPC's original Chapter 12 interaction and remove this new trigger instance. Both variants produce the same party state, so the rest of Beyond the Door needs no changes. Do not install both recruitment scripts at once.
+
+### Step 6 — Why not pan the camera here?
+
+The meeting cave is 320 × 240, exactly the engine's normal world view. A confined camera cannot pan far in a room that is the size of its viewport. Forcing an unconfined camera outside its bounds would reveal empty space. The encounter already uses simultaneous action, dialogue, timed animation and sound. Save larger camera movements for the sanctuary you built in Chapter 22, where there is real space beyond the viewport.
+
+The [camera choreography](#4-camera-choreography) section below explains how to detach, pan and restore the target; try that technique in the sanctuary rather than creating another cave.
+
+## Optional practice — a later scene in the sanctuary
+
+If you already have Berto in your current save, you can also practice cutscenes without restarting it. Open the sanctuary from Chapter 22 and put one `o_trigger` on Instances at (280, 360), scale 2 × 1. This is independent of the recruitment scene; the existing Berto is already an actor, and the story party does not change. Use a memory key for an event that does not change party membership. The room is large enough to pan the camera towards the northern shrine and then return to Kris.
+
+```gml
+if memory_get("cutscenes", "sanctuary_berto_scene") {
+    instance_destroy();
+    exit;
+}
+
+trigger_code = function() {
+    var berto = party_get_inst("berto");
+    if !instance_exists(berto) {
+        triggered = false;
+        return;
+    }
+
+    var leader = get_leader();
+    cutscene_create();
+    cutscene_player_canmove(false);
+    cutscene_party_follow(false);
+
+    cutscene_audio_play(snd_exclamation);
+    cutscene_actor_move(berto,
+        new actor_movement(leader.x + 60, leader.y, 20,,, DIR.RIGHT));
+    cutscene_sleep(10);
     cutscene_set_variable(berto, "dir", DIR.LEFT);
     cutscene_dialogue([
         "{char(berto, 0)}* Did you hear that, Kris?",
         "{char(berto, 1)}* The crystals sound like music up here!"
     ]);
-    
+
+    // Frame the northern shrine, then return to the leader.
+    cutscene_set_variable(o_camera, "target", noone);
+    cutscene_camera_pan(320, 160, 30, true, "sine_out");
+    cutscene_sleep(15);
+    cutscene_camera_pan(leader.x, leader.y, 30, true, "sine_in_out");
+    cutscene_set_variable(o_camera, "target", leader);
+
     cutscene_party_follow(true);
     cutscene_party_interpolate();
+    cutscene_func(memory_set, ["cutscenes", "sanctuary_berto_scene", true]);
     cutscene_player_canmove(true);
+    cutscene_func(instance_destroy, [id]);
     cutscene_play();
-    
-    instance_destroy();
 };
 ```
 
-Run your game (`F5`) and test the scene:
-- [ ] Walking into the trigger locks player controls immediately.
-- [ ] Berto sprints 60px ahead with `snd_exclamation`.
-- [ ] Berto turns left and displays his dialogue box with portrait.
-- [ ] Dismissing the dialogue returns control smoothly to Kris.
-- [ ] Berto steps back into follower formation without glitching or teleporting.
-- [ ] Leaving and re-entering the room does **not** replay the cutscene.
+The memory is written **at the end** so a scene that never completes is not permanently marked as finished. Test by crossing the trigger, listening to the dialogue, watching the camera look north and return, then leaving and returning. Panning alone does not reveal the prophecy mural; its existing altar trigger still controls its lighting. If Berto is absent, the trigger must not consume the flag. This optional scene demonstrates the contrast between a persistent event flag and the recruitment scene's party membership check.
 
 ---
 
@@ -250,7 +317,7 @@ cutscene_wait_dialogue_finish();
 
 ### 2. Synchronized multi-actor movement
 
-In classic DELTARUNE cutscenes, party members often walk into formation together rather than taking turns one by one. 
+In a party-based cutscene, characters can walk into formation together rather than taking turns one by one.
 
 Because `cutscene_actor_move(target, movement, wait)` pauses the queue when `wait = true`, queuing multiple actors with default arguments would force them to move sequentially. To make the entire party move **simultaneously**, pass `wait = false` to all members except the last one:
 
@@ -305,7 +372,7 @@ By default, the global camera (`o_camera`) locks onto `get_leader()`. In cutscen
 cutscene_set_variable(o_camera, "target", noone);
 
 // 2. Pan to focal point (x_dest, y_dest, time, wait = true, ease_type = "linear")
-cutscene_camera_pan(800, 300, 60, true, "sine_out");
+cutscene_camera_pan(320, 160, 60, true, "sine_out");
 cutscene_sleep(40); // Linger on the landmark for 40 frames
 
 // 3. Return camera to party leader and rebind
@@ -343,14 +410,18 @@ cutscene_func(party_heal, ["kris", 50]);
 | Cutscene does nothing when triggered | Missing `cutscene_play()` at the end of the script |
 | Party members teleport or jitter after the scene | Forgot to call `cutscene_party_interpolate()` when re-enabling `cutscene_party_follow(true)` |
 | Player can walk away during dialogue | Missing `cutscene_player_canmove(false)` |
-| Actor walks in place forever | The `target_x` or `target_y` in `actor_movement` is inside an `o_block` collision |
+| Actor walks in place or crosses scenery | Keep the scripted path clear: `actor_movement` and `cutscene_animate` directly animate coordinates and do not find a route around walls |
 | Sprite change is ignored by the character | Did not call `cutscene_actor_override(inst, true)` before setting `sprite_index` |
-| Cutscene repeats every time you walk into the room | Did not save memory state with `memory_set("cutscenes", "sanctuary_berto_scene", true)` and check `memory_get(...)` |
+| Berto is duplicated or the meeting repeats | Replace the old NPC interaction, keep the `party_contains("berto", true)` guard on both instances and remove the NPC before adding the party actor |
+| Berto moves but does not animate | Check `spr_berto_left`, `talking = true` while moving and the NPC parent; do not feed an `o_ow_npc` into `cutscene_actor_move` |
+| NPC walks but never stops animating | Wait for the tween and restore `talking`, `image_speed` and `image_index` after the move |
+| Nothing happens when crossing the strip | Put `trigger_code` in the **o_trigger instance**, not Berto's NPC; first check that Berto is not already recruited |
+| Optional sanctuary cutscene repeats on each visit | Set and check the matching `sanctuary_berto_scene` memory key |
 | Camera snaps violently instead of panning smoothly | Forgot to set `o_camera.target = noone` before calling `cutscene_camera_pan()` |
 
 
 !!! success "Checkpoint — Chapter 24"
-    Step into the trigger and see Berto walk forward, speak, rejoin and restore player control. Leave and return to confirm the scene is one-shot. If Berto is absent, the trigger must not consume the scene flag.
+    Start with Kris alone and trigger the meeting automatically. Watch the two characters approach while dialogue is open; check that Berto joins exactly once, the music and controls return, and the NPC and trigger disappear on later visits. Test a saved game after recruitment. If you also built the optional sanctuary scene, verify that its separate memory flag persists.
 
     Once this passes, [save a progress checkpoint](../getting-started/installation.md#saving-your-progress).
 
