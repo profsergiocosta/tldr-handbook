@@ -231,6 +231,10 @@ lists each change.
 
 ## Step 4 — The landing
 
+![First Dark World room, player marker at (160,150) inside the 40 by 40 trigger at (140,120). Middle arch still closed.](../images/dark-world/preview/arrival-landing-layout.svg)
+
+The purple `o_trigger` is **not** an `o_trigger_warp`. It runs the landing scene inside this room. Add the warp and separate landing marker only in [Berto joins the party](berto-joins.md).
+
 The landing is a scene that plays once, when the character arrives. That is the
 bedroom's opening text again: a trigger over the player marker, with a memory flag
 ([The bedroom, Step 6](the-bedroom.md#step-6-the-opening-text)).
