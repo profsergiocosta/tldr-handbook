@@ -206,6 +206,25 @@ cave, below the tunnel.
 
 ---
 
+**Check the updated mushroom cave.** Notice that the new landing marker 1 is at `(280, 100)`, intentionally offset 10 pixels from the centre of the right warp, so the arriving party is clear of Lumo. If you borrowed a wall without a right tunnel, replace it with `spr_dark_wall_3` and match the left warp and markers to this plan.
+
+![Glowcave with left warp (30,60) to meeting marker 1, right warp (250,60) to rest marker 0, and landing marker 1 (280,100).](../images/dark-world/preview/glowcave-two-entrances.svg)
+
+**All eight warps, at a glance.** Use this table to check the finished map in the Room Editor. All eight use scale 2 × 1 and `exit_direction = DIR.DOWN`. Each `target_marker` matches the **destination** landing marker's `m_id`; it does not refer to a marker in the source room.
+
+| Source room | Warp (X, Y) | `target_room` | `target_marker` | Destination landing (X, Y) |
+|---|---|---|---:|---|
+| `room_bedroom` | (140, 60) | `room_living_room` | 0 | (60, 100) |
+| `room_living_room` | (40, 60) | `room_bedroom` | 0 | (160, 100) |
+| `room_dark_arrival` | (140, 60) | `room_dark_meeting` | 0 | (60, 100) |
+| `room_dark_meeting` | (40, 60) | `room_dark_arrival` | 0 | (160, 100) |
+| `room_dark_meeting` | (250, 60) | `room_dark_glowcave` | 0 | (50, 100) |
+| `room_dark_glowcave` | (30, 60) | `room_dark_meeting` | 1 | (270, 100) |
+| `room_dark_glowcave` | (250, 60) | `room_dark_rest` | 0 | (50, 100) |
+| `room_dark_rest` | (30, 60) | `room_dark_glowcave` | 1 | (280, 100) |
+
+The house-to-Dark-World transition is not a ninth warp: the front door changes the room in a cutscene, and the original player marker at (160, 150) triggers [the landing](the-fall.md#step-4-the-landing).
+
 ## Step 2 — The save crystal
 
 We make our own save point as a **child** of the engine's: it gets everything
@@ -281,6 +300,10 @@ from below and press ++z++: the two boxes of text, the heal sound, then the save
 with **Glowing Caves** in the middle. Choose **Return** for now.
 
 ---
+
+**Check the fourth cave.** Leave the player marker at `(50, 100)` for the layout below. The crystal is separate; loading a saved game creates the party at P, not at the crystal.
+
+![Rest cave full plan, return warp (30,60) targets glowcave marker 1, player and landing marker 0 at (50,100), save crystal (160,120).](../images/dark-world/preview/rest-cave-layout.svg)
 
 ## Step 4 — Saving, and coming back
 
