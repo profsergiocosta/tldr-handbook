@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="900" height="542" viewBox="0 0 900 542" role="img" aria-labelledby="title desc"><title id="title">room_dark_glowcave — two open passages</title><desc id="desc">After Chapter 27, Step 1. Full room plan with placed objects and their coordinates.</desc><defs><pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse"><path d="M-2 2L2 -2M0 9L9 0M7 11L11 7" stroke="#a9b9ca" stroke-width="1.2" opacity=".55"/></pattern><pattern id="checker" width="20" height="20" patternUnits="userSpaceOnUse"><rect width="20" height="20" fill="#edf2f7"/><path d="M0 0H10V10H0ZM10 10H20V20H10Z" fill="#dce4ec"/></pattern><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#627c92"/></marker></defs>
+<rect x="0" y="0" width="900" height="542" rx="0" fill="#f4f7fb" stroke="none" stroke-width="1.5" opacity="1"/>
+<text x="22" y="33" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#263238" text-anchor="start">room_dark_glowcave — two open passages</text>
+<text x="22" y="56" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#47596b" text-anchor="start">After Chapter 27, Step 1 · 320 × 240 px · grid 20 × 20</text>
+<rect x="48.0" y="82.0" width="480.0" height="360.0" rx="0" fill="#fff" stroke="#627c92" stroke-width="1.5" opacity="1"/>
+<rect x="48.0" y="82.0" width="480.0" height="90.0" rx="0" fill="#cad7e3" stroke="#627c92" stroke-width="1.5" opacity="1"/>
+<rect x="48.0" y="82.0" width="480.0" height="90.0" rx="0" fill="url(#hatch)" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="48.0" y="172.0" width="30.0" height="240.0" rx="0" fill="#cad7e3" stroke="#627c92" stroke-width="1.5" opacity="1"/>
+<rect x="48.0" y="172.0" width="30.0" height="240.0" rx="0" fill="url(#hatch)" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="498.0" y="172.0" width="30.0" height="240.0" rx="0" fill="#cad7e3" stroke="#627c92" stroke-width="1.5" opacity="1"/>
+<rect x="498.0" y="172.0" width="30.0" height="240.0" rx="0" fill="url(#hatch)" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="48.0" y="412.0" width="480.0" height="30.0" rx="0" fill="#cad7e3" stroke="#627c92" stroke-width="1.5" opacity="1"/>
+<rect x="48.0" y="412.0" width="480.0" height="30.0" rx="0" fill="url(#hatch)" stroke="none" stroke-width="0" opacity="1"/>
+<path d="M48.0 82.0V442" fill="none" stroke="#a0b1c1" stroke-width="0.75"/>
+<path d="M78.0 82.0V442" fill="none" stroke="#a0b1c1" stroke-width="0.75"/>
+<path d="M108.0 82.0V442" fill="none" stroke="#a0b1c1" stroke-width="0.75"/>
+<path d="M138.0 82.0V442" fill="none" stroke="#a0b1c1" stroke-width="0.75"/>
+<path d="M168.0 82.0V442" fill="none" stroke="#a0b1c1" stroke-width="0.75"/>
+<path d="M198.0 82.0V442" fill="none" stroke="#a0b1c1" stroke-width="0.75"/>
+<path d="M228.0 82.0V442" fill="none" stroke="#a0b1c1" stroke-width="0.75"/>
+<path d="M258.0 82.0V442" fill="none" stroke="#a0b1c1" stroke-width="0.75"/>
+<path d="M288.0 82.0V442" fill="none" stroke="#a0b1c1" stroke-width="0.75"/>
+<path d="M318.0 82.0V442" fill="none" stroke="#a0b1c1" stroke-width="0.75"/>
+<path d="M348.0 82.0V442" fill="none" stroke="#a0b1c1" stroke-width="0.75"/>
+<path d="M378.0 82.0V442" fill="none" stroke="#a0b1c1" stroke-width="0.75"/>
+<path d="M408.0 82.0V442" fill="none" stroke="#a0b1c1" stroke-width="0.75"/>
+<path d="M438.0 82.0V442" fill="none" stroke="#a0b1c1" stroke-width="0.75"/>
+<path d="M468.0 82.0V442" fill="none" stroke="#a0b1c1" stroke-width="0.75"/>
+<path d="M498.0 82.0V442" fill="none" stroke="#a0b1c1" stroke-width="0.75"/>
+<path d="M528.0 82.0V442" fill="none" stroke="#a0b1c1" stroke-width="0.75"/>
+<path d="M48.0 82.0H528" fill="none" stroke="#a0b1c1" stroke-width="0.75"/>
+<path d="M48.0 112.0H528" fill="none" stroke="#a0b1c1" stroke-width="0.75"/>
+<path d="M48.0 142.0H528" fill="none" stroke="#a0b1c1" stroke-width="0.75"/>
+<path d="M48.0 172.0H528" fill="none" stroke="#a0b1c1" stroke-width="0.75"/>
+<path d="M48.0 202.0H528" fill="none" stroke="#a0b1c1" stroke-width="0.75"/>
+<path d="M48.0 232.0H528" fill="none" stroke="#a0b1c1" stroke-width="0.75"/>
+<path d="M48.0 262.0H528" fill="none" stroke="#a0b1c1" stroke-width="0.75"/>
+<path d="M48.0 292.0H528" fill="none" stroke="#a0b1c1" stroke-width="0.75"/>
+<path d="M48.0 322.0H528" fill="none" stroke="#a0b1c1" stroke-width="0.75"/>
+<path d="M48.0 352.0H528" fill="none" stroke="#a0b1c1" stroke-width="0.75"/>
+<path d="M48.0 382.0H528" fill="none" stroke="#a0b1c1" stroke-width="0.75"/>
+<path d="M48.0 412.0H528" fill="none" stroke="#a0b1c1" stroke-width="0.75"/>
+<path d="M48.0 442.0H528" fill="none" stroke="#a0b1c1" stroke-width="0.75"/>
+<text x="48.0" y="75.0" font-family="Arial, sans-serif" font-size="12" font-weight="400" fill="#47596b" text-anchor="middle">0</text>
+<text x="108.0" y="75.0" font-family="Arial, sans-serif" font-size="12" font-weight="400" fill="#47596b" text-anchor="middle">40</text>
+<text x="168.0" y="75.0" font-family="Arial, sans-serif" font-size="12" font-weight="400" fill="#47596b" text-anchor="middle">80</text>
+<text x="228.0" y="75.0" font-family="Arial, sans-serif" font-size="12" font-weight="400" fill="#47596b" text-anchor="middle">120</text>
+<text x="288.0" y="75.0" font-family="Arial, sans-serif" font-size="12" font-weight="400" fill="#47596b" text-anchor="middle">160</text>
+<text x="348.0" y="75.0" font-family="Arial, sans-serif" font-size="12" font-weight="400" fill="#47596b" text-anchor="middle">200</text>
+<text x="408.0" y="75.0" font-family="Arial, sans-serif" font-size="12" font-weight="400" fill="#47596b" text-anchor="middle">240</text>
+<text x="468.0" y="75.0" font-family="Arial, sans-serif" font-size="12" font-weight="400" fill="#47596b" text-anchor="middle">280</text>
+<text x="528.0" y="75.0" font-family="Arial, sans-serif" font-size="12" font-weight="400" fill="#47596b" text-anchor="middle">320</text>
+<text x="41.0" y="86.0" font-family="Arial, sans-serif" font-size="12" font-weight="400" fill="#47596b" text-anchor="end">0</text>
+<text x="41.0" y="116.0" font-family="Arial, sans-serif" font-size="12" font-weight="400" fill="#47596b" text-anchor="end">20</text>
+<text x="41.0" y="146.0" font-family="Arial, sans-serif" font-size="12" font-weight="400" fill="#47596b" text-anchor="end">40</text>
+<text x="41.0" y="176.0" font-family="Arial, sans-serif" font-size="12" font-weight="400" fill="#47596b" text-anchor="end">60</text>
+<text x="41.0" y="206.0" font-family="Arial, sans-serif" font-size="12" font-weight="400" fill="#47596b" text-anchor="end">80</text>
+<text x="41.0" y="236.0" font-family="Arial, sans-serif" font-size="12" font-weight="400" fill="#47596b" text-anchor="end">100</text>
+<text x="41.0" y="266.0" font-family="Arial, sans-serif" font-size="12" font-weight="400" fill="#47596b" text-anchor="end">120</text>
+<text x="41.0" y="296.0" font-family="Arial, sans-serif" font-size="12" font-weight="400" fill="#47596b" text-anchor="end">140</text>
+<text x="41.0" y="326.0" font-family="Arial, sans-serif" font-size="12" font-weight="400" fill="#47596b" text-anchor="end">160</text>
+<text x="41.0" y="356.0" font-family="Arial, sans-serif" font-size="12" font-weight="400" fill="#47596b" text-anchor="end">180</text>
+<text x="41.0" y="386.0" font-family="Arial, sans-serif" font-size="12" font-weight="400" fill="#47596b" text-anchor="end">200</text>
+<text x="41.0" y="416.0" font-family="Arial, sans-serif" font-size="12" font-weight="400" fill="#47596b" text-anchor="end">220</text>
+<text x="41.0" y="446.0" font-family="Arial, sans-serif" font-size="12" font-weight="400" fill="#47596b" text-anchor="end">240</text>
+<rect x="93.0" y="112.0" width="60.0" height="60.0" rx="0" fill="#e7edf5" stroke="#627c92" stroke-width="1.2" opacity="1"/>
+<text x="123.0" y="151.0" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#47596b" text-anchor="middle">Arch</text>
+<rect x="423.0" y="112.0" width="60.0" height="60.0" rx="0" fill="#e7edf5" stroke="#627c92" stroke-width="1.2" opacity="1"/>
+<text x="453.0" y="151.0" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#47596b" text-anchor="middle">Arch</text>
+<rect x="93.0" y="172.0" width="60.0" height="30.0" rx="0" fill="#ffdfa9" stroke="#8a5b14" stroke-width="1.8" opacity="1"/>
+<rect x="91.0" y="170.0" width="5" height="5" rx="1" fill="#8a5b14" stroke="white" stroke-width="1" opacity="1"/>
+<text x="123.0" y="191.5" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#8a5b14" text-anchor="middle">W1</text>
+<rect x="423.0" y="172.0" width="60.0" height="30.0" rx="0" fill="#ffdfa9" stroke="#8a5b14" stroke-width="1.8" opacity="1"/>
+<rect x="421.0" y="170.0" width="5" height="5" rx="1" fill="#8a5b14" stroke="white" stroke-width="1" opacity="1"/>
+<text x="453.0" y="191.5" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#8a5b14" text-anchor="middle">W2</text>
+<circle cx="123.0" cy="232.0" r="9" fill="#e7f0ff" stroke="#1565c0" stroke-width="2"/>
+<path d="M118.0 232.0H128.0M123.0 227.0V237.0" fill="none" stroke="#007c91" stroke-width="2.5"/>
+<text x="123.0" y="253.0" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#1565c0" text-anchor="middle">P + L0</text>
+<circle cx="468.0" cy="232.0" r="8" fill="#d2ebe9" stroke="#007c91" stroke-width="1.7"/>
+<path d="M463.0 232.0H473.0M468.0 227.0V237.0" fill="none" stroke="#007c91" stroke-width="2.5"/>
+<text x="468.0" y="253.0" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#007c91" text-anchor="middle">L1</text>
+<path d="M423.0 269.0L431.0 277.0L423.0 285.0L415.0 277.0Z" fill="#d7e8d7" stroke="#2e7d32" stroke-width="2"/>
+<text x="423.0" y="298.0" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#2e7d32" text-anchor="middle">E</text>
+<rect x="46.0" y="80.0" width="5" height="5" rx="1" fill="#1565c0" stroke="white" stroke-width="1" opacity="1"/>
+<text x="58" y="99" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#1565c0" text-anchor="start">D</text>
+<text x="48" y="466" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#47596b" text-anchor="start">Hatching = o_block; back wall stays solid</text>
+<text x="48" y="486" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#47596b" text-anchor="start">Back (0,0) 16×3  ·  Left (0,0) 1×12</text>
+<text x="48" y="505" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#47596b" text-anchor="start">Right (300,0) 1×12  ·  Bottom (0,220) 16×1</text>
+<text x="48" y="523" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#47596b" text-anchor="start">L1 at x=280 is intentionally offset to clear Lumo.</text>
+<rect x="550" y="80" width="31" height="24" rx="4" fill="#1565c0" stroke="none" stroke-width="1.5" opacity="1"/>
+<text x="565.5" y="97" font-family="Arial, sans-serif" font-size="12.5" font-weight="700" fill="white" text-anchor="middle">D</text>
+<text x="591" y="96" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#263238" text-anchor="start">o_dev_world</text>
+<text x="591" y="116" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#47596b" text-anchor="start">(0, 0) · WORLD_TYPE.DARK</text>
+<rect x="550" y="126" width="31" height="24" rx="4" fill="#8a5b14" stroke="none" stroke-width="1.5" opacity="1"/>
+<text x="565.5" y="143" font-family="Arial, sans-serif" font-size="12.5" font-weight="700" fill="white" text-anchor="middle">W1</text>
+<text x="591" y="142" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#263238" text-anchor="start">o_trigger_warp</text>
+<text x="591" y="162" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#47596b" text-anchor="start">(30, 60) · scale 2 × 1</text>
+<text x="591" y="180" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#47596b" text-anchor="start">→ room_dark_meeting / marker 1</text>
+<rect x="550" y="190" width="31" height="24" rx="4" fill="#8a5b14" stroke="none" stroke-width="1.5" opacity="1"/>
+<text x="565.5" y="207" font-family="Arial, sans-serif" font-size="12.5" font-weight="700" fill="white" text-anchor="middle">W2</text>
+<text x="591" y="206" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#263238" text-anchor="start">o_trigger_warp</text>
+<text x="591" y="226" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#47596b" text-anchor="start">(250, 60) · scale 2 × 1</text>
+<text x="591" y="244" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#47596b" text-anchor="start">→ room_dark_rest / marker 0</text>
+<rect x="550" y="254" width="31" height="24" rx="4" fill="#1565c0" stroke="none" stroke-width="1.5" opacity="1"/>
+<text x="565.5" y="271" font-family="Arial, sans-serif" font-size="12.5" font-weight="700" fill="white" text-anchor="middle">P</text>
+<text x="591" y="270" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#263238" text-anchor="start">o_dev_playermarker</text>
+<text x="591" y="290" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#47596b" text-anchor="start">(50, 100) · one per room</text>
+<text x="591" y="308" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#47596b" text-anchor="start">Same position as landing marker L0</text>
+<rect x="550" y="318" width="31" height="24" rx="4" fill="#007c91" stroke="none" stroke-width="1.5" opacity="1"/>
+<text x="565.5" y="335" font-family="Arial, sans-serif" font-size="12.5" font-weight="700" fill="white" text-anchor="middle">L0</text>
+<text x="591" y="334" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#263238" text-anchor="start">o_dev_marker_land</text>
+<text x="591" y="354" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#47596b" text-anchor="start">(50, 100) · m_id = 0</text>
+<rect x="550" y="364" width="31" height="24" rx="4" fill="#007c91" stroke="none" stroke-width="1.5" opacity="1"/>
+<text x="565.5" y="381" font-family="Arial, sans-serif" font-size="12.5" font-weight="700" fill="white" text-anchor="middle">L1</text>
+<text x="591" y="380" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#263238" text-anchor="start">o_dev_marker_land</text>
+<text x="591" y="400" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#47596b" text-anchor="start">(280, 100) · m_id = 1</text>
+<rect x="550" y="410" width="31" height="24" rx="4" fill="#2e7d32" stroke="none" stroke-width="1.5" opacity="1"/>
+<text x="565.5" y="427" font-family="Arial, sans-serif" font-size="12.5" font-weight="700" fill="white" text-anchor="middle">E</text>
+<text x="591" y="426" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#263238" text-anchor="start">o_actor_lumo</text>
+<text x="591" y="446" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#47596b" text-anchor="start">(250, 130) · ground origin</text>
+<text x="591" y="464" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#47596b" text-anchor="start">Present until the encounter is won</text>
+<text x="550" y="481" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#47596b" text-anchor="start">All listed objects: Instances layer.</text>
+<text x="550" y="500" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#47596b" text-anchor="start">Warp arrow: target_room / target_marker.</text>
+</svg>

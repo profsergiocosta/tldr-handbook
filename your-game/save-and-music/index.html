@@ -2821,6 +2821,79 @@ player can walk round it to the tunnel. That is fine for a first chapter: Lumo i
 still there on the way back.</p>
 </div>
 <hr />
+<p><strong>Check the updated mushroom cave.</strong> Notice that the new landing marker 1 is at <code>(280, 100)</code>, intentionally offset 10 pixels from the centre of the right warp, so the arriving party is clear of Lumo. If you borrowed a wall without a right tunnel, replace it with <code>spr_dark_wall_3</code> and match the left warp and markers to this plan.</p>
+<p><img alt="Glowcave with left warp (30,60) to meeting marker 1, right warp (250,60) to rest marker 0, and landing marker 1 (280,100)." src="../../images/dark-world/preview/glowcave-two-entrances.svg" /></p>
+<p><strong>All eight warps, at a glance.</strong> Use this table to check the finished map in the Room Editor. All eight use scale 2 × 1 and <code>exit_direction = DIR.DOWN</code>. Each <code>target_marker</code> matches the <strong>destination</strong> landing marker's <code>m_id</code>; it does not refer to a marker in the source room.</p>
+<table>
+<thead>
+<tr>
+<th>Source room</th>
+<th>Warp (X, Y)</th>
+<th><code>target_room</code></th>
+<th style="text-align: right;"><code>target_marker</code></th>
+<th>Destination landing (X, Y)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>room_bedroom</code></td>
+<td>(140, 60)</td>
+<td><code>room_living_room</code></td>
+<td style="text-align: right;">0</td>
+<td>(60, 100)</td>
+</tr>
+<tr>
+<td><code>room_living_room</code></td>
+<td>(40, 60)</td>
+<td><code>room_bedroom</code></td>
+<td style="text-align: right;">0</td>
+<td>(160, 100)</td>
+</tr>
+<tr>
+<td><code>room_dark_arrival</code></td>
+<td>(140, 60)</td>
+<td><code>room_dark_meeting</code></td>
+<td style="text-align: right;">0</td>
+<td>(60, 100)</td>
+</tr>
+<tr>
+<td><code>room_dark_meeting</code></td>
+<td>(40, 60)</td>
+<td><code>room_dark_arrival</code></td>
+<td style="text-align: right;">0</td>
+<td>(160, 100)</td>
+</tr>
+<tr>
+<td><code>room_dark_meeting</code></td>
+<td>(250, 60)</td>
+<td><code>room_dark_glowcave</code></td>
+<td style="text-align: right;">0</td>
+<td>(50, 100)</td>
+</tr>
+<tr>
+<td><code>room_dark_glowcave</code></td>
+<td>(30, 60)</td>
+<td><code>room_dark_meeting</code></td>
+<td style="text-align: right;">1</td>
+<td>(270, 100)</td>
+</tr>
+<tr>
+<td><code>room_dark_glowcave</code></td>
+<td>(250, 60)</td>
+<td><code>room_dark_rest</code></td>
+<td style="text-align: right;">0</td>
+<td>(50, 100)</td>
+</tr>
+<tr>
+<td><code>room_dark_rest</code></td>
+<td>(30, 60)</td>
+<td><code>room_dark_glowcave</code></td>
+<td style="text-align: right;">1</td>
+<td>(280, 100)</td>
+</tr>
+</tbody>
+</table>
+<p>The house-to-Dark-World transition is not a ninth warp: the front door changes the room in a cutscene, and the original player marker at (160, 150) triggers <a href="../the-fall/#step-4-the-landing">the landing</a>.</p>
 <h2 id="step-2-the-save-crystal">Step 2 — The save crystal<a class="headerlink" href="#step-2-the-save-crystal" title="Permanent link">&para;</a></h2>
 <p>We make our own save point as a <strong>child</strong> of the engine's: it gets everything
 <code>o_ow_save</code> does, with our picture. This is the same trick as Lumo on the map, which
@@ -2893,6 +2966,8 @@ floor, bobbing, with its sparkle going round. Walk into it: it blocks the way. F
 from below and press <span class="keys"><kbd class="key-z">Z</kbd></span>: the two boxes of text, the heal sound, then the save menu,
 with <strong>Glowing Caves</strong> in the middle. Choose <strong>Return</strong> for now.</p>
 <hr />
+<p><strong>Check the fourth cave.</strong> Leave the player marker at <code>(50, 100)</code> for the layout below. The crystal is separate; loading a saved game creates the party at P, not at the crystal.</p>
+<p><img alt="Rest cave full plan, return warp (30,60) targets glowcave marker 1, player and landing marker 0 at (50,100), save crystal (160,120)." src="../../images/dark-world/preview/rest-cave-layout.svg" /></p>
 <h2 id="step-4-saving-and-coming-back">Step 4 — Saving, and coming back<a class="headerlink" href="#step-4-saving-and-coming-back" title="Permanent link">&para;</a></h2>
 <p>Now the whole point. Play it like a player would.</p>
 <ol>
