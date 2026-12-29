@@ -57,18 +57,39 @@ The bottom exit is artwork above the bottom boundary; the warp will be on the wa
 
 ## Step 3 — Open the passage from Glowing Caves
 
-Open the existing `room_dark_rest`. **Do not move** the save crystal, the left warp, or the marker below the left tunnel. On `walls`, place `spr_p6_rest_arch` at (250, 20), over the right side of the back wall.
+### 3A — Extend the existing rest room (artwork)
 
-![The existing rest room with the original crystal and left return, plus the new right arch, warp and landing marker.](../images/expansion/preview/rest-extension.svg)
+Open **`room_dark_rest`** in the Asset Browser. This is **Glowing Caves**, the fourth Dark World room you built in [Chapter 16 — A Save Point and Music](../your-game/save-and-music.md). It is not `room_dark_glowcave` (the mushroom cave), and you do not create another room.
 
-On **Instances**, add the following. Double-click each warp and set its Variables; leave the sounds empty as before.
+Your existing room should look like this: one arch on the left, a save crystal on the floor and a closed wall on the right.
+
+![Original room_dark_rest, with a single left arch and the save crystal, before adding the new right arch.](../images/dark-world/preview/room_dark_rest_x3.png){ width="480" }
+
+1. Keep the existing **`spr_dark_wall_4`** at **`(0, 0)`** on the **`walls`** asset layer. Do not replace or edit that 320 × 60 sprite.
+2. Use the separate **[`spr_p6_rest_arch.png`](../images/expansion/spr_p6_rest_arch.png)** from the ZIP in Step 1. If you have not imported it yet, create a Sprite named **`spr_p6_rest_arch`**, import the PNG, and set its origin to **Top Left (0, 0)**. Its size is **40 × 40**.
+3. Select **`walls`** in the Room Editor and drag `spr_p6_rest_arch` from the Asset Browser into the room, **on top of** the existing wall sprite. Set **X = `250`**, **Y = `20`**, and **scale = `1 × 1`**. X = 250 is not on the 20-pixel grid: disable Snap to Grid or enter the position in the Inspector. If the new arch is hidden, make sure it is drawn in front of the old wall on the asset layer.
+4. Leave the save crystal, original left warp, player marker, landing marker 0 and all four `o_block` instances unchanged. The added arch is only artwork; keep the back wall collision intact.
+
+At this point the room has a new right arch, but it does not lead anywhere yet. In the plan below, the **gold outline** marks the added sprite.
+
+![room_dark_rest after the extension: the new spr_p6_rest_arch at (250, 20), the new right warp at (250, 60), and landing marker 1 at (270, 100).](../images/expansion/preview/rest-extension.svg)
+
+### 3B — Connect the new arch to Crystal Cliff
+
+The right arch is 40 pixels wide, so the new warp is two 20-pixel tiles wide. Put it on the floor immediately below the arch, not inside the solid back wall. On **Instances**, add the following two `o_trigger_warp` instances, one in each room. Double-click each warp and set its Variables; leave the sounds empty as before.
 
 | Room | `o_trigger_warp` position | Scale | `target_room` | `target_marker` | `exit_direction` |
 |---|---|---|---|---:|---|
 | `room_dark_rest` | (250, 60) | 2 × 1 | `room_dark_climb` | 0 | `DIR.UP` |
 | `room_dark_climb` | (140, 280) | 2 × 1 | `room_dark_rest` | 1 | `DIR.DOWN` |
 
-The destination markers are already ID 0 at (160, 260) in Crystal Cliff, and **new ID 1 at (270, 100)** in the rest room. Add that new `o_dev_marker_land` now. The engine searches for the ID in the destination room, not the room you are leaving.
+The landing marker in Crystal Cliff was already placed in Step 2. Add **one new** `o_dev_marker_land` on **Instances** in `room_dark_rest` at **(270, 100)** and set **`m_id = 1`**. Do not renumber the original marker 0. The engine looks for the ID in the destination room, not the room you are leaving.
+
+| Room | Landing marker position | `m_id` | Action |
+|---|---|---:|---|
+| `room_dark_rest` | (50, 100) | 0 | Keep the original |
+| `room_dark_rest` | (270, 100) | 1 | Add this marker |
+| `room_dark_climb` | (160, 260) | 0 | Already added in Step 2 |
 
 **Test:** walk through the right arch from the rest room. You arrive below the cliff. Walk down to return to the rest room's right arch. Walking north into the rock should not yet work.
 
