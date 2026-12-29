@@ -1,5 +1,8 @@
 # A larger room: the sanctuary { #your-first-room }
 
+!!! info "Before you begin"
+    Keep the Part 2 game; Part 3 is optional. The sanctuary workshop is separate from Luminous Sanctuary. Use the save cave's free bottom passage; keep its existing marker IDs and shortcut.
+
 From an empty canvas to a living overworld area, in eight steps. Every step ends with something you can **run and walk through**, bringing together collision, signs, an NPC with memory, a glowing prophecy mural with atmospheric lighting, and a doorway to the next area.
 
 This is a larger, optional workshop room in the game you already built. It introduces tile layers and foregrounds, reusing the room and collision concepts from the bedroom. When you want every detail of one of them, the Reference has [Rooms and collision](rooms-and-collision.md) and [Tiles and tilesets](tiles-and-tilesets.md). The words *layer*, *Inspector*, *Variable Definitions* and *Instance Creation Code* are explained in [GameMaker in twenty minutes](../getting-started/gamemaker-basics.md#rooms-layers-and-instances).
@@ -303,6 +306,10 @@ Both player markers stay at their original positions. Add the two warps on Insta
 | `room_dark_rest` | (140, 200) | 2 × 1 | `room_sanctuary` | 0 | `DIR.LEFT` |
 | `room_sanctuary` | (580, 240) | 1 × 3 | `room_dark_rest` | 2 | `DIR.UP` |
 
+![The two rooms show the bottom warp in Glowing Caves, the right-edge warp in the sanctuary, and their distinct numbered landing markers](../images/overworld/preview/sanctuary-warp-layout.svg)
+
+*The diagram shows the relevant area of each room, not its full decoration. The two warps target markers in the other room; the markers are placed clear of the warp rectangles.*
+
 Leave the sounds empty. In the sanctuary, add `o_dev_music` on Instances at
 (20, 20), with `mus = mus_caves`, to keep the cave music. Test both directions
 before continuing. Each warp uses the destination room's marker number, not its
@@ -372,6 +379,12 @@ Play through your new room and verify each interaction:
 | Warping lands the party on the target room's `o_dev_playermarker`, not at the door | The target room is missing an `o_dev_marker_land` with matching `m_id`; without one, the warp leaves the party where the player marker made it (`scripts/party_scripts/party_scripts.gml:67-88`) |
 
 ---
+
+
+!!! success "Checkpoint — Chapter 22"
+    Reach the 640 × 480 sanctuary from the save cave and return, then test foreground layers, collision, signs, guide and altar. Test from a normal file with Berto in the party. Preserve the existing cave network.
+
+    Once this passes, [save a progress checkpoint](../getting-started/installation.md#saving-your-progress).
 
 ## What next?
 

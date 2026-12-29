@@ -1,5 +1,8 @@
 # Hazards, chases, and dodging
 
+!!! info "Before you begin"
+    Crystal Cliff must be traversable in both directions; keep the existing Lumo definitions. Use a disposable test file for damage and patrol tests.
+
 The top of Crystal Cliff leads into the **Corridor of Lights**. This time the party meets another mushroom like Lumo, then crosses a glowing lane where crystal fragments fall. These are two different ways of creating danger: a chase starts a separate battle; a dodge zone keeps the action on the map.
 
 ![A chase leads to a battle, while a dodge zone reduces party HP directly on the map.](../images/overworld/preview/patrol-versus-dodge.svg)
@@ -155,6 +158,12 @@ An overworld hazard attacks the party, not just its leader. The defeat condition
 - [ ] The right arch is closed for now.
 
 For a custom prop that should darken during dodge mode, use `draw_self()` followed by `dodge_darken_self()` in its Draw event. The floor artwork does not need a Draw event.
+
+
+!!! success "Checkpoint — Chapter 19"
+    Cross the corridor in both directions. Trigger the patrol's encounter, win/spare it, verify that original Lumo still has independent memory, and confirm the red SOUL/damage only functions in the dodge zone.
+
+    Once this passes, [save a progress checkpoint](../getting-started/installation.md#saving-your-progress).
 
 ## Next
 

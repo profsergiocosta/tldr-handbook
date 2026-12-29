@@ -1,5 +1,8 @@
 # Building a second enemy: Sonso { #your-first-enemy }
 
+!!! info "Before you begin"
+    Use the existing working Lumo scripts and the sanctuary. Create Sonso's actor before referring to it. Append both constructors and preserve the existing debug-picker entries.
+
 After Lumo, build a more expressive fight, in seven steps. The enemy gets a sheet,
 an encounter, a voice and the ACTs that make him a puzzle;
 [The enemy's attack](the-enemys-attack.md) continues with steps 8 to 11, his bullet
@@ -56,23 +59,18 @@ An enemy is not one file. It is four pieces in four places. Think of the sheet a
 
 | Piece | What it is | Where you write it | Name we will use |
 |---|---|---|---|
-| The enemy **sheet** (`enemy()`) | stats, sprites, dialogue, ACTs | a new script `rpg_enc_enemies` | `rpg_enemy_sonso()` |
-| The **encounter** (`enc_set()`) | which enemies, which music | a new script `rpg_enc_sets` | `rpg_enc_set_sonso()` |
+| The enemy **sheet** (`enemy()`) | stats, sprites, dialogue, ACTs | the existing script `rpg_enc_enemies` | `rpg_enemy_sonso()` |
+| The **encounter** (`enc_set()`) | which enemies, which music | the existing script `rpg_enc_sets` | `rpg_enc_set_sonso()` |
 | The **turn** | the bullet pattern | a new **object**, parent `o_turn` | `o_turn_sonso` |
 | The **actor** | the body on screen | a new **object**, parent `o_actor_e` | `o_actor_sonso` |
 
-Neither script exists in the starter project yet. The engine keeps its built-in
-systems in scripts like `enc_enemies` and its examples in `ex_`-prefixed scripts
-(`ex_enc_enemies`, `ex_enc_sets`). By creating your own dedicated scripts and actor objects, you
-keep custom enemies cleanly separated from the engine — making it easy to pull
-upstream engine updates later without conflicts.
+Both custom scripts already exist in Beyond the Door, because you created them for Lumo in Chapter 15. In a fresh practice project, you would create them. The engine keeps its built-in systems in scripts like `enc_enemies` and its examples in `ex_`-prefixed scripts (`ex_enc_enemies`, `ex_enc_sets`). By keeping your game content in dedicated scripts and actor objects, you reduce conflicts with future engine updates.
 
-We create the actor and the first script right below, the encounter script in Step 3,
-and the turn object from scratch in Step 8.
+Create the actor first, append the enemy constructor below, add the encounter constructor in Step 3, and create the turn object from scratch in Step 8 of the next chapter.
 
 ### Create the actor object: `o_actor_sonso`
 
-Create the actor **before** writing the enemy constructor that references it. If a script names an object or sprite that does not exist in the Asset Browser yet, the compiler may fail even if the function has never been called. For this first pass the attack uses the existing `o_turn_default`; do not reference `o_turn_sonso` until you create it in Chapter 11. Every enemy needs an actor representation in the world and battle. By creating a dedicated object inheriting from `o_actor_e`, your custom enemy stays cleanly decoupled from engine files and always has a valid sprite from birth:
+Create the actor **before** writing the enemy constructor that references it. If a script names an object or sprite that does not exist in the Asset Browser yet, the compiler may fail even if the function has never been called. For this first pass the attack uses the existing `o_turn_default`; do not reference `o_turn_sonso` until you create it in [Chapter 28, Step 8](the-enemys-attack.md#step-8-his-own-turn-object). Every enemy needs an actor representation in the world and battle. By creating a dedicated object inheriting from `o_actor_e`, your custom enemy stays cleanly decoupled from engine files and always has a valid sprite from birth:
 
 1. In the **Asset Browser** (on the right-hand side), right-click **Objects** → **Create** → **Object**.
 2. Name it **`o_actor_sonso`** and press ++enter++.
@@ -123,7 +121,7 @@ on the ground.
 
 ## Step 2 — The minimum enemy that compiles
 
-Type this into your blank `rpg_enc_enemies` script (or at the bottom, if you already have other enemies in it), then save with ++ctrl+s++:
+Append this to the end of your existing `rpg_enc_enemies` script, outside the braces of Lumo’s constructor (or into the blank script in a separate practice project), then save with ++ctrl+s++:
 
 ```gml
 function rpg_enemy_sonso() : enemy() constructor {
@@ -386,26 +384,45 @@ If your braces have drifted, compare against this. Everything is one function:
 ```gml
 function rpg_enemy_sonso() : enemy() constructor {
     name = "Sonso"
-    obj  = o_actor_sonso
+    obj  = o_actor_sonso      // our custom actor with spr_ex_e_tasque assigned
 
+    // stats
     hp      = 400
-    max_hp  = 400
+    max_hp  = 400             // mind the underscore: maxhp does NOT exist
     attack  = 4
     defense = 1
     carrying_money = 12
 
+    // sprites (already in the project)
     s_idle  = spr_ex_e_tasque
     s_hurt  = spr_ex_e_tasque_hurt
     s_spare = spr_ex_e_tasque_spared
 
-    mood  = "calm"
-    calls = 0
+    // --- Sonso's own state (our fields, not the engine's) ---
+    mood  = "calm"      // "calm" | "annoyed" | "curious"
+    calls = 0           // how many times the player insisted on calling
 
     dialogue = method(self, function() {
-        // ... the switch from above ...
+        switch mood {
+            case "annoyed":
+                return "* Sonso hisses. His ears are flat."
+
+            case "curious":
+                return "* Sonso pretends to look the other way."
+
+            default:
+                if o_enc.turn_count == 0
+                    return "* A cat stares at you. He is not impressed."
+
+                return choose(
+                    "* Sonso licks a paw.",
+                    "* Sonso yawns.",
+                    "* Sonso does nothing. On purpose."
+                )
+        }
     })
 
-    turn_object = o_turn_default
+    turn_object = o_turn_default   // for now: one stationary bullet
 }
 ```
 
@@ -428,7 +445,7 @@ MERCY at 100 makes **SPARE** succeed if the enemy has `can_spare = true`. In a s
 ### Where the code goes
 
 `acts` is **a field of the `enemy()` struct**, like `hp` or `s_idle`. It goes
-**inside** the function you wrote in step 2:
+**inside** the function you wrote in step 2. The following is a placement sketch only (the ellipses are not valid GML). Paste the complete ACT array from the next section instead:
 
 ```gml
 function rpg_enemy_sonso() : enemy() constructor {
@@ -532,6 +549,12 @@ the **SPARE** button lights up. Spare him — the cat should switch to
 `spr_ex_e_tasque_spared` and the fight ends.
 
 ---
+
+
+!!! success "Checkpoint — Chapter 27"
+    Start Sonso through Encounter Select in a DARK room. Test Call, Ignore and MERCY; verify a Lumo encounter can still be started on a fresh test file. The next chapter adds Sonso's attack and map actor.
+
+    Once this passes, [save a progress checkpoint](../getting-started/installation.md#saving-your-progress).
 
 ## Next
 

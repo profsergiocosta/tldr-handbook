@@ -1,5 +1,8 @@
 # NPCs and dialogue
 
+!!! info "Before you begin"
+    Use the existing sanctuary guide and sign from Chapter 22. Keep their object definitions; replace or temporarily alter the instance code only for the exercise.
+
 Everything the player can talk to, read or open goes through one mechanism. Learn it once and signs, NPCs, chests and examinable scenery all work the same way.
 
 ## How interaction works
@@ -175,6 +178,12 @@ Both parents can block movement. Use **`o_actor_interactable`** when the object 
 | The text prints the tags literally | a typo in the tag name; unknown commands are not errors |
 | The NPC forgets it met you | the flag was never set, the identifiers do not match, or the game was reloaded from an earlier save |
 | Accents missing only in battle bubbles | `{preset(enemy_text)}` uses a different font — see [More about fonts](../appendix/fonts.md#font_dotumche-the-enemy-bubble) |
+
+
+!!! success "Checkpoint — Chapter 23"
+    Talk to the guide twice, leave and re-enter and try again; check portraits and the memory flag. Restore the earlier conversation if using these snippets as experiments. The sanctuary connection should still work.
+
+    Once this passes, [save a progress checkpoint](../getting-started/installation.md#saving-your-progress).
 
 ## Next
 

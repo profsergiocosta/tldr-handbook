@@ -1,5 +1,8 @@
 # Items and equipment
 
+!!! info "Before you begin"
+    Keep Berto's `rpg_items` and current inventory. The sanctuary is accessible; append items rather than replacing the existing weapon, armour and spell.
+
 In tlDR Engine, all items (snacks, key items, swords, defensive ribbons and magic spells) inherit from a single structure: the **`item()` constructor** (`scripts/item/item.gml`). Each kind has its own child to start from: `item_consumable()` for snacks, `item_weapon()` and `item_armor()` for equipment, `item_spell()` for spells. Items can be used from the overworld pause menu, selected during turn-based combat, equipped by specific party members, bought/sold in shops, or discovered inside chests.
 
 If you are new to RPGs, distinguish three things: **inventory** is the bag shared by the party, **equipment** is what a particular character is currently wearing or wielding, and **spells** are abilities assigned to a party member. Picking up a weapon does not equip it; using a healing snack consumes it, whereas a spell is normally reusable subject to its rules.
@@ -271,6 +274,12 @@ Spells are items too, but they inherit from `item_spell()` and their `use` funct
 | Character cannot equip a weapon | Character name is missing from `weapon_whitelist` array |
 | Weapon stats do not apply to attack/defense | Misspelled stats struct fields (e.g. `att` instead of `attack`) |
 | Chest resets to closed every time you enter the room | Chest ID memory was overwritten or not saved properly |
+
+
+!!! success "Checkpoint — Chapter 31"
+    Open a chest in the sanctuary, verify the reward in the menu, test healing from a reduced-HP state, equip the new weapon, and check that a second interaction does not grant a duplicate. Save and reload to test inventory persistence.
+
+    Once this passes, [save a progress checkpoint](../getting-started/installation.md#saving-your-progress).
 
 ## Next
 

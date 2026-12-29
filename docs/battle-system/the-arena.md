@@ -1,8 +1,11 @@
 # The arena
 
+!!! info "Before you begin"
+    Use the finished Sonso turn object, with four events, and the existing encounter script. Before experiments, commit a working copy. Add User Event 2 only when instructed.
+
 Direct continuation of [Building Sonso](your-first-enemy.md) and [The enemy's attack](the-enemys-attack.md). There, Sonso became the guardian of our sanctuary. Here the battle space stops being an abstract green grid and transforms into the **Sanctuary Shrine**: the box the soul moves in, the obstacles inside it, and the atmospheric background all reflect the sacred hall we built in [The sanctuary](../overworld/your-first-room.md).
 
-Nine steps, each testable on its own. You can stop at any of them.
+Nine steps, with checkpoints. Keep the size changes from Step 2. Steps 3–4 are separate experiments; remove the rotation and shape changes before Step 5 so the stone layout uses a stationary rectangular arena.
 
 ## Before you start
 
@@ -17,7 +20,7 @@ This matters because the box is the player's personal space. Shrinking it is not
 | Mood | What the arena does | What it says |
 |---|---|---|
 | `calm` | plain square, 75×75 | he is relaxed |
-| `annoyed` | shrinks to 55×55, shakes, drops altar stones | he has cornered you at the altar |
+| `annoyed` | shrinks to 55×55; shakes or drops altar stones | he has cornered you at the altar |
 | `curious` | grows to 90×90 and turns slowly | he is circling you under the skylight |
 
 ---
@@ -142,6 +145,8 @@ __support_destroy_check()
 
 ## Step 4 — Changing the arena's shape
 
+Remove the angle-changing lines from Step 3 before this experiment; leave the inherited event call, timer guard, bullet patterns and cleanup intact.
+
 So far the box is still rectangular. Changing the shape properly takes **three** sprites:
 
 ```gml
@@ -177,6 +182,8 @@ The ready-made example in the engine is **`o_ex_turn_complex_box`**, the Killer 
 
 ## Step 5 — Obstacles inside the arena
 
+Remove the three sprite assignments and the `with` block from Step 4. Keep the rectangular arena and the mood-dependent sizes in Step 2. Do not combine the tilt experiment with these stationary stones.
+
 Here is a detail that opens a lot up: **`o_enc_box` is a child of `o_enc_box_solid`**, and the soul tests collision against the **parent**:
 
 ```gml
@@ -190,27 +197,27 @@ So **any extra `o_enc_box_solid` instance becomes a solid wall inside the arena*
 For Sonso, the idea: when he is annoyed, he knocks **ancient altar stones** into the arena.
 
 ```gml
-// Create_0.gml — keep the list so you can clean up later
-event_inherited()
-
-_side  = choose(-1, 1)
+// Create_0.gml — append to the existing Create event
 _stones = []
 ```
 
 ```gml
 // Other_12.gml — after what you already have
 if pattern == "annoyed" {
-    repeat (2) {
+    // Coordinates relative to the CENTRE of the 55 × 55 arena.
+    var _offsets = [[-19, -19], [11, 11]]
+    for (var i = 0; i < array_length(_offsets); i ++) {
         var _c = instance_create(o_enc_box_solid,
-            o_enc_box.x + irandom_range(-25, 25),
-            o_enc_box.y + irandom_range(-25, 25),
+            o_enc_box.x + _offsets[i][0],
+            o_enc_box.y + _offsets[i][1],
             DEPTH_ENCOUNTER.BOX - 1)
 
         _c.sprite_index = spr_pixel
-        _c.image_xscale = 14
-        _c.image_yscale = 14
-        _c.image_blend  = make_color_rgb(180, 160, 140) // ancient altar stone
-        _c.visible      = true      // o_enc_box_solid is born invisible
+        _c.mask_index   = spr_pixel
+        _c.image_xscale = 8
+        _c.image_yscale = 8
+        _c.image_blend  = make_color_rgb(180, 160, 140)
+        _c.visible      = true
 
         array_push(_stones, _c)
     }
@@ -229,9 +236,13 @@ for (var i = 0; i < array_length(_stones); i ++)
 
 Three details:
 
-**`o_enc_box_solid` is born invisible** (`"visible": false` in its `.yy`) and without a sprite. It needs `sprite_index` and `visible = true` to become something the player can see — otherwise you have made a ghost wall, which is miserable to play against.
+**`o_enc_box_solid` is born invisible** (`"visible": false` in its `.yy`) with `spr_pixel` already assigned. The example explicitly assigns the sprite and collision mask, scales it, and sets `visible = true` to make the stone visible — otherwise you have made a ghost wall, which is miserable to play against.
 
-**`spr_pixel` is 1×1**, so `image_xscale` is literally the size in pixels. Handy for prototyping; swap in a real sprite later. The random positions are only a prototype: test for overlap with the soul, the arena wall, and the other stone before accepting a position. Keep a traversable gap; for a first test, use fixed offsets safely away from the starting soul.
+**`spr_pixel` is 1×1**, with a top-left origin, so each resulting stone is 8×8 pixels. The stones are placed away from the centre and from each other, leaving a 22-pixel horizontal and vertical gap. Their nearest nominal outer-edge clearance is 8.5 pixels before accounting for the arena border; the actual walkable area is smaller. This is a deterministic starting layout, not a guarantee of a balanced attack.
+
+![A centred 55 by 55 arena with two 8 by 8 stones at offsets minus 19 minus 19 and 11 11, leaving the middle clear](../images/battle-system/preview/arena-stone-layout.svg)
+
+**Test:** use Call to enter the annoyed round. Verify the stones appear inside the rectangle, the soul reaches the centre without being trapped, there is room to walk around both, and the stones disappear before the next round. If the layout feels cramped, reduce their size or increase the arena width. Keep the blue-wall rule in mind: the player must be able to stop moving safely.
 
 **Cleaning up in Destroy is not optional.** Nothing in the engine collects these objects, exactly as with bullets. Without it, round two starts with round one's boxes still there.
 
@@ -475,10 +486,10 @@ That is the same trick `o_turn_default_dark` uses.
 
 By default the fight ends when every enemy has left the field. But `win_condition` is your function — you can end it for any reason.
 
-A Sonso who just wants to be left alone: survive three rounds and he leaves on his own. (The code below does not check whether you attacked him; that would need a flag set in your FIGHT handling, for example in `ev_hurt`.)
+Try this in a **separate encounter** first, not in the sanctuary encounter. Create another constructor in `rpg_enc_sets` that inherits from `rpg_enc_set_sonso()`, register its function in the developer picker, and leave the overworld portal pointing to the original. A Sonso who just wants to be left alone: survive three rounds and he leaves on his own. (The code below does not check whether you attacked him; that would need a flag set in your FIGHT handling, for example in `ev_hurt`.)
 
 ```gml
-// in enc_set()
+function rpg_enc_set_sonso_trial() : rpg_enc_set_sonso() constructor {
     win_condition = function() {
         if o_enc.turn_count >= 3
             return true
@@ -489,6 +500,7 @@ A Sonso who just wants to be left alone: survive three rounds and he leaves on h
 
         return true    // the default rule: nobody left fighting
     }
+}
 ```
 
 The engine evaluates it **before each queued action** while actions run (`o_enc/Step_0.gml:231`) and when advancing battle states (`__battle_state_advance()` in `objects/o_enc/Create_0.gml`). A satisfied condition can skip the remaining actions or the next phase. Here, `turn_count` increases before `ev_post_turn` and the transition back to MENU, so the third completed defence round can end the fight without another choice.
@@ -536,10 +548,10 @@ That is the default — a column on the left, vertically centred according to pa
 | obstacles | they must be **visible**; an invisible wall is a bug, not a challenge |
 | your own background | `bg_type = ENC_BG.NONE` first; if the grid persists, you edited the wrong `enc_set()` |
 | two enemies | check the attack got denser — if it is identical, `buff` is not being used |
-| `win_condition` | force `return true` and watch the fight end immediately |
+| `win_condition` | use the separate trial encounter; survive three rounds, then confirm the original still requires a normal victory |
 
 !!! tip "The test worth more than all the others"
-    Play Sonso's three rounds back to back and ask: **can you tell his mood without reading any text?** If the arena shrank and shook, the answer is yes — and the customisation has done its job, which is to perform alongside the character.
+    Play Sonso's three rounds back to back and ask: **can you tell his mood without reading any text?** If the arena shrank and the stones appeared (or you tested the shake), the answer is yes — and the customisation has done its job, which is to perform alongside the character.
 
 ---
 
@@ -553,9 +565,9 @@ That is the default — a column on the left, vertically centred according to pa
 | The arena is the wrong size after swapping sprites | you did not recalculate `sprite_w` / `sprite_h` |
 | The soul cannot get into the arena | the mask is filled; it must be hollow |
 | The soul passes through the wall when the box turns | you changed `image_angle` on something that is not the box |
-| Invisible obstacles | `o_enc_box_solid` is born with `visible = false` and no sprite |
+| Invisible obstacles | `o_enc_box_solid` is born with `visible = false`; set it to true and assign the intended sprite and mask |
 | Last round's obstacles are still there | you did not destroy them in the turn object's Destroy |
-| Two identical enemies attack as one | expected — use `buff`, or `allow_same_turns = true` |
+| Two identical enemies attack as one | expected — use `buff`; multiple independently active turns need per-turn bullet and obstacle ownership |
 | Your background does not appear | `bg_type` is still `GRID`, or the object was not created in `ev_init` |
 | The background appears **in front of** the enemies | depth is lower than `DEPTH_ENCOUNTER.BACKGROUND` — in GameMaker, larger is further back |
 | The background drifts when the camera is not at the origin | you forgot `guipos_x()` / `guipos_y()` in the drawing |
@@ -606,6 +618,12 @@ allow_same_turns    // false: duplicate turns become buff; true: independent tur
 sine(divisor, amplitude)                            // per-frame sine
 animate(from, to, frames, curve, inst, "field")     // animate any variable
 ```
+
+
+!!! success "Checkpoint — Chapter 29"
+    Test the rectangular arena, fixed obstacles and cleanup, then try background and double encounter separately. Restore experimental arena changes before testing another section. Leave a normal, winnable Sonso encounter and keep Lumo unaffected.
+
+    Once this passes, [save a progress checkpoint](../getting-started/installation.md#saving-your-progress).
 
 ## Next
 

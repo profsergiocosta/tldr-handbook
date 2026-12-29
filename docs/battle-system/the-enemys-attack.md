@@ -1,5 +1,8 @@
 # The enemy's attack
 
+!!! info "Before you begin"
+    Sonso's enemy and encounter compile and work. Keep the four events in his turn object as specified below; do not modify Lumo's turn.
+
 Direct continuation of [Building Sonso](your-first-enemy.md). There, Sonso got a
 sheet, an encounter, a voice and three ACTs, but he still attacks with one stationary
 bullet. This chapter gives him claws: his own turn object (step 8), a bullet pattern
@@ -475,6 +478,21 @@ other.
 
 ---
 
+### Complete Sonso code (end of Step 10)
+
+If you have lost track of the incremental changes, these copies consolidate Steps 2–10, without the temporary DEBUG ACT. Create the assets described in Step 1 and Step 8 first. Replace **only Sonso's constructor** in each shared script: leave Lumo and all other functions intact. In the turn object, replace the contents of the four named events. Do not add User Event 2 yet.
+
+| Destination | Complete GML |
+|---|---|
+| Script `rpg_enc_enemies` | [`rpg_enemy_sonso()`](../examples/sonso-enemy.gml) |
+| Script `rpg_enc_sets` | [`rpg_enc_set_sonso()`](../examples/sonso-encounter.gml) |
+| `o_turn_sonso` → Create | [Create](../examples/sonso-create.gml) |
+| `o_turn_sonso` → Other → User Event 0 | [User Event 0](../examples/sonso-user-event-0.gml) |
+| `o_turn_sonso` → Step → Step | [Step](../examples/sonso-step.gml) |
+| `o_turn_sonso` → Destroy | [Destroy](../examples/sonso-destroy.gml) |
+
+Open the files as plain text and copy into the corresponding GameMaker editors; they are source snippets, not importable asset packages. Register the encounter in the picker as before and test all three moods and SPARE before placing Sonso in the room. The files are assembled from the chapter's examples and statically checked, not play-tested in GameMaker.
+
 ## Step 11 — Putting the cat in the world
 
 Only now is it worth returning to **`room_sanctuary`**, the room we built in
@@ -602,3 +620,8 @@ then never leave the edit → ++f5++ → ++tab++ + ++e++ loop until the fight is
 finished.** Rooms come last.
 
 Next: [The arena](the-arena.md), where the box itself joins the performance.
+
+!!! success "Checkpoint — Chapter 28"
+    Test each mood's attack in separate rounds. Confirm the blue/orange rules, clean-up between rounds and the map encounter. Remove temporary debug ACTs/test exaggerations before moving on. Lumo must still behave normally.
+
+    Once this passes, [save a progress checkpoint](../getting-started/installation.md#saving-your-progress).

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="600" viewBox="0 0 620 600" role="img" aria-labelledby="title desc">
+<title id="title">Two-way connection between Glowing Caves and the sanctuary</title>
+<desc id="desc">Glowing Caves, 320 by 240, has a bottom warp at 140,200 and marker 2 at 160,180. Sanctuary, 640 by 480, has a right warp at 580,240 and marker 0 at 560,270. The warp in each room targets the other room's numbered marker.</desc>
+<defs>
+ <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#534969" stroke-width="0.7"/></pattern>
+ <marker id="a" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0L9 4.5 0 9Z" fill="#8be4b5"/></marker>
+</defs>
+<rect x="1" y="1" width="618" height="598" rx="18" fill="#191724" stroke="#826ca0" stroke-width="2"/>
+<g font-family="Arial,sans-serif" fill="#f7f1ff">
+  <text x="25" y="35" font-size="23" font-weight="bold">Glowing Caves ↔ Sanctuary</text>
+  <text x="25" y="66" font-size="19" font-weight="bold">Glowing Caves · 320 × 240</text>
+  <g transform="translate(25 82)">
+    <rect width="320" height="240" fill="#302842" stroke="#a48acc" stroke-width="2"/>
+    <rect width="320" height="240" fill="url(#grid)"/>
+    <rect y="220" width="320" height="20" fill="#5d4f6f"/>
+    <rect x="140" y="220" width="40" height="20" fill="#201c2b"/>
+    <rect x="140" y="200" width="40" height="20" fill="#27734d" stroke="#8be4b5" stroke-width="2"/>
+    <circle cx="160" cy="180" r="7" fill="#f5cf70" stroke="#fff" stroke-width="1.5"/>
+    <path d="M160 180H340" stroke="#f5cf70" fill="none" stroke-width="1.5"/>
+    <path d="M180 210H340" stroke="#8be4b5" fill="none" stroke-width="1.5"/>
+  </g>
+  <text x="370" y="239" font-size="17" fill="#f5cf70" font-weight="bold">Land: ID 2</text>
+  <text x="370" y="260" font-size="16">(160, 180)</text>
+  <text x="370" y="289" font-size="17" fill="#8be4b5" font-weight="bold">Warp → ID 0</text>
+  <text x="370" y="310" font-size="16">(140, 200) · 2 × 1</text>
+  <text x="25" y="360" font-size="19" font-weight="bold">Sanctuary · right edge (crop)</text>
+  <text x="25" y="380" font-size="15" fill="#c5bad9">Visible coordinate range: x 440–640, y 180–340</text>
+  <g transform="translate(25 393)">
+    <rect width="200" height="160" fill="#302842" stroke="#a48acc" stroke-width="2"/>
+    <rect width="200" height="160" fill="url(#grid)"/>
+    <rect x="160" width="40" height="160" fill="#5d4f6f"/>
+    <rect x="160" y="60" width="40" height="60" fill="#201c2b"/>
+    <rect x="140" y="60" width="20" height="60" fill="#27734d" stroke="#8be4b5" stroke-width="2"/>
+    <circle cx="120" cy="90" r="7" fill="#f5cf70" stroke="#fff" stroke-width="1.5"/>
+    <path d="M120 90H105V33H239" stroke="#f5cf70" fill="none" stroke-width="1.5"/>
+    <path d="M160 105H239" stroke="#8be4b5" fill="none" stroke-width="1.5"/>
+  </g>
+  <text x="270" y="422" font-size="17" fill="#f5cf70" font-weight="bold">Land: ID 0</text>
+  <text x="270" y="444" font-size="16">(560, 270)</text>
+  <text x="270" y="496" font-size="17" fill="#8be4b5" font-weight="bold">Warp → ID 2</text>
+  <text x="270" y="518" font-size="16">(580, 240) · 1 × 3</text>
+  <text x="25" y="580" font-size="17" fill="#e6dff6">Green = warp trigger · Gold = destination marker</text>
+</g>
+</svg>

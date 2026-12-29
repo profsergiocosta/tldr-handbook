@@ -1,5 +1,8 @@
 # Lighting and atmosphere
 
+!!! info "Before you begin"
+    The gate and both shortcut directions work. Import the lighting artwork and construct the room before enabling darkness; verify the exit first.
+
 The last arch in the Forgotten Gate leads to the **Luminous Sanctuary**. It has no enemy: the party reaches a quiet place with two flames, a reflective pool and a golden altar. We will use the same room-building process, then layer the engine's lighting effects over the artwork.
 
 ## Step 1 — Build the sanctuary
@@ -141,6 +144,12 @@ The Part 2 game now has four additional connected rooms with climbing, an enemy 
 The light controller draws its shadow layer separately from the room-wide tint controlled by `lighting_on` and `lighting_off`. Room objects place lighting in the world; the light cookie's alpha and scale control the size and falloff of the hole. You can reuse this technique in any room in your own game.
 
 Return to [the game over and export chapter](../your-game/game-over-and-export.md) to build an updated release after testing the expansion.
+
+
+!!! success "Checkpoint — Chapter 21"
+    Walk from gate to new sanctuary and back in both directions. Check torch lights, moving light, reflection and altar interaction. Revisit the older rooms and crystal to verify their lighting/music and collision remain intact.
+
+    Once this passes, [save a progress checkpoint](../getting-started/installation.md#saving-your-progress).
 
 ## Next
 

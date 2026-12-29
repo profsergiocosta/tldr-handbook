@@ -1,5 +1,8 @@
 # Light World and Dark World
 
+!!! info "Before you begin"
+    Use the working bedroom and sanctuary; do not modify the actual story's fall transition. Make a checkpoint before temporarily switching the sanctuary's world.
+
 DELTARUNE has two worlds. The **Light World** is the everyday one: a town, a school, a
 house, Kris in a green sweater. The **Dark World** is the strange one under it, where
 the fights happen and everyone looks like a hero. The tlDR Engine knows both, and a room
@@ -132,6 +135,12 @@ function item_w_lw_halloween_pencil() : item_weapon() constructor {
 | A character looks the same in the Light World | The `_light` sprites do not exist or are misspelled (this is the fallback, not an error), or the room's `world` variable is not `WORLD_TYPE.LIGHT` |
 | An item does not acquire a Light World version | Its `lw_counterpart` is `undefined` |
 | The big Dark World menu opens in a Light World room | The room's `o_dev_world` still has `world` set to `WORLD_TYPE.DARK` |
+
+
+!!! success "Checkpoint — Chapter 25"
+    Compare menu and actor sprites in LIGHT and DARK; restore `WORLD_TYPE.DARK` in the sanctuary immediately. The bedroom must remain LIGHT, the caves DARK, and Berto's existing equipment intact.
+
+    Once this passes, [save a progress checkpoint](../getting-started/installation.md#saving-your-progress).
 
 ## Next
 

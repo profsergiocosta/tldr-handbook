@@ -1,5 +1,8 @@
 # Advanced patterns
 
+!!! info "Before you begin"
+    Sonso's turn and arena work. These recipes are alternatives, not consecutive edits; use a separate test encounter or restore a checkpoint between recipes.
+
 Everything here builds on [Building Sonso](your-first-enemy.md), [The enemy's attack](the-enemys-attack.md) and [The arena](the-arena.md). These are techniques rather than a walkthrough — pick the ones your fight needs.
 
 ---
@@ -405,6 +408,12 @@ Before you call a pattern finished:
 - [ ] Does it look like it came from *this* creature, and not from a bullet library?
 - [ ] Does the turn object clean up everything it spawned?
 - [ ] Does the turn actually end — every path, including the ones you did not plan?
+
+
+!!! success "Checkpoint — Chapter 30"
+    Select one custom-bullet/pattern exercise, test two consecutive rounds and a win, and ensure its own instances are cleaned up. Do not paste incomplete pseudocode into the working turn object. Test recruit progress only if you implement that optional recipe.
+
+    Once this passes, [save a progress checkpoint](../getting-started/installation.md#saving-your-progress).
 
 ## Next
 

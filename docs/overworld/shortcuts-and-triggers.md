@@ -1,5 +1,8 @@
 # Shortcut doors and mechanisms
 
+!!! info "Before you begin"
+    The corridor connects to Crystal Cliff. Preserve the crystal and earlier warps; the shortcut is an extra route, not a replacement for the ordinary passage.
+
 Beyond the Corridor of Lights, an old gate blocks the party. A nearby switch opens it, revealing a slope and a shortcut to the save crystal in Glowing Caves. We will use ordinary collision, one persistent flag, and an engine-provided travel menu.
 
 ![The route through the caves, with the unlockable shortcut from Forgotten Gate to the save crystal in Glowing Caves.](../images/expansion/preview/expansion-route.svg)
@@ -170,6 +173,12 @@ Before the gate is unlocked, there is no shortcut in the rest room. The gate roo
 Looping a room is a separate mechanic, not needed for this route. See the engine's example `room_ex_infinity_room` and its room creation code. In a looping room, move the camera and every party member by the same horizontal offset, then interpolate the followers.
 
 ![Transposing the camera and party together to wrap an endless room.](../images/overworld/preview/looping-room-transpose.svg)
+
+
+!!! success "Checkpoint — Chapter 20"
+    Approach the closed partition, use the switch and verify collision changes with the artwork. Reach the rest cave via the new shortcut and return using its room menu. Save, reload and verify that the flag keeps the gate open.
+
+    Once this passes, [save a progress checkpoint](../getting-started/installation.md#saving-your-progress).
 
 ## Next
 

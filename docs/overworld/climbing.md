@@ -1,12 +1,15 @@
 # Climbing and traversal
 
+!!! info "Before you begin"
+    Optional extension: complete Part 2 and keep a backup. Start from the save cave, not a different project. Import the cliff artwork before placing its room assets.
+
 Part 3 continues **Beyond the Door**, the game you built in Part 2. We will extend its Dark World rather than start a new test project:
 
 ![The route for Part 3, with Crystal Cliff highlighted. This chapter opens the passage from Glowing Caves; the dashed connections are built in later chapters.](../images/expansion/preview/climbing-route.svg)
 
 *In this chapter, connect Glowing Caves to Crystal Cliff and learn how to climb. Later chapters extend the route.*
 
-!!! note "Before you begin"
+!!! note "Testing scope"
     Keep your working Part 2 project and make a backup. The original rooms, Berto, Lumo, inventory, and save system stay in place. These optional chapters are checked against the engine source, but the new room layouts have not yet been play-tested in GameMaker. Use each test before moving on. If you followed the export chapter, the console remains available when running from the editor (see [Step 6](../your-game/game-over-and-export.md#step-6-the-console-only-while-you-build)).
 
 ## Step 1 — Import the Crystal Cliff artwork
@@ -135,6 +138,12 @@ If climbing never starts, check the `global.climbing_enabled` function above and
 | `climb_stop_nearest()` | Jump to the nearest climb landing marker |
 
 The controller switches the leader's sprite to `s_climb` and manages movement across grips rather than ordinary walk collision. The current leader must have the climbing animation fields set (the engine's default leader already does). If you later replace that leader with your own character, supply its climb, charge, jump and landing sprites too; Berto is still a follower here. See `scripts/climb/climb.gml` and `objects/o_dev_climb_controller/Step_0.gml`.
+
+
+!!! success "Checkpoint — Chapter 18"
+    Walk from Glowing Caves to Crystal Cliff, climb up and down with the default leader and return to the crystal. Check spawn, numbered warp marker and climb marker separately. Save a checkpoint before adding hazards.
+
+    Once this passes, [save a progress checkpoint](../getting-started/installation.md#saving-your-progress).
 
 ## Next
 

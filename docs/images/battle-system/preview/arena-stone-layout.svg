@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="410" viewBox="0 0 600 410" role="img" aria-labelledby="title desc">
+  <title id="title">First obstacle layout</title>
+  <desc id="desc">A 55 by 55 arena, with 8 by 8 stones positioned at top-left offsets minus 19 minus 19 and 11 11 relative to the centre. The heart begins in the middle; the stones leave a 22 pixel gap in both axes.</desc>
+  <rect x="1" y="1" width="598" height="408" rx="18" fill="#191724" stroke="#826ca0" stroke-width="2"/>
+  <g font-family="Arial,sans-serif" fill="#f7f1ff">
+    <text x="300" y="37" text-anchor="middle" font-size="24" font-weight="bold">First obstacle layout</text>
+    <rect x="97.5" y="62.5" width="275" height="275" stroke="#81ddb1" stroke-width="4" fill="#302a41"/>
+    <path d="M235 63V337 M98 200H372" stroke="#a49aac" stroke-width="1.5" stroke-dasharray="5 5"/>
+    <rect x="140" y="105" width="40" height="40" rx="2" fill="#b4a08c" stroke="#fee1b6" stroke-width="2"/>
+    <rect x="290" y="255" width="40" height="40" rx="2" fill="#b4a08c" stroke="#fee1b6" stroke-width="2"/>
+    <path d="M235 210L223 198Q217 187 227 187Q232 187 235 193Q238 187 243 187Q253 187 247 198Z" fill="#eb5364" stroke="#ffb3b8" stroke-width="1"/>
+    <path d="M140 105L86 85H18 M330 295L388 316H575" stroke="#e2c9a3" fill="none" stroke-width="1.5"/>
+    <text x="18" y="77" font-size="18">(-19, -19)</text>
+    <text x="397" y="309" font-size="18">(+11, +11)</text>
+    <text x="398" y="97" font-size="20" font-weight="bold">55 × 55 px</text>
+    <rect x="398" y="125" width="17" height="17" fill="#b4a08c"/>
+    <text x="425" y="140" font-size="18">8 × 8 stone</text>
+    <circle cx="407" cy="178" r="8" fill="#eb5364"/>
+    <text x="425" y="184" font-size="18">Centre (0, 0)</text>
+    <text x="398" y="221" font-size="17">Offsets use the</text>
+    <text x="398" y="243" font-size="17">centre of the box.</text>
+    <path d="M180 154V168H290V154" stroke="#81ddb1" fill="none" stroke-width="2"/>
+    <text x="235" y="155" font-size="16" text-anchor="middle" fill="#aff5cb">22 px</text>
+    <text x="300" y="368" text-anchor="middle" font-size="18" fill="#e6dff6">Keep the centre and paths between the stones clear.</text>
+    <text x="300" y="392" text-anchor="middle" font-size="16" fill="#c8bfd9">Test with the stationary rectangular box, not the tilted one.</text>
+  </g>
+</svg>

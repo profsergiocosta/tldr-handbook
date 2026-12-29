@@ -1,5 +1,8 @@
 # How a fight works
 
+!!! info "Before you begin"
+    You have already fought Lumo. This chapter is a guided source-code tour; no changes are required.
+
 [What kind of game is this](../getting-started/what-kind-of-game.md) explains the design of a fight: FIGHT and ACT, MERCY, the dodging phase and the bullet colours. This chapter connects those ideas to the implementation, without assuming you have played the original games: which object owns each part of a battle, and in what order things happen. You do not need to memorise it before [Building Sonso](your-first-enemy.md); come back when something in a fight surprises you.
 
 !!! info "The game runs at 30 FPS"
@@ -208,3 +211,6 @@ if !is_undefined(timer_end) && timer > timer_end
 - [Building Sonso](your-first-enemy.md) and [The enemy's attack](the-enemys-attack.md) — build one end to end.
 - [The arena](the-arena.md) — make the box part of the performance.
 - [Reference](../reference/enemy-struct.md) — the field tables.
+
+!!! success "Checkpoint — Chapter 26"
+    In a test encounter, identify the actor contact, encounter controller, menu selection, dialogue, soul/box, turn object and result. Explain which is GameMaker infrastructure and which is engine logic. Leave the project unchanged.

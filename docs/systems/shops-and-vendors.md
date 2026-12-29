@@ -1,5 +1,8 @@
 # Shops and vendors
 
+!!! info "Before you begin"
+    The custom items from Chapter 31 compile. Use the sanctuary storefront position and numbered return marker; preserve its marker 0 for cave travel.
+
 A shop is a place where players exchange their in-game money (Dark Dollars, D$) for items. Selling exchanges owned items back for money; talking does not normally change money or inventory. A shopkeeper can also be a character who reveals information about the world.
 
 Before programming a store, distinguish **catalog** (what the store offers), **stock** (how many are left), **inventory** (what the party owns) and **money** (the balance in the active save). Buying a weapon puts it in the weapon inventory; the player still needs to equip it, as in [Items and equipment](items-and-equipment.md).
@@ -152,7 +155,7 @@ The `shop_option_talk` constructor takes an array of `__shop_talk_option(title, 
                 "* It gives our world form... but beware the shadows near it."
             ]),
             new __shop_talk_option("Your friends", [
-                "* That purple dragon girl looks fierce!",
+                "* That adventurer Berto looks determined!",
                 "* Make sure she gets plenty of snacks."
             ])
         ], function(context) {
@@ -166,6 +169,9 @@ The `shop_option_talk` constructor takes an array of `__shop_talk_option(title, 
 ```
 
 ---
+
+!!! tip "The complete constructor"
+    [Open the complete shop GML](../examples/starlight-cafe.gml) if you prefer to compare your assembled Steps 1–3 with a single file. Copy just this constructor into `rpg_shops`, after creating the three catalog items. Leave other shop constructors intact. Save and build before placing the vendor.
 
 ### Step 4 — Build the overworld storefront (`shop_start`)
 
@@ -265,6 +271,12 @@ The `flavor_prefix` link is used for the greeting and small-talk sidebar. For ot
 | SELL crashes or does not list categories | The callback was provided as the first parameter rather than the second of `shop_option_sell` |
 | Stock remains sold out after reopening | Intended: stock is stored by constructor names in the active save |
 | Portrait cycles even when silent | Set `image_speed = 0` when manually controlling `image_index` |
+
+
+!!! success "Checkpoint — Chapter 32"
+    Buy and sell a test item, check the balance and stock, Talk and Exit; verify the vendor returns the party to its designated marker. Test the overlay separately. Replay the complete game, save and export a new build.
+
+    Once this passes, [save a progress checkpoint](../getting-started/installation.md#saving-your-progress).
 
 ## Next
 

@@ -1,0 +1,94 @@
+function rpg_enemy_sonso() : enemy() constructor {
+    name = "Sonso"
+    obj  = o_actor_sonso      // our custom actor with spr_ex_e_tasque assigned
+
+    // stats
+    hp      = 400
+    max_hp  = 400             // mind the underscore: maxhp does NOT exist
+    attack  = 4
+    defense = 1
+    carrying_money = 12
+
+    // sprites (already in the project)
+    s_idle  = spr_ex_e_tasque
+    s_hurt  = spr_ex_e_tasque_hurt
+    s_spare = spr_ex_e_tasque_spared
+
+    // --- Sonso's own state (our fields, not the engine's) ---
+    mood  = "calm"      // "calm" | "annoyed" | "curious"
+    calls = 0           // how many times the player insisted on calling
+
+    dialogue = method(self, function() {
+        switch mood {
+            case "annoyed":
+                return "* Sonso hisses. His ears are flat."
+
+            case "curious":
+                return "* Sonso pretends to look the other way."
+
+            default:
+                if o_enc.turn_count == 0
+                    return "* A cat stares at you. He is not impressed."
+
+                return choose(
+                    "* Sonso licks a paw.",
+                    "* Sonso yawns.",
+                    "* Sonso does nothing. On purpose."
+                )
+        }
+    })
+
+    acts = [
+        {
+            name: "Check",
+            desc: "Useless analysis",
+            party: [],
+            exec: function(slot, user) {
+                encounter_scene_dialogue(
+                    "* SONSO - ATK 4 DEF 1{br}{resetx}"
+                  + "* Stray cat. Decides for himself who he likes.{br}{resetx}"
+                  + "* Hates being called."
+                )
+            }
+        },
+        {
+            name: "Call",
+            desc: "Here, kitty kitty",
+            party: [],
+            exec: function(slot, user) {
+                var me = o_enc.encounter_data.enemies[slot]
+                me.calls ++
+                me.mood = "annoyed"
+
+                audio_play(snd_ui_cant_select)
+
+                if me.calls == 1
+                    encounter_scene_dialogue("* " + party_getname(user) + " called Sonso.{br}{resetx}* He turned his back.")
+                else
+                    encounter_scene_dialogue("* " + party_getname(user) + " called again.{br}{resetx}* Now he is OFFENDED.")
+            }
+        },
+        {
+            name: "Ignore",
+            desc: "Stare intently at literally anything else",
+            party: [],
+            exec: function(slot, user) {
+                var me = o_enc.encounter_data.enemies[slot]
+                me.mood = "curious"
+
+                enc_enemy_add_spare(slot, 50)   // half the MERCY bar
+
+                encounter_scene_dialogue("* " + party_getname(user) + " stared at nothing.{br}{resetx}* Sonso took a step closer.")
+            }
+        }
+    ]
+
+    ev_hurt = method(self, function() {      // ←— HERE, inside the constructor
+        if hp <= max_hp * 0.4 && mood != "annoyed" {
+            mood = "annoyed"
+            enc_enemy_set_tired(slot, true)
+        }
+    })
+
+    turn_object = o_turn_sonso
+}

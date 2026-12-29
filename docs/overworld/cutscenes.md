@@ -1,5 +1,8 @@
 # Cutscenes and camera
 
+!!! info "Before you begin"
+    The sanctuary room and its guide are working. Bring Berto as an active follower. Use the planned trigger position and a fresh test flag.
+
 In tlDR Engine, cinematic sequences are not hardcoded timers or complex timeline assets. They are built using an asynchronous **event queue** (`scripts/cutscenes/cutscenes.gml`). You queue up a list of actions — dialogues, actor movements, sound effects, camera pans, variable changes — and the engine starts them in queue order, waiting for events that have a resume condition. Instantaneous events can finish within the same callback.
 
 This chapter covers how the cutscene queue works, then a step-by-step tutorial for your first scripted scene, and then the building blocks for bigger ones. The full lists of functions and arguments are in the [cutscene reference](../reference/cutscene-functions.md).
@@ -344,6 +347,12 @@ cutscene_func(party_heal, ["kris", 50]);
 | Sprite change is ignored by the character | Did not call `cutscene_actor_override(inst, true)` before setting `sprite_index` |
 | Cutscene repeats every time you walk into the room | Did not save memory state with `memory_set("cutscenes", "sanctuary_berto_scene", true)` and check `memory_get(...)` |
 | Camera snaps violently instead of panning smoothly | Forgot to set `o_camera.target = noone` before calling `cutscene_camera_pan()` |
+
+
+!!! success "Checkpoint — Chapter 24"
+    Step into the trigger and see Berto walk forward, speak, rejoin and restore player control. Leave and return to confirm the scene is one-shot. If Berto is absent, the trigger must not consume the scene flag.
+
+    Once this passes, [save a progress checkpoint](../getting-started/installation.md#saving-your-progress).
 
 ## Next
 
