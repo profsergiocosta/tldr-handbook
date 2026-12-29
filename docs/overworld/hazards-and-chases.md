@@ -320,7 +320,7 @@ Use an expendable test save and defeat the patrol first to isolate the dodge sys
 
 The lane itself is walkable. You do not need to defeat every mote or create a separate encounter. Vary `spd`, `dmg` and the alarm interval only after the basic version works.
 
-### 4E — Overworld Game Over (`dodge_gameover`)
+### 4E — Overworld Game Over (`dodge_gameover`) { #overworld-game-over-dodge_gameover }
 
 An overworld hazard attacks the party, not just its leader. The defeat condition is every active party member at 1 HP or less; as long as another member has more than 1 HP, a downed member is held at 1 HP. The engine's `dodge_gameover()` transitions to the game-over room. Your save and CONTINUE work as described in [Game over, and exporting the game](../your-game/game-over-and-export.md).
 
