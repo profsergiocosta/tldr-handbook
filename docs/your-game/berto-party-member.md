@@ -31,7 +31,7 @@ The name `"berto"` ties them together, so keep it exactly the same everywhere.
 2. Set its **Parent** to **`o_actor`**. (This is what makes it walk, follow the
    leader and collide.)
 3. Set its **Sprite** to `spr_berto_down`, and its **Collision Mask** to
-   `spr_berto_down` as well. The mask is why Step 1 of [the last chapter](berto-sprites.md#step-1-the-down-sprite-size-origin-and-collision-mask)
+   `spr_berto_down` as well. The object must explicitly select that mask, not *Same as Sprite*: the engine swaps the drawn sprite as Berto turns, while the collision shape should remain the 15 × 8 rectangle from the down sprite. The mask is why Step 1 of [the last chapter](berto-sprites.md#step-1-the-down-sprite-size-origin-and-collision-mask)
    mattered: the engine's own actors do exactly this (for example
    `o_actor_noelle` uses `spr_noelle_down` for both).
 4. In the **Create** event, add:
