@@ -148,7 +148,7 @@ collision shape (more on that in a moment).
     origin (within a pixel or two), with the bottom edge one row above the origin
     row. Copy that recipe: for a sprite whose origin is `(ox, oy)`, make a box
     about 15 pixels wide centred on `ox`, 8 pixels tall, with
-    bottom = `oy - 1` and top = `oy - 8`.
+    left = `ox - 7`, right = `ox + 7`, bottom = `oy - 1` and top = `oy - 8` (as long as these coordinates fit inside the sprite).
 
 !!! info "Why a small box at the feet?"
     DELTARUNE is drawn with the characters' heads overlapping what is "behind"
@@ -156,9 +156,13 @@ collision shape (more on that in a moment).
     close to a wall without their head stopping them. A box at the feet lets the
     head pass in front of a wall while the feet stay on the floor.
 
+![Actual Berto down frame on a pixel grid: origin 10,39; Manual Rectangle mask, Left 3, Right 17, Top 31, Bottom 38, covering 15 by 8 pixels.](../images/berto/preview/berto-down-mask-coordinates.svg)
+
+For the example Berto, type **Left `3`, Right `17`, Top `31`, Bottom `38`** in the Collision Mask settings. GameMaker counts both the first and last included pixel, so `17 - 3 + 1 = 15` and `38 - 31 + 1 = 8`. Set these values on the sprite after importing the strip (one frame is 20 × 40, not 80 × 40).
+
 ### Where the mask really comes from
 
-The mask belongs to the **object**, not to each sprite. In the engine, each party
+The rectangle is stored in the **sprite**. The **object** chooses which sprite supplies its collision mask, independently of the sprite currently being drawn. In the engine, each party
 actor object (`o_actor_kris`, `o_actor_susie`, …) has its *Collision Mask* set to
 that character's `_down` sprite, and the same box is used no matter which direction
 the character faces. The `up`, `left` and `right` sprites of Kris have an automatic
