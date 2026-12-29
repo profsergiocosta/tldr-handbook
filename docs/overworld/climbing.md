@@ -222,13 +222,89 @@ Run and enter Crystal Cliff. The GameMaker **Output** panel should show `Climb t
 | `climb_start_nearest()` | Jump to the nearest grip |
 | `climb_stop_nearest()` | Jump to the nearest climb landing marker |
 
-The controller switches the leader's sprite to `s_climb` and manages movement across grips rather than ordinary walk collision. The current leader must have the climbing animation fields set (the engine's default leader already does). If you later replace that leader with your own character, supply its climb, charge, jump and landing sprites too; Berto is still a follower here. See `scripts/climb/climb.gml` and `objects/o_dev_climb_controller/Step_0.gml`.
+The controller switches the leader's sprite to `s_climb` and manages movement across grips rather than ordinary walk collision. The current leader must have the climbing animation fields set (the engine's default leader already does). Berto is still a follower in the main route; the optional section below explains how to test him as a leader and give him his own climbing sprites. See `scripts/climb/climb.gml` and `objects/o_dev_climb_controller/Step_0.gml`.
 
 
 !!! success "Checkpoint — Chapter 18"
     Walk from Glowing Caves to Crystal Cliff, climb up and down with the default leader and return to the crystal. Check spawn, numbered warp marker and climb marker separately. Save a checkpoint before adding hazards.
 
     Once this passes, [save a progress checkpoint](../getting-started/installation.md#saving-your-progress).
+
+## Optional — What if Berto is the leader?
+
+The rooms, grips, triggers and climb markers you built work with **any party leader**. The climbing controller uses `get_leader()`, which returns the actor corresponding to the first name in `global.party_names`. When Berto is a follower, he fades out during the climb and reappears at the exit; he does not climb beside the leader.
+
+Berto can climb as the player character instead. There is one visual catch: `o_actor_berto` inherits its climbing sprite fields from `o_actor`, which initializes them with Kris's climbing sprites. Until you override those fields, Berto may appear to turn into Kris while climbing.
+
+### Test Berto as the leader
+
+1. Use an unused test save, or make a backup before changing the party.
+2. Enter Crystal Cliff (`room_dark_climb`) and stand on the floor away from both automatic climb triggers.
+3. Open **Party Select** (++tab++ + ++p++). Make sure Berto is already in the active party. Remove Kris and any other members until **Berto is the only remaining character**; never remove the last party member. Close the selector. Berto now occupies the leader position.
+4. Walk into the lower trigger and ascend the wall. Check that the controls, jump onto the grips, top landing and descent work. If you see Kris's poses, that is the inherited sprite fallback, not a problem with the room.
+
+Do not change the main game's story or save this temporary test over your progress. Reload your normal save afterwards. To make a custom game's protagonist Berto from the beginning, see [Party members — the default party](../reference/party-member.md); changing the first member in a chapter's `PARTY_NAMES` default affects new saves, not existing ones. The original Beyond the Door story still assumes Kris meets Berto later.
+
+### Give Berto his own climbing appearance
+
+Open the **Create** event of `o_actor_berto`, which you made in [Chapter 11](../your-game/berto-party-member.md). The climbing fields belong to the actor instance, **not** the battle-sprite struct or the `party_m_berto` constructor. Keep `event_inherited()`, `name = "berto"`, `is_party = true` and any other custom setup.
+
+For a quick visual prototype using only the existing assets, append these lines after `event_inherited()` and the existing actor setup. They make every climbing state use Berto's four-frame upward walking sprite:
+
+```gml
+// Temporary visual prototype, not finished climbing animation.
+s_climb              = spr_berto_up;
+s_climb_charge       = spr_berto_up;
+s_climb_charge_left  = spr_berto_up;
+s_climb_charge_right = spr_berto_up;
+s_climb_jump_left    = spr_berto_up;
+s_climb_jump_right   = spr_berto_up;
+s_climb_jump_up      = spr_berto_up;
+s_climb_land_left    = spr_berto_up;
+s_climb_land_right   = spr_berto_up;
+s_climb_slip_fall    = spr_berto_up;
+```
+
+This is enough to test the mechanics with recognizable Berto artwork rather than Kris's climbing poses. The walking sprite has its origin at the feet, not at the climbing contact point, and does not depict the correct climbing, charging or landing poses. Treat it only as a temporary stand-in.
+
+For finished animations, draw and import separate original sprites for Berto. The following sizes, frame counts, playback speeds and custom origins are reference values from the engine's default climbing sprite assets; they give you a compatible starting point, not mandatory dimensions for every character. They are specifications for your own artwork rather than a ready-to-import Berto climbing pack.
+
+| New GameMaker Sprite asset | Frame size | Frames | FPS | Origin (X, Y) |
+|---|---:|---:|---:|---|
+| `spr_berto_climb` | 29 × 42 | 4 | 4 | (15, 25) |
+| `spr_berto_climb_charge` | 26 × 40 | 3 | 0 | (14, 22) |
+| `spr_berto_climb_charge_left` | 25 × 40 | 3 | 0 | (14, 22) |
+| `spr_berto_climb_charge_right` | 25 × 40 | 3 | 0 | (14, 22) |
+| `spr_berto_climb_jump_left` | 30 × 39 | 2 | 8 | (16, 23) |
+| `spr_berto_climb_jump_right` | 30 × 39 | 2 | 8 | (14, 23) |
+| `spr_berto_climb_jump_up` | 26 × 41 | 3 | 8 | (14, 23) |
+| `spr_berto_climb_land_left` | 30 × 39 | 2 | 0 | (14, 23) |
+| `spr_berto_climb_land_right` | 30 × 39 | 2 | 0 | (14, 23) |
+| `spr_berto_climb_slip_fall` | 26 × 44 | 3 | 6 | (13, 24) |
+
+Unlike ordinary walking sprites, climbing poses have a **custom origin around the contact point** rather than Bottom Centre. Keep the grip alignment consistent across poses. The three charge frames represent the progress of a charge; the controller selects their image indices directly, so leave those playback speeds at 0.
+
+**Only after all ten new Sprite assets exist**, replace the ten temporary assignments with these:
+
+```gml
+// o_actor_berto — Create (after the inherited event and actor setup)
+s_climb              = spr_berto_climb;
+s_climb_charge       = spr_berto_climb_charge;
+s_climb_charge_left  = spr_berto_climb_charge_left;
+s_climb_charge_right = spr_berto_climb_charge_right;
+s_climb_jump_left    = spr_berto_climb_jump_left;
+s_climb_jump_right   = spr_berto_climb_jump_right;
+s_climb_jump_up      = spr_berto_climb_jump_up;
+s_climb_land_left    = spr_berto_climb_land_left;
+s_climb_land_right   = spr_berto_climb_land_right;
+s_climb_slip_fall    = spr_berto_climb_slip_fall;
+```
+
+Use the previously supplied [Berto ball sprite in Chapter 9](../your-game/the-fall.md#a-custom-protagonist-optional) for the jump onto and off the wall, if you have not imported it yet. The engine loads `s_ball` through the party's existing `s_name = "berto"` mapping.
+
+**Test:** replay the ascent and descent with Berto as leader, including charge and directional jump when there is a safe destination. Check that the correct animation remains in use, that his contact point stays aligned with a grip, and that he returns to ordinary walking on both floors. No changes to the twelve grips, the two triggers or the two climb landing markers are required.
+
+These actor fields and reference sprite settings were checked against the engine source; the custom-art exercise has not been play-tested in GameMaker.
 
 ## Next
 

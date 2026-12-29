@@ -70,6 +70,16 @@ spr_bberto_spell
 spr_bberto_spellready
 spr_bberto_victory
 spr_berto_ball
+spr_berto_climb
+spr_berto_climb_charge
+spr_berto_climb_charge_left
+spr_berto_climb_charge_right
+spr_berto_climb_jump_left
+spr_berto_climb_jump_right
+spr_berto_climb_jump_up
+spr_berto_climb_land_left
+spr_berto_climb_land_right
+spr_berto_climb_slip_fall
 spr_berto_dowm
 spr_berto_down_happy
 spr_berto_down_light
