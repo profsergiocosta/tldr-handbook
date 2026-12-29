@@ -45,7 +45,7 @@ On `collisions`, place the four usual `o_block` instances:
 
 ## Step 2 — Connect Crystal Cliff and the corridor
 
-Open `room_dark_climb` from the previous chapter. On Instances, add `o_dev_marker_land` at **(160, 100), ID 1**. Do not delete the climb marker there: both objects have a purpose. Create both warps on Instances:
+Open `room_dark_climb` from the previous chapter. On **Instances**, add **one new `o_dev_marker_land`** at **(160, 100)** and set **`m_id = 1`**. The `o_dev_marker_climb` already at that position from [Chapter 18, Step 4B](climbing.md#4b-place-the-two-climb-landing-markers) must stay in place: the two objects share coordinates but serve different purposes. The existing bottom warp marker 0 also stays unchanged. Create both warps on Instances:
 
 | Source room | Warp position | Scale | Target room | Target marker | Exit direction |
 |---|---|---|---|---:|---|

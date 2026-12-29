@@ -30,7 +30,7 @@ Extract the ZIP. Create the three new Sprite assets and use **Import** in the Sp
 
 Create → Room, name **`room_dark_climb`**, width **320**, height **320**, grid **20 × 20**. Name and order the four layers just as in [the bedroom](../your-game/the-bedroom.md#step-1-an-empty-light-world-room): `collisions`, `Instances`, `walls`, `Background` (top to bottom). The room is taller than the usual 240-pixel camera, so the camera follows the climb. When a position is not on the 20-pixel grid, turn off snapping or type its exact X and Y in the Inspector. Use the same rule in the following rooms.
 
-![Crystal Cliff editor plan, showing the cliff across the entire room, two automatic triggers, twelve climb tiles and two landing positions.](../images/expansion/preview/climb.svg)
+For now, build only the scenery, normal collision and the player/warp markers in the tables below. The [completed room plan](#4d-enable-climbing-and-check-the-complete-room) in Step 4 shows additional climbing objects; do not place or activate the climb triggers yet.
 
 | Layer | Sprite or object | Position | Settings |
 |---|---|---|---|
@@ -41,7 +41,7 @@ Create → Room, name **`room_dark_climb`**, width **320**, height **320**, grid
 | Instances | `o_dev_world` | (0, 0) | `WORLD_TYPE.DARK` |
 | Instances | `o_dev_music` | (20, 0) | `mus = mus_caves` |
 | Instances | `o_dev_playermarker` | (160, 260) | Default |
-| Instances | `o_dev_marker_land` | (160, 260) | `m_id = 0` |
+| Instances | `o_dev_marker_land` | (160, 260) | `m_id = 0` (warp destination, not a climb exit) |
 
 Place five `o_block` instances on **collisions** (positions are top-left; scales are multipliers of the 20 × 20 block):
 
@@ -52,6 +52,8 @@ Place five `o_block` instances on **collisions** (positions are top-left; scales
 | Right | (300, 0) | 1 × 16 |
 | Bottom | (0, 300) | 16 × 1 |
 | Cliff | (20, 140) | 14 × 4 |
+
+The player marker and land marker are **two separate instances**, even though they have the same position. The climb exit is a third object that you will add at this position in Step 4.
 
 The bottom exit is artwork above the bottom boundary; the warp will be on the walkable row above it. The cliff's collision prevents walking straight through the rock. Leave the top arch closed until the next chapter.
 
@@ -83,7 +85,7 @@ The right arch is 40 pixels wide, so the new warp is two 20-pixel tiles wide. Pu
 | `room_dark_rest` | (250, 60) | 2 × 1 | `room_dark_climb` | 0 | `DIR.UP` |
 | `room_dark_climb` | (140, 280) | 2 × 1 | `room_dark_rest` | 1 | `DIR.DOWN` |
 
-The landing marker in Crystal Cliff was already placed in Step 2. Add **one new** `o_dev_marker_land` on **Instances** in `room_dark_rest` at **(270, 100)** and set **`m_id = 1`**. Do not renumber the original marker 0. The engine looks for the ID in the destination room, not the room you are leaving.
+The **warp** landing marker (`o_dev_marker_land`) in Crystal Cliff was already placed in Step 2. This is not the similarly named `o_dev_marker_climb`, which will only be added in Step 4. The warp never looks for a climb marker. Add **one new** `o_dev_marker_land` on **Instances** in `room_dark_rest` at **(270, 100)** and set **`m_id = 1`**. Do not renumber the original marker 0. The engine looks for the ID in the destination room, not the room you are leaving.
 
 | Room | Landing marker position | `m_id` | Action |
 |---|---|---:|---|
@@ -95,7 +97,71 @@ The landing marker in Crystal Cliff was already placed in Step 2. Add **one new*
 
 ## Step 4 — Make the rock climbable
 
-First enable climbing for this room. In the engine's `o_world` **Create** event, find the existing `global.climbing_enabled` function. By default it requires the climbing claws key item, which the Part 2 game does not give the player. Replace only that function with:
+**Open `room_dark_climb` in the Room Editor first.** All sixteen climbing instances below belong in Crystal Cliff, not in `room_dark_rest` or `room_dark_glowcave`. If you have already placed some correctly, keep them and add only those that are missing.
+
+The cliff sprite is just a picture. The `o_block` prevents ordinary walking through the rock. To climb it, the engine needs three additional kinds of **existing objects** from the Asset Browser:
+
+| Object | Count | Role |
+|---|---:|---|
+| `o_dev_climb_tile` | 12 | Individual grip points; where the leader attaches and moves. |
+| `o_dev_marker_climb` | 2 | Feet positions on walkable ground; where the leader lands after climbing. |
+| `o_dev_climb_auto` | 2 | Automatic triggers that start or end climbing. |
+
+Do not create new object resources or import sprites for these; the engine already provides them under `@Engine` → `objects` → `dev`. Search for the exact object name in the Asset Browser. The triggers and markers are invisible when the game runs, even though their editor sprites help you place them.
+
+### 4A — Place the twelve grip objects
+
+1. Select the **`collisions` instance layer** in `room_dark_climb` (not the `walls` asset layer or a tileset).
+2. Find the **object** `o_dev_climb_tile`. Drag it into the room twelve times, one instance per turquoise grip in the cliff artwork. Keep all twelve at `scale X = 1`, `scale Y = 1`. Do not stretch a single tile across the entire cliff.
+3. Double-click each instance and type the exact **X** and **Y** in its Inspector. The object uses a 20 × 20 sprite with a **Middle Centre** origin, so its position corresponds to the centre of its grip. Turn off Snap to Grid: all four Y coordinates are ten pixels off the 20-pixel grid lines.
+
+| Row | Left grip (X, Y) | Centre grip (X, Y) | Right grip (X, Y) |
+|---|---|---|---|
+| Top | (140, 150) | (160, 150) | (180, 150) |
+| 2 | (140, 170) | (160, 170) | (180, 170) |
+| 3 | (140, 190) | (160, 190) | (180, 190) |
+| Bottom | (140, 210) | (160, 210) | (180, 210) |
+
+Check the layer's instances: there must be **12 actual `o_dev_climb_tile` objects**, not just twelve visible grips drawn in `spr_p6_cliff`. The usual `o_block` instances remain in place. The engine searches for the objects themselves, rather than pixels in the artwork.
+
+### 4B — Place the two climb landing markers
+
+Select the **`Instances`** layer. Locate the **object `o_dev_marker_climb`** and drag it in twice:
+
+| Object | Position | Scale | Purpose |
+|---|---|---|---|
+| `o_dev_marker_climb` (top) | (160, 100) | 1 × 1 | Land above the rock. |
+| `o_dev_marker_climb` (bottom) | (160, 260) | 1 × 1 | Land below the rock. |
+
+Leave their Variables at their defaults. The engine already assigns the marker type `climb`. Unlike warp markers, climb markers do **not** need distinct `m_id` values: the engine chooses the nearest marker of type `climb`.
+
+!!! warning "Three separate instances at (160, 260)"
+    At the bottom of Crystal Cliff, these three object instances share exactly the same coordinates on `Instances`:
+
+    | Object | Created in | Used for |
+    |---|---|---|
+    | `o_dev_playermarker` | Step 2 | Starting the room directly |
+    | `o_dev_marker_land` (`m_id = 0`) | Step 2 | Arriving from `room_dark_rest` through a warp |
+    | `o_dev_marker_climb` | Step 4B | Landing after climbing down |
+
+    Add the third instance without replacing or deleting the others. Because they overlap, select them individually in the layer's instance list rather than by clicking the same point repeatedly.
+
+### 4C — Place the automatic climb triggers
+
+Only after the grips and both climb landing markers are in place, add two **`o_dev_climb_auto`** objects on **`Instances`**.
+
+| Object | Top-left position | Scale X × Y | Area |
+|---|---|---|---|
+| `o_dev_climb_auto` (top) | (120, 120) | 4 × 2 | 80 × 40 |
+| `o_dev_climb_auto` (bottom) | (120, 200) | 4 × 2 | 80 × 40 |
+
+These use a top-left origin. The upper trigger spans x = 120–200, y = 120–160; the lower one spans x = 120–200, y = 200–240. Each overlaps the nearest grip row and extends onto walkable ground. Leave their default Variables and Creation Code unchanged. Do not use `o_trigger_warp` here.
+
+When the leader walks into a trigger, it calls `climb_start_nearest()` to jump onto the nearest grip. The same kind of trigger, reached while climbing, calls `climb_stop_nearest()` to jump to the nearest climb landing marker. Neither trigger needs a destination room or manually assigned ID.
+
+### 4D — Enable climbing and check the complete room
+
+Now that all the objects exist, enable climbing for this room. In the engine's `o_world` **Create** event, find the existing `global.climbing_enabled` function. By default it requires the climbing claws key item, which the Part 2 game does not give the player. Replace only that function with:
 
 ```gml
 global.climbing_enabled = function() {
@@ -106,33 +172,9 @@ global.climbing_enabled = function() {
 
 The spelling `item_key_claimbclaws` is the engine's existing constructor. This lets the party climb in Crystal Cliff without a new item, while preserving the original item-based rule elsewhere.
 
+![Complete room_dark_climb after Step 4: twelve cyan grip objects, two pink trigger rectangles, top and bottom climb markers and the three coincident markers at the bottom.](../images/expansion/preview/climb.svg)
 
-![Climb tiles are grip points; automatic triggers start and finish climbing at each end.](../images/overworld/preview/climbing-wall-layout.svg)
-
-On **collisions** place twelve unscaled `o_dev_climb_tile` instances. Their origin is at the centre, so turn off **Snap to Grid** (or enter precise X and Y values in the instance Inspector):
-
-| Row | X positions | Y |
-|---|---|---:|
-| Top | 140, 160, 180 | 150 |
-| 2 | 140, 160, 180 | 170 |
-| 3 | 140, 160, 180 | 190 |
-| Bottom | 140, 160, 180 | 210 |
-
-These are individual grip points, not a stretched rectangle. They line up with the turquoise grips in the drawing.
-
-On **Instances**, add two `o_dev_climb_auto` and two `o_dev_marker_climb`:
-
-| Object | Position | Scale |
-|---|---|---|
-| `o_dev_climb_auto` (top) | (120, 120) | 4 × 2 |
-| `o_dev_climb_auto` (bottom) | (120, 200) | 4 × 2 |
-| `o_dev_marker_climb` (top) | (160, 100) | 1 × 1 |
-| `o_dev_marker_climb` (bottom) | (160, 260) | 1 × 1 |
-
-The triggers overlap the outer grip rows and stand partly on walkable ground. When walking into one, the leader jumps to the nearest grip. When climbing into the other, the leader jumps to the nearest **climb** marker. The marker at (160, 260) shares a position with the ordinary player and land markers but is a separate instance. The trigger instances themselves need no GML.
-
-!!! tip "Three different markers"
-    A player marker starts the room. A numbered land marker is the destination of a warp. A climb marker is the feet position after **climbing**, selected by distance, not by `m_id`. Do not replace one with another.
+Compare the diagram with your Room Editor. The grips are on the cliff; the markers are on the walkable floor, outside the trigger rectangles. The bottom warp still returns to the save cave. The north arch remains closed until Chapter 19.
 
 ## Step 5 — Test the traversal
 
@@ -145,6 +187,24 @@ Run from GameMaker, or load your save in Glowing Caves.
 - [ ] The original left exit and save crystal still work.
 
 If climbing never starts, check the `global.climbing_enabled` function above and the trigger's top-left coordinates. Leave charged jumps, slippery walls and gaps until the complete route works.
+
+### Troubleshooting: error when entering the climb trigger
+
+If the game reports **`Unable to find instance for object index -4`** in `climb_start_nearest` at the line `var target_x = target_block.x;`, the engine has found **no active `o_dev_climb_tile` instance in the current room**. It calls `instance_nearest(..., o_dev_climb_tile)`, which returned `noone` (the value -4); it then tried to read that nonexistent instance's X coordinate.
+
+This is a missing grip-object problem, not a missing warp marker. Confirm that the room is `room_dark_climb` and that Step 4A added the actual objects. Do not fix it by changing `m_id` or by adding extra `o_dev_marker_land` objects.
+
+If the error instead says `climb_stop_nearest error: couldn't find a climb end marker in the current room`, check the **two `o_dev_marker_climb` instances** in Step 4B. That is a different failure: the engine has started climbing but cannot find a marker of type `climb` when ending it.
+
+**Optional diagnostic:** if you cannot tell whether your editor placement worked, open the **Room Creation Code** of `room_dark_climb` (not an object Create event) and temporarily append:
+
+```gml
+show_debug_message("Climb tiles: " + string(instance_number(o_dev_climb_tile)));
+show_debug_message("Climb markers: " + string(instance_number(o_dev_marker_climb)));
+show_debug_message("Climb triggers: " + string(instance_number(o_dev_climb_auto)));
+```
+
+Run and enter Crystal Cliff. The GameMaker **Output** panel should show `Climb tiles: 12`, `Climb markers: 2` and `Climb triggers: 2` before you touch a trigger. A count of zero identifies the missing object type. Correct the room placement, then remove the three diagnostic lines. Do not replace the engine's climbing functions just to hide this error.
 
 ## How climbing works in the engine
 
