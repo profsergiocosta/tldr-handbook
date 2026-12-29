@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 330" role="img" aria-labelledby="title desc">
+<title id="title">Two-point closed patrol path</title><desc id="desc">A crop of the corridor's western side showing points at 70,150 and 90,190 and the placed actor at 80,170.</desc>
+<defs><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" stroke="#76698e" fill="none" stroke-width="1"/></pattern><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4 0 8Z" fill="#ffe4a0"/></marker></defs>
+<rect width="640" height="330" rx="14" fill="#191724"/>
+<g font-family="Arial,sans-serif">
+<text x="25" y="32" font-size="23" font-weight="bold" fill="#f7f1ff">path_cave_patrol — two points</text>
+<text x="25" y="56" font-size="15" fill="#c9bedc">Western corridor (crop) · 20 px grid</text>
+<g transform="translate(25 76)">
+<rect width="200" height="200" fill="#302842" stroke="#9582b1"/><rect width="200" height="200" fill="url(#grid)"/>
+<path d="M100 60L140 140" stroke="#ffd17e" stroke-width="4"/>
+<path d="M102 78L119 112" stroke="#ffe4a0" stroke-width="2.2" marker-end="url(#arrow)"/>
+<path d="M134 124L117 90" stroke="#ffe4a0" stroke-width="2.2" marker-end="url(#arrow)"/>
+<circle cx="100" cy="60" r="8" fill="#ffd17e" stroke="#fff" stroke-width="2"/>
+<circle cx="140" cy="140" r="8" fill="#ffd17e" stroke="#fff" stroke-width="2"/>
+<circle cx="120" cy="100" r="8" fill="#85e8b0" stroke="#fff" stroke-width="2"/>
+<text x="88" y="48" fill="#ffd17e" font-weight="bold" font-size="15" text-anchor="end">0</text>
+<text x="152" y="157" fill="#ffd17e" font-weight="bold" font-size="15">1</text>
+<text x="0" y="-7" fill="#c8b9df" font-size="12">x20</text>
+<text x="200" y="-7" fill="#c8b9df" font-size="12" text-anchor="end">x120</text>
+<text x="4" y="15" fill="#c8b9df" font-size="12">y120</text>
+<text x="4" y="195" fill="#c8b9df" font-size="12">y220</text>
+</g>
+<text x="252" y="100" fill="#ffd17e" font-size="18" font-weight="bold">Point 0: (70, 150)</text>
+<text x="252" y="126" fill="#ffd17e" font-size="18" font-weight="bold">Point 1: (90, 190)</text>
+<text x="252" y="163" fill="#85e8b0" font-size="18" font-weight="bold">Place o_actor_lumo at (80, 170)</text>
+<text x="252" y="200" fill="#f7f1ff" font-size="17">Straight Lines · Closed</text>
+<text x="252" y="226" fill="#f7f1ff" font-size="16">Speed 100% at both points</text>
+<text x="252" y="259" fill="#c9bedc" font-size="15">Assign the path in the actor's Variables.</text>
+<text x="25" y="312" fill="#e2d8f6" font-size="16">A route for idle movement, not a collision wall or chase boundary.</text>
+</g></svg>
