@@ -17,10 +17,10 @@ It does not make him a *party member* yet. That is
 The book calls him **Berto**. Use any name you like, but keep it lowercase and without
 spaces, because it becomes part of every asset name.
 
-!!! info "How Part 5 works"
-    Each chapter adds one piece to the same game. What a step relies on is explained in
-    the chapter it links to. The plan for the whole part is in the
-    [Introduction](../index.md#part-5-your-own-game).
+!!! info "How Part 2 works"
+    Each chapter adds one piece to the same game. Follow the steps here; links to
+    the later chapters provide optional explanations, not prerequisites. Keep the
+    working project from the previous chapter. See the [learning path](../index.md#part-2-build-your-first-game).
 
 ---
 

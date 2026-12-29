@@ -63,18 +63,18 @@ By default the cutscene waits until the character arrives. A few more arguments 
 
 ## Tutorial: Your first cutscene in 6 steps
 
-Let's build a simple, classic DELTARUNE scene: as Kris walks down a hallway, Susie spots something, breaks formation, sprints ahead, turns around to face Kris, says a line with an emotion portrait, and then rejoins the party. The memory flag prevents replay during the session and is preserved when you save the game.
+Let's build a new scene in Beyond the Door: as Kris enters the sanctuary hall, Berto spots something, breaks formation, walks ahead, speaks, and rejoins the party. The memory flag prevents replay during the session and is preserved when you save the game.
 
-Before testing, ensure Susie is in the active party (use ++tab++ + ++p++ if needed) and place the trigger where there are at least 60 free pixels of floor to the right of the leader.
+Before testing, ensure Berto is in the active party (use ++tab++ + ++p++ if needed) and use the specific position below. Use a fresh test slot or remove the old scene flag only in a disposable test.
 
 ![Storyboard of a trigger locking input, moving a companion ahead of the leader, waiting for dialogue, then restoring the party and player control](../images/overworld/preview/cutscene-storyboard.svg)
 
 ### Step 0 — Place the trigger object in your room
 
-1. Open your room in the GameMaker Room Editor (e.g. the sanctuary you built in [Your first room](your-first-room.md)).
+1. Open your room in the GameMaker Room Editor (e.g. the sanctuary you built in [The sanctuary](your-first-room.md)).
 2. Select your **`Instances`** layer (depth `300`).
-3. Drag an instance of **`o_trigger`** onto the floor where the event should occur.
-4. Stretch its bounding box (`scaleX` and `scaleY`) so Kris cannot walk past without touching it.
+3. Drag an instance of **`o_trigger`** to (280, 360).
+4. Set scale 2 × 1. It covers (280, 360) to (320, 380); the space 60 pixels east is clear of the guide and altar. Approach it on foot rather than using a warp into the scene.
 
 ### Step 1 — Prevent repeat execution with memory
 
@@ -84,7 +84,7 @@ Add a check at the very top using the engine's memory system (`scripts/memories/
 
 ```gml
 // If this cutscene already triggered in this save file, destroy the trigger immediately
-if memory_get("cutscenes", "sanctuary_susie_scene") {
+if memory_get("cutscenes", "sanctuary_berto_scene") {
     instance_destroy();
     exit;
 }
@@ -96,41 +96,47 @@ When Kris walks into the trigger, we record the memory flag and queue actions to
 
 ```gml
 trigger_code = function() {
+    var berto = party_get_inst("berto");
+    if !instance_exists(berto) {
+        triggered = false;
+        return;
+    }
     // 1. Mark as started in game memory
-    memory_set("cutscenes", "sanctuary_susie_scene", true);
+    memory_set("cutscenes", "sanctuary_berto_scene", true);
     
     // 2. Open the cutscene queue
     cutscene_create();
     cutscene_player_canmove(false); // Lock arrow keys
-    cutscene_party_follow(false);   // Detach Susie/Ralsei from automatic following
+    cutscene_party_follow(false);   // Detach Berto from automatic following
 ```
 
-### Step 3 — Move Susie and play an alert sound
+<span id="step-3-move-susie-and-play-an-alert-sound"></span>
 
-We locate Susie using `party_get_inst("susie")`, play an exclamation sound, and command her to sprint 60 pixels ahead of Kris:
+### Step 3 — Move Berto and play an alert sound
+
+We already located Berto in the preceding step with `party_get_inst("berto")`. Now play an exclamation sound, and command him to sprint 60 pixels ahead of Kris:
 
 ```gml
-    var susie = party_get_inst("susie");
     var leader = get_leader();
     
-    // Play alert sound and move Susie forward
+    // Play alert sound and move Berto forward
     cutscene_audio_play(snd_exclamation);
-    cutscene_actor_move(susie, new actor_movement(leader.x + 60, leader.y, 20,,, DIR.RIGHT));
-    cutscene_sleep(10); // Brief pause when she stops
+    cutscene_actor_move(berto, new actor_movement(leader.x + 60, leader.y, 20,,, DIR.RIGHT));
+    cutscene_sleep(10); // Brief pause when he stops
 ```
 
 ### Step 4 — Turn around and deliver dialogue
 
-Once Susie arrives, she turns around to face Kris (`DIR.LEFT`) and delivers a dialogue box with her characteristic portrait:
+Once Berto arrives, he turns around to face Kris (`DIR.LEFT`) and delivers a dialogue box with his portrait:
 
 ```gml
-    // Turn Susie to face left towards Kris
-    cutscene_set_variable(susie, "dir", DIR.LEFT);
+    // Turn Berto to face left towards Kris
+    cutscene_set_variable(berto, "dir", DIR.LEFT);
     
-    // Deliver dialogue with portrait 4 (smug/curious)
+    // Deliver dialogue with portrait 0
     cutscene_dialogue([
-        "{char(susie, 4)}* Hey Kris... you felt that breeze, right?",
-        "{char(susie, 2)}* Something big is up ahead. Let's move!"
+        "{char(berto, 0)}* Did you hear that, Kris?",
+        "{char(berto, 1)}* The crystals sound like music up here!"
     ]);
 ```
 
@@ -156,29 +162,33 @@ Here is the entire script inside your `o_trigger` Creation Code:
 
 ```gml
 // Instance Creation Code of o_trigger in your room
-if memory_get("cutscenes", "sanctuary_susie_scene") {
+if memory_get("cutscenes", "sanctuary_berto_scene") {
     instance_destroy();
     exit;
 }
 
 trigger_code = function() {
-    memory_set("cutscenes", "sanctuary_susie_scene", true);
+    var berto = party_get_inst("berto");
+    if !instance_exists(berto) {
+        triggered = false;
+        return;
+    }
+    memory_set("cutscenes", "sanctuary_berto_scene", true);
     
     cutscene_create();
     cutscene_player_canmove(false);
     cutscene_party_follow(false);
     
-    var susie = party_get_inst("susie");
     var leader = get_leader();
     
     cutscene_audio_play(snd_exclamation);
-    cutscene_actor_move(susie, new actor_movement(leader.x + 60, leader.y, 20,,, DIR.RIGHT));
+    cutscene_actor_move(berto, new actor_movement(leader.x + 60, leader.y, 20,,, DIR.RIGHT));
     cutscene_sleep(10);
     
-    cutscene_set_variable(susie, "dir", DIR.LEFT);
+    cutscene_set_variable(berto, "dir", DIR.LEFT);
     cutscene_dialogue([
-        "{char(susie, 4)}* Hey Kris... you felt that breeze, right?",
-        "{char(susie, 2)}* Something big is up ahead. Let's move!"
+        "{char(berto, 0)}* Did you hear that, Kris?",
+        "{char(berto, 1)}* The crystals sound like music up here!"
     ]);
     
     cutscene_party_follow(true);
@@ -192,17 +202,17 @@ trigger_code = function() {
 
 Run your game (`F5`) and test the scene:
 - [ ] Walking into the trigger locks player controls immediately.
-- [ ] Susie sprints 60px ahead with `snd_exclamation`.
-- [ ] Susie turns left and displays her dialogue box with portrait.
+- [ ] Berto sprints 60px ahead with `snd_exclamation`.
+- [ ] Berto turns left and displays his dialogue box with portrait.
 - [ ] Dismissing the dialogue returns control smoothly to Kris.
-- [ ] Susie steps back into follower formation without glitching or teleporting.
+- [ ] Berto steps back into follower formation without glitching or teleporting.
 - [ ] Leaving and re-entering the room does **not** replay the cutscene.
 
 ---
 
 ## Core building blocks & advanced techniques
 
-Once you understand the basic queue, you can combine these building blocks to craft complex cinematics.
+Once you understand the basic queue, you can combine these building blocks to craft complex cinematics. The snippets below are independent illustrations. Some use demo party members and their sprites; do not paste them into the Berto scene as a continuation. Adapt the actor, portraits and positions to the party you have.
 
 ### 1. Dialogue control in cutscenes
 
@@ -332,7 +342,7 @@ cutscene_func(party_heal, ["kris", 50]);
 | Player can walk away during dialogue | Missing `cutscene_player_canmove(false)` |
 | Actor walks in place forever | The `target_x` or `target_y` in `actor_movement` is inside an `o_block` collision |
 | Sprite change is ignored by the character | Did not call `cutscene_actor_override(inst, true)` before setting `sprite_index` |
-| Cutscene repeats every time you walk into the room | Did not save memory state with `memory_set("cutscenes", "sanctuary_susie_scene", true)` and check `memory_get(...)` |
+| Cutscene repeats every time you walk into the room | Did not save memory state with `memory_set("cutscenes", "sanctuary_berto_scene", true)` and check `memory_get(...)` |
 | Camera snaps violently instead of panning smoothly | Forgot to set `o_camera.target = noone` before calling `cutscene_camera_pan()` |
 
 ## Next

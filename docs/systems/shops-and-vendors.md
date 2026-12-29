@@ -171,8 +171,8 @@ The `shop_option_talk` constructor takes an array of `__shop_talk_option(title, 
 
 Now let's place a shopkeeper NPC or stall in your overworld room that opens the shop:
 
-1. In your room on the `Instances` layer, place an `o_ow_npc` (or custom stand like `o_ex_ow_swatch_stand`).
-2. Set its sprite (e.g. `spr_ex_ow_npc_swatch`).
+1. Create a new Object named `o_starlight_vendor`, with Parent `o_ow_npc` and Sprite `spr_ex_ow_npc_swatch` (or your own NPC sprite). Do not modify the parent.
+2. In `room_sanctuary`, place the vendor on Instances at (480, 360).
 3. In its **Instance Creation Code**, write:
 
 ```gml
@@ -185,7 +185,7 @@ interaction_code = function() {
 };
 ```
 
-Place an **`o_dev_marker_land`** in the return room on its Instances layer, at a free walkable position in front of the counter. Set its `m_id = 1` (match `return_marker` in the code). It is a landing location, not an NPC or an exit trigger.
+Place an **`o_dev_marker_land`** in `room_sanctuary` on Instances at (480, 400), below the vendor and above the bottom wall. Set its `m_id = 1` (match `return_marker` in the code); the room already uses marker 0 for the cave entrance. It is a landing location, not an NPC or an exit trigger.
 
 ![The full store moves to room_shop and uses the original room and marker ID to return; the overlay never changes rooms](../images/systems/preview/shop-return-marker.svg)
 
@@ -268,4 +268,4 @@ The `flavor_prefix` link is used for the greeting and small-talk sidebar. For ot
 
 ## Next
 
-Part 5 builds one game from start to end, beginning with [How the game starts](../your-game/how-the-game-starts.md).
+Play the complete game from an unused save slot and export an updated build using [Game over and exporting](../your-game/game-over-and-export.md#step-8-making-the-executable). Experiment with the Reference and appendices as you create your own areas.

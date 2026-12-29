@@ -1,12 +1,12 @@
 # A quick course in pixel art
 
-Part 5 asks you to draw a bedroom, a character, an enemy and a save point. This appendix
+Part 2 asks you to draw a bedroom, a character, an enemy and a save point. This appendix
 is a practical course to read before (or while) you do that. Start with a small drawing
 at the game's real resolution, then build a character, an animation and a room. Along the
 way, learn how to give those drawings a shared visual identity.
 
 The pictures are original examples made for this handbook. The simple exercises use a
-16-colour practice palette; examples from Part 5 show how these ideas can be developed
+16-colour practice palette; examples from Part 2 show how these ideas can be developed
 into more elaborate game art. Download the real-size exercise files and import those,
 not the enlarged illustrations.
 
@@ -152,7 +152,7 @@ Inspect the actual palette of imported assets: nearly identical RGB values can
 accumulate until a small sprite contains hundreds of colours. Reduce redundant
 colours without introducing dithering, clean up clusters by hand and check the result
 at 1 ×. Colour reduction is a starting point, not a replacement for drawing.
-The Part 5 illustrations need not use only the exercise colours.
+The Part 2 illustrations need not use only the exercise colours.
 
 ### 4. Outline, light and shadow { #3-outline-light-and-shadow }
 
@@ -485,7 +485,7 @@ The tile, eight times bigger, and as a file:
 flowers](../images/pixel-art/preview/grass_x8.png)
 
 A modular wall can repeat sideways, in which case its left and right edges must meet.
-Part 5 instead places a complete 320 × 60 back-wall sprite once. It can contain doors
+Part 2 instead places a complete 320 × 60 back-wall sprite once. It can contain doors
 and decoration without repeating. A darker base or skirting board helps distinguish
 the floor from the wall.
 [Drawing the bedroom](../your-game/drawing-the-bedroom.md#step-4-the-wall-and-the-floor)
@@ -493,7 +493,7 @@ places a floor tile and a wall in a room.
 
 ### 12. Furniture and room composition
 
-Choose the room's scale and viewpoint before drawing the furniture. In Part 5, a
+Choose the room's scale and viewpoint before drawing the furniture. In Part 2, a
 tile is 20 × 20, a door is 40 × 40 and the bed is 40 × 60. At this small scale a top
 surface and a narrow front face are sufficient to suggest depth.
 

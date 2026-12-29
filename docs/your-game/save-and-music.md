@@ -3,15 +3,13 @@
 At the end of the last chapter the character and Berto had won their first fight, but
 the game forgot it the moment it closed: run it again and Lumo is back, and Berto is
 back in his cave. In this chapter the tunnel behind Lumo opens onto a quiet fourth
-cave with a **save point**, a small gold crystal. Touching it heals the party and saves
-the game, so a player can stop, come back, and find everything as they left it.
+cave with a **save point**, a small gold crystal. Examine it to heal the party, then confirm Save in the menu, so a player can stop, come back, and find everything as they left it.
 
 And the game gets **music of its own**: one tune for the house, one for the Dark World
 caves, and one for the fight with Lumo, in place of the engine's.
 
 By the end, the tunnel works both ways, the crystal heals and saves with the name of
-the cave on the save file, loading that file puts the party back in front of the
-crystal with Berto and without Lumo, and each part of the game plays its own song.
+the cave on the save file, loading that file puts the party back at the cave player marker, with Berto and without Lumo, and each part of the game plays its own song.
 
 Almost all of this is old. The new room and its doors are as in
 [The first fight](the-first-fight.md), and the crystal is an interactable like the desk
@@ -19,10 +17,10 @@ in [The bedroom](the-bedroom.md). Two things are new: the engine's **save point*
 does all the saving for you once you place it, and the engine's **music objects**, which
 decide what plays in each room.
 
-!!! info "How Part 5 works"
-    Each chapter adds one piece to the same game. What a step relies on is explained in
-    the chapter it links to. The plan for the whole part is in the
-    [Introduction](../index.md#part-5-your-own-game).
+!!! info "How Part 2 works"
+    Each chapter adds one piece to the same game. Follow the steps here; links to
+    the later chapters provide optional explanations, not prerequisites. Keep the
+    working project from the previous chapter. See the [learning path](../index.md#part-2-build-your-first-game).
 
 ---
 
@@ -36,7 +34,7 @@ decide what plays in each room.
 | Loading the save | nothing to build: the save select does it | [How the game starts, Step 3](how-the-game-starts.md#step-3-boot-into-the-chapter-select) |
 | Your songs | three **Sound** assets: `mus_home`, `mus_caves`, `mus_lumo` | this chapter, Step 5 |
 | Music in a room | the engine's `o_dev_music`, one in each room | this chapter, Step 6 |
-| Music in the fight | the `bgm` field of the encounter | [Your first enemy, Step 3](../battle-system/your-first-enemy.md#step-3-the-encounter) |
+| Music in the fight | the `bgm` field of the encounter | [Building Sonso, Step 3](../battle-system/your-first-enemy.md#step-3-the-encounter) |
 
 ### Example drawings
 
@@ -309,7 +307,8 @@ with **Glowing Caves** in the middle. Choose **Return** for now.
 
 Now the whole point. Play it like a player would.
 
-1. **Lose some HP first**, so you can see the heal: walk into Lumo and let a few
+1. **Start from a fresh test file if Lumo is already defeated.** Play as far as the fight,
+   with Berto recruited. Lose some HP first, so you can see the heal: walk into Lumo and let a few
    spores hit you, then win the fight.
 2. Walk through the tunnel to the crystal and press ++z++. After the text, the HP of
    everyone in the party is back to full (check it in the menu with ++c++).

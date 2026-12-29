@@ -1,6 +1,6 @@
 # Advanced patterns
 
-Everything here builds on [Your first enemy](your-first-enemy.md), [The enemy's attack](the-enemys-attack.md) and [The arena](the-arena.md). These are techniques rather than a walkthrough — pick the ones your fight needs.
+Everything here builds on [Building Sonso](your-first-enemy.md), [The enemy's attack](the-enemys-attack.md) and [The arena](the-arena.md). These are techniques rather than a walkthrough — pick the ones your fight needs.
 
 ---
 
@@ -408,4 +408,4 @@ Before you call a pattern finished:
 
 ## Next
 
-Part 4 starts with [Items and equipment](../systems/items-and-equipment.md): snacks, a weapon and a treasure chest.
+Part 6 starts with [Items and equipment](../systems/items-and-equipment.md): add rewards, equipment and a treasure chest to the world you already built.

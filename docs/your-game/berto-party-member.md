@@ -8,10 +8,10 @@ you drew, and he has a **face and a voice** for the text box. In the
 [next chapter](berto-joins.md) the story puts him in the party; here you only test him
 with the console.
 
-!!! info "How Part 5 works"
-    Each chapter adds one piece to the same game. What a step relies on is explained in
-    the chapter it links to. The plan for the whole part is in the
-    [Introduction](../index.md#part-5-your-own-game).
+!!! info "How Part 2 works"
+    Each chapter adds one piece to the same game. Follow the steps here; links to
+    the later chapters provide optional explanations, not prerequisites. Keep the
+    working project from the previous chapter. See the [learning path](../index.md#part-2-build-your-first-game).
 
 A party member is three things that must agree with each other:
 

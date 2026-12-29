@@ -1,6 +1,6 @@
-# Your first enemy
+# Building a second enemy: Sonso { #your-first-enemy }
 
-From an empty file to a fight you can play, in seven steps. The enemy gets a sheet,
+After Lumo, build a more expressive fight, in seven steps. The enemy gets a sheet,
 an encounter, a voice and the ACTs that make him a puzzle;
 [The enemy's attack](the-enemys-attack.md) continues with steps 8 to 11, his bullet
 patterns and his place in the world.
@@ -15,7 +15,7 @@ ACTs in [What kind of game is this](../getting-started/what-kind-of-game.md).
 
 ## What we are building
 
-In [Your first room](../overworld/your-first-room.md), we built a quiet sanctuary
+In [The sanctuary](../overworld/your-first-room.md), we built a quiet sanctuary
 with an altar and a glowing prophecy mural. Now let us give it a guardian:
 **SONSO**, a stray cat who decided the sanctuary belongs to him.
 
@@ -89,15 +89,14 @@ Create the actor **before** writing the enemy constructor that references it. If
     When Kris touches an enemy on the overworld map, the encounter initiates with a tension horn sound (`snd_tensionhorn`) and the enemy briefly flashes an alert/hurt reaction pose (`s_intro`) before the screen transitions into the battle arena.
     The engine's base object `o_actor_e` defaults `s_intro` to `spr_e_virovirokun_hurt`. Overriding `s_intro = spr_ex_e_tasque_hurt` ensures Sonso displays his own startled cat reaction rather than the engine's default virus monster!
 
-### Create the first script: `rpg_enc_enemies`
+### Open the enemy script: `rpg_enc_enemies` { #create-the-first-script-rpg_enc_enemies }
 
-1. In the **Asset Browser**, right-click the **Scripts**
-   folder → **Create** → **Script**.
-2. A new script appears in the tree with its name highlighted. Type
-   **`rpg_enc_enemies`** and press ++enter++.
-3. The script opens in a new tab in the workspace. GameMaker automatically
-   generates placeholder template code (such as `function rpg_enc_enemies(){ }`).
-   **Select everything and delete it** so the file is completely blank.
+You already have this script from Lumo. Open **`rpg_enc_enemies`** in the Asset Browser
+and scroll to the end. Add Sonso's constructor **after the last closing brace**.
+Do not clear the script: Lumo and the earlier rooms depend on his constructor.
+
+If you are doing this chapter in a separate practice project, create a Script of
+that name and clear only the default template of the newly created script.
 
 !!! tip "A compiler error even with an empty script?"
     Save and build after creating the actor and before adding the constructor. If a blank script still leads to errors in unrelated engine files, consult [compiler troubleshooting](../getting-started/gamemaker-basics.md#when-a-blank-script-seems-to-break-compilation). Do not modify the engine just to remove cascading errors.
@@ -184,14 +183,11 @@ music.
 
 Just like the enemy sheet, encounters live in their own script.
 
-### Create the encounter script: `rpg_enc_sets`
+### Open the encounter script: `rpg_enc_sets` { #create-the-encounter-script-rpg_enc_sets }
 
-1. In the **Asset Browser**, right-click **Scripts** → **Create**
-   → **Script**.
-2. Name it **`rpg_enc_sets`** and press ++enter++.
-3. In the new tab that opens, **select all and delete any default template code**
-   so the file is empty.
-4. Add the encounter definition, then save with ++ctrl+s++:
+Open the existing **`rpg_enc_sets`** from Lumo, and append the new constructor below
+after the last closing brace. Keep Lumo's encounter and the patrol encounter (if
+you made it). If this is a standalone practice project, create the script first.
 
 ```gml
 function rpg_enc_set_sonso() : enc_set() constructor {
@@ -251,7 +247,7 @@ item_list = [
 // feel free to add your encounters to the item list
 ```
 
-4. Add your encounter as one more entry:
+4. Append your encounter as one more entry. Preserve all existing entries, including Lumo and any patrol you registered; the following shows the original list plus Sonso as an example:
 
 ```gml
 item_list = [
@@ -287,19 +283,17 @@ enemy is simply not there.
 
 ## Step 5 — Run it
 
-1. Press ++f5++.
+1. Press ++f5++, select your chapter and an unused test file, and use Room Select to reach the DARK sanctuary. Add Berto using Party Select if needed.
 2. When the game window has focus, **hold ++tab++**. The `tab+` box appears
    top-left.
 3. Still holding ++tab++, **hold ++e++** until the little bar fills.
 4. The picker opens. Move with ++up++ / ++down++ to **`rpg_enc_set_sonso`** and
    press ++enter++.
 
-The fight opens immediately. You should see the cat, the five-button menu, the
-"* Meow." bubble, and — after confirming actions — a black box with one
-stationary bullet.
+The fight opens immediately. You should see the cat and the five-button menu. After confirming actions, look for the "* Meow." bubble and a black box with one stationary bullet.
 
 **This loop is how you will work for the rest of this chapter and the next:** edit →
-++f5++ → ++tab++ + ++e++ → pick the cat. **Do not build a room until step 11.**
+++f5++ → ++tab++ + ++e++ → pick the cat. **Do not place the actor in the sanctuary until Step 11.**
 
 ### If it did not work
 

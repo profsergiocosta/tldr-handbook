@@ -1,13 +1,13 @@
 # Climbing and traversal
 
-Part 6 continues **Beyond the Door**, the game you built in Part 5. We will extend its Dark World rather than start a new test project:
+Part 3 continues **Beyond the Door**, the game you built in Part 2. We will extend its Dark World rather than start a new test project:
 
-![The route for Part 6, with Crystal Cliff highlighted. This chapter opens the passage from Glowing Caves; the dashed connections are built in later chapters.](../images/expansion/preview/climbing-route.svg)
+![The route for Part 3, with Crystal Cliff highlighted. This chapter opens the passage from Glowing Caves; the dashed connections are built in later chapters.](../images/expansion/preview/climbing-route.svg)
 
 *In this chapter, connect Glowing Caves to Crystal Cliff and learn how to climb. Later chapters extend the route.*
 
 !!! note "Before you begin"
-    Keep your working Part 5 project and make a backup. The original rooms, Berto, Lumo, inventory, and save system stay in place. These optional chapters are checked against the engine source, but the new room layouts have not yet been play-tested in GameMaker. Use each test before moving on. If you followed the export chapter, the console remains available when running from the editor (see [Step 6](../your-game/game-over-and-export.md#step-6-the-console-only-while-you-build)).
+    Keep your working Part 2 project and make a backup. The original rooms, Berto, Lumo, inventory, and save system stay in place. These optional chapters are checked against the engine source, but the new room layouts have not yet been play-tested in GameMaker. Use each test before moving on. If you followed the export chapter, the console remains available when running from the editor (see [Step 6](../your-game/game-over-and-export.md#step-6-the-console-only-while-you-build)).
 
 ## Step 1 — Import the Crystal Cliff artwork
 
@@ -71,7 +71,7 @@ The destination markers are already ID 0 at (160, 260) in Crystal Cliff, and **n
 
 ## Step 4 — Make the rock climbable
 
-First enable climbing for this room. In the engine's `o_world` **Create** event, find the existing `global.climbing_enabled` function. By default it requires the climbing claws key item, which the Part 5 game does not give the player. Replace only that function with:
+First enable climbing for this room. In the engine's `o_world` **Create** event, find the existing `global.climbing_enabled` function. By default it requires the climbing claws key item, which the Part 2 game does not give the player. Replace only that function with:
 
 ```gml
 global.climbing_enabled = function() {

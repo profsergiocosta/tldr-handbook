@@ -1,6 +1,6 @@
 # The tlDR Engine Handbook
 
-Welcome to a practical guide to building a game with the **[tlDR Engine](https://github.com/tweenko/tldr-engine)** — an independent, 1:1 DELTARUNE engine written in GameMaker. This book is not a feature list: it is a set of walkthroughs that each end with something **running on your screen**, followed by a reference you can come back to when you forget a field name.
+Welcome to a practical guide to building a game with the **[tlDR Engine](https://github.com/tweenko/tldr-engine)** — an independent, 1:1 DELTARUNE engine written in GameMaker. This book is not a feature list: it is a project-based course. Build a playable game first, expand it, then study the engine in depth. The reference is there when you need a field name.
 
 Part of the **[LambdaGeo](https://lambdageo.github.io/ebooks/)** collection of open textbooks.
 
@@ -22,10 +22,14 @@ Part of the **[LambdaGeo](https://lambdageo.github.io/ebooks/)** collection of o
 
 If you have never played DELTARUNE or Undertale, the first chapter, **[What kind of game is this](getting-started/what-kind-of-game.md)**, explains the genre before any GameMaker.
 
-!!! tip "Two ways to read this book"
-    **To build a game:** read Part 1, then follow [Part 5](#part-5-your-own-game) from its first chapter to its last. It builds one game in the order the player meets it, including a character of your own, Berto, at the point he joins the story, and links back to Parts 2 to 4 wherever a piece is explained there.
+!!! tip "Start by making a game"
+    **Recommended learning path:** follow Parts 1 and 2 in order to build *Beyond the Door*. You begin with a room you can walk around in, then add artwork, dialogue, transitions, a companion, a battle, music, saving and an export. You do not need to study the later parts first.
 
-    **To learn by topic:** read Parts 1 to 4 in order. Each part ends with something running on your screen. For a character of your own, read the four Berto chapters of Part 5: his sprites, making him a party member, his battle sprites, and his stats. Part 6 and the Reference are for when you need them.
+    **Continue the same project:** Part 3 expands the caves. Parts 4–6 deepen the ideas you have already used, with a larger sanctuary, a second enemy and a shop. Part 3 is optional: you can start Part 4 directly after Part 2.
+
+    **Already know GameMaker?** Skim Part 1, then start at [The bedroom](your-game/the-bedroom.md). If you came to look up a particular mechanic, use the Reference or the chapters by topic.
+
+    **Following the older edition?** The chapter order has changed, but all chapter URLs, asset names and downloads remain in place. Keep your current project and resume at the chapter that matches what you have built. Do not create duplicate objects or scripts.
 
 ---
 
@@ -69,50 +73,34 @@ Congratulations and thank you to **tweenko** and everyone who contributed to the
 
 ### 📘 Part 1 — Getting Started
 
-What this kind of game is, getting the project running, and the GameMaker you need before the first room.
+Get the engine running and learn the editor, events and console. The small movement experiment is optional; you can start the room once you have a successful first run.
 
 * **[What kind of game is this](getting-started/what-kind-of-game.md)** — the two worlds, fights as conversations, MERCY and ACTs, and bullet colours as rules
 * **[Installation](getting-started/installation.md)** — requirements, first run, and updating the engine
 * **[GameMaker in twenty minutes](getting-started/gamemaker-basics.md)** — the editor, scripts and objects, events, Parent, Variable Definitions versus Instance Creation Code, structs, and the debug console
-* **[Fonts and accents](getting-started/fonts-and-accents.md)** — why `á` renders as nothing, and the steps that fix it for your dialogue
 
-### 📙 Part 2 — The Overworld
+<span id="part-5-your-own-game"></span>
 
-The rooms the player walks through and the things they talk to.
+### 🎮 Part 2 — Build Your First Game
 
-* **[Your first room](overworld/your-first-room.md)** — layers, walls, painting tiles, a sign, an NPC with memory, a glowing prophecy mural, triggers and a doorway
-* **[NPCs and dialogue](overworld/npcs-and-dialogue.md)** — how interaction works, the dialogue markup you need first, and props of your own
-* **[Cutscenes and camera](overworld/cutscenes.md)** — the event queue, moving characters, a first scripted scene, and camera choreography
-* **[Light World and Dark World](overworld/light-and-dark-world.md)** — what makes a room a Light World room, what changes there, `_light` sprites, and items that change with the world
+Build **Beyond the Door** one working feature at a time. The first three practical chapters give you a furnished room and working dialogue before you replace the demo startup. Leave the engine in place, create your own resources and use later chapters as optional explanations. Download the original example artwork and audio in [one ZIP](downloads/all-example-files.zip) or the individual bundles in each chapter.
 
-### 📗 Part 3 — The Battle System
+**What you need:** a working engine checkout from Part 1. Keep the same project, and reuse existing scripts (including `rpg_items`, `rpg_enc_enemies` and `rpg_enc_sets`) instead of replacing them. You can skip Fonts and Accents if you only use the default ASCII glyphs. The original artwork includes 46 distinct sprite assets (81 frames) in this part, counting the optional protagonist fall and landing sprites.
 
-The heart of the engine, built up to a complete, playable enemy.
+| Checkpoint | You should be able to… |
+|---|---|
+| Bedroom | Walk, read the furniture and see a one-time opening dialogue |
+| Start of the game | Choose a fresh file and wake up alone |
+| Leaving home | Travel both ways, meet Grandma, then fall into the Dark World |
+| Berto and Lumo | Recruit Berto and win or spare Lumo in a working battle |
+| Playable build | Save, continue after losing, and export the game |
 
-* **[How a fight works](battle-system/overview.md)** — the objects behind a battle and the real order of events
-* **[Your first enemy](battle-system/your-first-enemy.md)** — seven steps from an empty file to a cat with moods and ACTs
-* **[The enemy's attack](battle-system/the-enemys-attack.md)** — his own turn object, a bullet pattern per mood, polish, and putting him in a room
-* **[The arena](battle-system/the-arena.md)** — making the box, the background and the enemy count part of the performance
-* **[Advanced patterns](battle-system/advanced-patterns.md)** — custom bullets, animated paths, support enemies, scaling difficulty, and recruits
+After each successful checkpoint, save all assets, test from a fresh slot and commit your project. Keep at least one known-good version before proceeding. See [installation and Git](getting-started/installation.md) and [starting a new game](your-game/how-the-game-starts.md#starting-a-new-game-without-losing-saves).
 
-### 🎒 Part 4 — Items and Shops
-
-* **[Items and equipment](systems/items-and-equipment.md)** — consumables, weapons and treasure chests
-* **[Shops and vendors](systems/shops-and-vendors.md)** — shop rooms, shopkeeper reactions, talk topics, and vending machines
-
-### 🎮 Part 5 — Your Own Game
-
-Replacing the engine's demo with a game that is yours from the moment it starts. This part builds **one game, step by step**, in the order the player meets it. Each chapter says what to do now and links back to the earlier chapter that explains it, so nothing is explained twice. The game starts with Kris in a bedroom; a character of your own, Berto, is built right after the fall to the Dark World, just before he joins the party.
-
-Every example drawing and song in the book, from Berto to the save crystal, is also in one file, one folder per chapter: [`all-example-files.zip`](downloads/all-example-files.zip).
-
-**Before you start Part 5:** you can follow it directly after Part 1. Create the resources when the steps tell you to; if you studied Parts 2–4, reuse your existing `rpg_items`, `rpg_enc_enemies` and `rpg_enc_sets` scripts rather than replacing their contents. Keep a Git checkpoint after each successful build. Part 5's downloadable artwork includes **46 distinct sprite assets (81 frames)**, including the optional protagonist fall/landing strips and Berto's portraits, icons and battle poses; through the first fight it includes 44 assets and 76 frames. The numbers count real-size PNGs once, not previews, reused assets or the engine's built-in sprites.
-
-Useful checkpoints: [start a new file](your-game/how-the-game-starts.md#starting-a-new-game-without-losing-saves), [check sprite origins](your-game/berto-sprites.md#step-1-the-down-sprite-size-origin-and-collision-mask), [test the two-door cave](your-game/the-first-fight.md#step-1-the-third-cave-and-the-way-in), [use ACTs](your-game/the-first-fight.md#step-7-the-acts-and-one-with-berto), [save and load](your-game/save-and-music.md#step-4-saving-and-coming-back), [export](your-game/game-over-and-export.md#step-8-making-the-executable).
-
-* **[How the game starts](your-game/how-the-game-starts.md)** — what happens when you press Run, the chapter select, intro, save select and naming already in the engine, your own chapter and title card, and the version trap in `game_info`
 * **[The bedroom](your-game/the-bedroom.md)** — the first room of the game, in the Light World: a bed, a desk that remembers, a door, an opening line, and waking up alone
 * **[Drawing the bedroom](your-game/drawing-the-bedroom.md)** — drawing the bed, desk, door, wall and floor in GameMaker's sprite editor, and swapping them in for the coloured squares without changing any code
+* **[Fonts and accents (optional)](getting-started/fonts-and-accents.md)** — why `á` renders as nothing, and the steps that fix it for your dialogue
+* **[How the game starts](your-game/how-the-game-starts.md)** — what happens when you press Run, the chapter select, intro, save select and naming already in the engine, your own chapter and title card, and the version trap in `game_info`
 * **[Leaving home](your-game/leaving-home.md)** — the bedroom door becomes a two-way exit to the living room, Grandma talks with a moving mouth and gives a key, and the front door remembers it
 * **[The fall to the Dark World](your-game/the-fall.md)** — the front door opens onto nothing, the screen goes black, and the character drops into the first Dark World room, in Dark World clothes
 * **[A new character: Berto's sprites](your-game/berto-sprites.md)** — sizes, origin, the feet-sized collision mask, the naming scheme, and an example Berto to import, checked in the first Dark World room
@@ -124,14 +112,48 @@ Useful checkpoints: [start a new file](your-game/how-the-game-starts.md#starting
 * **[A save point and music of your own](your-game/save-and-music.md)** — the tunnel opens onto a quiet cave with a save crystal that heals and saves, what the save file keeps and how loading it brings the party back, and songs of your own for the house, the caves and the fight
 * **[Game over, and exporting the game](your-game/game-over-and-export.md)** — what the game over screen does and what CONTINUE loads, a save crystal before the fight, losing on purpose to test it, a line from Berto, a song and a small fix, then the console off, the game's name, version and icon, and a native Windows or Ubuntu build to give to friends
 
-### 🧭 Part 6 — More of the World (optional)
+<span id="part-6-more-of-the-world-optional"></span>
 
-Continue **Beyond the Door** from the save crystal built in Part 5. Each chapter opens a new connected cave with downloadable sprites, a scaled Room Editor plan and exact placement tables. Work through them in order; the existing rooms and party are reused.
+### 🧭 Part 3 — Expand Your Game (optional)
+
+Continue from the save crystal in Glowing Caves. Each chapter opens a new connected cave, with downloadable sprites and placement diagrams. Work through them in order. Test the complete expanded route before exporting it again.
 
 * **[Climbing and traversal](overworld/climbing.md)** — open a second tunnel in Glowing Caves, and climb the Crystal Cliff
 * **[Hazards, chases, and dodging](overworld/hazards-and-chases.md)** — a second mushroom patrols the Corridor of Lights, where falling crystals turn exploration into real-time dodging
 * **[Shortcut doors and mechanisms](overworld/shortcuts-and-triggers.md)** — unlock the Forgotten Gate and open a two-way shortcut to the save crystal
 * **[Lighting and atmosphere](overworld/lighting-and-atmosphere.md)** — the Luminous Sanctuary: torches, a mobile light, water reflections, footsteps and an altar
+
+<span id="part-2-the-overworld"></span>
+
+### 📙 Part 4 — Mastering the Overworld
+
+Now that you have a working game, build a connected sanctuary as a workshop for tile layers, NPCs, camera and cutscene techniques. The examples build on Part 2; the extra caves from Part 3 are optional.
+
+* **[A larger room: the sanctuary](overworld/your-first-room.md)** — layers, walls, painting tiles, a sign, an NPC with memory, a glowing prophecy mural, triggers and a doorway
+* **[NPCs and dialogue](overworld/npcs-and-dialogue.md)** — how interaction works, the dialogue markup you need first, and props of your own
+* **[Cutscenes and camera](overworld/cutscenes.md)** — the event queue, moving characters, a first scripted scene, and camera choreography
+* **[Light World and Dark World](overworld/light-and-dark-world.md)** — what makes a room a Light World room, what changes there, `_light` sprites, and items that change with the world
+
+<span id="part-3-the-battle-system"></span>
+
+### 📗 Part 5 — Mastering the Battle System
+
+Study the implementation of the fight you already built. Add Sonso, a second enemy with distinct behaviours, learn how to design his attacks and arena, and explore advanced patterns. Keep Lumo working as before.
+
+* **[How a fight works](battle-system/overview.md)** — the objects behind a battle and the real order of events
+* **[Building a second enemy: Sonso](battle-system/your-first-enemy.md)** — seven steps from a new constructor to a cat with moods and ACTs
+* **[The enemy's attack](battle-system/the-enemys-attack.md)** — his own turn object, a bullet pattern per mood, polish, and putting him in a room
+* **[The arena](battle-system/the-arena.md)** — making the box, the background and the enemy count part of the performance
+* **[Advanced patterns](battle-system/advanced-patterns.md)** — custom bullets, animated paths, support enemies, scaling difficulty, and recruits
+
+<span id="part-4-items-and-shops"></span>
+
+### 🎒 Part 6 — Items, Equipment and Shops
+
+Add new rewards and a vendor to your existing world. Learn how item constructors, inventory, equipment, shop stock and return markers fit together.
+
+* **[Items and equipment](systems/items-and-equipment.md)** — consumables, weapons and treasure chests
+* **[Shops and vendors](systems/shops-and-vendors.md)** — shop rooms, shopkeeper reactions, talk topics, and vending machines
 
 ### 📎 Appendices
 

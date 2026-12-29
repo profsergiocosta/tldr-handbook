@@ -18,10 +18,10 @@ Grandma again. Berto himself, his sprites, his registration and his face, comes 
 Two things are new: joining the party, and a character who is a **statue** first and a
 **party member** afterwards, on the same spot.
 
-!!! info "How Part 5 works"
-    Each chapter adds one piece to the same game. What a step relies on is explained in
-    the chapter it links to. The plan for the whole part is in the
-    [Introduction](../index.md#part-5-your-own-game).
+!!! info "How Part 2 works"
+    Each chapter adds one piece to the same game. Follow the steps here; links to
+    the later chapters provide optional explanations, not prerequisites. Keep the
+    working project from the previous chapter. See the [learning path](../index.md#part-2-build-your-first-game).
 
 ---
 
@@ -30,7 +30,7 @@ Two things are new: joining the party, and a character who is a **statue** first
 | Piece | Object | Explained in |
 |---|---|---|
 | The second Dark World room | `room_dark_meeting`, with `o_dev_world` left on `WORLD_TYPE.DARK` | [The fall, Step 3](the-fall.md#step-3-the-first-dark-world-room) |
-| The arch, both ways | `o_trigger_warp` in each room, with no sounds | [Leaving home](leaving-home.md#step-2-the-bedroom-door-becomes-an-exit) and [Your first room](../overworld/your-first-room.md#option-a-open-corridor-transition) |
+| The arch, both ways | `o_trigger_warp` in each room, with no sounds | [Leaving home](leaving-home.md#step-2-the-bedroom-door-becomes-an-exit) and [The sanctuary](../overworld/your-first-room.md#option-a-open-corridor-transition) |
 | Where the party arrives | `o_dev_marker_land` in each room | [Leaving home](leaving-home.md#how-a-door-moves-the-party) |
 | Berto, standing in the cave | `o_dark_berto`, a child of `o_ow_npc` | [Leaving home, Step 5](leaving-home.md#step-5-grandma) |
 | Berto joining | a cutscene with `party_member_add` | Step 4 below, and the [party functions](../reference/party-member.md#functions-that-take-the-registration-name) |
@@ -64,7 +64,7 @@ original drawing for this book, not taken from DELTARUNE.
 Before Berto joins, he is not part of the party at all. The party is the list of names
 in `global.party_names`, and an actor exists for each name, created by the room's player
 marker (`objects/o_dev_playermarker/Other_4.gml:1-4`). After the bedroom, that list is
-only `["kris"]` ([The bedroom, Step 7](the-bedroom.md#step-7-wake-up-alone)). So the
+only `["kris"]` ([How the game starts, Step 2](how-the-game-starts.md#step-2-register-your-chapter)). So the
 Berto standing in the cave is a different kind of thing: an **NPC**, like Grandma, that
 happens to use Berto's sprite.
 
@@ -152,7 +152,7 @@ as it, and the marker in the next room two tiles below that room's opening.
     and the warp only plays a sound that exists
     (`objects/o_trigger_warp/Other_10.gml:7-8` and `objects/o_trigger_warp/Alarm_0.gml:2-3`).
     That is the **open corridor** kind of exit from
-    [Your first room](../overworld/your-first-room.md#option-a-open-corridor-transition).
+    [The sanctuary](../overworld/your-first-room.md#option-a-open-corridor-transition).
 
 3. Open **`room_dark_meeting`** and place an **`o_dev_marker_land`** at **`(60, 100)`**,
    on the player marker. Its `m_id` is already `0`.

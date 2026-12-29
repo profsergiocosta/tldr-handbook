@@ -38,4 +38,4 @@ new chapter_option(
 
 - **The chapter number must match the position in the list.** Chapter 1 goes first ([why](../your-game/how-the-game-starts.md#step-2-register-your-chapter)).
 - **Keep two `-1` entries after the last chapter.** The chapter select looks two places past a completed chapter.
-- **`_set_defaults_method` runs before the saves are read.** Use `save_entry_set_default` there to give a new file a party, money or items ([The bedroom](../your-game/the-bedroom.md#step-7-wake-up-alone)).
+- **`_set_defaults_method` runs before the saves are read.** Use `save_entry_set_default` there to give a new file a party, money or items ([How the game starts](../your-game/how-the-game-starts.md#step-2-register-your-chapter)).

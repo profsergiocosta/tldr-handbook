@@ -1,22 +1,20 @@
 # The bedroom
 
-DELTARUNE starts in Kris's bedroom, in the ordinary **Light World**, long before anything
-strange happens. The game in this part starts the same way: in the main character's
-own room, on a normal morning.
+Your first playable room in **Beyond the Door** is a bedroom in the ordinary
+**Light World**. Start with a greybox: simple coloured shapes that let you
+test gameplay before drawing finished artwork.
 
-This chapter builds that room, one step at a time. It ends with the game going from the
-chapter select, through the title card and the naming screen, into a bedroom where the
-character wakes up alone, can look at the bed and the desk, and finds the door to the
-rest of the house.
+You will create a room, place the player, make walls solid, add a bed and a desk
+the player can examine, and play a short opening scene. Nothing beyond
+[Getting Started](../index.md#part-1-getting-started) is required.
 
-Nothing here is new engine knowledge. Every piece was explained in an earlier chapter,
-and each step links back to it instead of explaining it again. What is new is putting
-the pieces together into the first room of *our* game.
-
-!!! info "How Part 5 works"
-    From here on, each chapter adds one piece to the same game, in the order the player
-    meets it. The chapter says what to do; the *why* lives in the chapter it links to.
-    The plan for the whole part is in the [Introduction](../index.md#part-5-your-own-game).
+!!! info "Before you begin"
+    Open the engine project you ran in Part 1. Keep `room_init` first in Room Order.
+    You will use the engine's debug console to visit the bedroom while building it;
+    the game's real chapter selection and title screen are built later.
+    A **room** is a level, a **sprite** is a picture, an **object** defines behaviour,
+    and an **instance** is one placed object. See [GameMaker basics](../getting-started/gamemaker-basics.md)
+    if those terms are new.
 
 ---
 
@@ -30,7 +28,7 @@ A one-screen room called **`room_bedroom`**:
 | Piece | Object | Explained in |
 |---|---|---|
 | The Light World switch | `o_dev_world` with `world` set to `WORLD_TYPE.LIGHT` | [Light World and Dark World](../overworld/light-and-dark-world.md#what-makes-a-room-a-light-world-room) |
-| Where the character stands | `o_dev_playermarker` | [Your first room](../overworld/your-first-room.md#step-1-the-two-essential-objects) |
+| Where the character stands | `o_dev_playermarker` | [The sanctuary](../overworld/your-first-room.md#step-1-the-two-essential-objects) |
 | Walls | `o_block` | [Rooms and collision](../overworld/rooms-and-collision.md#walls) |
 | The bed | `o_bedroom_bed`, a child of `o_ow_sign` | [NPCs and dialogue](../overworld/npcs-and-dialogue.md#a-sign) |
 | The desk, with a drawing on it | `o_bedroom_desk`, a child of `o_ow_interactable` | [NPCs and dialogue](../overworld/npcs-and-dialogue.md#the-two-families) |
@@ -57,9 +55,8 @@ the real furniture can come later without changing any code.
 
 ## Step 1 — An empty Light World room
 
-If you made `room_bedroom` in [How the game starts](how-the-game-starts.md#step-0-an-empty-first-room),
-check that it matches items 1 to 6 below and add the two layers of item 4; the rest is
-already done.
+If you already have `room_bedroom` from an earlier edition, open and check it instead
+of creating another room. Otherwise follow every step below.
 
 1. In the **Asset Browser**, right-click your rooms folder → **Create → Room**, and name
    it **`room_bedroom`**.
@@ -83,9 +80,7 @@ already done.
 
     The order is all you set. Do not type a depth for any of these layers: GameMaker
     numbers them by their place in the list, as in the engine's own example room
-    (below, *Why the order is enough*). This is the same order as
-    [Your first room](../overworld/your-first-room.md#set-up-the-layer-hierarchy), with
-    only the layers a small room needs.
+    (below, *Why the order is enough*). These four layers are enough for our first room. A larger room with tiles and foreground art appears later in [The sanctuary](../overworld/your-first-room.md#set-up-the-layer-hierarchy).
 
 5. On the **`Instances`** layer, place **`o_dev_world`** in a corner, at `(0, 0)`. Open
    its **Variable Definitions** in the Inspector and set **`world`** to
@@ -98,7 +93,8 @@ already done.
 
 **Test:** press **Run**, hold ++tab++ + ++r++, and pick `room_bedroom`. Kris stands in an
 empty black room in the striped sweater. If Susie and Ralsei came along from the test
-zone, that is expected for now (Step 7 deals with it). The Light World changes the
+zone, that is expected for now. For a solo test, hold ++tab++ + ++p++, select each
+companion and press ++enter++ to remove them; keep Kris. Close the console and release ++tab++. The Light World changes the
 sprites, the pause menu (++c++), the walking speed and the text box on its own;
 [Light World and Dark World](../overworld/light-and-dark-world.md#what-changes-in-the-light-world)
 lists each change.
@@ -208,7 +204,7 @@ Two pages of text appear in the Light World box.
 
 The desk is a little different: the first time, it tells you what is on it; after that,
 it remembers. This is the memory pattern from the guide NPC in
-[Your first room](../overworld/your-first-room.md#step-4-a-guide-npc-with-memory-and-portrait),
+[The sanctuary](../overworld/your-first-room.md#step-4-a-guide-npc-with-memory-and-portrait),
 without the cutscene.
 
 1. **Create → Object**, name it **`o_bedroom_desk`**, **Sprite** `spr_default_alt_2`
@@ -275,7 +271,7 @@ The wall's block stops Kris right at the door's bottom edge, which is within the
 
 !!! note "Later"
     [Leaving home](leaving-home.md) turns this door into a real exit with `o_trigger_warp`, the same object
-    as in [Your first room](../overworld/your-first-room.md#option-b-doorway-with-opening-closing-sound-effects).
+    as in [The sanctuary](../overworld/your-first-room.md#option-b-doorway-with-opening-closing-sound-effects).
     Nothing you write here is thrown away except the door's text.
 
 ---
@@ -343,66 +339,26 @@ happens. Go to another room and come back: still nothing.
 
 ## Step 7 — Wake up alone
 
-Through the menus, a new file starts with the default party, Kris, Susie and Ralsei
-(`objects/o_world/Other_2.gml:141-143`). Nobody should be standing in the bedroom with
-Kris at seven in the morning.
+For now, the debug console keeps the active party from the engine's demo.
+If you did not already do so, hold ++tab++ + ++p++ (Party Select), select Susie and
+Ralsei separately and press ++enter++ to remove each of them. Keep Kris. Release
+++tab++ and make sure Kris can walk, read the bed and examine the desk.
 
-The fix belongs to the chapter, not to the room. [How the game starts](how-the-game-starts.md#step-2-register-your-chapter)
-registered the chapter with `chapter_option`, and its eleventh argument,
-`_set_defaults_method`, is a function that runs when the player chooses the chapter, just
-before the saves are read (`scripts/chapter_select/chapter_select.gml:14` and `:43`).
-Whatever it sets as a default is what a new file gets.
+The console changes the running game only. It does not change the default party for
+new save files. We will set that properly using `chapter_option` in
+[How the game starts, Step 2](how-the-game-starts.md#step-2-register-your-chapter),
+after the room has artwork. That step is also where the original edition's
+`save_entry_set_default("PARTY_NAMES", ["kris"])` example now lives.
 
-Open **`o_world`** and its **Game Start** event, and find the `global.registered_chapters`
-block from How the game starts, just above the last line. Replace that whole block with
-this one: it is the same chapter, with three arguments added at the end. Keep only one
-block, and leave the last line, `room_goto(room_chapter_select)`, where it is.
-
-```gml
-// objects/o_world/Other_2.gml (o_world, Game Start): replaces the block from How the game starts
-global.registered_chapters = [
-    new chapter_option(
-        "Beyond the Door",             // title in the list
-        spr_ui_chs_ch1,                // icon
-        snd_ui_scary,                  // sound when chosen
-        1,                             // chapter number
-        room_bedroom,                  // where a new file starts
-        o_intro_door,                  // intro on the first run
-        o_intro_none,                  // intro while there are saves
-        o_intro_none,                  // intro otherwise
-        SAVE_SELECT_THEME.GREAT_DOOR,  // save select theme (the default)
-        SAVE_SELECT_THEME.FOUNTAIN,    // theme once completed (the default)
-        function() {                   // <-- new: defaults for a new file
-            save_entry_set_default("PARTY_NAMES", ["kris"])
-        }
-    ),
-    -1,
-    -1,
-]
-```
-
-The two `SAVE_SELECT_THEME` lines only repeat the defaults
-(`scripts/chapter_select/chapter_select.gml:14`); they are there because the function is
-the argument after them. `save_entry_set_default` changes the default of a save entry by
-name (`scripts/save_entries/save_entries.gml:34`). The entry for the party is
-`PARTY_NAMES`, and loading it sets `global.party_names` (`objects/o_world/Other_2.gml:157-160`).
-When the player confirms a name, the new file is loaded from the defaults
-(`objects/o_ui_naming/Alarm_0.gml:3`), and `o_dev_playermarker` then creates the leader
-and one follower for each other name in the list (`objects/o_dev_playermarker/Other_4.gml:1-4`).
-With only `"kris"` in the list, there are no followers.
-
-This only changes **new** files. The console's room select keeps whatever party you
-already have, so testing with ++tab++ + ++r++ still brings Susie and Ralsei along unless
-you remove them with ++tab++ + ++p++.
-
-**Test, the whole way:** restart and choose **Yes** in the chapter select, watch the title card if this is a first launch, pick an empty file, type a name and confirm. The screen
-fades in on the bedroom, Kris is alone, and after a second: *"(You wake up.)"*.
+**Checkpoint:** run the game, use Room Select to visit the bedroom, and check the
+room below. Save all assets. The room itself is playable; the full startup is not yet
+part of this checkpoint.
 
 ---
 
 ## Testing checklist
 
-- [ ] The game goes from the chapter select to the bedroom, through the title and the name.
+- [ ] The game runs and Room Select (++tab++ + ++r++) opens the bedroom.
 - [ ] Kris is alone, in Light World sprites, and ++c++ opens the small Light World menu.
 - [ ] The opening text plays once, a second after the room appears, and never again.
 - [ ] Kris cannot leave the room or walk through the bed and the desk.
@@ -422,7 +378,7 @@ fades in on the bedroom, Kris is alone, and after a second: *"(You wake up.)"*.
 | The furniture is there, but ++z++ does nothing | The object's **Parent** is not `o_ow_sign` or `o_ow_interactable`, so the player's scan never looks for it |
 | The opening text never shows | The flag was already set in this session (see the tip in Step 6), or the trigger does not cover the marker |
 | The opening text shows every time you enter | `memory_set` is missing, or the two `memory_get` / `memory_set` names do not match exactly |
-| After naming, Susie and Ralsei are still there | The `function() { ... }` is not the eleventh value inside `chapter_option(...)`, or you loaded an old file instead of naming a new one |
+| Susie and Ralsei are still following Kris | Use Party Select as in Step 7. The default party for new files is set later in How the game starts |
 
 I traced every step above through the engine's source and its Light World example, but I
 have not built this exact room in GameMaker. Positions are given in pixels from the
@@ -447,6 +403,4 @@ does not match, treat it as a bug in this chapter and please tell me.
 
 ## Next
 
-[Drawing the bedroom](drawing-the-bedroom.md): the bed, the desk, the door, the wall and
-the floor, drawn by you, in place of the coloured squares. After that, [Leaving home](leaving-home.md)
-turns the door into a real exit.
+[Drawing the bedroom](drawing-the-bedroom.md): replace the coloured squares with real furniture, walls and floor without changing their behaviour.

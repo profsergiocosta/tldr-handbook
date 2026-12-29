@@ -1,6 +1,6 @@
 # The arena
 
-Direct continuation of [Your first enemy](your-first-enemy.md) and [The enemy's attack](the-enemys-attack.md). There, Sonso became the guardian of our sanctuary. Here the battle space stops being an abstract green grid and transforms into the **Sanctuary Shrine**: the box the soul moves in, the obstacles inside it, and the atmospheric background all reflect the sacred hall we built in [Your first room](../overworld/your-first-room.md).
+Direct continuation of [Building Sonso](your-first-enemy.md) and [The enemy's attack](the-enemys-attack.md). There, Sonso became the guardian of our sanctuary. Here the battle space stops being an abstract green grid and transforms into the **Sanctuary Shrine**: the box the soul moves in, the obstacles inside it, and the atmospheric background all reflect the sacred hall we built in [The sanctuary](../overworld/your-first-room.md).
 
 Nine steps, each testable on its own. You can stop at any of them.
 
@@ -387,7 +387,7 @@ if pattern == "annoyed"
 | Step | Do this | What it proves |
 |---|---|---|
 | 1 | Set `o_eff_bg.image_blend = c_red` and run | if it does not go red, `bg_type` is already `NONE` or your code is in the wrong event |
-| 2 | Switch to `ENC_BG.NONE` with no object at all | the background must go **black** with the veil; if the grid persists, you edited the wrong `enc_set()` |
+| 2 | Switch to `ENC_BG.NONE` with no object at all | the grid and black curtain disappear; the map remains behind the dark veil during defence. If the grid persists, you edited the wrong `enc_set()` |
 | 3 | Create `o_bg_sanctuary` with a garish colour (`c_lime`) | if it does not appear, it is the depth; if it appears **in front of** the enemies, also the depth |
 | 4 | Move the camera before entering the fight | if the background slides, you forgot `guipos_x()` / `guipos_y()` |
 | 5 | Win or flee the fight | the background must vanish with it; if it lingers in the overworld, the `Step` is missing |
@@ -418,7 +418,7 @@ function rpg_enc_set_sonso_double() : enc_set() constructor {
 
 Each `new` is an independent struct: the two cats have their own mood, HP and MERCY.
 
-Then **register it in the picker**, exactly as in step 4 of [Your first enemy](your-first-enemy.md#step-4-register-the-encounter-in-the-console-picker): add `rpg_enc_set_sonso_double` to `item_list` in `o_dev_encselect`'s Create event. Without that line it simply does not appear in the list.
+Then **register it in the picker**, exactly as in step 4 of [Building Sonso](your-first-enemy.md#step-4-register-the-encounter-in-the-console-picker): add `rpg_enc_set_sonso_double` to `item_list` in `o_dev_encselect`'s Create event. Without that line it simply does not appear in the list.
 
 ### The surprising part: they do not attack twice
 

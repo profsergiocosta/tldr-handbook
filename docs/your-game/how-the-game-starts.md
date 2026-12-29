@@ -1,17 +1,12 @@
 # How the game starts
 
-Every time I pressed **Run** so far, I landed in the engine's test zone, next to the
-example rooms. That is fine while you are learning, but your own game should start
-the way DELTARUNE does: a chapter select, a title card, a file select, a name, and then
-*your* first room.
+You have already created and furnished the bedroom. Until now you tested it using
+Room Select; pressing **Run** on its own usually starts the engine's demo. Now replace
+that startup with the beginning of **Beyond the Door**: chapter select, title card,
+file select, name, and Kris waking up alone in your bedroom.
 
-This chapter takes the engine's demo start apart and puts yours in its place. It ends
-with the game booting into a chapter select, playing a title card you made, asking for a
-name, and dropping the character into `room_bedroom`, the bedroom where the game in
-this part begins. That room is built in the [next chapter](the-bedroom.md).
-
-The surprising part, for me, was that the engine already has the whole DELTARUNE start
-sequence built in. It just is not switched on.
+The engine provides these menus; you configure how they lead to your room.
+This chapter is about the game's entry point, not about creating another room.
 
 ---
 
@@ -134,19 +129,13 @@ So the plan is short: make an empty first room, tell the chapter list about our 
 
 ## Step 0 — An empty first room
 
-The code in this chapter names `room_bedroom`, and GameMaker does not compile code that
-names a room that does not exist. So make the room now; [the next chapter](the-bedroom.md)
-furnishes it.
+You already built `room_bedroom` in [The bedroom](the-bedroom.md). Open it and verify
+that it is 320 × 240, with `o_dev_world` set to `WORLD_TYPE.LIGHT` and
+`o_dev_playermarker` at (100, 140). Do not create another room or remove the
+furniture. Check it using ++tab++ + ++r++ before changing the boot code.
 
-1. In the **Asset Browser**, right-click your rooms folder → **Create → Room**, and name
-   it **`room_bedroom`**.
-2. In the room's settings, set **Width `320`** and **Height `240`**, and the grid to
-   **20 × 20**.
-3. On its **`Instances`** layer, place **`o_dev_world`** at `(0, 0)` and set its
-   **`world`** Variable Definition to **`WORLD_TYPE.LIGHT`**.
-4. Place **`o_dev_playermarker`** at **`(100, 140)`**.
-
-What each object does is in [Your first room](../overworld/your-first-room.md#step-1-the-two-essential-objects).
+If you skipped the earlier room chapter, complete it first: GameMaker cannot
+compile a reference to a room asset that does not exist.
 
 ---
 
@@ -166,8 +155,8 @@ Before the full sequence, the one-line version, which I still use while building
 **Test:** press **Run**. The party appears at the `o_dev_playermarker` of
 `room_bedroom`, with no menu in between.
 
-Any room works the same way: while you follow Part 2, `room_goto(room_sanctuary)` starts
-the game in [your first room](../overworld/your-first-room.md).
+Any room works the same way: the destination must already exist. Use this only for a
+quick test, and restore the chapter-select startup before playing the complete game.
 
 !!! warning "Good for testing, not for a game"
     This skips the save select, so the player never picks a file or a name. It also does
@@ -199,14 +188,19 @@ global.registered_chapters = [   // <-- yours
         room_bedroom,          // where a new file starts
         o_intro_none,          // intro on the first run
         o_intro_none,          // intro while there are saves
-        o_intro_none           // intro otherwise
+        o_intro_none,           // intro otherwise
+        SAVE_SELECT_THEME.GREAT_DOOR,
+        SAVE_SELECT_THEME.FOUNTAIN,
+        function() {
+            save_entry_set_default("PARTY_NAMES", ["kris"])
+        }
     ),
     -1,
     -1,
 ]
 ```
 
-Three details matter more than they look:
+Four details matter more than they look:
 
 - **The chapter number must match the position in the list.** Chapter 1 goes first,
   chapter 2 second. The save select finds its theme with
@@ -221,6 +215,12 @@ Three details matter more than they look:
   complete, but it is cheap insurance.)
 - **`o_intro_none` three times** means no intro at all for now. Step 4 replaces the
   first one with a title card.
+- **Start with Kris alone.** The last argument is a function called when the player
+  chooses a chapter, before the saves are read. The two theme arguments before it
+  are the engine defaults. `save_entry_set_default("PARTY_NAMES", ["kris"])` changes
+  the default for new files; the engine's party marker constructs the party using
+  that list. Existing saved files keep their own members
+  (`scripts/chapter_select/chapter_select.gml:14` and `:43`).
 
 `spr_ui_chs_ch1` and `snd_ui_scary` are the icon and sound of the engine's own
 chapter 1 (`objects/o_world/Create_0.gml:143`). Drawing an icon of your own is left for
@@ -258,8 +258,7 @@ you straight back there (`objects/o_ui_save_select/Step_0.gml:133-135`).
 3. **The save select**, with three files (empty on a fresh installation).
 4. Choose a file and confirm. **The naming screen** opens: type a name with the arrow
    keys and ++enter++, pick **END**, then **YES**.
-5. After a flash, **the party is in `room_bedroom`**. (The whole party, for now: the
-   next chapter makes the character wake up alone.)
+5. After a flash, **Kris is alone in `room_bedroom`**. After a moment the opening dialogue should appear. If companions are present, check that you chose an unused slot and kept the complete default-party callback.
 
 !!! info "The file is not on disk yet"
     Naming does not write a save file: it fills `global.save` with the defaults and the
@@ -364,7 +363,12 @@ game's title fades in, stays, and fades out. No sprite needed.
             room_bedroom,          // where a new file starts
             o_intro_door,          // intro on the first run   <-- changed: was o_intro_none
             o_intro_none,          // intro while there are saves
-            o_intro_none           // intro otherwise
+            o_intro_none,           // intro otherwise
+            SAVE_SELECT_THEME.GREAT_DOOR,
+            SAVE_SELECT_THEME.FOUNTAIN,
+            function() {
+                save_entry_set_default("PARTY_NAMES", ["kris"])
+            }
         ),
         -1,
         -1,
@@ -375,13 +379,15 @@ game's title fades in, stays, and fades out. No sprite needed.
     Do not paste a second copy of the block: there is only one chapter list, and you are
     editing it. If you have two, the one further down wins, because it runs last.
 
-**Test:** with no existing saves for this game (use a disposable test profile or intentionally clear its test saves), run, and choose **Yes** in the chapter
-select. The title fades in and out on black, then the save select appears. Our bedroom
-has no save point yet, so go to the engine's `room_ex_light_world` with ++tab++ + ++r++,
-which has one (`o_ow_save`, `rooms/room_ex_light_world/room_ex_light_world.yy:36`), save
-there, quit, and run again: now there is a save, so the chapter plays `o_intro_none` and
-goes straight to the save select. That is the same rule
-DELTARUNE follows, where the opening only plays on a fresh start.
+**Test:** in a fresh test profile with no existing saves, run and choose **Yes** in the
+chapter select. The title fades in and out on black, then the save select appears.
+If you already have saves, the title will be skipped even when you choose an unused
+slot. Keep your real saves; use the intro selector below to test the title separately.
+Name a new file and check that the finished bedroom opens with Kris alone.
+
+Naming a file does not save it to disk. The second-launch test (skipping the title
+once a save exists) belongs to [A save point and music of your own](save-and-music.md#step-4-saving-and-coming-back).
+Do not save in an example room simply to run this test.
 
 !!! tip "Testing the intro without the menus"
     The console's **Open Intro Sequence** (++tab++ + ++n++) lists every object tagged
@@ -459,7 +465,7 @@ These are real parts of the start sequence, but each one is a chapter's worth of
   give a new file a different party, money or items per chapter, with
   `save_entry_set_default` (`scripts/save_entries/save_entries.gml:34`). The next
   chapter uses it for the party, in
-  [Wake up alone](the-bedroom.md#step-7-wake-up-alone); money and items work the same way.
+  [Step 2](#step-2-register-your-chapter); money and items work the same way.
 - **Completing a chapter** with `save_complete`, which is what makes the "Chapter 1 was
   completed" text, the completed icon and the fountain theme of the save select appear
   (`scripts/save/save.gml:244`).
@@ -468,6 +474,4 @@ These are real parts of the start sequence, but each one is a chapter's worth of
 
 ## Next
 
-Your game now starts as your game, in a room that is still empty.
-[The bedroom](the-bedroom.md) furnishes it: a bed, a desk, a door and an opening line,
-in the Light World.
+[Leaving home](leaving-home.md): turn the bedroom door into a passage to the living room, meet Grandma and make the game remember what she gives you.

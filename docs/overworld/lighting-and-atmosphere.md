@@ -136,8 +136,12 @@ The trigger changes the room's colour treatment on entry and restores it on exit
 
 ## What you built
 
-The Part 5 game now has four additional connected rooms with climbing, an enemy patrol, overworld hazards, a persistent gate, a shortcut, and atmospheric lighting. The room artwork and object configurations belong to the same project.
+The Part 2 game now has four additional connected rooms with climbing, an enemy patrol, overworld hazards, a persistent gate, a shortcut, and atmospheric lighting. The room artwork and object configurations belong to the same project.
 
 The light controller draws its shadow layer separately from the room-wide tint controlled by `lighting_on` and `lighting_off`. Room objects place lighting in the world; the light cookie's alpha and scale control the size and falloff of the hole. You can reuse this technique in any room in your own game.
 
 Return to [the game over and export chapter](../your-game/game-over-and-export.md) to build an updated release after testing the expansion.
+
+## Next
+
+Continue to [The sanctuary](your-first-room.md) in Part 4 to study larger rooms and more advanced overworld mechanics. Keep the expanded game intact.

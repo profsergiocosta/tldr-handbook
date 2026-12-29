@@ -92,7 +92,7 @@ datafiles/loc/    translation and font-mapping JSON
 ```
 
 !!! note "Where your own content goes"
-    The engine keeps its examples in `ex_`-prefixed scripts and expects you to write your own game content in dedicated scripts (in Part 3, we guide you to create these):
+    The engine keeps its examples in `ex_`-prefixed scripts and expects you to write your own game content in dedicated scripts (you will create these while building your first game in Part 2):
 
     - `scripts/rpg_enc_enemies/rpg_enc_enemies.gml` — your enemies
     - `scripts/rpg_enc_sets/rpg_enc_sets.gml` — your encounters

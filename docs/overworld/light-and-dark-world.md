@@ -61,7 +61,7 @@ looks for (`party_m_get_cardinal` in `scripts/party_scripts/party_scripts.gml`).
 The engine's other Light World sprites follow the same naming (`spr_noelle_down_light`,
 ...). Per the comment on `asset_get_index_state` (`scripts/custom/custom.gml`), if the
 `_light` sprite **does not exist, the normal sprite is used instead**. So a character of
-your own, such as the Berto of [Part 5](../your-game/berto-sprites.md), looks the same in
+your own, such as the Berto of [Part 2](../your-game/berto-sprites.md), looks the same in
 both worlds until you draw his `_light` versions. If you do, follow the same rules as his
 Dark World sprites (4 frames, the same ground anchor at the feet, Fps 4) and add `_light` to each name. Start with **Bottom Centre**, then enter the exact X and Y for your character; see [sprite origins](../getting-started/gamemaker-basics.md#sprite-origins-and-strips).
 Light World characters are usually drawn smaller and plainer: the engine's are the
@@ -71,7 +71,7 @@ school-day versions of the characters.
 
 ## Try it: your first room, in the Light World
 
-1. In `room_sanctuary` from [Your first room](your-first-room.md), select the
+1. In `room_sanctuary` from [The sanctuary](your-first-room.md), select the
    **`o_dev_world`** instance and, in the **Inspector**, open its *Variable
    Definitions*. Set **`world`** to **`WORLD_TYPE.LIGHT`**.
 2. Run, go to the room with ++tab++ + ++r++, and walk.
@@ -135,4 +135,4 @@ function item_w_lw_halloween_pencil() : item_weapon() constructor {
 
 ## Next
 
-Part 3 starts with [How a fight works](../battle-system/overview.md).
+Part 5 starts with [How a fight works](../battle-system/overview.md), then you will build a second enemy for the same game.

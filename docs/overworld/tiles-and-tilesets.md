@@ -35,7 +35,7 @@ The naming is a convention too: tile layers are prefixed `t_`, which makes them 
 
 ## Building a room
 
-A practical order that avoids rework. ([Your first room](your-first-room.md) places `o_dev_world` and the player marker first, so that you can walk around from the start; either order works.)
+A practical order that avoids rework. ([The sanctuary](your-first-room.md) places `o_dev_world` and the player marker first, so that you can walk around from the start; either order works.)
 
 1. **Background layer** — a flat colour close to your final palette. It shows through every gap you have not filled yet, so a sensible colour makes the room readable while you work.
 2. **Ground tiles** (`t_road`, `t_grounddecor`) — the walkable surface.

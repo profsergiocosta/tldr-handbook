@@ -1,6 +1,6 @@
 # Reference: party members (`party_m`)
 
-A party member is a constructor that inherits from `party_m` (`scripts/party_init/party_init.gml`), registered with `party_m_initialize(name, constructor)` in `o_world`'s Game Start event. Part 5 builds one, Berto, in [Making Berto a party member](../your-game/berto-party-member.md). Every field you do not set keeps the base value, and some base values are Susie's.
+A party member is a constructor that inherits from `party_m` (`scripts/party_init/party_init.gml`), registered with `party_m_initialize(name, constructor)` in `o_world`'s Game Start event. Part 2 builds one, Berto, in [Making Berto a party member](../your-game/berto-party-member.md). Every field you do not set keeps the base value, and some base values are Susie's.
 
 !!! danger "Old saves override your constructor"
     A save file stores the party. After changing a constructor, start in an empty slot before testing ([why](../your-game/berto-stats.md)).
@@ -127,7 +127,7 @@ global.party_names = [   // <-- if you wish to change the default team members, 
 
 Add `"berto"` there to start with him already in the party. A chapter of your own sets
 its own default instead, with `save_entry_set_default("PARTY_NAMES", ...)`
-([The bedroom, Step 7](../your-game/the-bedroom.md#step-7-wake-up-alone)). A saved game
+([How the game starts, Step 2](../your-game/how-the-game-starts.md#step-2-register-your-chapter)). A saved game
 has its own copy of `global.party_names` and overrides both.
 
 !!! danger "Him as the leader"

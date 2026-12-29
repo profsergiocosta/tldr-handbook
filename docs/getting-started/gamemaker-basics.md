@@ -98,8 +98,15 @@ for the full sequence.
 
 #### A small experiment: move an instance
 
-Create a temporary object with a visible sprite of your own, put it in a test room,
-and add the following two events. This example uses GameMaker's built-in input
+This experiment is optional; skip to the room chapter if you prefer to learn events
+while building. To try it without changing the demo:
+
+1. Create a **Room** named `room_event_lab` (320 × 240). Leave `room_init` first in Room Order.
+2. On Instances place `o_dev_world` at (0, 0) and `o_dev_playermarker` at (100, 140).
+3. Create a plain Object named `o_lesson_mover` with Sprite `spr_default_alt_3`, no parent.
+   Place it on Instances at (20, 100).
+4. Add the following two events to the object. Run and use Room Select (++tab++ + ++r++) to go to
+   `room_event_lab`. Release ++tab++ before pressing the arrow. This example uses GameMaker's built-in input
 function to explain its event model; the tlDR actors use the engine's own input and
 movement system.
 
@@ -127,7 +134,8 @@ At the target rate of 30 steps per second, 2 pixels per step means 60 pixels per
 second. At 60 steps per second, the very same code moves 120 pixels per second.
 This is why the tutorial expresses many engine timings in steps. Sprite animation
 Fps is a separate setting; it does not change how often Step runs. Use this
-temporary object only to learn the event model, not to replace the party actor.
+temporary object only to learn the event model, not to replace the party actor. When finished,
+close the running game and delete the experiment room and object; neither is used by the game.
 
 #### What happens when a room starts?
 
@@ -370,6 +378,4 @@ Before going on, you should be able to:
 
 ## Next
 
-If your game will have accents (Portuguese, Spanish, French…), do
-[Fonts and accents](fonts-and-accents.md) next. Otherwise go straight to
-[Your first room](../overworld/your-first-room.md).
+[The bedroom](../your-game/the-bedroom.md) is your first playable room. You will configure fonts only after you have a dialogue to test.

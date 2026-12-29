@@ -49,35 +49,31 @@ One font: **`8bitoperator JVE`** by Jayvee Enaguas (GrafxKid). It is a free pixe
 
 ## Step 1 — Branch
 
-You are about to modify binary assets. One mistake dirties several files at once, and Git is the civilised way back.
+This chapter is optional if you use only characters already in the engine's fonts.
+If your dialogue needs Portuguese, Spanish, French or other accented characters,
+continue on your existing game branch, rather than switching to a branch that
+never receives the font changes.
 
-```bash
-git switch -c fonts
-```
-
-**Check:** `git status` is clean and `git branch --show-current` says `fonts`.
+Save all assets, commit the working bedroom, and run `git status`. It should be
+clean before changing binary font assets. Keep that checkpoint so you can restore
+only the files changed by this exercise.
 
 ---
 
 ## Step 2 — Build a test room
 
-Do not test in the middle of your game. A minimal room opens in two seconds and isolates the variable.
+The bedroom already gives you an interaction to test. Place a temporary
+`o_ow_sign` on `Instances` in `room_bedroom` at (260, 160), avoiding the furniture.
+Give it this Instance Creation Code:
 
-1. **Create → Room**, name it `RoomTest`.
-2. Drag in three objects (what each one does is explained in [Your first room](../overworld/your-first-room.md#step-1-the-two-essential-objects); for now, just place them):
-    - **`o_dev_world`** — the game controller. Nothing works without it.
-    - **`o_dev_playermarker`** — where the player spawns.
-    - **`o_ow_sign`** — the sign you will read.
-3. Select the sign and put this in its **Instance Creation Code**:
+```gml
+text = "{col(y)}* Bem-vindo, você é o campeão da nação.{col(w)}{p}{e}"
+```
 
-    ```gml
-    text = "{col(y)}* Bem-vindo, você é o campeão da nação.{col(w)}{p}{e}"
-    ```
-
-    That sentence carries four accented letters from different families: `ê` (circumflex, 234), `é` (acute, 233), `ã` (tilde, 227) and `ç` (cedilla, 231). If all four survive, the rest will too.
-
-4. Run. If `RoomTest` is not the first room, hold ++tab++ + ++r++ (Room Select) and pick it.
-5. Read the sign, and **write down what you saw**. That is your "before".
+That sentence contains `ê`, `é`, `ã` and `ç`. Run, open the bedroom with
+++tab++ + ++r++, face the sign from below, and press ++z++. Write down which characters
+are missing. Leave the temporary sign in place until you verify the regenerated
+font, then delete that instance (not the engine's sign object).
 
 ---
 
@@ -173,7 +169,7 @@ The enemy's speech bubble in a battle and the menus use the other two assets, so
 | Pixel art, but the accents are blank gaps | the selected typeface lacks those glyphs — revisit step 3 |
 | Smooth, larger letters with no pixels | the IDE did not find the font — close it, reopen, redo this step |
 
-Run `RoomTest`. The sign should now read **`Bem-vindo, você é o campeão da nação.`** — but with letter spacing that looks different from the rest of the game. Step 5 fixes that.
+Run and visit `room_bedroom`. The sign should now read **`Bem-vindo, você é o campeão da nação.`** — but with letter spacing that looks different from the rest of the game. Step 5 fixes that.
 
 ---
 
@@ -242,7 +238,7 @@ Battle bubbles and menus are drawn with the other two fonts, so they can still l
 ### Undoing everything
 
 ```bash
-git checkout -- fonts/
+git restore --source=HEAD -- fonts/
 git clean -f fonts/
 ```
 
@@ -266,9 +262,9 @@ Order that works:
   install ttf -> restart IDE -> change Font -> widen range
   -> force regen (Size 12->13->12) -> save -> close project -> advance script
 
-Undo:                git checkout -- fonts/
+Undo:                git restore --source=HEAD -- fonts/
 ```
 
 ## Next
 
-[Your first room](../overworld/your-first-room.md), the first chapter of Part 2. To build a game straight away, go to [How the game starts](../your-game/how-the-game-starts.md) instead.
+Remove the temporary sign, save the font changes, and commit. Continue to [How the game starts](../your-game/how-the-game-starts.md) to replace the demo startup. If you skipped font changes, go there directly.

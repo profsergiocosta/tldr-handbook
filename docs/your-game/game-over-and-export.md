@@ -23,10 +23,10 @@ Most of this is old. The second save crystal is the one from
 song goes in the way the songs of that chapter did. What is new is the engine's game
 over object, **`o_gameover`**, and GameMaker's **Create Executable**.
 
-!!! info "How Part 5 works"
-    Each chapter adds one piece to the same game. What a step relies on is explained in
-    the chapter it links to. The plan for the whole part is in the
-    [Introduction](../index.md#part-5-your-own-game).
+!!! info "How Part 2 works"
+    Each chapter adds one piece to the same game. Follow the steps here; links to
+    the later chapters provide optional explanations, not prerequisites. Keep the
+    working project from the previous chapter. See the [learning path](../index.md#part-2-build-your-first-game).
 
 ---
 
@@ -122,7 +122,7 @@ the **default** value of every save entry instead
 player chose it: the room is `room_bedroom`
 ([How the game starts, Step 2](how-the-game-starts.md#step-2-register-your-chapter))
 and the party is Kris alone
-([The bedroom, Step 7](the-bedroom.md#step-7-wake-up-alone)). So a player who loses
+([How the game starts, Step 2](how-the-game-starts.md#step-2-register-your-chapter)). So a player who loses
 before saving starts the game again, in the bedroom, with every memory gone. (The name
 typed at the start goes back to the engine's default, `"PLAYER"`,
 `objects/o_world/Other_2.gml:63`, but nothing in our game shows it except the save
@@ -595,9 +595,4 @@ as a bug in this chapter and please tell me.
 
 ## Next
 
-The first version of the game is done: it starts as your game, has a house, a fall into
-the Dark World, a friend, a fight, a place to rest, music, and an ending when things go
-wrong, and it runs outside GameMaker.
-
-[Part 6](../index.md#part-6-more-of-the-world-optional) is optional: climbing, hazards on
-the map, shortcuts and lighting, to add to these rooms or to the next ones.
+The first playable version is ready. Continue to [Climbing and traversal](../overworld/climbing.md) to expand the caves, or skip optional Part 3 and go to [The sanctuary](../overworld/your-first-room.md) for deeper overworld techniques. Keep the exported version and a Git checkpoint.

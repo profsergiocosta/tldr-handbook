@@ -1,6 +1,6 @@
 # The enemy's attack
 
-Direct continuation of [Your first enemy](your-first-enemy.md). There, Sonso got a
+Direct continuation of [Building Sonso](your-first-enemy.md). There, Sonso got a
 sheet, an encounter, a voice and three ACTs, but he still attacks with one stationary
 bullet. This chapter gives him claws: his own turn object (step 8), a bullet pattern
 for each mood (step 9), some polish (step 10), and finally a place in the sanctuary
@@ -87,7 +87,10 @@ pattern = enemy_struct.mood
 
 if !am_support {
     switch pattern {
-        case "annoyed": timer_end = 150 break   // 5s — longest and densest
+        case "annoyed":
+            timer_end = 150            // 5s — longest and densest
+            shorten_by_tension = false // keep the scheduled pounce reliable
+            break
         case "curious": timer_end = 90  break   // 3s — almost affectionate
         default:        timer_end = 120 break   // 4s
     }
@@ -296,7 +299,7 @@ stops being a table of numbers and becomes a character.
 ---
 
 !!! tip "A note on exact timer comparisons"
-    The Hiss uses `timer == timer_end - 45`. Grazing can change `timer_end`, including by fractional amounts, so that exact equality can be missed. For a scripted, guaranteed one-shot event use a one-time flag and a threshold check, or disable shortening with `shorten_by_tension = false` for that attack.
+    The Hiss uses `timer == timer_end - 45`. Grazing can change `timer_end`, including by fractional amounts, so Step 8 disables tension shortening specifically for this mood. The other moods keep the usual shortening rule. If you adapt the duration dynamically, use a one-time flag and a threshold instead of exact equality.
 
 ## Step 10 — Polish
 
@@ -475,7 +478,7 @@ other.
 ## Step 11 — Putting the cat in the world
 
 Only now is it worth returning to **`room_sanctuary`**, the room we built in
-[Your first room](../overworld/your-first-room.md). There are three ways to start
+[The sanctuary](../overworld/your-first-room.md). There are three ways to start
 Sonso’s encounter from the world or code.
 
 ![Actor contact, room trigger and direct script or debug picker each start the same encounter definition](../images/battle-system/preview/encounter-entry.svg)
@@ -524,8 +527,10 @@ fight ends, the party returns to where it started, **standing on the trigger**, 
 without `trigger_exit_code` it never fires again until the room reloads.
 
 !!! info "When NOT to re-arm"
-    If the encounter is one-off — the cat was defeated and should not come back —
-    just omit `trigger_exit_code`. One-shot is `o_trigger`'s default behaviour.
+    Omitting `trigger_exit_code` only makes the trigger one-shot for the current visit.
+    It is recreated on the next room entry. To keep an enemy defeated, use a
+    memory flag in the encounter's `ev_win` and check it before starting, exactly as
+    [Lumo](../your-game/the-first-fight.md#step-6-staying-beaten) does.
 
 ### C. From code, anywhere
 
@@ -552,7 +557,7 @@ fight (`scripts/enc_scripts/enc_scripts.gml:157`).
 | Symptom | Cause |
 |---|---|
 | `spr_xxx not defined` at compile time | an asset that does not exist — check the name in the Asset Browser |
-| The encounter is missing from the picker | you did not add it to `item_list` in `o_dev_encselect` (step 4 of [Your first enemy](your-first-enemy.md#step-4-register-the-encounter-in-the-console-picker)) |
+| The encounter is missing from the picker | you did not add it to `item_list` in `o_dev_encselect` (step 4 of [Building Sonso](your-first-enemy.md#step-4-register-the-encounter-in-the-console-picker)) |
 | It is in the picker but confirming does nothing | you wrote it with `new`, quotes, or parentheses in `item_list` |
 | The picker shows `rpg_enc_set_sonso`, not "sonso" | correct — the list labels entries with the **function name**; `debug_name` is never read |
 | The console does nothing when you type | it is not a text prompt — **hold** ++tab++ and **hold** the letter |

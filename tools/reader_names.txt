@@ -168,3 +168,8 @@ spr_p6_light_soft
 spr_p6_puddle
 spr_p6_altar
 o_p6_altar
+
+room_event_lab
+o_lesson_mover
+o_sanctuary_guide
+o_starlight_vendor

@@ -11,10 +11,10 @@ It is the biggest art job in this part, so it is done **one piece at a time**: f
 see him fight with the borrowed sprites, then you replace them in the order the battle
 needs them, testing after each.
 
-!!! info "How Part 5 works"
-    Each chapter adds one piece to the same game. What a step relies on is explained in
-    the chapter it links to. The plan for the whole part is in the
-    [Introduction](../index.md#part-5-your-own-game).
+!!! info "How Part 2 works"
+    Each chapter adds one piece to the same game. Follow the steps here; links to
+    the later chapters provide optional explanations, not prerequisites. Keep the
+    working project from the previous chapter. See the [learning path](../index.md#part-2-build-your-first-game).
 
 ---
 
@@ -154,8 +154,9 @@ the animation just loops sooner.
 ## Step 1 — See him fight as Susie
 
 Before drawing, confirm the pipeline works. Run the game and get Berto into the party:
-talk to him in `room_dark_meeting`, as in [Berto joins the party](berto-joins.md), or add
-him with ++tab++ + ++p++ (right arrow four times, ++enter++). Then start a fight with
+talk to him in `room_dark_meeting`, as in [Berto joins the party](berto-joins.md), or
+use Room Select to enter that DARK room and add him with ++tab++ + ++p++
+(right arrow four times, ++enter++). Then start a fight with
 ++tab++ + ++e++ (Encounter Select) and pick any encounter of the engine's.
 
 Berto fights, with Susie's sprites and Susie's placeholder icon. (If the game crashes the first time he attacks, with `weapon_element` in the error, he has no weapon: see the danger box in [Making Berto a party member](berto-party-member.md#step-2-the-data-struct), Step 2.) Use ++tab++ + ++w++ to

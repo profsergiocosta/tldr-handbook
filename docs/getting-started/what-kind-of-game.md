@@ -15,7 +15,7 @@ A DELTARUNE-style game moves between two worlds:
 
 ![Light and Dark World settings in two connected rooms of one game](../images/getting-started/preview/two-worlds.svg)
 
-The engine treats them as a setting of each room, not as two games. One object in the room says which world it is, and the sprites, the menu and the equipment follow ([Your first room](../overworld/your-first-room.md#step-1-the-two-essential-objects) places it; [Light World and Dark World](../overworld/light-and-dark-world.md) has the details).
+The engine treats them as a setting of each room, not as two games. One object in the room says which world it is, and the sprites, the menu and the equipment follow ([The sanctuary](../overworld/your-first-room.md#step-1-the-two-essential-objects) places it; [Light World and Dark World](../overworld/light-and-dark-world.md) has the details).
 
 ---
 

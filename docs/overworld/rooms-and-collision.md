@@ -1,6 +1,6 @@
 # Reference: rooms and collision
 
-[Your first room](your-first-room.md) builds a room step by step. This page has the details behind each object it uses, for when you need them.
+[The sanctuary](your-first-room.md) builds a room step by step. This page has the details behind each object it uses, for when you need them.
 
 A tlDR room is a normal GameMaker room with a handful of conventions layered on top. This reference page covers the objects every room needs, how the layers are meant to be stacked, how walls work, and how to move the player between rooms.
 
@@ -16,7 +16,7 @@ Drop these into any new room and it will boot:
 `o_dev_world` has one Variable Definition worth knowing: **`world`**, which is `WORLD_TYPE.DARK` by default. Set it to `WORLD_TYPE.LIGHT` for Light World rooms — party sprites and equipment switch accordingly (`scripts/party_scripts/party_scripts.gml:268`).
 
 !!! danger "Do not place `o_camera`"
-    The engine creates the camera itself; a second one turns the screen black. See [Your first room](your-first-room.md#step-1-the-two-essential-objects).
+    The engine creates the camera itself; a second one turns the screen black. See [The sanctuary](your-first-room.md#step-1-the-two-essential-objects).
 
 !!! tip "Start from an example room"
     `room_ex_city`, `room_ex_church` and `room_ex_dforest` are the engine's own rooms and they are the real documentation. Duplicating one and gutting it is usually faster than building from an empty room.

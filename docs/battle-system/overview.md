@@ -1,6 +1,6 @@
 # How a fight works
 
-[What kind of game is this](../getting-started/what-kind-of-game.md) explains the design of a fight: FIGHT and ACT, MERCY, the dodging phase and the bullet colours. This chapter connects those ideas to the implementation, without assuming you have played the original games: which object owns each part of a battle, and in what order things happen. You do not need to memorise it before [Your first enemy](your-first-enemy.md); come back when something in a fight surprises you.
+[What kind of game is this](../getting-started/what-kind-of-game.md) explains the design of a fight: FIGHT and ACT, MERCY, the dodging phase and the bullet colours. This chapter connects those ideas to the implementation, without assuming you have played the original games: which object owns each part of a battle, and in what order things happen. You do not need to memorise it before [Building Sonso](your-first-enemy.md); come back when something in a fight surprises you.
 
 !!! info "The game runs at 30 FPS"
     `options/main/options_main.yy` sets `option_game_speed: 30`, and nothing calls `game_set_speed` anywhere. Every frame count in this book assumes 30. `timer_end = 60` is **two** seconds, not one.
@@ -205,6 +205,6 @@ if !is_undefined(timer_end) && timer > timer_end
 
 ## Where to go next
 
-- [Your first enemy](your-first-enemy.md) and [The enemy's attack](the-enemys-attack.md) — build one end to end.
+- [Building Sonso](your-first-enemy.md) and [The enemy's attack](the-enemys-attack.md) — build one end to end.
 - [The arena](the-arena.md) — make the box part of the performance.
 - [Reference](../reference/enemy-struct.md) — the field tables.

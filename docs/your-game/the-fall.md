@@ -15,10 +15,10 @@ that makes a scene was explained in [Cutscenes and camera](../overworld/cutscene
 Two things are new: a scene that **changes room** in the middle, and a character drawn
 somewhere other than where it stands, which is how the fall is done.
 
-!!! info "How Part 5 works"
-    Each chapter adds one piece to the same game. What a step relies on is explained in
-    the chapter it links to. The plan for the whole part is in the
-    [Introduction](../index.md#part-5-your-own-game).
+!!! info "How Part 2 works"
+    Each chapter adds one piece to the same game. Follow the steps here; links to
+    the later chapters provide optional explanations, not prerequisites. Keep the
+    working project from the previous chapter. See the [learning path](../index.md#part-2-build-your-first-game).
 
 ---
 
@@ -28,7 +28,7 @@ somewhere other than where it stands, which is how the fall is done.
 |---|---|---|
 | The open door | a second sprite for `o_living_front_door`, `spr_living_front_door_open` | [Drawing the bedroom](drawing-the-bedroom.md#step-2-swap-it-into-the-room) |
 | The scene at the door | `o_living_front_door`'s `interaction_code`, now a cutscene | [Cutscenes and camera](../overworld/cutscenes.md#how-the-cutscene-queue-works) |
-| The Dark World room | `room_dark_arrival`, with `o_dev_world` left on `WORLD_TYPE.DARK` | [Your first room](../overworld/your-first-room.md#step-1-the-two-essential-objects) |
+| The Dark World room | `room_dark_arrival`, with `o_dev_world` left on `WORLD_TYPE.DARK` | [The sanctuary](../overworld/your-first-room.md#step-1-the-two-essential-objects) |
 | Where the character lands | `o_dev_playermarker` | the same |
 | Walls | `o_block` | [The bedroom](the-bedroom.md#step-2-floor-and-walls) |
 | The landing | `o_trigger` over the marker, with a memory flag | [The bedroom](the-bedroom.md#step-6-the-opening-text) |
@@ -426,7 +426,7 @@ protagonist, also adapt that later story encounter so he is not introduced to hi
 | The leader stays crouched, or stays a ball, and cannot walk | `cutscene_actor_override(lead_actor, false)` is missing at the end |
 | The leader falls, then snaps back to standing in the air | `cutscene_actor_override(lead_actor, true)` is missing at the start |
 | Nothing after the door's `room_goto` happens | That is how local cutscenes work; put what comes next in the new room (*How the fall works*) |
-| Susie and Ralsei stand on the marker and do not fall | You came with ++tab++ + ++r++ from the test zone; a new file starts with Kris alone ([The bedroom, Step 7](the-bedroom.md#step-7-wake-up-alone)) |
+| Susie and Ralsei stand on the marker and do not fall | You came with ++tab++ + ++r++ from the test zone; a new file starts with Kris alone ([How the game starts, Step 2](how-the-game-starts.md#step-2-register-your-chapter)) |
 | A custom leader shows a placeholder or the wrong character during the fall | Check the actor’s `s_name` and matching `ball` / `landed` asset names; see the optional setup in Step 4 |
 | Berto jumps when switching from landing to standing | Use the specified origins and the final standing pose aligned to the same ground anchor |
 | The door still says "You have the key" | The old Instance Creation Code is still there; replace all of it (Step 2) |

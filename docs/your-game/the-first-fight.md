@@ -12,18 +12,17 @@ it starts a fight, and the fight can be won by FIGHT or by kindness: waving at L
 scares it, but humming a tune together with Berto calms it at once. Once the fight is
 over, Lumo is gone from the cave for good.
 
-Almost all of this is old. The rooms and doors are as in
-[Berto joins the party](berto-joins.md), and the fight is built from the four pieces of
-[Your first enemy](../battle-system/your-first-enemy.md) and
-[The enemy's attack](../battle-system/the-enemys-attack.md), in Part 3. This chapter
-does each of those steps once, small, for Lumo, and links to the step that explains
-it. Two things are new: an **ACT that Berto does together** with the character, and an
-enemy on the map that **stays beaten** when you come back.
+Rooms and doors reuse the same approach as [Berto joins the party](berto-joins.md).
+This is your first custom fight. You will create four pieces in dependency order:
+the enemy's actor, its data sheet, the encounter, and its attack. Then place it
+in the room. Later, [Mastering the Battle System](../index.md#part-5-mastering-the-battle-system)
+builds a second enemy with more advanced behaviours.
+You do not need those later chapters to complete Lumo.
 
-!!! info "How Part 5 works"
-    Each chapter adds one piece to the same game. What a step relies on is explained in
-    the chapter it links to. The plan for the whole part is in the
-    [Introduction](../index.md#part-5-your-own-game).
+!!! info "How Part 2 works"
+    Each chapter adds one piece to the same game. Follow the steps here; links to
+    the later chapters provide optional explanations, not prerequisites. Keep the
+    working project from the previous chapter. See the [learning path](../index.md#part-2-build-your-first-game).
 
 !!! note "Berto is ready to fight"
     In a fight, every party member stands in the battle and takes a turn. The last two
@@ -40,9 +39,9 @@ enemy on the map that **stays beaten** when you come back.
 |---|---|---|
 | The third Dark World room | `room_dark_glowcave`, with `o_dev_world` left on `WORLD_TYPE.DARK` | [The fall, Step 3](the-fall.md#step-3-the-first-dark-world-room) |
 | The cave mouth, both ways | `o_trigger_warp` and `o_dev_marker_land` in each room | [Berto joins the party, Step 2](berto-joins.md#step-2-the-arch-both-ways) |
-| Lumo's sheet | `rpg_enemy_lumo()`, an `enemy()` | [Your first enemy, Step 2](../battle-system/your-first-enemy.md#step-2-the-minimum-enemy-that-compiles) |
-| The fight | `rpg_enc_set_lumo()`, an `enc_set()` | [Your first enemy, Step 3](../battle-system/your-first-enemy.md#step-3-the-encounter) |
-| Lumo's ACTs, one with Berto | the `acts` field of the sheet | [Your first enemy, Step 7](../battle-system/your-first-enemy.md#step-7-the-acts-the-puzzle) |
+| Lumo's sheet | `rpg_enemy_lumo()`, an `enemy()` | [Building Sonso, Step 2](../battle-system/your-first-enemy.md#step-2-the-minimum-enemy-that-compiles) |
+| The fight | `rpg_enc_set_lumo()`, an `enc_set()` | [Building Sonso, Step 3](../battle-system/your-first-enemy.md#step-3-the-encounter) |
+| Lumo's ACTs, one with Berto | the `acts` field of the sheet | [Building Sonso, Step 7](../battle-system/your-first-enemy.md#step-7-the-acts-the-puzzle) |
 | Lumo's attack | `o_turn_lumo`, a child of `o_turn` | [The enemy's attack, Step 8](../battle-system/the-enemys-attack.md#step-8-his-own-turn-object) |
 | Lumo on the map | `o_actor_lumo`, a child of `o_actor_e` | [The enemy's attack, Step 11](../battle-system/the-enemys-attack.md#a-from-an-actor-on-the-map-the-canonical-way) |
 | Staying beaten | a memory flag, set when the fight is won | [The bedroom, Step 4](the-bedroom.md#step-4-something-to-examine-the-desk) |
@@ -80,8 +79,8 @@ original drawings for this book, not taken from DELTARUNE.
 !!! tip "No drawings yet? Borrow"
     The wall from [The fall](the-fall.md#example-drawings) works, with its arch in the
     middle (move the warps to match). For Lumo, the engine's spare cat works as in
-    Part 3: `spr_ex_e_tasque`, `spr_ex_e_tasque_hurt` and `spr_ex_e_tasque_spared`
-    ([Your first enemy, Step 1](../battle-system/your-first-enemy.md#for-sprites-we-borrow-the-cat-that-already-exists)).
+    Part 5: `spr_ex_e_tasque`, `spr_ex_e_tasque_hurt` and `spr_ex_e_tasque_spared`
+    ([Building Sonso, Step 1](../battle-system/your-first-enemy.md#for-sprites-we-borrow-the-cat-that-already-exists)).
 
 ---
 
@@ -155,7 +154,7 @@ as it, and the marker in the next room two tiles below that room's opening.
     instance in the Room Editor and open its **Variables** panel to set `m_id`.
     Do not change the object asset's default, or the overlapping player marker.
 
-**From the second cave to the third.** Open **`room_dark_meeting`**. If you used the borrowed single-arch wall from Chapter 23, replace it with `spr_dark_wall_2` now and move the old warp back to `(40, 60)` and both old markers (P, L0) back to `(60, 100)`. A right-hand warp with no visible right-hand opening would be confusing.
+**From the second cave to the third.** Open **`room_dark_meeting`**. If you used the borrowed single-arch wall from Chapter 12, replace it with `spr_dark_wall_2` now and move the old warp back to `(40, 60)` and both old markers (P, L0) back to `(60, 100)`. A right-hand warp with no visible right-hand opening would be confusing.
 
 6. On **`Instances`**, place an **`o_trigger_warp`** at **`(250, 60)`**, scale **`2`**
    × **`1`**, under the cave mouth on the right: `target_room`
@@ -211,7 +210,7 @@ Face the chest and press ++z++ to open it; ++c++ (or ++ctrl++) opens the overwor
 ## Step 2 — Lumo's sheet
 
 Lumo is an `enemy()`, written like Sonso in
-[Your first enemy, Steps 1 and 2](../battle-system/your-first-enemy.md#step-1-where-the-four-pieces-live).
+[Building Sonso, Steps 1 and 2](../battle-system/your-first-enemy.md#step-1-where-the-four-pieces-live).
 
 Create the sprites and the actor object **before** writing the enemy sheet. That
 way the asset names in the code already exist, and you can compile after this step.
@@ -233,10 +232,9 @@ way the asset names in the code already exist, and you can compile after this st
     ```
 
     Do not place the actor in a room or set its `encounter` yet (Step 5).
-3. If you did Part 3, open the script **`rpg_enc_enemies`**. If not, create it as in
-   [Step 1 of that chapter](../battle-system/your-first-enemy.md#create-the-first-script-rpg_enc_enemies):
-   **Create → Script**, name **`rpg_enc_enemies`**, and delete the code GameMaker
-   writes in it.
+3. In the Asset Browser, **Create → Script**, name it **`rpg_enc_enemies`** and clear the
+   default template. If the script already exists (for example, from the older edition),
+   open it instead and keep its other constructors.
 4. At the bottom of `rpg_enc_enemies`, write:
 
 ```gml
@@ -269,14 +267,14 @@ function rpg_enemy_lumo() : enemy() constructor {
 }
 ```
 
-Line by line, everything is from Part 3:
+Here is what the enemy sheet does:
 
 - **`attack = 2`** is the small cat from
-  [Your first enemy, Step 2](../battle-system/your-first-enemy.md#step-2-the-minimum-enemy-that-compiles)
+  [Building Sonso, Step 2](../battle-system/your-first-enemy.md#step-2-the-minimum-enemy-that-compiles)
   ("for a harmless cat, use 2"). Lumo is meant to be easy.
 - **`scared`** is a field of our own on the sheet, like Sonso's `mood`. The sheet lives
   for the whole fight, so this is where Lumo remembers being waved at
-  ([Your first enemy, Step 6](../battle-system/your-first-enemy.md#step-6-giving-him-a-voice)).
+  ([Building Sonso, Step 6](../battle-system/your-first-enemy.md#step-6-giving-him-a-voice)).
 - **`dialogue`** is a function bound with `method(self, ...)`, so it can read
   `scared`. It is called with no arguments, before each attack (Step 6 of the same
   chapter has the line that calls it).
@@ -293,10 +291,10 @@ with an empty script, first try **Build → Clean** and run again.
 ## Step 3 — The encounter, and staying beaten
 
 The encounter says who fights, where and to what music, as in
-[Your first enemy, Step 3](../battle-system/your-first-enemy.md#step-3-the-encounter).
+[Building Sonso, Step 3](../battle-system/your-first-enemy.md#step-3-the-encounter).
 
-1. If you did Part 3, open **`rpg_enc_sets`**. If not, create it the same way as
-   `rpg_enc_enemies`, empty.
+1. Create an empty script called **`rpg_enc_sets`**, just as you created `rpg_enc_enemies`.
+   If it already exists, keep its contents.
 2. At the bottom, write:
 
 ```gml
@@ -313,7 +311,7 @@ function rpg_enc_set_lumo() : enc_set() constructor {
 }
 ```
 
-The first four lines are Sonso's encounter with Lumo's name. The new one is
+The first four lines specify the enemy instances, positions, introductory text and music. The new one is
 **`ev_win`**, a hook the battle calls once, when it is won
 (`objects/o_enc/Step_0.gml:418-420`). It sets a flag in the game's memory, the same
 kind of flag as the desk's in
@@ -329,7 +327,7 @@ reads it.
 !!! tip "Testing from the console"
     If you want to jump straight into this fight while you work, add
     `rpg_enc_set_lumo` to the list in `o_dev_encselect`, as in
-    [Your first enemy, Step 4](../battle-system/your-first-enemy.md#step-4-register-the-encounter-in-the-console-picker),
+    [Building Sonso, Step 4](../battle-system/your-first-enemy.md#step-4-register-the-encounter-in-the-console-picker),
     and use ++tab++ + ++e++. Lumo then appears without its actor on the map, so add
     Berto first (++tab++ + ++p++), or he will not be in the fight.
 
@@ -614,13 +612,13 @@ the code.
     ```
 
 The rules for `exec` are in
-[Your first enemy, Step 7](../battle-system/your-first-enemy.md#three-rules-about-exec):
+[Building Sonso, Step 7](../battle-system/your-first-enemy.md#three-rules-about-exec):
 `slot` is Lumo's place in the fight, `user` is the name of whoever chose the ACT, the
 first line fetches Lumo's sheet, and the text goes through
 `encounter_scene_dialogue`. What is new is **`party: ["berto"]`**:
 
 - **It is still Kris's ACT.** In this party setup, only Kris has the ACT button; the others have MAGIC in
-  that place ([Your first enemy, Step 7](../battle-system/your-first-enemy.md#what-an-act-is)).
+  that place ([Building Sonso, Step 7](../battle-system/your-first-enemy.md#what-an-act-is)).
   So `user` is Kris, and the text names Berto by hand.
 - **Berto takes part.** When Kris chooses it, the battle adds the names in `party` to
   the ones acting (`scripts/enc_buttons/enc_buttons.gml:102-108`) and marks them busy

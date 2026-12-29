@@ -9,10 +9,10 @@ So the chapter is split the same way: one part about **drawing** a sprite in Gam
 own editor, and one part about **swapping** it into the room. No code changes. Everything the furniture *does* (the
 text, the memory, the walls) stays exactly as the last chapter left it.
 
-!!! info "How Part 5 works"
-    Each chapter adds one piece to the same game. What a step relies on is explained in
-    the chapter it links to. The plan for the whole part is in the
-    [Introduction](../index.md#part-5-your-own-game).
+!!! info "How Part 2 works"
+    Each chapter adds one piece to the same game. Follow the steps here; links to
+    the later chapters provide optional explanations, not prerequisites. Keep the
+    working project from the previous chapter. See the [learning path](../index.md#part-2-build-your-first-game).
 
 ---
 
@@ -263,7 +263,7 @@ once more; nothing about where Kris can go has changed.
 ## Step 5 — The character (optional)
 
 The one waking up in the bedroom is still Kris, in Kris's Light World sprites, because
-the party is `["kris"]` ([The bedroom](the-bedroom.md#step-7-wake-up-alone)). Drawing your
+you are testing with Kris alone ([The bedroom, Step 7](the-bedroom.md#step-7-wake-up-alone)). The next startup chapter makes this the default for new files. Drawing your
 own main character is a bigger job, and it has its own chapters later in this part:
 
 - [A new character](berto-sprites.md): the four directions, origin at the feet,
@@ -322,6 +322,4 @@ me so I can fix the chapter.
 
 ## Next
 
-The room looks like a bedroom now, and the door is still waiting. The next chapter,
-[Leaving home](leaving-home.md), turns it into a real exit and builds the living room, with
-Grandma to talk to.
+The room looks like a bedroom now. If you want accented dialogue, follow [Fonts and accents](../getting-started/fonts-and-accents.md) (optional); otherwise go directly to [How the game starts](how-the-game-starts.md).

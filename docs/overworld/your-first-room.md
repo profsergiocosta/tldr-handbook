@@ -1,16 +1,19 @@
-# Your first room
+# A larger room: the sanctuary { #your-first-room }
 
 From an empty canvas to a living overworld area, in eight steps. Every step ends with something you can **run and walk through**, bringing together collision, signs, an NPC with memory, a glowing prophecy mural with atmospheric lighting, and a doorway to the next area.
 
-This is the first chapter that builds something, so it explains each object as you place it. When you want every detail of one of them, the Reference has [Rooms and collision](rooms-and-collision.md) and [Tiles and tilesets](tiles-and-tilesets.md). The words *layer*, *Inspector*, *Variable Definitions* and *Instance Creation Code* are explained in [GameMaker in twenty minutes](../getting-started/gamemaker-basics.md#rooms-layers-and-instances).
+This is a larger, optional workshop room in the game you already built. It introduces tile layers and foregrounds, reusing the room and collision concepts from the bedroom. When you want every detail of one of them, the Reference has [Rooms and collision](rooms-and-collision.md) and [Tiles and tilesets](tiles-and-tilesets.md). The words *layer*, *Inspector*, *Variable Definitions* and *Instance Creation Code* are explained in [GameMaker in twenty minutes](../getting-started/gamemaker-basics.md#rooms-layers-and-instances).
 
 ---
 
 ## What we are building
 
-A quiet sanctuary called **`room_sanctuary`**.
+A quiet sanctuary called **`room_sanctuary`**, a separate workshop room accessible
+from the save cave (`room_dark_rest`). Finish Part 2 before starting here.
+Part 3 is optional; the connection below works whether you expanded the caves or not.
+This room is distinct from the Luminous Sanctuary of Part 3 (`room_dark_lantern`).
 
-The party arrives at the bottom of the room. On the left sits an introductory sign; in the middle, a friendly NPC greets the player and remembers if they speak again. Walking toward the altar at the top of the room triggers an atmospheric shift: the room dims with warm golden light, the camera frames the shrine, and a glowing prophecy mural materializes above the wall. Finally, an archway on the right leads to the next area.
+The party arrives at the bottom of the room. On the left sits an introductory sign; in the middle, a friendly NPC greets the player and remembers if they speak again. Walking toward the altar at the top of the room triggers an atmospheric shift: the room dims with warm golden light, the camera frames the shrine, and a glowing prophecy mural materializes above the wall. Finally, the passage on the right returns to Glowing Caves.
 
 ![Sanctuary plan with the world controller, spawn, sign, guide, mural, altar trigger, collision walls and open right-hand exit](../images/overworld/preview/sanctuary-plan.svg)
 
@@ -82,7 +85,8 @@ Press **Run** (++f5++). Hold ++tab++ + ++r++ (Room Select), and pick `room_sanct
 You should see Kris (and your party members) standing in the middle of a blank room, able to walk in four directions with smooth camera follow.
 
 !!! tip "Start the game in this room"
-    Picking the room with ++tab++ + ++r++ every time gets old. One line in `o_world` makes the game start here: see [the quick way](../your-game/how-the-game-starts.md#step-1-the-quick-way-start-in-your-own-room) in How the game starts.
+    Keep the startup code from Part 2. Use Room Select for tests, or enter through
+    the permanent connection in Step 7 when it is ready. Test with Berto in your party.
 
 ---
 
@@ -152,8 +156,10 @@ text = "{col(y)}* Sanctuary of the Ancients.{br}{resetx}* Seekers of the prophec
 
 Let us add a friendly guide NPC who gives directions and remembers when you speak to them again.
 
-1. On the **`Instances`** layer, drag an **`o_ow_npc`** into the room at `(400, 320)`.
-2. In its inspector properties, set **Sprite** to `spr_ralsei_down` (or any NPC sprite of your choice).
+1. Create an object named **`o_sanctuary_guide`** with Parent **`o_ow_npc`**. Set
+   its Sprite in the **Object Editor** to `spr_ralsei_down` (or any appropriate NPC
+   sprite you have available). Give it no custom events; its parent supplies the behaviour.
+2. On the **`Instances`** layer, place the new object at `(400, 320)`.
 3. Open its **Instance Creation Code** and paste:
 
 ```gml
@@ -273,34 +279,47 @@ Finally, let us connect your sanctuary to the rest of the world. In tlDR Engine,
 
 ### Option A: Open corridor transition
 
-1. Place an **`o_trigger_warp`** at `(580, 240)` on the right wall over the open hallway.
-2. Stretch it vertically (`scaleX = 1.0`, `scaleY = 3.0`) so the player cannot slip past.
-3. In its **Variables** panel, configure:
-   - `target_room`: `room_test_main` (or any room asset in your project that has an `o_dev_marker_land` — see below).
-   - `target_marker`: `0` (or a string like `"entrance"`).
+Connect this room to the existing **Glowing Caves** save room, `room_dark_rest`.
+Do not change its left return, the save crystal or the optional right-hand passage
+from Part 3.
 
-   - `enter_sound`: *(leave empty)*.
-   - `exit_sound`: *(leave empty)*.
-   - `exit_direction`: `DIR.RIGHT` (the leader arrives facing right).
+On the `walls` layer of `room_dark_rest` place
+[`spr_p6_bottom_exit.png`](../images/expansion/spr_p6_bottom_exit.png) at (140, 220),
+Top Left origin, scale 1 × 1. Import it as `spr_p6_bottom_exit` if you skipped Part 3.
+Keep the bottom collision wall: the warp is on the walkable row just above the wall.
 
-!!! warning "The destination needs a landing marker"
-    Not every example room has one. `room_ex_city`, for instance, has **no** `o_dev_marker_land`, so warping there drops the party in the wrong place. `room_test_main` has two.
+On Instances, add the markers first. ID 2 is used in the rest room to avoid
+conflicting with the existing left marker 0 or optional right marker 1.
 
----
+| Room | Landing marker | Position | `m_id` |
+|---|---|---|---:|
+| `room_dark_rest` | `o_dev_marker_land` | (160, 180) | 2 |
+| `room_sanctuary` | `o_dev_marker_land` | (560, 270) | 0 |
+
+Both player markers stay at their original positions. Add the two warps on Instances:
+
+| Room | Warp position | Scale X × Y | `target_room` | `target_marker` | `exit_direction` |
+|---|---|---|---|---:|---|
+| `room_dark_rest` | (140, 200) | 2 × 1 | `room_sanctuary` | 0 | `DIR.LEFT` |
+| `room_sanctuary` | (580, 240) | 1 × 3 | `room_dark_rest` | 2 | `DIR.UP` |
+
+Leave the sounds empty. In the sanctuary, add `o_dev_music` on Instances at
+(20, 20), with `mus = mus_caves`, to keep the cave music. Test both directions
+before continuing. Each warp uses the destination room's marker number, not its
+own room's marker. The party should arrive clear of the return warp.
 
 ### Option B: Doorway with opening & closing sound effects
 
-If your exit represents a physical door (like entering a shop, house, or inner sanctum):
+If you want a physical door *instead of* the open passage, keep the coordinates, rooms and markers in Option A and change the presentation:
 
 1. **Draw the door:** Place your door tile on `t_buildings` or place a door prop sprite on `decor`.
 2. **Place the warp trigger:** Place an **`o_trigger_warp`** right at the threshold of the door.
-3. **Stretch the trigger:** Scale it to cover the width of the doorway (e.g. `scaleX = 2.0`, `scaleY = 1.0`).
+3. **Keep each trigger's scale:** Use the scale in Option A for each room so it covers the passage.
 4. **Configure Variables in the Inspector:**
-   - `target_room`: The destination interior room (e.g. `room_test_shops` or `room_test_loopback`).
-   - `target_marker`: The `m_id` of the landing spot inside (e.g. `0`).
+   - `target_room` and `target_marker`: Keep the matching values from Option A.
    - `enter_sound`: **`snd_dooropen`** *(plays the door handle/creak when Kris touches the threshold)*.
    - `exit_sound`: **`snd_doorclose`** *(plays the door shutting when the screen fades into the new room)*.
-   - `exit_direction`: **`DIR.DOWN`** *(characters step into the new room facing forward)*.
+   - `exit_direction`: Keep the direction from Option A.
 
 !!! note "How the engine executes the door transition"
     When the player touches `o_trigger_warp` (`objects/o_trigger_warp/Other_10.gml`), it immediately plays `enter_sound` (`snd_dooropen`), locks player input, and triggers a 7-frame screen fade (`fader_fade(0, 1, 7)`). In `Alarm[0]`, the room switches, `exit_sound` (`snd_doorclose`) plays, the party appears on the destination marker, and the screen fades back in!
@@ -321,7 +340,7 @@ Whichever transition style you use, the destination room **must** know where the
 ---
 
 !!! tip "What about DELTARUNE's Fast-Travel Shortcut Door?"
-    If you are looking for the iconic black door wrapped in red fire that opens a menu with multiple destination choices (`{choice(...)}`), tlDR Engine provides a specialized object: **`o_ow_shortcut_door`**. It is in [Shortcut doors and mechanisms](shortcuts-and-triggers.md), in the optional Part 6.
+    If you are looking for the iconic black door wrapped in red fire that opens a menu with multiple destination choices (`{choice(...)}`), tlDR Engine provides a specialized object: **`o_ow_shortcut_door`**. It is in [Shortcut doors and mechanisms](shortcuts-and-triggers.md), in the optional Part 3.
 
 ---
 
@@ -334,7 +353,7 @@ Play through your new room and verify each interaction:
 - [ ] **Sign:** Facing `o_ow_sign` and pressing confirm displays the formatted text box.
 - [ ] **NPC Memory:** The NPC gives the initial speech first, and switches to the short dialogue on repeated visits.
 - [ ] **Prophecy & Lighting:** Walking into the altar area smoothly dims the room into golden light, frames the camera, and renders the shimmering mural text.
-- [ ] **Exit Transition:** Walking into `o_trigger_warp` fades the screen (playing `snd_dooropen` and `snd_doorclose` if configured as a door) and warps cleanly to the destination room marker.
+- [ ] **Exit Transition:** Returning from the sanctuary to the save cave and back works without moving the previous markers. Walking into `o_trigger_warp` fades the screen (playing `snd_dooropen` and `snd_doorclose` if configured as a door) and warps cleanly to the destination room marker.
 
 ---
 

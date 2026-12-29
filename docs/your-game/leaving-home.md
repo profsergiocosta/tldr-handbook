@@ -1,6 +1,6 @@
 # Leaving home
 
-The bedroom door has been a sign for two chapters: you can read it, but it does not open.
+The bedroom door has been a sign until now: you can read it, but it does not open.
 In this chapter it opens. Behind it is the **living room**, where Grandma sits in her
 armchair, knitting, and has a small job for the character before the day can begin.
 
@@ -8,16 +8,14 @@ By the end, the character can walk out of the bedroom, talk to Grandma, try the 
 door before and after that talk, and walk back to the bedroom, which still remembers
 everything that happened there.
 
-Most of this is not new. Rooms, walls, signs and memory flags were all in
-[The bedroom](the-bedroom.md), and doors that move you to another room were in
-[Your first room](../overworld/your-first-room.md#step-7-room-exits-corridors-vs-doors).
-Two things are new here: a door that works **both ways**, and a character who
+You already know rooms, walls, signs and memory flags from
+[The bedroom](the-bedroom.md). Here you will learn two new things: a door that works **both ways**, and a character who
 **moves her mouth** while she talks.
 
-!!! info "How Part 5 works"
-    Each chapter adds one piece to the same game. What a step relies on is explained in
-    the chapter it links to. The plan for the whole part is in the
-    [Introduction](../index.md#part-5-your-own-game).
+!!! info "How Part 2 works"
+    Each chapter adds one piece to the same game. Follow the steps here; links to
+    the later chapters provide optional explanations, not prerequisites. Keep the
+    working project from the previous chapter. See the [learning path](../index.md#part-2-build-your-first-game).
 
 ---
 
@@ -28,10 +26,10 @@ A second one-screen room, **`room_living_room`**, and a way between it and the b
 | Piece | Object | Explained in |
 |---|---|---|
 | The Light World switch | `o_dev_world` with `world` set to `WORLD_TYPE.LIGHT` | [The bedroom](the-bedroom.md#step-1-an-empty-light-world-room) |
-| Where the party is created | `o_dev_playermarker` | [Your first room](../overworld/your-first-room.md#step-1-the-two-essential-objects) |
+| Where the party is created | `o_dev_playermarker` | [The sanctuary](../overworld/your-first-room.md#step-1-the-two-essential-objects) |
 | Walls | `o_block` | [The bedroom](the-bedroom.md#step-2-floor-and-walls) |
-| Bedroom → living room, and back | `o_trigger_warp` in each room | [Your first room](../overworld/your-first-room.md#option-b-doorway-with-opening-closing-sound-effects) |
-| Where the party arrives | `o_dev_marker_land` in each room | [Your first room](../overworld/your-first-room.md#setting-up-the-destination-landing-marker-o_dev_marker_land) |
+| Bedroom → living room, and back | `o_trigger_warp` in each room | [The sanctuary](../overworld/your-first-room.md#option-b-doorway-with-opening-closing-sound-effects) |
+| Where the party arrives | `o_dev_marker_land` in each room | [The sanctuary](../overworld/your-first-room.md#setting-up-the-destination-landing-marker-o_dev_marker_land) |
 | The couch | `o_living_couch`, a child of `o_ow_sign` | [The bedroom](the-bedroom.md#step-3-the-bed) |
 | Grandma | `o_living_grandma`, a child of `o_ow_npc` | [NPCs and dialogue](../overworld/npcs-and-dialogue.md#an-npc) |
 | The front door | `o_living_front_door`, a child of `o_ow_interactable` | [The bedroom](the-bedroom.md#step-4-something-to-examine-the-desk) |
@@ -410,7 +408,7 @@ How the pieces fit:
   (`objects/o_text_typer/Other_12.gml:22` only stops the talking).
 - **The memory is set after she speaks.** `cutscene_func` puts `memory_set` in the
   cutscene's list, after the dialogue, as in the guide NPC of
-  [Your first room](../overworld/your-first-room.md#step-4-a-guide-npc-with-memory-and-portrait).
+  [The sanctuary](../overworld/your-first-room.md#step-4-a-guide-npc-with-memory-and-portrait).
   The key is handed over at the end of the talk, so that is when the flag goes up.
   The flag has a new category, `house`, because it belongs to the whole house, not to
   the bedroom.

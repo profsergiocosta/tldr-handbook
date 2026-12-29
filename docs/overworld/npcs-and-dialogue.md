@@ -79,6 +79,12 @@ text = "{col(y)}* Welcome to the test square.{col(w)}{p}{e}"
 
 ## An NPC
 
+Use the existing sanctuary guide from the preceding chapter for this exercise.
+Replace its Instance Creation Code rather than adding a second NPC at the same
+position. The example below uses a different memory key, so it demonstrates a
+new conversation. To restore the earlier conversation, restore its original
+code from the preceding chapter after the experiment.
+
 `o_ow_npc` inherits from `o_ow_interactable` and adds a talking animation: while `talking` is true it plays its sprite, and when the text stops it returns to frame 0 (`objects/o_ow_npc/Step_0.gml`).
 
 For anything beyond a single line, open a **cutscene**:
@@ -140,13 +146,13 @@ Three entry points, and they behave differently:
 |---|---|---|
 | `dialogue_start(text)` | a single box from a prop | returns the instance; freezes the player unless you pass `allow_movement` |
 | `cutscene_dialogue(text)` | inside a cutscene | queued, waits for the player |
-| `encounter_scene_dialogue(text)` | **inside a battle** (Part 3) | wraps the text in a cutscene that pauses the fight |
+| `encounter_scene_dialogue(text)` | **inside a battle** (Part 5) | wraps the text in a cutscene that pauses the fight |
 
 Using the wrong one is a classic bug: `dialogue_start()` inside a battle opens the overworld box in the wrong place. In combat, always `encounter_scene_dialogue()`.
 
 ## Environmental text: the prophecy mural (`o_ow_prophecy`)
 
-Murals and sacred inscriptions use **`o_ow_prophecy`**, which draws glowing text over a picture instead of in a dialogue box. It does not wait for the confirm key: it is invisible until the room's lighting is turned on with `lighting_on()`, usually from a trigger (`objects/o_ow_prophecy/Step_0.gml`). [Your first room](your-first-room.md#step-5-the-prophecy-mural) builds one, step by step.
+Murals and sacred inscriptions use **`o_ow_prophecy`**, which draws glowing text over a picture instead of in a dialogue box. It does not wait for the confirm key: it is invisible until the room's lighting is turned on with `lighting_on()`, usually from a trigger (`objects/o_ow_prophecy/Step_0.gml`). [The sanctuary](your-first-room.md#step-5-the-prophecy-mural) builds one, step by step.
 
 ## Chests and other props
 
@@ -156,7 +162,7 @@ Murals and sacred inscriptions use **`o_ow_prophecy`**, which draws glowing text
 2. `event_inherited()` first line of Create.
 3. Set `interaction_code` per instance in the room, or once in the object's Create if every instance behaves the same.
 
-If the prop should also block movement or animate like a character, parent it to **`o_actor_interactable`** instead.
+Both parents can block movement. Use **`o_actor_interactable`** when the object needs the actor movement and animation system, rather than merely because it is solid.
 
 ## Common problems
 

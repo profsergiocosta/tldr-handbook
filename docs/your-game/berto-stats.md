@@ -12,10 +12,10 @@ Keep that helper: the full set includes the MAGIC ready and casting poses. Put t
 **another** script of your own, for example **`rpg_items`**, so that the party data and
 the items stay separate.
 
-!!! info "How Part 5 works"
-    Each chapter adds one piece to the same game. What a step relies on is explained in
-    the chapter it links to. The plan for the whole part is in the
-    [Introduction](../index.md#part-5-your-own-game).
+!!! info "How Part 2 works"
+    Each chapter adds one piece to the same game. Follow the steps here; links to
+    the later chapters provide optional explanations, not prerequisites. Keep the
+    working project from the previous chapter. See the [learning path](../index.md#part-2-build-your-first-game).
 
 !!! warning "Use a fresh test save while you iterate"
     Party data is part of the save: when a save file exists, the game **loads Berto's
@@ -379,7 +379,7 @@ function party_m_berto(_initialized_name) : party_m(_initialized_name) construct
 }
 ```
 
-**Test:** start in a fresh save slot, add Berto, and start a fight (++tab++ + ++e++). Fill the TP bar
+**Test:** start in a fresh save slot, use Room Select (++tab++ + ++r++) to visit `room_dark_meeting`, add Berto if needed, and start a fight (++tab++ + ++e++). Fill the TP bar
 with ++tab++ + ++t++, open Berto's magic menu, cast **Zap** on an enemy, and watch the
 damage. Berto should prepare and cast the spell using his own sprites, then return to
 idle. If he becomes Susie, check the two spell entries in the battle-sprite helper

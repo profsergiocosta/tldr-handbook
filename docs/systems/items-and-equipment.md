@@ -195,9 +195,9 @@ The character has one weapon slot and two armor slots (`weapon`, `armor1`, `armo
 
 ### Step 4 — Place a treasure chest in your room (`o_ow_chest`)
 
-1. Open your room in the GameMaker Room Editor.
+1. Open the sanctuary (`room_sanctuary`) in the GameMaker Room Editor.
 2. Select the **`Instances`** layer (depth `300`).
-3. Drag an instance of **`o_ow_chest`** onto the floor.
+3. Place an instance of **`o_ow_chest`** at (180, 260), away from the altar and the return passage.
 4. In the Inspector, open its **Variable Definitions**:
    - Set **`item_inside`** to your struct instantiation:
      ```gml
