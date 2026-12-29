@@ -2906,6 +2906,7 @@
 </tbody>
 </table>
 <p>Extract the ZIP. Create the five new Sprite assets, then use <strong>Import</strong> on each. The two PNG files ending in <code>_strip2</code> contain two frames side by side; GameMaker splits them automatically. Name the assets as shown in the second column, without the <code>_strip2</code> suffix. Check the size of <strong>one frame</strong>, not the entire PNG. Set the switch and shortcut animation speeds to <strong>0 FPS</strong>; the objects select their appearance in code. For these two upright sprites, use Bottom Centre and type the exact origin in the table if the preset places the origin one pixel lower.</p>
+<p>The shortcut now uses weathered purple stone and turquoise runes to match the cave walls. If you already built this chapter using the earlier door, re-import the updated shortcut strip into your <strong>existing</strong> <code>spr_p6_shortcut</code> asset. Its name, two 40 × 40 frames, origin and mask stay the same; check these settings after importing. Then update the Create event and gate-room instance in Step 5.</p>
 <p>The partition and slide are decorative sprites on the <strong>walls</strong> asset layer. They do not need custom collision masks. The gate, switch and shortcut are objects, so their masks matter: open each of the three Sprite assets in the Sprite Editor, expand <strong>Collision Mask</strong>, choose <strong>Mode = Manual</strong> and <strong>Type = Rectangle</strong>, then enter:</p>
 <table>
 <thead>
@@ -3325,24 +3326,30 @@
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>event_inherited();
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>image_speed = 0;
 <a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>image_index = 0;
-<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>// Keep the engine's menu, but draw only our own door frames.
-<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>drawer = function(sprite_index, image_index, x, y,
-<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>                  image_xscale, image_yscale, image_angle,
-<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>                  image_blend, image_alpha) {
-<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>    draw_sprite_ext(sprite_index, image_index, x, y,
-<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>                    image_xscale, image_yscale, image_angle,
-<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>                    image_blend, image_alpha);
-<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>};
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>door_draw_offset_y = 0;
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>// Keep the engine's menu, but draw only our own door frames.
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>drawer = function(sprite_index, image_index, x, y,
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>                  image_xscale, image_yscale, image_angle,
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>                  image_blend, image_alpha) {
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>    draw_sprite_ext(sprite_index, image_index,
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>                    x, y + door_draw_offset_y,
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>                    image_xscale, image_yscale, image_angle,
+<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>                    image_blend, image_alpha);
+<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>};
 </code></pre></div>
-<p>The parent's Create event builds the list of destinations from the instance's Variables. Its inherited User Event 0 shows the travel menu, opens the door (frame 1) and changes rooms. Its inherited Draw event calls <code>drawer</code>; replacing only this function removes the example fire artwork so it draws your own door frames. Do <strong>not</strong> add a new Draw event, User Event 0 or an ordinary warp next to the door.</p>
+<p>The parent's Create event builds the list of destinations from the instance's Variables. Its inherited User Event 0 shows the travel menu, opens the door (frame 1) and changes rooms. Its inherited Draw event calls <code>drawer</code>; replacing only this function removes the example fire artwork so it draws your own door frames. The <code>door_draw_offset_y</code> variable lets us move the artwork vertically without moving its collision mask or interaction point. Do <strong>not</strong> add a new Draw event, User Event 0 or an ordinary warp next to the door.</p>
 <h3 id="5b-place-one-instance-in-each-room">5B — Place one instance in each room<a class="headerlink" href="#5b-place-one-instance-in-each-room" title="Permanent link">&para;</a></h3>
-<p>Open <strong><code>room_dark_gate</code></strong> and add <strong>one instance</strong> on <strong><code>Instances</code></strong> at <strong>(270, 80)</strong>, scale <strong>1 × 1</strong>, directly in front of the right arch. The door's bottom-centre origin puts its base on the walkable floor, below the back wall (which ends at y = 60). This door is the exit to Glowing Caves. Leave the back-wall collision in place and <strong>do not add an <code>o_trigger_warp</code> below this arch</strong>: the door's interaction handles the transition.</p>
-<p><img alt="Right arch placement in Forgotten Gate: the shortcut door's feet origin is (270, 80), its base is on the walkable floor below the back wall, and it leads to Glowing Caves through the confirm menu." src="../../images/expansion/preview/gate-shortcut-arch.svg" /></p>
+<p>Open <strong><code>room_dark_gate</code></strong> and add <strong>one instance</strong> on <strong><code>Instances</code></strong> at <strong>(270, 80)</strong>, scale <strong>1 × 1</strong>, directly in front of the right arch. The door's bottom-centre origin puts its interaction base on the walkable floor, below the back wall (which ends at y = 60). This door is the exit to Glowing Caves. Leave the back-wall collision in place and <strong>do not add an <code>o_trigger_warp</code> below this arch</strong>: the door's interaction handles the transition.</p>
+<p>Select this <strong>gate-room instance</strong>, open <strong>Instance Creation Code</strong> and enter:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>door_draw_offset_y = -20;
+</code></pre></div>
+<p>In the game, the door is drawn 20 pixels higher, fitting into the existing stone arch rather than looking like a smaller door standing in front of it. The Room Editor still shows the sprite at its actual instance position; only its drawing changes at runtime. The collision remains at (270, 80) so the party can approach from below and press <span class="keys"><kbd class="key-z">Z</kbd></span>. Do not move the instance into the wall.</p>
+<p><img alt="Right arch in Forgotten Gate: the stone door artwork is raised by 20 pixels in-game, while its original interaction mask and instance position remain on the walkable floor." src="../../images/expansion/preview/gate-shortcut-arch.svg" /></p>
 <div class="admonition note">
 <p class="admonition-title">If you built the earlier layout</p>
 <p>Move your existing gate-room shortcut door from (240, 190) or (260, 190) to (270, 80). Keep its Variables and object code. If you also installed the earlier ordinary right-arch warp to the separate lantern room, remove that warp at (250, 60) from Forgotten Gate and its now-unused marker 1 at (270, 100), but retain marker 0 and the left warp. You do not have to delete the old lantern room or any custom work. The revised route does not use it.</p>
 </div>
-<p>Then open <strong><code>room_dark_rest</code></strong> — this is <strong>Glowing Caves</strong>, the save room from Chapter 16, extended in Chapter 18, <strong>not</strong> <code>room_dark_glowcave</code> (the earlier mushroom cave). Add <strong>one instance of the same object</strong> on <strong><code>Instances</code></strong> at <strong>(240, 190)</strong>, scale 1 × 1.</p>
+<p>Then open <strong><code>room_dark_rest</code></strong> — this is <strong>Glowing Caves</strong>, the save room from Chapter 16, extended in Chapter 18, <strong>not</strong> <code>room_dark_glowcave</code> (the earlier mushroom cave). Add <strong>one instance of the same object</strong> on <strong><code>Instances</code></strong> at <strong>(240, 190)</strong>, scale 1 × 1. This door is freestanding, so leave its drawing offset at the default 0.</p>
 <p><img alt="Glowing Caves after Step 5: keep the two existing arch warps, both landing markers and the save crystal; add only the new shortcut door at (240, 190)." src="../../images/expansion/preview/rest-shortcut.svg" /></p>
 <p>Both instances use the sprite's <strong>bottom-centre origin (20, 39)</strong>. Disable snapping or type X = 270 for Forgotten Gate and Y = 190 for Glowing Caves in the Inspector. Leave all earlier collision blocks, the crystal and both ordinary warps untouched.</p>
 <p>Select each placed <strong>instance</strong> in its own room, open its <strong>Variables</strong> and set the following values. The two name fields are Strings: enter the display text, without GML quotation marks. For <code>room_1</code>, select the actual Room asset, not a string.</p>
@@ -3375,12 +3382,37 @@
 <p>Leave <code>room_2</code>, <code>room_3</code> and their names empty. Do not change the shared Object's Variable Definitions: that would give both instances the same destination.</p>
 <h3 id="5c-hide-the-return-door-until-the-gate-opens">5C — Hide the return door until the gate opens<a class="headerlink" href="#5c-hide-the-return-door-until-the-gate-opens" title="Permanent link">&para;</a></h3>
 <p>Select the door instance <strong>in <code>room_dark_rest</code> only</strong>. Open <strong>Instance Creation Code</strong> (not the object's Create event), and add:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>if memory_get("dark_world", "gate_open") != true {
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>    instance_destroy();
-<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>    exit;
-<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>}
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>if memory_get("dark_world", "gate_open") != true {
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>    instance_destroy();
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>    exit;
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>}
 </code></pre></div>
 <p>The rest room has no shortcut before the gate is unlocked. When you visit it after opening the gate, the room creates the matching door and this code leaves it there. The door in Forgotten Gate is already behind the closed partition, so on the normal route the player cannot reach it until the switch opens the gate. Do not copy this destruction code to the gate-room door, or it may disappear before the switch can be used.</p>
+<table>
+<thead>
+<tr>
+<th>Instance</th>
+<th>Instance Creation Code</th>
+<th>Before unlock</th>
+<th>After unlock</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Forgotten Gate</td>
+<td>Drawing offset from Step 5B only</td>
+<td>Door visible on the right, beyond the closed gate</td>
+<td>Door still visible</td>
+</tr>
+<tr>
+<td>Glowing Caves</td>
+<td>Memory check above only</td>
+<td>Door absent</td>
+<td>Door present</td>
+</tr>
+</tbody>
+</table>
+<p>Neither instance's Creation Code belongs in the shared object's Create event. Arriving in Forgotten Gate through the return shortcut places the party on the <strong>left</strong> side at (60, 100). After a normal unlock, the central gate is open and the switch is cyan.</p>
 <div class="admonition important">
 <p class="admonition-title">Shortcut versus warp</p>
 <p>The built-in shortcut calls <code>room_goto</code>, not a numbered warp. It arrives at the destination's <strong>player marker</strong>: (50, 100) in Glowing Caves or (60, 100) in Forgotten Gate. Do not add another player marker or give the door a <code>target_marker</code>. The open gate is on the path from Forgotten Gate's player marker back to the eastern area; the memory flag keeps it passable.</p>
@@ -3436,6 +3468,14 @@
 <tr>
 <td>The shortcut menu has the wrong destination</td>
 <td>Check the Variables on each placed instance, not on the shared object. Select the correct Room asset for <code>room_1</code>.</td>
+</tr>
+<tr>
+<td>The door looks too low in the right arch</td>
+<td>In the gate-room instance only, set <code>door_draw_offset_y = -20;</code> in Instance Creation Code, and use the updated shared Create event. Keep the instance at (270, 80).</td>
+</tr>
+<tr>
+<td>The gate-room shortcut door never appears</td>
+<td>Check that its Instance Creation Code contains only the drawing offset, not the rest-room destruction code. Also check Visible and the inherited Draw event.</td>
 </tr>
 <tr>
 <td>The rest room door is missing</td>
