@@ -254,13 +254,13 @@ There are several details worth understanding:
 
 ### Step 6 — Why not pan the camera here?
 
-The meeting cave is 320 × 240, exactly the engine's normal world view. A confined camera cannot pan far in a room that is the size of its viewport. Forcing an unconfined camera outside its bounds would reveal empty space. The encounter already uses simultaneous action, dialogue, timed animation and sound. Save larger camera movements for the sanctuary you built in Chapter 22, where there is real space beyond the viewport.
+The meeting cave is 320 × 240, exactly the engine's normal world view. A confined camera cannot pan far in a room that is the size of its viewport. Forcing an unconfined camera outside its bounds would reveal empty space. The encounter already uses simultaneous action, dialogue, timed animation and sound. Save larger camera movements for the optional sanctuary in Chapter 22, where there is real space beyond the viewport.
 
 The [camera choreography](#4-camera-choreography) section below explains how to detach, pan and restore the target; try that technique in the sanctuary rather than creating another cave.
 
 ## Optional practice — a later scene in the sanctuary
 
-If you already have Berto in your current save, you can also practice cutscenes without restarting it. Open the sanctuary from Chapter 22 and put one `o_trigger` on Instances at (280, 360), scale 2 × 1. This is independent of the recruitment scene; the existing Berto is already an actor, and the story party does not change. Use a memory key for an event that does not change party membership. The room is large enough to pan the camera towards the northern shrine and then return to Kris.
+If you have built the optional sanctuary and already have Berto in your current save, you can also practice cutscenes without restarting it. Open the sanctuary from Chapter 22 and put one `o_trigger` on Instances at (280, 360), scale 2 × 1. This is independent of the recruitment scene; the existing Berto is already an actor, and the story party does not change. Use a memory key for an event that does not change party membership. The room is large enough to pan the camera towards the northern shrine and then return to Kris.
 
 ```gml
 if memory_get("cutscenes", "sanctuary_berto_scene") {

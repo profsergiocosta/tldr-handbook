@@ -104,14 +104,14 @@ nav:
     - "Ch 16: A Save Point and Music":   your-game/save-and-music.md
     - "Ch 17: Game Over and Exporting":  your-game/game-over-and-export.md
 
-  - Part 3 — Expand Your Game (optional):
+  - Part 3 — Expand Your Game:
     - "Ch 18: Climbing and Traversal":   overworld/climbing.md
     - "Ch 19: Hazards and Dodging":      overworld/hazards-and-chases.md
     - "Ch 20: Shortcuts and Mechanisms": overworld/shortcuts-and-triggers.md
     - "Ch 21: Lighting and Atmosphere":  overworld/lighting-and-atmosphere.md
 
   - Part 4 — Mastering the Overworld:
-    - "Ch 22: A Larger Room: The Sanctuary":           overworld/your-first-room.md
+    - "Ch 22: A Larger Room: The Sanctuary (optional)":           overworld/your-first-room.md
     - "Ch 23: NPCs and Advanced Dialogue":         overworld/npcs-and-dialogue.md
     - "Ch 24: Cutscenes and Camera":      overworld/cutscenes.md
     - "Ch 25: Light World and Dark World": overworld/light-and-dark-world.md

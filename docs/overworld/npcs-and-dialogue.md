@@ -1,7 +1,7 @@
 # NPCs and advanced dialogue
 
 !!! info "Before you begin"
-    Keep the game completed in Part 2. This chapter uses **Grandma in the living room** from [Chapter 8](../your-game/leaving-home.md#step-5-grandma), and keeps the front door from [Chapter 9](../your-game/the-fall.md). The caves from Part 3 and the sanctuary from Chapter 22 are **not required**. Back up your project and use a fresh test save: an existing save that already has the house key will correctly skip the new choice.
+    Keep the game completed in Part 2. This chapter uses **Grandma in the living room** from [Chapter 8](../your-game/leaving-home.md#step-5-grandma), and keeps the front door from [Chapter 9](../your-game/the-fall.md). The exercise modifies only the house. Complete Part 3 for the main route in Chapter 25; the sanctuary from Chapter 22 is not required here. Back up your project and use a fresh test save: an existing save that already has the house key will correctly skip the new choice.
 
 In the original version of *Beyond the Door*, Grandma gives Kris the house key as soon as they speak. Now she will ask whether Kris wants to buy bread. Accepting gives the key; refusing leaves the front door locked and lets the player ask again.
 

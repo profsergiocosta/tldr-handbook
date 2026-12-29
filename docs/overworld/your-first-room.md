@@ -1,7 +1,7 @@
 # A larger room: the sanctuary { #your-first-room }
 
 !!! info "Before you begin"
-    Keep the Part 2 game; Part 3 is optional. Use the save cave's free bottom passage; keep its existing marker IDs and shortcut. If you followed Chapter 21, leave its lights and pool intact.
+    This is an optional workshop; keep your working game from Parts 2 and 3. Use the save cave's free bottom passage; keep its existing marker IDs and shortcut. If you followed Chapter 21, leave its lights and pool intact.
 
 From an empty canvas to a living overworld area, in eight steps. Every step ends with something you can **run and walk through**, bringing together collision, signs, an NPC with memory, a glowing prophecy mural with atmospheric lighting, and a doorway to the next area.
 
@@ -13,7 +13,7 @@ This is a larger, optional workshop room in the game you already built. It intro
 
 A quiet sanctuary called **`room_sanctuary`**, a separate workshop room accessible
 from the save cave (`room_dark_rest`). Finish Part 2 before starting here.
-Part 3 is optional; the connection below works whether you expanded the caves or not.
+The sanctuary is optional; the main cave route from Part 3 leads to the bakery in Chapter 25.
 Chapter 21 added lighting to Glowing Caves; this workshop teaches a different set of skills in a larger room.
 
 The party arrives at the bottom of the room. On the left sits an introductory sign; in the middle, a friendly NPC greets the player and remembers if they speak again. Walking toward the altar at the top of the room triggers an atmospheric shift: the room dims with warm golden light, the camera frames the shrine, and a glowing prophecy mural materializes above the wall. Finally, the passage on the right returns to Glowing Caves.
@@ -288,7 +288,7 @@ from Part 3. If you added the pool in Chapter 21, keep it at (40, 160); the cent
 
 On the `walls` layer of `room_dark_rest` place
 [`spr_p6_bottom_exit.png`](../images/expansion/spr_p6_bottom_exit.png) at (140, 220),
-Top Left origin, scale 1 × 1. Import it as `spr_p6_bottom_exit` if you skipped Part 3.
+Top Left origin, scale 1 × 1. Import it as `spr_p6_bottom_exit` if it is not already present.
 Keep the bottom collision wall: the warp is on the walkable row just above the wall.
 
 On Instances, add the markers first. ID 2 is used in the rest room to avoid
@@ -347,7 +347,7 @@ Whichever transition style you use, the destination room **must** know where the
 ---
 
 !!! tip "What about DELTARUNE's Fast-Travel Shortcut Door?"
-    If you are looking for the iconic black door wrapped in red fire that opens a menu with multiple destination choices (`{choice(...)}`), tlDR Engine provides a specialized object: **`o_ow_shortcut_door`**. It is in [Shortcut doors and mechanisms](shortcuts-and-triggers.md), in the optional Part 3.
+    If you are looking for the iconic black door wrapped in red fire that opens a menu with multiple destination choices (`{choice(...)}`), tlDR Engine provides a specialized object: **`o_ow_shortcut_door`**. It is in [Shortcut doors and mechanisms](shortcuts-and-triggers.md), in Part 3.
 
 ---
 

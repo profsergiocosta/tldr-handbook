@@ -184,3 +184,20 @@ room_event_lab
 o_lesson_mover
 o_sanctuary_guide
 o_starlight_vendor
+
+# Chapter 25 — back to the Light World
+room_light_bakery
+o_bakery_vendor
+spr_bakery_wall
+spr_bakery_floor
+spr_bakery_counter
+spr_bakery_vendor
+spr_dark_return_portal
+spr_berto_down_light
+spr_berto_up_light
+spr_berto_left_light
+spr_berto_right_light
+spr_berto_down_light_strip4
+spr_berto_up_light_strip4
+spr_berto_left_light_strip4
+spr_berto_right_light_strip4

@@ -25,7 +25,7 @@ If you have never played DELTARUNE or Undertale, the first chapter, **[What kind
 !!! tip "Start by making a game"
     **Recommended learning path:** follow Parts 1 and 2 in order to build *Beyond the Door*. You begin with a room you can walk around in, then add artwork, dialogue, transitions, a companion, a battle, music, saving and an export. You do not need to study the later parts first.
 
-    **Continue the same project:** Part 3 expands the caves. Parts 4–6 deepen the ideas you have already used, by upgrading existing scenes and adding a second enemy and a shop. Part 3 and the larger sanctuary workshop in Chapter 22 are optional: you can start Chapter 23 directly after Part 2.
+    **Continue the same project:** Part 3 expands the caves and is part of the main route. Parts 4–6 upgrade existing scenes, return the party to the Light World and deepen combat and shops. The larger sanctuary workshop in Chapter 22 can be saved for later.
 
     **Already know GameMaker?** Skim Part 1, then start at [The bedroom](your-game/the-bedroom.md). If you came to look up a particular mechanic, use the Reference or the chapters by topic.
 
@@ -114,7 +114,7 @@ After each successful checkpoint, save all assets, test from a fresh slot and co
 
 <span id="part-6-more-of-the-world-optional"></span>
 
-### 🧭 Part 3 — Expand Your Game (optional)
+### 🧭 Part 3 — Expand Your Game
 
 Continue from the save crystal in Glowing Caves. The first three chapters open connected caves, with downloadable sprites and placement diagrams. The fourth revisits the existing save room to add atmosphere instead of building another cave. Work through them in order. Test the complete expanded route before exporting it again.
 
@@ -127,12 +127,12 @@ Continue from the save crystal in Glowing Caves. The first three chapters open c
 
 ### 📙 Part 4 — Mastering the Overworld
 
-Now that you have a working game, deepen its overworld mechanics. The examples in Chapters 23 and 24 return to the existing living room and meeting cave. Chapter 22 is a separate, optional larger-room workshop; you can revisit it later for tile layers and camera practice. The extra caves from Part 3 are optional.
+Now that you have a working game, deepen its overworld mechanics. The examples in Chapters 23 and 24 return to the existing living room and meeting cave. Chapter 22 is a separate larger-room workshop; you can postpone it for tile layers and camera practice. Complete the Part 3 cave route before Chapter 25, which takes the party back to the Light World.
 
 * **[A larger room: the sanctuary](overworld/your-first-room.md)** — layers, walls, painting tiles, a sign, an NPC with memory, a glowing prophecy mural, triggers and a doorway
 * **[NPCs and advanced dialogue](overworld/npcs-and-dialogue.md)** — return to Grandma: choices, branching conversations, text effects and the timing of cutscene callbacks
 * **[Cutscenes and camera](overworld/cutscenes.md)** — the event queue, moving characters, a first scripted scene, and camera choreography
-* **[Light World and Dark World](overworld/light-and-dark-world.md)** — what makes a room a Light World room, what changes there, `_light` sprites, and items that change with the world
+* **[Light World and Dark World](overworld/light-and-dark-world.md)** — enter the return portal at Forgotten Gate, build the bakery, and see how sprites, menu and items change with the world
 
 <span id="part-3-the-battle-system"></span>
 

@@ -1,7 +1,7 @@
 # Lighting and atmosphere
 
 !!! info "Before you begin"
-    Keep your working game from Chapter 20. In Forgotten Gate, cross the opened partition, face the shortcut door beneath the right arch at (270, 80), press ++z++ and choose **Glowing Caves**. Save at the crystal in a test slot. If you skipped the optional expansion, you can also do this chapter directly after Chapter 17: you need only the save room from Chapter 16.
+    Keep your working game from Chapter 20. In Forgotten Gate, cross the opened partition, face the shortcut door beneath the right arch at (270, 80), press ++z++ and choose **Glowing Caves**. Save at the crystal in a test slot.
 
 This time we will **improve an existing room**, rather than build another cave. Glowing Caves already has a save crystal, golden crystals on its back wall, and a comfortable space to rest. Let us make those crystals emit soft light, give the party a light that follows them, and add a little reflective pool that changes the atmosphere when approached.
 
@@ -30,11 +30,11 @@ Leave the new layer empty for now. The name **lighting** is only for organizatio
 
 ## Room plan — upgrade Glowing Caves
 
-The familiar right arch and shortcut door are shown below; if you skipped Chapters 18 and 20, leave them absent.
+The familiar right arch and shortcut door are shown below; complete Chapters 18 and 20 first.
 
 ![Finished Glowing Caves upgrade: existing warps, player marker, save crystal and shortcut; two static lights on the crystals, one moving light, water in the lower-left corner with a reflection manager and atmosphere trigger. The central bottom path stays clear.](../images/expansion/preview/lantern.svg)
 
-**Keep everything already in the room.** In particular, do not move the crystal at (160, 120), the left warp and marker 0, the optional right warp and marker 1, or the shortcut door from Chapter 20. If you built the separate lantern room from an earlier version of this chapter, you do not need it for the revised exercise.
+**Keep everything already in the room.** In particular, do not move the crystal at (160, 120), the left warp and marker 0, the right warp and marker 1, or the shortcut door from Chapter 20. If you built the separate lantern room from an earlier version of this chapter, you do not need it for the revised exercise.
 
 Here is everything we will add, in order:
 
