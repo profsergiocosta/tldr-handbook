@@ -2676,6 +2676,8 @@
 </tr>
 </tbody>
 </table>
+<p><img alt="Collision setup: one continuous o_block at (20, 140), scale 14 × 4, covering the entire 280 × 80 cliff. The twelve grip objects will overlap its centre in Step 4; do not split the block or cut a hole through it." src="../../images/expansion/preview/cliff-collision-and-grips.svg" /></p>
+<p><strong>Keep the cliff as one continuous collision block.</strong> The whole rock blocks normal walking, including the central route. In Step 4 you will place twelve separate grip objects <strong>on top of</strong> this same block; do not create a gap or add additional blocks around the grips.</p>
 <p>The player marker and land marker are <strong>two separate instances</strong>, even though they have the same position. The climb exit is a third object that you will add at this position in Step 4.</p>
 <p>The bottom exit is artwork above the bottom boundary; the warp will be on the walkable row above it. The cliff's collision prevents walking straight through the rock. Leave the top arch closed until the next chapter.</p>
 <h2 id="step-3-open-the-passage-from-glowing-caves">Step 3 — Open the passage from Glowing Caves<a class="headerlink" href="#step-3-open-the-passage-from-glowing-caves" title="Permanent link">&para;</a></h2>
@@ -2827,7 +2829,7 @@
 </tr>
 </tbody>
 </table>
-<p>Check the layer's instances: there must be <strong>12 actual <code>o_dev_climb_tile</code> objects</strong>, not just twelve visible grips drawn in <code>spr_p6_cliff</code>. The usual <code>o_block</code> instances remain in place. The engine searches for the objects themselves, rather than pixels in the artwork.</p>
+<p>Check the layer's instances: there must be <strong>12 actual <code>o_dev_climb_tile</code> objects</strong>, not just twelve visible grips drawn in <code>spr_p6_cliff</code>. Keep the single cliff <code>o_block</code> at (20, 140), scale 14 × 4, underneath all twelve grip instances. The 3 × 4 grip array occupies only the central 60 × 80 pixels of that continuous 280 × 80 collision rectangle. The engine searches for the objects themselves, not for pixels in the artwork.</p>
 <h3 id="4b-place-the-two-climb-landing-markers">4B — Place the two climb landing markers<a class="headerlink" href="#4b-place-the-two-climb-landing-markers" title="Permanent link">&para;</a></h3>
 <p>Select the <strong><code>Instances</code></strong> layer. Locate the <strong>object <code>o_dev_marker_climb</code></strong> and drag it in twice:</p>
 <table>
@@ -2923,7 +2925,7 @@
 </code></pre></div>
 <p>The spelling <code>item_key_claimbclaws</code> is the engine's existing constructor. This lets the party climb in Crystal Cliff without a new item, while preserving the original item-based rule elsewhere.</p>
 <p><img alt="Complete room_dark_climb after Step 4: twelve cyan grip objects, two pink trigger rectangles, top and bottom climb markers and the three coincident markers at the bottom." src="../../images/expansion/preview/climb.svg" /></p>
-<p>Compare the diagram with your Room Editor. The grips are on the cliff; the markers are on the walkable floor, outside the trigger rectangles. The bottom warp still returns to the save cave. The north arch remains closed until Chapter 19.</p>
+<p>Compare the diagram with your Room Editor. The blue outline marks the <strong>single, uninterrupted cliff collision block</strong>; each cyan square is one grip instance placed over it. The markers are on the walkable floor, outside the trigger rectangles. The bottom warp still returns to the save cave. The north arch remains closed until Chapter 19.</p>
 <h2 id="step-5-test-the-traversal">Step 5 — Test the traversal<a class="headerlink" href="#step-5-test-the-traversal" title="Permanent link">&para;</a></h2>
 <p>Run from GameMaker, or load your save in Glowing Caves.</p>
 <ul>
