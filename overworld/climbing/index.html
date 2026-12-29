@@ -1036,6 +1036,34 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Step 3 — Open the passage from Glowing Caves">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#3a-extend-the-existing-rest-room-artwork" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3A — Extend the existing rest room (artwork)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3b-connect-the-new-arch-to-crystal-cliff" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3B — Connect the new arch to Crystal Cliff
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -2272,6 +2300,34 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Step 3 — Open the passage from Glowing Caves">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#3a-extend-the-existing-rest-room-artwork" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3A — Extend the existing rest room (artwork)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3b-connect-the-new-arch-to-crystal-cliff" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3B — Connect the new arch to Crystal Cliff
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -2488,9 +2544,20 @@
 </table>
 <p>The bottom exit is artwork above the bottom boundary; the warp will be on the walkable row above it. The cliff's collision prevents walking straight through the rock. Leave the top arch closed until the next chapter.</p>
 <h2 id="step-3-open-the-passage-from-glowing-caves">Step 3 — Open the passage from Glowing Caves<a class="headerlink" href="#step-3-open-the-passage-from-glowing-caves" title="Permanent link">&para;</a></h2>
-<p>Open the existing <code>room_dark_rest</code>. <strong>Do not move</strong> the save crystal, the left warp, or the marker below the left tunnel. On <code>walls</code>, place <code>spr_p6_rest_arch</code> at (250, 20), over the right side of the back wall.</p>
-<p><img alt="The existing rest room with the original crystal and left return, plus the new right arch, warp and landing marker." src="../../images/expansion/preview/rest-extension.svg" /></p>
-<p>On <strong>Instances</strong>, add the following. Double-click each warp and set its Variables; leave the sounds empty as before.</p>
+<h3 id="3a-extend-the-existing-rest-room-artwork">3A — Extend the existing rest room (artwork)<a class="headerlink" href="#3a-extend-the-existing-rest-room-artwork" title="Permanent link">&para;</a></h3>
+<p>Open <strong><code>room_dark_rest</code></strong> in the Asset Browser. This is <strong>Glowing Caves</strong>, the fourth Dark World room you built in <a href="../../your-game/save-and-music/">Chapter 16 — A Save Point and Music</a>. It is not <code>room_dark_glowcave</code> (the mushroom cave), and you do not create another room.</p>
+<p>Your existing room should look like this: one arch on the left, a save crystal on the floor and a closed wall on the right.</p>
+<p><img alt="Original room_dark_rest, with a single left arch and the save crystal, before adding the new right arch." src="../../images/dark-world/preview/room_dark_rest_x3.png" width="480" /></p>
+<ol>
+<li>Keep the existing <strong><code>spr_dark_wall_4</code></strong> at <strong><code>(0, 0)</code></strong> on the <strong><code>walls</code></strong> asset layer. Do not replace or edit that 320 × 60 sprite.</li>
+<li>Use the separate <strong><a href="../../images/expansion/spr_p6_rest_arch.png"><code>spr_p6_rest_arch.png</code></a></strong> from the ZIP in Step 1. If you have not imported it yet, create a Sprite named <strong><code>spr_p6_rest_arch</code></strong>, import the PNG, and set its origin to <strong>Top Left (0, 0)</strong>. Its size is <strong>40 × 40</strong>.</li>
+<li>Select <strong><code>walls</code></strong> in the Room Editor and drag <code>spr_p6_rest_arch</code> from the Asset Browser into the room, <strong>on top of</strong> the existing wall sprite. Set <strong>X = <code>250</code></strong>, <strong>Y = <code>20</code></strong>, and <strong>scale = <code>1 × 1</code></strong>. X = 250 is not on the 20-pixel grid: disable Snap to Grid or enter the position in the Inspector. If the new arch is hidden, make sure it is drawn in front of the old wall on the asset layer.</li>
+<li>Leave the save crystal, original left warp, player marker, landing marker 0 and all four <code>o_block</code> instances unchanged. The added arch is only artwork; keep the back wall collision intact.</li>
+</ol>
+<p>At this point the room has a new right arch, but it does not lead anywhere yet. In the plan below, the <strong>gold outline</strong> marks the added sprite.</p>
+<p><img alt="room_dark_rest after the extension: the new spr_p6_rest_arch at (250, 20), the new right warp at (250, 60), and landing marker 1 at (270, 100)." src="../../images/expansion/preview/rest-extension.svg" /></p>
+<h3 id="3b-connect-the-new-arch-to-crystal-cliff">3B — Connect the new arch to Crystal Cliff<a class="headerlink" href="#3b-connect-the-new-arch-to-crystal-cliff" title="Permanent link">&para;</a></h3>
+<p>The right arch is 40 pixels wide, so the new warp is two 20-pixel tiles wide. Put it on the floor immediately below the arch, not inside the solid back wall. On <strong>Instances</strong>, add the following two <code>o_trigger_warp</code> instances, one in each room. Double-click each warp and set its Variables; leave the sounds empty as before.</p>
 <table>
 <thead>
 <tr>
@@ -2521,7 +2588,37 @@
 </tr>
 </tbody>
 </table>
-<p>The destination markers are already ID 0 at (160, 260) in Crystal Cliff, and <strong>new ID 1 at (270, 100)</strong> in the rest room. Add that new <code>o_dev_marker_land</code> now. The engine searches for the ID in the destination room, not the room you are leaving.</p>
+<p>The landing marker in Crystal Cliff was already placed in Step 2. Add <strong>one new</strong> <code>o_dev_marker_land</code> on <strong>Instances</strong> in <code>room_dark_rest</code> at <strong>(270, 100)</strong> and set <strong><code>m_id = 1</code></strong>. Do not renumber the original marker 0. The engine looks for the ID in the destination room, not the room you are leaving.</p>
+<table>
+<thead>
+<tr>
+<th>Room</th>
+<th>Landing marker position</th>
+<th style="text-align: right;"><code>m_id</code></th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>room_dark_rest</code></td>
+<td>(50, 100)</td>
+<td style="text-align: right;">0</td>
+<td>Keep the original</td>
+</tr>
+<tr>
+<td><code>room_dark_rest</code></td>
+<td>(270, 100)</td>
+<td style="text-align: right;">1</td>
+<td>Add this marker</td>
+</tr>
+<tr>
+<td><code>room_dark_climb</code></td>
+<td>(160, 260)</td>
+<td style="text-align: right;">0</td>
+<td>Already added in Step 2</td>
+</tr>
+</tbody>
+</table>
 <p><strong>Test:</strong> walk through the right arch from the rest room. You arrive below the cliff. Walk down to return to the rest room's right arch. Walking north into the rock should not yet work.</p>
 <h2 id="step-4-make-the-rock-climbable">Step 4 — Make the rock climbable<a class="headerlink" href="#step-4-make-the-rock-climbable" title="Permanent link">&para;</a></h2>
 <p>First enable climbing for this room. In the engine's <code>o_world</code> <strong>Create</strong> event, find the existing <code>global.climbing_enabled</code> function. By default it requires the climbing claws key item, which the Part 2 game does not give the player. Replace only that function with:</p>
