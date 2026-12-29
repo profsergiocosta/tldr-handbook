@@ -2337,10 +2337,8 @@
 
 <h1 id="climbing-and-traversal">Climbing and traversal<a class="headerlink" href="#climbing-and-traversal" title="Permanent link">&para;</a></h1>
 <p>Part 6 continues <strong>Beyond the Door</strong>, the game you built in Part 5. We will extend its Dark World rather than start a new test project:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>Glowing Caves (save crystal) ↔ Crystal Cliff ↔ Corridor of Lights
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>                                  (this chapter)     (next chapter)
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>                                    ↔ Forgotten Gate ↔ Luminous Sanctuary
-</code></pre></div>
+<p><img alt="Map of the complete expansion. The existing Glowing Caves leads to Crystal Cliff (this chapter), then Corridor of Lights, Forgotten Gate and Luminous Sanctuary. An unlockable two-way shortcut connects Forgotten Gate back to Glowing Caves." src="../../images/expansion/preview/expansion-route.svg" /></p>
+<p><em>The planned route for Part 6. Start with Crystal Cliff; the later chapters open the remaining passages and finally the shortcut.</em></p>
 <div class="admonition note">
 <p class="admonition-title">Before you begin</p>
 <p>Keep your working Part 5 project and make a backup. The original rooms, Berto, Lumo, inventory, and save system stay in place. These optional chapters are checked against the engine source, but the new room layouts have not yet been play-tested in GameMaker. Use each test before moving on. If you followed the export chapter, the console remains available when running from the editor (see <a href="../../your-game/game-over-and-export/#step-6-the-console-only-while-you-build">Step 6</a>).</p>
@@ -2523,10 +2521,10 @@
 <p><strong>Test:</strong> walk through the right arch from the rest room. You arrive below the cliff. Walk down to return to the rest room's right arch. Walking north into the rock should not yet work.</p>
 <h2 id="step-4-make-the-rock-climbable">Step 4 — Make the rock climbable<a class="headerlink" href="#step-4-make-the-rock-climbable" title="Permanent link">&para;</a></h2>
 <p>First enable climbing for this room. In the engine's <code>o_world</code> <strong>Create</strong> event, find the existing <code>global.climbing_enabled</code> function. By default it requires the climbing claws key item, which the Part 5 game does not give the player. Replace only that function with:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>global.climbing_enabled = function() {
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>    return room == room_dark_climb
-<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>        || item_inventory_contains(item_key_claimbclaws);
-<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>};
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>global.climbing_enabled = function() {
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    return room == room_dark_climb
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>        || item_inventory_contains(item_key_claimbclaws);
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>};
 </code></pre></div>
 <p>The spelling <code>item_key_claimbclaws</code> is the engine's existing constructor. This lets the party climb in Crystal Cliff without a new item, while preserving the original item-based rule elsewhere.</p>
 <p><img alt="Climb tiles are grip points; automatic triggers start and finish climbing at each end." src="../../images/overworld/preview/climbing-wall-layout.svg" /></p>
