@@ -2,6 +2,14 @@
 
 Beyond the Corridor of Lights, an old gate blocks the party. A nearby switch opens it, revealing a slope and a shortcut to the save crystal in Glowing Caves. We will use ordinary collision, one persistent flag, and an engine-provided travel menu.
 
+![The route through the caves, with the unlockable shortcut from Forgotten Gate to the save crystal in Glowing Caves.](../images/expansion/preview/expansion-route.svg)
+
+## Why build a shortcut?
+
+The first time through these caves, the player follows the long route: climbing the cliff, crossing the corridor and opening the gate. Once the gate is open, the shortcut doors connect the Forgotten Gate directly to the familiar save room. From then on, the party can return in either direction without repeating those challenges.
+
+This is a **level-design** technique as well as a programming exercise. Unlocking a useful new connection rewards exploration and changes how the existing world can be traversed. In this chapter, the switch changes the gate's artwork and collision, a persistent flag remembers that it is open, and the shortcut provides fast travel between rooms.
+
 ![A shortcut selects a room and spawns the party at its player marker; an ordinary warp selects a numbered landing marker in the destination.](../images/overworld/preview/shortcut-versus-warp.svg)
 
 ## Step 1 — Build the Forgotten Gate

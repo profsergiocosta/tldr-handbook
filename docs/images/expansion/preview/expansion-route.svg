@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 288" role="img" aria-labelledby="title desc">
+  <title id="title">The Dark World expansion route</title>
+  <desc id="desc">Glowing Caves connects to Crystal Cliff, Corridor of Lights, Forgotten Gate and Luminous Sanctuary through two-way passages. After opening the gate, a two-way shortcut links Forgotten Gate directly to Glowing Caves.</desc>
+  <defs>
+    <marker id="normal" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L8 4L0 8Z" fill="#a8a4b8"/></marker>
+    <marker id="shortcut" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L8 4L0 8Z" fill="#80e2ad"/></marker>
+  </defs>
+  <rect x="1" y="1" width="338" height="286" rx="11" fill="#191624"/>
+  <g font-family="system-ui, sans-serif" text-anchor="middle">
+    <g fill="none" stroke="#a8a4b8" stroke-width="1.7" marker-start="url(#normal)" marker-end="url(#normal)">
+      <path d="M157 44H184"/>
+      <path d="M256 77V107"/>
+      <path d="M184 142H157"/>
+      <path d="M84 175V208"/>
+    </g>
+    <path d="M84 77V107" stroke="#80e2ad" stroke-width="2" stroke-dasharray="4 3" fill="none" marker-start="url(#shortcut)" marker-end="url(#shortcut)"/>
+    <text x="95" y="96" fill="#b0f2c8" font-size="10" font-weight="650" text-anchor="start">Shortcut</text>
+    <g fill="#322747" stroke="#9177b6" stroke-width="1.2">
+      <rect x="12" y="11" width="144" height="65" rx="6"/>
+      <rect x="184" y="11" width="144" height="65" rx="6"/>
+      <rect x="184" y="109" width="144" height="65" rx="6"/>
+      <rect x="12" y="210" width="144" height="65" rx="6"/>
+    </g>
+    <rect x="12" y="109" width="144" height="65" rx="6" fill="#45351d" stroke="#e4b85e" stroke-width="1.2"/>
+    <g fill="#f8f2ff" font-size="12" font-weight="700">
+      <text x="84" y="31">Glowing Caves</text>
+      <text x="256" y="31">Crystal Cliff</text>
+      <text x="256" y="129">Corridor of Lights</text>
+      <text x="84" y="129" fill="#fff0cb">Forgotten Gate</text>
+      <text x="84" y="230">Luminous Sanctuary</text>
+    </g>
+    <g fill="#dcd1e9" font-size="10.5">
+      <text x="84" y="47">Save crystal</text>
+      <text x="84" y="63">Part 5</text>
+      <text x="256" y="47">Climbing</text>
+      <text x="256" y="63">Chapter 29</text>
+      <text x="256" y="145">Chases and dodging</text>
+      <text x="256" y="161">Chapter 30</text>
+      <text x="84" y="145" fill="#fff0cb">Switch and gate</text>
+      <text x="84" y="161" fill="#fff0cb">Chapter 31</text>
+      <text x="84" y="246">Lighting and atmosphere</text>
+      <text x="84" y="262">Chapter 32</text>
+    </g>
+    <g text-anchor="start" font-size="10.5" fill="#e5deed">
+      <path d="M184 220H207" stroke="#a8a4b8" stroke-width="1.8" marker-start="url(#normal)" marker-end="url(#normal)"/>
+      <text x="214" y="224">Normal passage</text>
+      <path d="M184 246H207" stroke="#80e2ad" stroke-width="2" stroke-dasharray="4 3" marker-start="url(#shortcut)" marker-end="url(#shortcut)"/>
+      <text x="214" y="244">Shortcut after</text>
+      <text x="214" y="257">opening the gate</text>
+    </g>
+  </g>
+</svg>
