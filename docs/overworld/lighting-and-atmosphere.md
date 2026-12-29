@@ -79,16 +79,16 @@ The golden crystals on the wall and the save point are already drawn. They do no
 
 Select the **lighting** Instance Layer you created at the [start of this chapter](#2a-create-one-extra-layer).
 
-Find the existing object **`o_lb_dl_light_source`** in the Asset Browser. Drag it into the **lighting** layer **twice**. Enter the exact positions and scales in each instance's Inspector. For Y = 110, turn off snapping or type the value directly.
+Find the existing object **`o_lb_dl_light_source`** in the Asset Browser. Drag it into the **lighting** layer **twice**. Enter the exact positions in each instance's Inspector. For Y = 110, turn off snapping or type the value directly. The Instance Creation Code below sets the sprite and scale when the room runs.
 
 | Source | Position | Scale X × Y | Approximate light diameter |
 |---|---|---|---|
 | Wall crystal cluster | (160, 40) | 0.7 × 0.7 | 90 pixels (128 × 0.7) |
 | Save crystal | (160, 110) | 1 × 1 | 128 pixels |
 
-In the **Variables** panel of **each placed instance**, set `sprite_index` to the asset `spr_p6_light_soft`. Leave `parallax_x = 1` and `parallax_y = 1`, and keep the default white colour and full alpha. The visible circle will be centered on the specified coordinates, even if the editor initially shows the helper's default square sprite.
+**Configure both lights through Instance Creation Code.** Select or double-click the first placed instance in the Room Editor, then open its **Creation Code** editor (the selected room instance's code, not a new Create event on the object itself).
 
-If you prefer to enter the settings in code, the equivalent **Instance Creation Code** for the wall light is:
+**Wall crystal cluster — instance at (160, 40):**
 
 ```gml
 sprite_index = spr_p6_light_soft;
@@ -96,7 +96,20 @@ image_xscale = 0.7;
 image_yscale = 0.7;
 ```
 
-For the save crystal light, use `1` for both scales. Use either the Inspector or the instance code; no new object or additional Create event is required.
+Select the second instance and open **its own** Creation Code.
+
+**Save crystal — instance at (160, 110):**
+
+```gml
+sprite_index = spr_p6_light_soft;
+image_xscale = 1;
+image_yscale = 1;
+```
+
+Leave `parallax_x = 1` and `parallax_y = 1` in Variables, and keep the default white colour and full alpha. No new object or additional Create event is required. The light sprite's centred origin puts the circle around the instance's position.
+
+!!! warning "Use Creation Code, not just Variables"
+    During testing, setting `sprite_index` only in the Variables panel left the light using the default square helper sprite at runtime, revealing a small square around the crystal instead of a soft circle. Assigning the sprite explicitly in Instance Creation Code fixed it. The exact initialization cause may depend on the GameMaker version; the important distinction is that the assignment above runs when the placed instance is created. A square helper icon in the Room Editor is normal; a square cutout in the running game is not.
 
 ![Static light placement: the first source is centered on the wall crystals, and the second just above the existing save point's feet-origin. The dashed circles show their approximate extent, not a hard boundary.](../images/expansion/preview/rest-static-lights.svg)
 
@@ -229,7 +242,7 @@ The standard party actor creates the separate `o_eff_lighting_controller` automa
 
 | Symptom | Check |
 |---|---|
-| A light shows as a white square | Ensure the source uses `spr_p6_light_soft`, has a transparent background and stays invisible; do not place the light cookie on walls. |
+| A light reveals a small square instead of a soft circle | Check the **Instance Creation Code** on each placed light: explicitly assign `sprite_index = spr_p6_light_soft;` and set its scale. Do not rely only on the Variables panel. Keep the light cookie transparent and the source object invisible. |
 | The fixed light is offset | Use Middle Centre (64, 64) on the cookie, and enter the precise instance coordinates. |
 | The moving light stays still | Check the child's Parent, inherited Create event and separate **End Step** event. |
 | No reflection appears | Use `o_reflection_manager` on Instances at (40, 160), scale 4 × 2; keep its Draw event enabled and the actor's `can_reflect` true. |
