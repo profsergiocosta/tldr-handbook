@@ -1154,7 +1154,7 @@
   <span class="md-ellipsis">
     
   
-    Ch 23: NPCs and Dialogue
+    Ch 23: NPCs and Advanced Dialogue
   
 
     
@@ -2704,7 +2704,7 @@
 <h1 id="cutscenes-and-camera">Cutscenes and camera<a class="headerlink" href="#cutscenes-and-camera" title="Permanent link">&para;</a></h1>
 <div class="admonition info">
 <p class="admonition-title">Before you begin</p>
-<p>Keep your working game, including the meeting cave from Chapter 12 and the sanctuary from Chapters 22–23. We will upgrade the original recruitment scene using a separate fresh test slot with Berto absent. The sanctuary is available for optional practice with camera movement.</p>
+<p>Keep your working game, including the meeting cave from Chapter 12. We will upgrade the original recruitment scene using a separate fresh test slot with Berto absent. The sanctuary from Chapter 22 is not required for the main exercise; it is available for optional practice with camera movement.</p>
 </div>
 <p>In tlDR Engine, cinematic sequences are not hardcoded timers or complex timeline assets. They are built using an asynchronous <strong>event queue</strong> (<code>scripts/cutscenes/cutscenes.gml</code>). You queue up a list of actions — dialogues, actor movements, sound effects, camera pans, variable changes — and the engine starts them in queue order, waiting for events that have a resume condition. Instantaneous events can finish within the same callback.</p>
 <p>This chapter explains the queue, revisits Berto's first meeting to build a more cinematic version, and then explores building blocks for bigger scenes. The full lists of functions and arguments are in the <a href="../../reference/cutscene-functions/">cutscene reference</a>.</p>

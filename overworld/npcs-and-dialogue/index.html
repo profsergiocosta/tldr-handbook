@@ -30,7 +30,7 @@
     
     
       
-        <title>Ch 23: NPCs and Dialogue - The tlDR Engine Handbook</title>
+        <title>Ch 23: NPCs and Advanced Dialogue - The tlDR Engine Handbook</title>
       
     
     
@@ -77,7 +77,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#npcs-and-dialogue" class="md-skip">
+        <a href="#npcs-and-advanced-dialogue" class="md-skip">
           Skip to content
         </a>
       
@@ -113,7 +113,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Ch 23: NPCs and Dialogue
+              Ch 23: NPCs and Advanced Dialogue
             
           </span>
         </div>
@@ -1163,7 +1163,7 @@
   <span class="md-ellipsis">
     
   
-    Ch 23: NPCs and Dialogue
+    Ch 23: NPCs and Advanced Dialogue
   
 
     
@@ -1181,7 +1181,7 @@
   <span class="md-ellipsis">
     
   
-    Ch 23: NPCs and Dialogue
+    Ch 23: NPCs and Advanced Dialogue
   
 
     
@@ -1247,6 +1247,56 @@
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="An NPC">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#step-1-reopen-the-existing-grandma" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 1 — Reopen the existing Grandma
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-2-let-the-player-decide" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 2 — Let the player decide
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-3-understand-the-choice-and-the-two-queues" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 3 — Understand the choice and the two queues
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-4-test-the-story-not-just-the-menu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 4 — Test the story, not just the menu
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -2316,6 +2366,56 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="An NPC">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#step-1-reopen-the-existing-grandma" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 1 — Reopen the existing Grandma
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-2-let-the-player-decide" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 2 — Let the player decide
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-3-understand-the-choice-and-the-two-queues" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 3 — Understand the choice and the two queues
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-4-test-the-story-not-just-the-menu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 4 — Test the story, not just the menu
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -2401,12 +2501,15 @@
 
 
 
-<h1 id="npcs-and-dialogue">NPCs and dialogue<a class="headerlink" href="#npcs-and-dialogue" title="Permanent link">&para;</a></h1>
+<h1 id="npcs-and-advanced-dialogue">NPCs and advanced dialogue<a class="headerlink" href="#npcs-and-advanced-dialogue" title="Permanent link">&para;</a></h1>
 <div class="admonition info">
 <p class="admonition-title">Before you begin</p>
-<p>Use the existing sanctuary guide and sign from Chapter 22. Keep their object definitions; replace or temporarily alter the instance code only for the exercise.</p>
+<p>Keep the game completed in Part 2. This chapter uses <strong>Grandma in the living room</strong> from <a href="../../your-game/leaving-home/#step-5-grandma">Chapter 8</a>, and keeps the front door from <a href="../../your-game/the-fall/">Chapter 9</a>. The caves from Part 3 and the sanctuary from Chapter 22 are <strong>not required</strong>. Back up your project and use a fresh test save: an existing save that already has the house key will correctly skip the new choice.</p>
 </div>
-<p>Everything the player can talk to, read or open goes through one mechanism. Learn it once and signs, NPCs, chests and examinable scenery all work the same way.</p>
+<p>In the original version of <em>Beyond the Door</em>, Grandma gives Kris the house key as soon as they speak. Now she will ask whether Kris wants to buy bread. Accepting gives the key; refusing leaves the front door locked and lets the player ask again.</p>
+<p>We already used signs, NPCs, talking sprites and memory flags in the house, and portraits in the meeting cave. We will deepen those ideas rather than build another room. The new concepts are <strong>player choices, branching dialogue, and when to evaluate a choice inside a cutscene</strong>.</p>
+<p><img alt="The existing living room with Grandma in her armchair, the couch and two doors" src="../../images/living-room/preview/room_living_room_x3.png" /></p>
+<p>Keep the same room, sprites and objects. Only Grandma's conversation changes.</p>
 <h2 id="how-interaction-works">How interaction works<a class="headerlink" href="#how-interaction-works" title="Permanent link">&para;</a></h2>
 <p>When the player presses the confirm key (<span class="keys"><kbd class="key-z">Z</kbd></span> or <span class="keys"><kbd class="key-enter">Enter</kbd></span>), the engine tests the character’s collision mask shifted <strong>ahead of itself</strong>, 2 to 14 pixels in the direction it is facing, for anything it can interact with (<code>objects/o_actor/Step_0.gml:98</code>). At the first offset with matches, eligible instances receive <strong>User Event 0</strong>. The character does not physically move during the scan.</p>
 <p><img alt="A directional interaction scan shifts the player mask forward, selects the first matching distance and dispatches User Event 0" src="../../images/overworld/preview/interaction-scan.svg" /></p>
@@ -2468,6 +2571,7 @@
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>method_call(interaction_code, interaction_args)
 </code></pre></div>
 <p>So the pattern is always the same: <strong>place the instance, fill in <code>interaction_code</code> in its Instance Creation Code.</strong></p>
+<p>Grandma is an <code>o_ow_npc</code>, which belongs to the first family. She changes frames while speaking but remains seated. An <code>o_actor_interactable</code> has the actor movement system and can face different directions if its sprite data is configured. Do not change Grandma's parent: she does not need actor movement. Berto's meeting in <a href="../cutscenes/">Chapter 24</a> demonstrates the difference between animating a stationary NPC and moving an actor.</p>
 <h2 id="a-sign">A sign<a class="headerlink" href="#a-sign" title="Permanent link">&para;</a></h2>
 <p><code>o_ow_sign</code> is the minimum case. Its whole implementation is:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>// objects/o_ow_sign/Create_0.gml
@@ -2476,41 +2580,119 @@
 <a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>// objects/o_ow_sign/Other_10.gml
 <a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>dialogue_start(text)
 </code></pre></div>
-<p>So all you do in the room is set the text:</p>
+<p>You used this in the bedroom with the bed and in the living room with the couch. The following is an example of what goes in the couch instance's <strong>Creation Code</strong> (no need to change it for Grandma's exercise):</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>// Instance Creation Code
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>text = "{col(y)}* Welcome to the test square.{col(w)}{p}{e}"
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>text = "{col(y)}* (Someone left a cushion with a sun on it.){reset_col}{p}{e}"
 </code></pre></div>
 <h2 id="an-npc">An NPC<a class="headerlink" href="#an-npc" title="Permanent link">&para;</a></h2>
-<p>Use the existing sanctuary guide from the preceding chapter for this exercise.
-Replace its Instance Creation Code rather than adding a second NPC at the same
-position. The example below uses a different memory key, so it demonstrates a
-new conversation. To restore the earlier conversation, restore its original
-code from the preceding chapter after the experiment.</p>
-<p><code>o_ow_npc</code> inherits from <code>o_ow_interactable</code> and adds a talking animation: while <code>talking</code> is true it plays its sprite, and when the text stops it returns to frame 0 (<code>objects/o_ow_npc/Step_0.gml</code>).</p>
-<p>For anything beyond a single line, open a <strong>cutscene</strong>:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>// Instance Creation Code of an o_ow_npc
-<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>interaction_code = function() {
-<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>    cutscene_create()
-<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>
-<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>    if memory_get("npcs", "sanctuary_guide")
-<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>        cutscene_dialogue("{char(gerson, 1)}* You again?{p}{e}")
-<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>    else {
-<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a>        cutscene_dialogue("{char(gerson, 0)}* Hello, stranger.{p}{e}")
-<a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a>        cutscene_func(memory_set, ["npcs", "sanctuary_guide", true])
-<a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a>    }
-<a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a>
-<a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a>    cutscene_play()
-<a id="__codelineno-5-13" name="__codelineno-5-13" href="#__codelineno-5-13"></a>}
+<h3 id="step-1-reopen-the-existing-grandma">Step 1 — Reopen the existing Grandma<a class="headerlink" href="#step-1-reopen-the-existing-grandma" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Open <strong><code>room_living_room</code></strong> in the Room Editor.</li>
+<li>On <strong><code>Instances</code></strong>, select the existing <strong><code>o_living_grandma</code></strong> at <strong>(240, 190)</strong> (the armchair). Keep her sprite, mask, parent <code>o_ow_npc</code> and position.</li>
+<li>Double-click that instance and open <strong>Creation Code</strong>. Keep a copy of her old code before replacing it in Step 2. Do not create new Create or Step events in the Object Editor.</li>
+<li>Leave <strong><code>o_living_front_door</code></strong>, the bedroom warp and every other instance unchanged.</li>
+</ol>
+<p><img alt="The living room from Chapter 8, with Grandma at (240, 190), the couch, the bedroom warp and the front door" src="../../images/living-room/preview/living-room-layout-plan.svg" /></p>
+<p>The old conversation used <code>memory_get("house", "got_key")</code> to decide between a first conversation and a reminder. We will keep exactly that key. The front door already reads it, so the new conversation controls the existing progression without changing Chapter 9.</p>
+<h3 id="step-2-let-the-player-decide">Step 2 — Let the player decide<a class="headerlink" href="#step-2-let-the-player-decide" title="Permanent link">&para;</a></h3>
+<p>Replace the <strong>entire Instance Creation Code</strong> of Grandma in the living room with this:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>// room_living_room, o_living_grandma: Instance Creation Code
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>link_id = 1;
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>interaction_code = function() {
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>    // A — Start the conversation.
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>    cutscene_create();
+<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>    cutscene_player_canmove(false);
+<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a>
+<a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a>    if memory_get("house", "got_key") {
+<a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a>        // The key has already been given, so no choice is needed.
+<a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a>        cutscene_dialogue("{link(1)}* The bakery closes at noon, dear.");
+<a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a>        cutscene_player_canmove(true);
+<a id="__codelineno-5-13" name="__codelineno-5-13" href="#__codelineno-5-13"></a>        cutscene_play();
+<a id="__codelineno-5-14" name="__codelineno-5-14" href="#__codelineno-5-14"></a>        return;
+<a id="__codelineno-5-15" name="__codelineno-5-15" href="#__codelineno-5-15"></a>    }
+<a id="__codelineno-5-16" name="__codelineno-5-16" href="#__codelineno-5-16"></a>
+<a id="__codelineno-5-17" name="__codelineno-5-17" href="#__codelineno-5-17"></a>    // B — Ask, then show the two choices in their own box.
+<a id="__codelineno-5-18" name="__codelineno-5-18" href="#__codelineno-5-18"></a>    cutscene_dialogue([
+<a id="__codelineno-5-19" name="__codelineno-5-19" href="#__codelineno-5-19"></a>        "{link(1)}* Good morning, sleepyhead!",
+<a id="__codelineno-5-20" name="__codelineno-5-20" href="#__codelineno-5-20"></a>        "* Could you buy bread at the bakery for me?",
+<a id="__codelineno-5-21" name="__codelineno-5-21" href="#__codelineno-5-21"></a>        "{unlink(1)}{choice(`Of course!`, `Not now`)}"
+<a id="__codelineno-5-22" name="__codelineno-5-22" href="#__codelineno-5-22"></a>    ], "{e}");
+<a id="__codelineno-5-23" name="__codelineno-5-23" href="#__codelineno-5-23"></a>
+<a id="__codelineno-5-24" name="__codelineno-5-24" href="#__codelineno-5-24"></a>    // C — Read the answer only when the choice dialogue has closed.
+<a id="__codelineno-5-25" name="__codelineno-5-25" href="#__codelineno-5-25"></a>    cutscene_func(function() {
+<a id="__codelineno-5-26" name="__codelineno-5-26" href="#__codelineno-5-26"></a>        cutscene_create();
+<a id="__codelineno-5-27" name="__codelineno-5-27" href="#__codelineno-5-27"></a>
+<a id="__codelineno-5-28" name="__codelineno-5-28" href="#__codelineno-5-28"></a>        if global.temp_choice == 0 {
+<a id="__codelineno-5-29" name="__codelineno-5-29" href="#__codelineno-5-29"></a>            cutscene_dialogue([
+<a id="__codelineno-5-30" name="__codelineno-5-30" href="#__codelineno-5-30"></a>                "{link(1)}* Wonderful!",
+<a id="__codelineno-5-31" name="__codelineno-5-31" href="#__codelineno-5-31"></a>                "* Here is the {col(y)}house key{reset_col}.",
+<a id="__codelineno-5-32" name="__codelineno-5-32" href="#__codelineno-5-32"></a>                "* Don't lose it."
+<a id="__codelineno-5-33" name="__codelineno-5-33" href="#__codelineno-5-33"></a>            ]);
+<a id="__codelineno-5-34" name="__codelineno-5-34" href="#__codelineno-5-34"></a>            cutscene_func(memory_set, ["house", "got_key", true]);
+<a id="__codelineno-5-35" name="__codelineno-5-35" href="#__codelineno-5-35"></a>        }
+<a id="__codelineno-5-36" name="__codelineno-5-36" href="#__codelineno-5-36"></a>        else {
+<a id="__codelineno-5-37" name="__codelineno-5-37" href="#__codelineno-5-37"></a>            cutscene_dialogue("{link(1)}* All right, dear.{s(10)} Come back when you're ready.");
+<a id="__codelineno-5-38" name="__codelineno-5-38" href="#__codelineno-5-38"></a>        }
+<a id="__codelineno-5-39" name="__codelineno-5-39" href="#__codelineno-5-39"></a>
+<a id="__codelineno-5-40" name="__codelineno-5-40" href="#__codelineno-5-40"></a>        // D — Finish either branch and return control.
+<a id="__codelineno-5-41" name="__codelineno-5-41" href="#__codelineno-5-41"></a>        cutscene_player_canmove(true);
+<a id="__codelineno-5-42" name="__codelineno-5-42" href="#__codelineno-5-42"></a>        cutscene_play();
+<a id="__codelineno-5-43" name="__codelineno-5-43" href="#__codelineno-5-43"></a>    });
+<a id="__codelineno-5-44" name="__codelineno-5-44" href="#__codelineno-5-44"></a>
+<a id="__codelineno-5-45" name="__codelineno-5-45" href="#__codelineno-5-45"></a>    cutscene_play();
+<a id="__codelineno-5-46" name="__codelineno-5-46" href="#__codelineno-5-46"></a>};
 </code></pre></div>
-<p><code>cutscene_create()</code> starts a list of things to happen, each <code>cutscene_*</code> call adds one (a dialogue box, a function call, a pause), and <code>cutscene_play()</code> runs the list in order. <a href="../cutscenes/">Cutscenes and camera</a> builds a full scene with them, and the <a href="../../reference/cutscene-functions/">cutscene reference</a> lists the functions.</p>
-<p><code>memory_get</code> / <code>memory_set</code> read and write flags by category and identifier. A descriptive, unique string such as <code>"sanctuary_guide"</code> keeps the key stable even if you replace the room instance. This flag is set after the first dialogue finishes; it persists across room visits and is included when you save the game.</p>
-<p><img alt="First conversation sets a memory flag after dialogue, later conversations read the same key and take another branch" src="../../images/overworld/preview/npc-memory.svg" /></p>
-<div class="admonition tip">
-<p class="admonition-title">Linking the talking animation</p>
-<p>The <code>{link(...)}</code> markup tag ties the typing text to an NPC so it animates while speaking, and <code>{unlink(...)}</code> stops it. See <code>objects/o_text_typer/Other_10.gml:182</code>.</p>
+<p>This is an upgrade to the game, not a second Grandma. The new code replaces the old conversation; leave it in place after testing.</p>
+<h3 id="step-3-understand-the-choice-and-the-two-queues">Step 3 — Understand the choice and the two queues<a class="headerlink" href="#step-3-understand-the-choice-and-the-two-queues" title="Permanent link">&para;</a></h3>
+<p><strong>A — Already have the key?</strong> The flag is checked at the start, just as in Chapter 8. If it is true, Grandma gives the reminder and the function returns after launching that short scene. If not, the scene continues to B.</p>
+<p><strong>B — Present the choice.</strong> The array supplies two spoken boxes and then one choice-only box. Every array entry except the last gets a <code>{p}{c}</code> between it and the next one (wait for confirm, then clear). In the last entry, <code>{unlink(1)}</code> disconnects the animation link before the engine draws the menu. Move left or right and confirm with <span class="keys"><kbd class="key-z">Z</kbd></span>.</p>
+<table>
+<thead>
+<tr>
+<th>Menu position</th>
+<th>Option</th>
+<th style="text-align: right;"><code>global.temp_choice</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Left</td>
+<td>Of course!</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Right</td>
+<td>Not now</td>
+<td style="text-align: right;">1</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition important">
+<p class="admonition-title">End a choice dialogue with <code>{e}</code></p>
+<p>The second argument to <code>cutscene_dialogue</code> is the postfix. For a choice as the final page, use <code>"{e}"</code>, not the normal <code>"{p}{e}"</code>: the menu itself already waits for confirmation. Keep the third argument at its default, <code>true</code>, so the cutscene does not continue until the dialogue has closed. The engine creates the menu in <code>objects/o_text_typer/Other_10.gml:215-227</code> and records the selected index in <code>objects/o_text_choicer/Destroy_0.gml:8</code>.</p>
 </div>
+<p><strong>C — React to the answer.</strong> This is the new programming concept. <code>cutscene_func(function() { ... })</code> queues a callback, rather than running its body immediately. By the time the callback runs, the menu has recorded the selected option. Inside it, create a <strong>new cutscene</strong> containing the appropriate reply. This is the same pattern used by the engine's example sale sign (<code>objects/o_ex_ow_sale_sign/Create_0.gml:3-15</code>).</p>
+<p><img alt="Conversation flow: the existing house-key flag decides whether to ask; the chosen index decides whether to give the key or let the player try again" src="../../images/overworld/preview/npc-memory.svg" /></p>
+<p>The first queue asks the question and waits for an answer; the second queue delivers the response. The short reminder path needs only one queue. A plain <code>if global.temp_choice == 0</code> immediately after queuing the question would read an old value, before the player has chosen anything.</p>
+<p><strong>D — Finish cleanly.</strong> The player was explicitly frozen at the beginning, so both endings must restore movement. The refusal does not set a flag; the next press of <span class="keys"><kbd class="key-z">Z</kbd></span> offers the question again. Acceptance queues <code>memory_set</code> after the gift dialogue finishes, just as before. The key is a story flag here, not a new inventory item.</p>
+<div class="admonition warning">
+<p class="admonition-title">Do not restore movement in the first queue after the callback</p>
+<p>The callback starts a new scene with its own waiting period. The first queue can finish immediately after launching it. Restore movement only in the second queue (or in the separate already-has-key path). Otherwise you can release the explicit movement lock too early.</p>
+</div>
+<h3 id="step-4-test-the-story-not-just-the-menu">Step 4 — Test the story, not just the menu<a class="headerlink" href="#step-4-test-the-story-not-just-the-menu" title="Permanent link">&para;</a></h3>
+<p>Run from a <strong>fresh test save/new game</strong>, before receiving the house key. Room Select changes the current room but does not clear saved flags, so a later save is not a valid test of the initial choice.</p>
+<ol>
+<li>Walk from the bedroom to the living room and try the front door. It should be locked.</li>
+<li>Face Grandma and press <span class="keys"><kbd class="key-z">Z</kbd></span>. Read the question. The two choices appear in a separate box; use the arrow keys and <span class="keys"><kbd class="key-z">Z</kbd></span> to choose <strong>Not now</strong>.</li>
+<li>Read the reply, then walk around to confirm control has returned. The front door must still be locked. Speak to Grandma again: the choice should reappear.</li>
+<li>Choose <strong>Of course!</strong>. Read the key-gift text to the end. Grandma's mouth should move while her lines type and stop at pauses for confirmation.</li>
+<li>Talk again: only the bakery reminder appears. Visit the bedroom and return to the living room: she still remembers giving you the key.</li>
+<li>Face the front door and press <span class="keys"><kbd class="key-z">Z</kbd></span>. If Chapter 9 is installed, the regular door-opening and fall scene should play. No change to its code was needed.</li>
+</ol>
+<p>Once this works, use the existing save point later in the game to save your progress. An existing save that already has the key correctly takes the reminder path; this upgrade does not invalidate it.</p>
 <h2 id="dialogue-markup">Dialogue markup<a class="headerlink" href="#dialogue-markup" title="Permanent link">&para;</a></h2>
-<p>Text is not plain: it is a small language that the text typer reads as it types. Tags are written in braces. Five are enough to start:</p>
+<p>Text is not plain: it is a small language that the text typer reads as it types. Tags are written in braces. We used some of these in earlier chapters; here are the ones most useful for upgrading the conversation.</p>
 <table>
 <thead>
 <tr>
@@ -2524,6 +2706,10 @@ code from the preceding chapter after the experiment.</p>
 <td>wait for the player to press confirm</td>
 </tr>
 <tr>
+<td><code>{c}</code></td>
+<td>clear the current box and continue</td>
+</tr>
+<tr>
 <td><code>{e}</code></td>
 <td>end the dialogue</td>
 </tr>
@@ -2532,18 +2718,46 @@ code from the preceding chapter after the experiment.</p>
 <td>start a new line at the left margin</td>
 </tr>
 <tr>
-<td><code>{col(y)}</code> … <code>{col(w)}</code></td>
-<td>yellow text, then back to white</td>
+<td><code>{col(y)}</code> … <code>{reset_col}</code></td>
+<td>yellow text, then restore the previous colour</td>
 </tr>
 <tr>
 <td><code>{char(name, n)}</code></td>
 <td>the speaking character's face, expression <code>n</code></td>
 </tr>
+<tr>
+<td><code>{link(1)}</code> / <code>{unlink(1)}</code></td>
+<td>connect or disconnect Grandma's talking animation</td>
+</tr>
+<tr>
+<td><code>{choice(a, b)}</code></td>
+<td>show a two-option menu</td>
+</tr>
+<tr>
+<td><code>{s(10)}</code></td>
+<td>pause the typing for 10 frames</td>
+</tr>
+<tr>
+<td><code>{speed(2)}</code></td>
+<td>type one character every two frames (larger numbers are slower)</td>
+</tr>
+<tr>
+<td><code>{eff(wave,1,4)}</code> / <code>{eff_reset}</code></td>
+<td>apply a wave effect to subsequent characters, then stop applying it</td>
+</tr>
 </tbody>
 </table>
-<p>So <code>"{col(y)}* Welcome.{col(w)}{p}{e}"</code> is one box with a yellow line.</p>
+<p>The acceptance branch already highlights the house key with <code>{col(y)}</code> and restores the previous colour with <code>{reset_col}</code>. The refusal contains a timed pause, <code>{s(10)}</code>. Both are presentation choices, not new game states.</p>
 <p><img alt="Markup tokens set yellow, print a visible line, restore white, wait for confirm and end the dialogue" src="../../images/overworld/preview/dialogue-markup.svg" /></p>
+<p><strong>Optional experiment:</strong> in the acceptance branch, replace only its first dialogue line with this one; keep the remaining lines and the flag:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>"{link(1)}* {eff(wave,1,4)}Wonderful!{eff_reset}",
+</code></pre></div>
+<p>Or use <code>{speed(2)}</code> before a short phrase, followed by <code>{speed(1)}</code> to return to the normal typing interval. The next line should have no wave effect and the key should still be granted. These tags change text presentation, not the dialogue's decision logic.</p>
 <p>Every tag, the colour names and how to put a comma inside an argument are in the <a href="../../reference/dialogue-markup/">dialogue markup reference</a>.</p>
+<details class="note">
+<summary>Beyond two choices</summary>
+<p>The engine also provides <code>cutscene_choicer([...])</code>, which opens a choice box and waits by default. It accepts strings or <code>new text_typer_choice(...)</code> structs for custom colours and selectable/disabled entries. The menu maps indices 0–3 to left, right, up and down. The two-option <code>{choice(...)}</code> tag is sufficient for Grandma; a more complex menu can be useful for a quest or a vendor.</p>
+</details>
 <div class="admonition tip">
 <p class="admonition-title">Writing with accents?</p>
 <p>If your game is in Portuguese or another language with accents, do <a href="../../getting-started/fonts-and-accents/">Fonts and accents</a> before you write much dialogue: out of the box, accented letters simply vanish.</p>
@@ -2582,7 +2796,7 @@ code from the preceding chapter after the experiment.</p>
 </table>
 <p>Using the wrong one is a classic bug: <code>dialogue_start()</code> inside a battle opens the overworld box in the wrong place. In combat, always <code>encounter_scene_dialogue()</code>.</p>
 <h2 id="environmental-text-the-prophecy-mural-o_ow_prophecy">Environmental text: the prophecy mural (<code>o_ow_prophecy</code>)<a class="headerlink" href="#environmental-text-the-prophecy-mural-o_ow_prophecy" title="Permanent link">&para;</a></h2>
-<p>Murals and sacred inscriptions use <strong><code>o_ow_prophecy</code></strong>, which draws glowing text over a picture instead of in a dialogue box. It does not wait for the confirm key: it is invisible until the room's lighting is turned on with <code>lighting_on()</code>, usually from a trigger (<code>objects/o_ow_prophecy/Step_0.gml</code>). <a href="../your-first-room/#step-5-the-prophecy-mural">The sanctuary</a> builds one, step by step.</p>
+<p>Murals and sacred inscriptions use <strong><code>o_ow_prophecy</code></strong>, which draws glowing text over a picture instead of in a dialogue box. It does not wait for the confirm key: it is invisible until the room's lighting is turned on with <code>lighting_on()</code>, usually from a trigger (<code>objects/o_ow_prophecy/Step_0.gml</code>). <a href="../your-first-room/#step-5-the-prophecy-mural">The sanctuary</a> builds one, step by step. Leave it for later if you skipped Chapter 22; it is not part of Grandma’s conversation.</p>
 <h2 id="chests-and-other-props">Chests and other props<a class="headerlink" href="#chests-and-other-props" title="Permanent link">&para;</a></h2>
 <p><code>o_ow_chest</code> follows the same recipe: it is an <code>o_ow_interactable</code> that gives an item and remembers it was opened (<a href="../../systems/items-and-equipment/#step-4-place-a-treasure-chest-in-your-room-o_ow_chest">Items and equipment</a> places one). When you need a new kind of prop, the fastest route is:</p>
 <ol>
@@ -2621,8 +2835,28 @@ code from the preceding chapter after the experiment.</p>
 <td>a typo in the tag name; unknown commands are not errors</td>
 </tr>
 <tr>
-<td>The NPC forgets it met you</td>
-<td>the flag was never set, the identifiers do not match, or the game was reloaded from an earlier save</td>
+<td>Grandma never offers the choice</td>
+<td>your test save already has <code>house/got_key</code>; start a fresh test file</td>
+</tr>
+<tr>
+<td>The wrong response plays before a choice is made</td>
+<td>the condition was evaluated while building the first queue instead of in the callback; keep <code>cutscene_func(function() { ... })</code></td>
+</tr>
+<tr>
+<td>After selecting an option, another confirmation is needed before the reply</td>
+<td>the choice dialogue has the default <code>"{p}{e}"</code> postfix; replace it with <code>"{e}"</code></td>
+</tr>
+<tr>
+<td>Grandma moves her mouth while the choices are displayed</td>
+<td>put <code>{unlink(1)}</code> before the choice tag and <code>{link(1)}</code> at the start of her reply</td>
+</tr>
+<tr>
+<td>Kris cannot move after the reply</td>
+<td>the second queue is missing <code>cutscene_player_canmove(true)</code> or <code>cutscene_play()</code></td>
+</tr>
+<tr>
+<td>The front door opens after refusing, or stays locked after accepting</td>
+<td>confirm that you changed only Grandma and queued <code>memory_set</code> for <code>"house", "got_key", true</code> only on acceptance; an old save might already have the key</td>
 </tr>
 <tr>
 <td>Accents missing only in battle bubbles</td>
@@ -2632,11 +2866,12 @@ code from the preceding chapter after the experiment.</p>
 </table>
 <div class="admonition success">
 <p class="admonition-title">Checkpoint — Chapter 23</p>
-<p>Talk to the guide twice, leave and re-enter and try again; check portraits and the memory flag. Restore the earlier conversation if using these snippets as experiments. The sanctuary connection should still work.</p>
+<p>On a fresh test file, refuse first and verify that the front door is still locked. Then accept and read the gift to the end. Check that Grandma offers only the reminder after you revisit the living room, animation and controls work, and the existing door takes Kris into the Dark World. Keep the upgraded conversation.</p>
+<p>The exercise was checked against the engine's source; it still needs a play-through in GameMaker.</p>
 <p>Once this passes, <a href="../../getting-started/installation/#saving-your-progress">save a progress checkpoint</a>.</p>
 </div>
 <h2 id="next">Next<a class="headerlink" href="#next" title="Permanent link">&para;</a></h2>
-<p><a href="../cutscenes/">Cutscenes and camera</a>: a list of steps that makes characters move and talk in a scripted scene.</p>
+<p><a href="../cutscenes/">Cutscenes and camera</a>: return to the meeting cave and turn the original Berto recruitment into a scripted encounter with movement, expressions and sound. You can do the main exercise without the sanctuary.</p>
 
 
 

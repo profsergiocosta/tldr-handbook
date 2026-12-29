@@ -1154,7 +1154,7 @@
   <span class="md-ellipsis">
     
   
-    Ch 23: NPCs and Dialogue
+    Ch 23: NPCs and Advanced Dialogue
   
 
     
@@ -2314,7 +2314,7 @@
 
 
 <h1 id="reference-dialogue-markup">Reference: dialogue markup<a class="headerlink" href="#reference-dialogue-markup" title="Permanent link">&para;</a></h1>
-<p>Dialogue text is read by <code>o_text_typer</code> as it types. Tags are written in braces; the full list is in <code>objects/o_text_typer/Other_10.gml</code>. <a href="../../overworld/npcs-and-dialogue/#dialogue-markup">NPCs and dialogue</a> introduces the five you need first.</p>
+<p>Dialogue text is read by <code>o_text_typer</code> as it types. Tags are written in braces; the full list is in <code>objects/o_text_typer/Other_10.gml</code>. <a href="../../overworld/npcs-and-dialogue/#dialogue-markup">NPCs and dialogue</a> introduces the tags through Grandma’s branching conversation.</p>
 <h2 id="flow">Flow<a class="headerlink" href="#flow" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -2445,7 +2445,7 @@
 </tr>
 <tr>
 <td><code>{speed(n)}</code></td>
-<td>typing speed</td>
+<td>typing interval in frames per character (use positive integers; larger is slower)</td>
 </tr>
 <tr>
 <td><code>{mini(text, …)}</code></td>
@@ -2464,7 +2464,7 @@
 <tbody>
 <tr>
 <td><code>{choice(a, b, …)}</code></td>
-<td>present a choice box to the player</td>
+<td>present a choice box (up to four options); the selected zero-based index is written to <code>global.temp_choice</code> when the chooser closes</td>
 </tr>
 <tr>
 <td><code>{preset(name)}</code></td>
