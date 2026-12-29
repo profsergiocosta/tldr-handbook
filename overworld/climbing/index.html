@@ -1198,6 +1198,34 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Give Berto his own climbing appearance">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#import-the-ten-strips" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Import the ten strips
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#connect-the-sprites-to-berto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Connect the sprites to Berto
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
         
       </ul>
@@ -2568,6 +2596,34 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Give Berto his own climbing appearance">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#import-the-ten-strips" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Import the ten strips
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#connect-the-sprites-to-berto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Connect the sprites to Berto
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
         
       </ul>
@@ -2616,6 +2672,8 @@
 <p>Keep your working Part 2 project and make a backup. The original rooms, Berto, Lumo, inventory, and save system stay in place. These optional chapters are checked against the engine source, but the new room layouts have not yet been play-tested in GameMaker. Use each test before moving on. If you followed the export chapter, the console remains available when running from the editor (see <a href="../../your-game/game-over-and-export/#step-6-the-console-only-while-you-build">Step 6</a>).</p>
 </div>
 <h2 id="step-1-import-the-crystal-cliff-artwork">Step 1 — Import the Crystal Cliff artwork<a class="headerlink" href="#step-1-import-the-crystal-cliff-artwork" title="Permanent link">&para;</a></h2>
+<!-- example-zip: expansion-climbing -->
+
 <p><a class="md-button md-button--primary" href="../../downloads/expansion-climbing.zip">Download the Crystal Cliff sprites (ZIP)</a></p>
 <table>
 <thead>
@@ -3082,25 +3140,24 @@
 <p>Do not change the main game's story or save this temporary test over your progress. Reload your normal save afterwards. To make a custom game's protagonist Berto from the beginning, see <a href="../../reference/party-member/">Party members — the default party</a>; changing the first member in a chapter's <code>PARTY_NAMES</code> default affects new saves, not existing ones. The original Beyond the Door story still assumes Kris meets Berto later.</p>
 <h3 id="give-berto-his-own-climbing-appearance">Give Berto his own climbing appearance<a class="headerlink" href="#give-berto-his-own-climbing-appearance" title="Permanent link">&para;</a></h3>
 <p>Open the <strong>Create</strong> event of <code>o_actor_berto</code>, which you made in <a href="../../your-game/berto-party-member/">Chapter 11</a>. The climbing fields belong to the actor instance, <strong>not</strong> the battle-sprite struct or the <code>party_m_berto</code> constructor. Keep <code>event_inherited()</code>, <code>name = "berto"</code>, <code>is_party = true</code> and any other custom setup.</p>
-<p>For a quick visual prototype using only the existing assets, append these lines after <code>event_inherited()</code> and the existing actor setup. They make every climbing state use Berto's four-frame upward walking sprite:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>// Temporary visual prototype, not finished climbing animation.
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>s_climb              = spr_berto_up;
-<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>s_climb_charge       = spr_berto_up;
-<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>s_climb_charge_left  = spr_berto_up;
-<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>s_climb_charge_right = spr_berto_up;
-<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>s_climb_jump_left    = spr_berto_up;
-<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>s_climb_jump_right   = spr_berto_up;
-<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>s_climb_jump_up      = spr_berto_up;
-<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>s_climb_land_left    = spr_berto_up;
-<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>s_climb_land_right   = spr_berto_up;
-<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>s_climb_slip_fall    = spr_berto_up;
-</code></pre></div>
-<p>This is enough to test the mechanics with recognizable Berto artwork rather than Kris's climbing poses. The walking sprite has its origin at the feet, not at the climbing contact point, and does not depict the correct climbing, charging or landing poses. Treat it only as a temporary stand-in.</p>
-<p>For finished animations, draw and import separate original sprites for Berto. The following sizes, frame counts, playback speeds and custom origins are reference values from the engine's default climbing sprite assets; they give you a compatible starting point, not mandatory dimensions for every character. They are specifications for your own artwork rather than a ready-to-import Berto climbing pack.</p>
+<!-- example-zip: berto-climbing -->
+
+<p><a class="md-button md-button--primary" href="../../downloads/berto-climbing.zip">Download Berto's climbing sprites (ZIP)</a></p>
+<p>The ZIP contains ten transparent, real-size horizontal PNG strips, with <strong>27 frames in total</strong>. These original animations use Berto's green hair, jacket, backpack and boots. They replace the inherited climbing artwork only; keep his existing walking, ball and battle sprites.</p>
+<p><img alt="Berto's ten new climbing animations, showing every frame at four times the native pixel size." src="../../images/berto/preview/climbing-poses.png" /></p>
+<p><em>From top to bottom: moving on the wall, three charge directions, three jump directions, two landing directions, and slipping.</em></p>
+<h4 id="import-the-ten-strips">Import the ten strips<a class="headerlink" href="#import-the-ten-strips" title="Permanent link">&para;</a></h4>
+<ol>
+<li>Extract the ZIP. In the Asset Browser, create a separate <strong>Sprite</strong> for each row of the table. Use the Sprite asset name exactly as written (without <code>_stripN.png</code>).</li>
+<li>Open each Sprite and click <strong>Import</strong>. Select the matching PNG. GameMaker recognizes the <code>_stripN</code> suffix and splits the horizontal strip into N frames. Check the frame count and individual frame size; do not resize the image.</li>
+<li>In the Sprite Editor, choose <strong>Custom</strong> origin, type the X and Y coordinates in the table, and set the animation speed in <strong>frames per second</strong> (not frames per game frame). The charge and landing sprites use 0 FPS because the controller selects or holds their frames.</li>
+<li>Leave the Collision Mask of <strong><code>o_actor_berto</code></strong> set to <code>spr_berto_down</code> as in Chapter 11. These new sprites are for drawing Berto, not for replacing his overworld collision mask.</li>
+</ol>
 <table>
 <thead>
 <tr>
-<th>New GameMaker Sprite asset</th>
+<th>GameMaker Sprite asset</th>
+<th>PNG to import</th>
 <th style="text-align: right;">Frame size</th>
 <th style="text-align: right;">Frames</th>
 <th style="text-align: right;">FPS</th>
@@ -3110,6 +3167,7 @@
 <tbody>
 <tr>
 <td><code>spr_berto_climb</code></td>
+<td><a href="../../images/berto/spr_berto_climb_strip4.png">PNG strip</a></td>
 <td style="text-align: right;">29 × 42</td>
 <td style="text-align: right;">4</td>
 <td style="text-align: right;">4</td>
@@ -3117,6 +3175,7 @@
 </tr>
 <tr>
 <td><code>spr_berto_climb_charge</code></td>
+<td><a href="../../images/berto/spr_berto_climb_charge_strip3.png">PNG strip</a></td>
 <td style="text-align: right;">26 × 40</td>
 <td style="text-align: right;">3</td>
 <td style="text-align: right;">0</td>
@@ -3124,6 +3183,7 @@
 </tr>
 <tr>
 <td><code>spr_berto_climb_charge_left</code></td>
+<td><a href="../../images/berto/spr_berto_climb_charge_left_strip3.png">PNG strip</a></td>
 <td style="text-align: right;">25 × 40</td>
 <td style="text-align: right;">3</td>
 <td style="text-align: right;">0</td>
@@ -3131,6 +3191,7 @@
 </tr>
 <tr>
 <td><code>spr_berto_climb_charge_right</code></td>
+<td><a href="../../images/berto/spr_berto_climb_charge_right_strip3.png">PNG strip</a></td>
 <td style="text-align: right;">25 × 40</td>
 <td style="text-align: right;">3</td>
 <td style="text-align: right;">0</td>
@@ -3138,6 +3199,7 @@
 </tr>
 <tr>
 <td><code>spr_berto_climb_jump_left</code></td>
+<td><a href="../../images/berto/spr_berto_climb_jump_left_strip2.png">PNG strip</a></td>
 <td style="text-align: right;">30 × 39</td>
 <td style="text-align: right;">2</td>
 <td style="text-align: right;">8</td>
@@ -3145,6 +3207,7 @@
 </tr>
 <tr>
 <td><code>spr_berto_climb_jump_right</code></td>
+<td><a href="../../images/berto/spr_berto_climb_jump_right_strip2.png">PNG strip</a></td>
 <td style="text-align: right;">30 × 39</td>
 <td style="text-align: right;">2</td>
 <td style="text-align: right;">8</td>
@@ -3152,6 +3215,7 @@
 </tr>
 <tr>
 <td><code>spr_berto_climb_jump_up</code></td>
+<td><a href="../../images/berto/spr_berto_climb_jump_up_strip3.png">PNG strip</a></td>
 <td style="text-align: right;">26 × 41</td>
 <td style="text-align: right;">3</td>
 <td style="text-align: right;">8</td>
@@ -3159,6 +3223,7 @@
 </tr>
 <tr>
 <td><code>spr_berto_climb_land_left</code></td>
+<td><a href="../../images/berto/spr_berto_climb_land_left_strip2.png">PNG strip</a></td>
 <td style="text-align: right;">30 × 39</td>
 <td style="text-align: right;">2</td>
 <td style="text-align: right;">0</td>
@@ -3166,6 +3231,7 @@
 </tr>
 <tr>
 <td><code>spr_berto_climb_land_right</code></td>
+<td><a href="../../images/berto/spr_berto_climb_land_right_strip2.png">PNG strip</a></td>
 <td style="text-align: right;">30 × 39</td>
 <td style="text-align: right;">2</td>
 <td style="text-align: right;">0</td>
@@ -3173,6 +3239,7 @@
 </tr>
 <tr>
 <td><code>spr_berto_climb_slip_fall</code></td>
+<td><a href="../../images/berto/spr_berto_climb_slip_fall_strip3.png">PNG strip</a></td>
 <td style="text-align: right;">26 × 44</td>
 <td style="text-align: right;">3</td>
 <td style="text-align: right;">6</td>
@@ -3180,23 +3247,27 @@
 </tr>
 </tbody>
 </table>
-<p>Unlike ordinary walking sprites, climbing poses have a <strong>custom origin around the contact point</strong> rather than Bottom Centre. Keep the grip alignment consistent across poses. The three charge frames represent the progress of a charge; the controller selects their image indices directly, so leave those playback speeds at 0.</p>
-<p><strong>Only after all ten new Sprite assets exist</strong>, replace the ten temporary assignments with these:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>// o_actor_berto — Create (after the inherited event and actor setup)
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>s_climb              = spr_berto_climb;
-<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>s_climb_charge       = spr_berto_climb_charge;
-<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>s_climb_charge_left  = spr_berto_climb_charge_left;
-<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>s_climb_charge_right = spr_berto_climb_charge_right;
-<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>s_climb_jump_left    = spr_berto_climb_jump_left;
-<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>s_climb_jump_right   = spr_berto_climb_jump_right;
-<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>s_climb_jump_up      = spr_berto_climb_jump_up;
-<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>s_climb_land_left    = spr_berto_climb_land_left;
-<a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a>s_climb_land_right   = spr_berto_climb_land_right;
-<a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a>s_climb_slip_fall    = spr_berto_climb_slip_fall;
+<div class="admonition important">
+<p class="admonition-title">The origin is not Bottom Centre</p>
+<p>Unlike Berto's walking sprite, these climbing sprites are drawn around the contact point on the wall. The controller places the leader at the grip position (with a two-pixel vertical offset). Use the <strong>custom origin from each row</strong>, even when two frames look similar; otherwise Berto can appear to jump sideways or vertically when changing states. Do not change the grip positions to compensate for an incorrect sprite origin.</p>
+</div>
+<h4 id="connect-the-sprites-to-berto">Connect the sprites to Berto<a class="headerlink" href="#connect-the-sprites-to-berto" title="Permanent link">&para;</a></h4>
+<p><strong>Only after all ten new Sprite assets exist</strong>, append these assignments to the Create event of <code>o_actor_berto</code>. If you previously used the walking sprite as a temporary substitute, replace those ten assignments rather than keeping both sets:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>// o_actor_berto — Create (after the inherited event and actor setup)
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>s_climb              = spr_berto_climb;
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>s_climb_charge       = spr_berto_climb_charge;
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>s_climb_charge_left  = spr_berto_climb_charge_left;
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>s_climb_charge_right = spr_berto_climb_charge_right;
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>s_climb_jump_left    = spr_berto_climb_jump_left;
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>s_climb_jump_right   = spr_berto_climb_jump_right;
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>s_climb_jump_up      = spr_berto_climb_jump_up;
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>s_climb_land_left    = spr_berto_climb_land_left;
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>s_climb_land_right   = spr_berto_climb_land_right;
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>s_climb_slip_fall    = spr_berto_climb_slip_fall;
 </code></pre></div>
 <p>Use the previously supplied <a href="../../your-game/the-fall/#a-custom-protagonist-optional">Berto ball sprite in Chapter 9</a> for the jump onto and off the wall, if you have not imported it yet. The engine loads <code>s_ball</code> through the party's existing <code>s_name = "berto"</code> mapping.</p>
 <p><strong>Test:</strong> replay the ascent and descent with Berto as leader, including charge and directional jump when there is a safe destination. Check that the correct animation remains in use, that his contact point stays aligned with a grip, and that he returns to ordinary walking on both floors. No changes to the twelve grips, the two triggers or the two climb landing markers are required.</p>
-<p>These actor fields and reference sprite settings were checked against the engine source; the custom-art exercise has not been play-tested in GameMaker.</p>
+<p>The actor fields and sprite settings were checked against the engine source; the PNGs were checked for frame dimensions, count and transparent borders. The new animations have not yet been play-tested in GameMaker.</p>
 <h2 id="next">Next<a class="headerlink" href="#next" title="Permanent link">&para;</a></h2>
 <p><a href="../hazards-and-chases/">Hazards, chases, and dodging →</a>: open the upper arch and let another mushroom patrol a dangerous cave.</p>
 
