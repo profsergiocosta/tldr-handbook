@@ -2462,7 +2462,7 @@ the chapter it links to. The plan for the whole part is in the
 <li>Set its <strong>Parent</strong> to <strong><code>o_actor</code></strong>. (This is what makes it walk, follow the
    leader and collide.)</li>
 <li>Set its <strong>Sprite</strong> to <code>spr_berto_down</code>, and its <strong>Collision Mask</strong> to
-   <code>spr_berto_down</code> as well. The mask is why Step 1 of <a href="../berto-sprites/#step-1-the-down-sprite-size-origin-and-collision-mask">the last chapter</a>
+   <code>spr_berto_down</code> as well. The object must explicitly select that mask, not <em>Same as Sprite</em>: the engine swaps the drawn sprite as Berto turns, while the collision shape should remain the 15 × 8 rectangle from the down sprite. The mask is why Step 1 of <a href="../berto-sprites/#step-1-the-down-sprite-size-origin-and-collision-mask">the last chapter</a>
    mattered: the engine's own actors do exactly this (for example
    <code>o_actor_noelle</code> uses <code>spr_noelle_down</code> for both).</li>
 <li>

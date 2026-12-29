@@ -2641,7 +2641,7 @@ their feet.</p>
 origin (within a pixel or two), with the bottom edge one row above the origin
 row. Copy that recipe: for a sprite whose origin is <code>(ox, oy)</code>, make a box
 about 15 pixels wide centred on <code>ox</code>, 8 pixels tall, with
-bottom = <code>oy - 1</code> and top = <code>oy - 8</code>.</p>
+left = <code>ox - 7</code>, right = <code>ox + 7</code>, bottom = <code>oy - 1</code> and top = <code>oy - 8</code> (as long as these coordinates fit inside the sprite).</p>
 </li>
 </ol>
 <div class="admonition info">
@@ -2651,8 +2651,10 @@ them. If the collision box covered the whole body, a character could not walk
 close to a wall without their head stopping them. A box at the feet lets the
 head pass in front of a wall while the feet stay on the floor.</p>
 </div>
+<p><img alt="Actual Berto down frame on a pixel grid: origin 10,39; Manual Rectangle mask, Left 3, Right 17, Top 31, Bottom 38, covering 15 by 8 pixels." src="../../images/berto/preview/berto-down-mask-coordinates.svg" /></p>
+<p>For the example Berto, type <strong>Left <code>3</code>, Right <code>17</code>, Top <code>31</code>, Bottom <code>38</code></strong> in the Collision Mask settings. GameMaker counts both the first and last included pixel, so <code>17 - 3 + 1 = 15</code> and <code>38 - 31 + 1 = 8</code>. Set these values on the sprite after importing the strip (one frame is 20 × 40, not 80 × 40).</p>
 <h3 id="where-the-mask-really-comes-from">Where the mask really comes from<a class="headerlink" href="#where-the-mask-really-comes-from" title="Permanent link">&para;</a></h3>
-<p>The mask belongs to the <strong>object</strong>, not to each sprite. In the engine, each party
+<p>The rectangle is stored in the <strong>sprite</strong>. The <strong>object</strong> chooses which sprite supplies its collision mask, independently of the sprite currently being drawn. In the engine, each party
 actor object (<code>o_actor_kris</code>, <code>o_actor_susie</code>, …) has its <em>Collision Mask</em> set to
 that character's <code>_down</code> sprite, and the same box is used no matter which direction
 the character faces. The <code>up</code>, <code>left</code> and <code>right</code> sprites of Kris have an automatic
