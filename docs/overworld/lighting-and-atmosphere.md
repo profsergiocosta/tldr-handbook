@@ -1,276 +1,143 @@
 # Lighting and atmosphere
 
-!!! note "Optional chapter"
-    This chapter is part of *More of the world*: mechanics you can add once the game has rooms, dialogue and a fight. Nothing in Parts 1 to 5 depends on it. I checked its object, variable and function names against the engine source (tlDR Engine, November 2026), but I have not built this section in GameMaker; if a step does not behave as written, treat it as a bug in this chapter.
+The last arch in the Forgotten Gate leads to the **Luminous Sanctuary**. It has no enemy: the party reaches a quiet place with two flames, a reflective pool and a golden altar. We will use the same room-building process, then layer the engine's lighting effects over the artwork.
 
-Lighting and atmosphere are more than tiles and sprites: light masks reveal parts of a dark cavern, a room-wide tint can highlight characters, reflections suggest water, and sound gives a place its own mood. These techniques do not depend on familiarity with DELTARUNE.
+## Step 1 — Build the sanctuary
 
-tlDR Engine implements two distinct lighting systems:
-1. **Dark Lighting System (`dark_lighting_ch4`)** — surface-based dynamic shadows where `o_lb_dl_light_source` cuts glowing holes in the dark overlay using `bm_subtract`.
-2. **Atmospheric Spotlights (`scripts/lighting/lighting.gml`)** — colored room fades and altar highlights (`lighting_on()`) used during prophecy scenes.
+[Download the Luminous Sanctuary sprites (ZIP)](../downloads/expansion-lighting.zip){ .md-button .md-button--primary }
 
-This chapter explains both systems in detail, followed by a step-by-step tutorial to build dark rooms, wall torches, and player-carried lanterns.
+| File / sprite name | Size | Origin |
+|---|---:|---|
+| [`spr_p6_torch.png`](../images/expansion/spr_p6_torch.png) | 20 × 40 | Top Left |
+| [`spr_p6_light_soft.png`](../images/expansion/spr_p6_light_soft.png) | 128 × 128 | Middle Centre (64, 64) |
+| [`spr_p6_puddle.png`](../images/expansion/spr_p6_puddle.png) | 80 × 40 | Top Left |
+| [`spr_p6_altar.png`](../images/expansion/spr_p6_altar.png) | 40 × 40 | Bottom Centre |
+| [`spr_dark_wall_4.png`](../images/dark-world/spr_dark_wall_4.png) | 320 × 60 | Top Left (reuse) |
+| [`spr_dark_floor.png`](../images/dark-world/spr_dark_floor.png) | 20 × 20 | Top Left (reuse) |
 
----
+Import the four new sprites at their native sizes. The soft white light sprite is a special image: its alpha gradually fades towards its edge. It must have a centered origin. For the altar, set a Manual Rectangle mask: left 2, right 37, top 28, bottom 39.
 
-## The two lighting systems in tlDR
+Create **`room_dark_lantern`**, size 320 × 240, grid 20 × 20. Keep the usual four layers.
 
-![Dark Lighting reveals the scene at light masks; Atmospheric Lighting changes the room-wide fade and character highlights. Both are independent systems.](../images/overworld/preview/lighting-systems-compared.svg)
+![The sanctuary before the lighting overlay is enabled: wall torches, reflection pool, altar, trigger and exit position in a 320-by-240 room.](../images/expansion/preview/lantern.svg)
 
----
+| Layer | Sprite or object | Position | Settings |
+|---|---|---|---|
+| Background | `spr_dark_floor` | (0, 0) | Tile both axes |
+| walls | `spr_dark_wall_4` | (0, 0) | 1 × 1 |
+| walls | `spr_p6_torch` (two) | (80, 20), (200, 20) | 1 × 1 |
+| walls | `spr_p6_puddle` | (120, 150) | 1 × 1 |
+| Instances | `o_dev_world` | (0, 0) | DARK |
+| Instances | `o_dev_music` | (20, 0) | `mus = mus_caves` |
+| Instances | `o_dev_ambiance` | (40, 0) | `footsteps = true` |
+| Instances | `o_dev_playermarker` | (50, 100) | Default |
+| Instances | `o_dev_marker_land` | (50, 100) | ID 0 |
 
-## 1. How Dark Lighting works under the hood
+Add the four `o_block` instances on collisions:
 
-![The normal scene, the scene revealed by subtracting a light mask from darkness, and the optional additive warm halo.](../images/overworld/preview/light-mask-and-halo.svg)
+| Block | Position | Scale X × Y |
+|---|---|---|
+| Back | (0, 0) | 16 × 3 |
+| Left | (0, 0) | 1 × 12 |
+| Right | (300, 0) | 1 × 12 |
+| Bottom | (0, 220) | 16 × 1 |
 
-The dark lighting system (`folders/@Libraries/dark_lighting_ch4.yy`) consists of two objects:
+Add `o_dev_marker_land` at **(270, 100), ID 1** in `room_dark_gate`. Then add both `o_trigger_warp` instances on Instances (sounds empty):
 
-### `o_lb_dl_controller` (The shadow canvas)
-- Sits at depth `-4000` (above all tiles, characters, and decor).
-- Creates the offscreen surface (`surf_overlay`) when needed, clears it to black each frame, and composites it with opacity (the controller defaults to `image_alpha = .5`).
-- Draws all `o_lb_dl_light_source` instances using **`gpu_set_blendmode(bm_subtract)`** — literally erasing the darkness wherever a light is placed to reveal the game world underneath.
+| Source | Position | Scale | Target room | Target marker | Exit direction |
+|---|---|---|---|---:|---|
+| `room_dark_gate` | (250, 60) | 2 × 1 | `room_dark_lantern` | 0 | `DIR.DOWN` |
+| `room_dark_lantern` | (30, 60) | 2 × 1 | `room_dark_gate` | 1 | `DIR.DOWN` |
 
-### `o_lb_dl_light_source` (The light cutout / cookie)
-- Is marked **`visible = false`** in its object definition so it does not draw during normal room rendering.
-- Its sprite acts as a **light mask (cookie)**.
-- If placed in a room without a controller, its Create event automatically spawns `o_lb_dl_controller` for you (`objects/o_lb_dl_light_source/Create_0.gml:2`).
+![Both warp and destination-marker placements in the upper part of the two connected rooms.](../images/expansion/preview/gate-lantern.svg)
 
----
+**Test:** before making the room dark, travel between it and the gate room to verify every exit.
 
-## Tutorial: Your first dark cavern with torches & lanterns in 6 steps
+## Step 2 — Reveal the scenery with static torches
 
-Let's build a complete dark cavern featuring:
-1. Ambient darkness.
-2. Wall torches that reveal the scenery, with optional warm halos.
-3. A mobile lantern attached to Kris that illuminates their path.
-4. Reflective water puddles on the floor.
-5. An ancient glowing altar.
+GameMaker draws the scene; the engine draws darkness over it and cuts holes through that layer. The two flames placed in Step 1 are just art. A light source controls where the scenery becomes visible.
 
----
+Add a new Instance Layer **`lighting`** above Instances; keep the original layers. Place two **`o_lb_dl_light_source`** instances at **(90, 36)** and **(210, 36)**, the centres of the drawn flames. In each instance's Variables, set `sprite_index` to `spr_p6_light_soft`; set Scale X and Y to **0.7**, Alpha to **1.0**.
 
-### Step 0 — Prepare the room
+A source automatically creates `o_lb_dl_controller` if none exists. Do not add a second controller. Test the room: the wall is visible near the flames, and the rest of the room is darker.
 
-1. Create a new room in GameMaker (e.g. `room_dark_cavern`).
-2. Add your standard two objects on the `Instances` layer (depth `300`):
-   - **`o_dev_world`** (`world = WORLD_TYPE.DARK`)
-   - **`o_dev_playermarker`**
-3. Draw floor tiles and wall collision blocks (`o_block`).
+## Step 3 — Make a light follow the player
 
----
-
-### Step 1 — Create a dedicated Lighting layer
-
-In the GameMaker Room Editor layer list:
-1. Create a new **Instance Layer** and name it **`lighting`**.
-2. Set its depth to `-100` (or leave it at standard instance depth).
-
-!!! note "About `o_lb_dl_controller`"
-    You do not need to place this instance by hand. If the room has at least one
-    `o_lb_dl_light_source` (or anything that inherits from it, like the
-    `o_player_torch` of Step 3) and no controller exists yet, the light source's
-    own Create event spawns the controller. Only place an `o_lb_dl_controller`
-    manually if you need to control the colour or opacity of the global dark
-    overlay — otherwise, ignore this object entirely.
-
----
-
-### Step 2 — Place and configure static wall torches (`o_lb_dl_light_source`)
-
-1. Drag an instance of **`o_lb_dl_light_source`** from the Asset Browser onto your `lighting` layer, directly over a torch or lamp on the wall.
-2. Click on the instance in the Room Editor to open the **Inspector**:
-
-#### A. Selecting the Light Sprite (Shape)
-In the instance Inspector, open **Variables** and set the `sprite_index` field:
-- By default, it uses `spr_default_alt_2`, a 20 × 20 placeholder square with a Top Left origin. It is suitable for testing a rectangular cutout, not for a centred, soft torch glow.
-- You can select any light cookie sprite in your project (such as `spr_lb_dl_ex_window` or your own radial gradient sprite `spr_light_circle_soft`).
-
-#### B. Adjusting Light Radius (Scale)
-- Set **`scaleX`** to `2.5` and **`scaleY`** to `2.5` to enlarge the light mask. For a centred round light, choose or create a circular gradient sprite with a Middle Centre origin first.
-
-#### C. Setting Light Intensity
-- Adjust **Alpha** (`0.8` to `1.0`) to make the light softer or brighter.
-- The **Color** swatch does **not** tint the light: the cutout is drawn with `bm_subtract`, so colour only changes how much darkness is removed. For a visibly warm or cold glow, use the extra additive pass described in Step 3.5.
-
----
-
-### Step 3 — Create a dynamic lantern that follows Kris
-
-![Facing offsets from the actor midpoint: up (0, -40), right (40, 0), down (0, 40), left (-40, 0). Middle Centre (64, 64) aligns the cookie centre with the instance position.](../images/overworld/preview/lantern-direction-origin.svg)
-
-If Kris should hold a lantern or flashlight that lights up wherever they walk:
-
-1. In the Asset Browser, create a **Sprite** named **`spr_player_torch_light`**.
-   - Draw a soft white circle with a radial gradient (opaque white at the center, fading to transparent at the edges) on a transparent background.
-   - Size: **128×128px**, keeping the circle centered in the canvas. `o_lb_dl_light_source` scales this sprite to define the light's shape and falloff, so the base image must already be **pure white** — `image_blend` only tints it, it doesn't generate the gradient for you.
-   - **Set the sprite's Origin to Middle Center — this is not optional.** If the origin is left at the GameMaker default (top-left), the light gets a fixed positional bias baked in. Combined with the directional offset in the End Step code below, this bias *adds* to the offset in one diagonal (making the light drift too far in that direction) and *cancels it out* in the opposite diagonal (making the light look glued underneath Kris instead of in front). It's an easy bug to misdiagnose as a math error in the offset code, when it's really just the sprite's origin.
-
-2. In the Asset Browser, create an Object named **`o_player_torch`**.
-3. Set its **Sprite** to **`spr_player_torch_light`** and its **Parent** to **`o_lb_dl_light_source`**.
-4. In its **Create Event**:
-```gml
-   event_inherited();
-   image_xscale = 1.2; // Light radius width
-   image_yscale = 1.2; // Light radius height
-   image_blend = c_white;
-```
-
-!!! warning "`image_blend` here does not paint the light orange"
-    `o_lb_dl_controller` draws light sources with `gpu_set_blendmode(bm_subtract)`
-    — it **subtracts** the sprite's RGB from the dark layer, revealing the scene
-    underneath without adding any colour to it. `image_blend` only changes *how much*
-    each channel is subtracted (a subtle change in the edge of the "hole"); it does
-    not produce a visibly orange halo. In practice almost any colour here looks the
-    same — a real warm glow needs the extra additive pass in Step 3.5 below.
-5. In its **Step Event (End Step)**:
-```gml
-   // Follow the party leader, offset a bit in front of them
-   // based on which way they're currently facing.
-   var _leader = get_leader();
-
-   if instance_exists(_leader) {
-       var _offset = 40; // how far ahead of Kris the light sits, in pixels
-       var _rad = degtorad(_leader.dir);
-
-       // The engine's DIR enum is UP=0, RIGHT=90, DOWN=180, LEFT=270 — a
-       // clockwise angle starting from "up", not the standard math convention
-       // (0° = right, counter-clockwise) that lengthdir_x/y expect. Plugging
-       // _leader.dir straight into lengthdir_x/y silently gets two of the four
-       // directions backwards. Converting manually with sin/cos sidesteps that.
-       var _offset_x = _offset * sin(_rad);
-       var _offset_y = -_offset * cos(_rad);
-
-       x = _leader.x + _offset_x;
-       y = _leader.s_get_middle_y() + _offset_y;
-   }
-```
-6. Drag one instance of `o_player_torch` into your room on the `lighting` layer.
-
-Now, as Kris explores the room, a circle of lantern light moves with them seamlessly — and shifts ahead of them as they turn to face a new direction!
-
-!!! warning "Do not feed `dir` straight into `lengthdir_x` / `lengthdir_y`"
-    It is tempting to write `lengthdir_x(_offset, _leader.dir)` — but the engine's
-    `DIR` (`UP=0, RIGHT=90, DOWN=180, LEFT=270`, clockwise from up,
-    `scripts/macro_dir/macro_dir.gml`) is not the angle system `lengthdir_x/y`
-    expect (0° = right, counter-clockwise). The result is a subtle, asymmetric bug:
-    the offset points in the wrong direction relative to the player.
-    The manual `sin`/`cos` conversion above avoids it.
-
-!!! tip "Tuning the offset"
-    `_offset = 40` is a starting point; increase it if the light still looks glued to Kris's back, or decrease it if it drifts too far ahead when they turn a corner.
-
-#### Step 3.5 (optional) — Give the lantern an actual orange tint
-
-Since `image_blend` alone doesn't tint the revealed area (see the warning above), add a second, additively-blended draw pass to get a real warm glow.
-
-First, make the torch visible. `o_lb_dl_light_source` is **invisible** (`"visible": false` in `objects/o_lb_dl_light_source/o_lb_dl_light_source.yy:42`) and has no Draw event of its own: the cutout is drawn by `o_lb_dl_controller`, which goes through every light source in its own Draw event (`objects/o_lb_dl_controller/Draw_0.gml`). GameMaker never runs the Draw event of an invisible instance, so a Draw event on the torch does nothing until you add this line at the end of its **Create** event:
+Create **`o_player_torch`**, Sprite `spr_p6_light_soft`, Parent `o_lb_dl_light_source`. In its Create event:
 
 ```gml
-visible = true;   // so that the Draw event below runs
+event_inherited();
+image_xscale = 1.2;
+image_yscale = 1.2;
+image_blend = c_white;
 ```
 
-Then add the **Draw** event. The halo is drawn under the darkness layer, and shows through the hole that the controller cuts:
+In its **End Step** event (Add Event → Step → End Step):
 
 ```gml
-// Draw Event of o_player_torch
-gpu_set_blendmode(bm_add);
-draw_sprite_ext(
-    spr_player_torch_light,
-    image_index,
-    x, y,
-    image_xscale * 0.6, image_yscale * 0.6, // a bit smaller than the hole
-    0,
-    c_orange,
-    0.25 // low opacity, or it blows out to white
-);
-gpu_set_blendmode(bm_normal);
+var _leader = get_leader();
+if instance_exists(_leader) {
+    var _rad = degtorad(_leader.dir);
+    x = _leader.x + 40 * sin(_rad);
+    y = _leader.s_get_middle_y() - 40 * cos(_rad);
+}
 ```
 
-This draws a translucent orange halo where the light is; the controller's darkness layer, drawn later at depth `-4000`, has a hole in the same place, so the halo shows through it and nowhere else. The cutout itself is not affected: the controller draws it from the torch's sprite, position and scale whether the torch is visible or not.
+Place one instance on lighting at (50, 100). End Step updates the light after ordinary movement. The engine's direction convention is clockwise from up, unlike the angle used by `lengthdir_x/y`; the sine and cosine above put the light 40 pixels **ahead** of the leader. A top-left origin would introduce an unwanted position offset, so check the light cookie's Middle Centre origin.
 
----
+![Offsets of the light relative to the leader, and why its origin is the middle of the 128-by-128 sprite.](../images/overworld/preview/lantern-direction-origin.svg)
 
-### Step 4 — Add water puddles with reflections (`o_reflection_manager`)
+**Test:** walk in all four directions. The circular lit area should move smoothly in front of you.
 
-1. Place water floor tiles in the cavern.
-2. Drag an instance of **`o_reflection_manager`** onto the `Instances` layer over the water tiles.
-3. The manager checks reflectable actors (`can_reflect`) within 20 pixels of its bounds and invokes their `reflection_code()` (`objects/o_reflection_manager/Draw_0.gml`). Fit the manager to the water area rather than treating it as an unlimited room-wide effect.
----
+!!! tip "Light versus colour"
+    The circular cookie subtracts darkness; changing `image_blend` alone does not paint an orange halo. For a coloured effect, you can add an optional additive Draw pass on your torch object: set `visible = true` in Create, draw the sprite with `bm_add` and a tint, then restore `bm_normal`. The existing controller still handles the darkness.
 
-### Step 5 — Configure footsteps and music (`o_dev_ambiance`, `o_dev_music`)
+## Step 4 — Reflect the party in the pool
 
-These three objects are not about light, but every finished room uses them. `o_dev_music` is how a room gets its music; [A save point and music of your own](../your-game/save-and-music.md) explains how it works and puts songs of your own in.
+The pool artwork is already placed at (120, 150). On Instances, place **`o_reflection_manager`** at **(120, 150)**, scale **4 × 2**. The manager checks nearby actors with `can_reflect` enabled within 20 pixels of its bounds and calls their reflection drawing code. It does not automatically mask the reflection to every pixel of the puddle; this simple technique is an approximation.
 
-1. Drag **`o_dev_ambiance`** onto the `Instances` layer:
-   - In Variable Definitions, set **`footsteps = true`**.
-2. Drag **`o_dev_music`** onto the layer:
-   - Set **`mus = mus_ex_church`** (or your cavern sound asset).
-3. Drag **`o_dev_border`** onto the layer:
-   - Set **`_border_name = "border_simple"`**.
+Test by walking near the water. If an actor is not reflected, check its `can_reflect` field. Avoid covering the whole room with a reflection manager.
 
----
+## Step 5 — Configure footsteps and music (`o_dev_ambiance`, `o_dev_music`)
 
-### Step 6 — Add an altar spotlight trigger (`lighting_on`)
+The objects placed in Step 1 already enable them. `o_dev_ambiance` sets the footstep behaviour; `o_dev_music` selects the existing song `mus_caves`. The game can keep its own cave music across this route, without borrowing a different game's soundtrack. See [A save point and music of your own](../your-game/save-and-music.md).
 
-To add a room-wide golden highlight and navy fade when entering the altar area (the dark-lighting overlay is still active):
+## Step 6 — Put a light-sensitive altar at the end
 
-1. Place a prop or altar sign (`o_ow_sign`) at the end of the hall.
-2. Place an **`o_trigger`** in front of the altar.
-3. In its **Instance Creation Code**:
-   ```gml
-   trigger_code = function() {
-       // Wash the room in golden light with deep navy shadows
-       lighting_on(c_yellow, c_navy);
-       
-       cutscene_create();
-       cutscene_dialogue("* A soothing starlight radiates from the ancient shrine.");
-       cutscene_play();
-   };
-   
-   trigger_exit_code = function() {
-       // Turn off the altar spotlight; the dark-lighting overlay is separate
-       lighting_off();
-       triggered = false; // Allow this trigger to run again on re-entry
-   };
-   ```
+Create object **`o_p6_altar`**, Sprite `spr_p6_altar`, Parent `o_ow_sign`. Place it on Instances at **(240, 130)**. In its Instance Creation Code:
 
----
+```gml
+text = "* The crystals remember the light.";
+```
+
+Place an **`o_trigger`** at **(220, 140)** on Instances, scale **2 × 2**, just south of the altar. In its Instance Creation Code:
+
+```gml
+trigger_code = function() {
+    lighting_on(c_yellow, c_navy);
+};
+
+trigger_exit_code = function() {
+    lighting_off();
+    triggered = false;
+};
+```
+
+The trigger changes the room's colour treatment on entry and restores it on exit; the mobile and static darkness cutouts continue to work independently. The altar sign is something that can be examined with confirm, while the trigger is a region activated by walking.
 
 ## Testing checklist
 
-Run your game (`F5`) and test the atmosphere:
+- [ ] Travel through the rest room, cliff, corridor and gate to the sanctuary.
+- [ ] The flames reveal parts of the wall; the leader's light follows in every direction.
+- [ ] Walking near the pool reflects the party.
+- [ ] The altar can be examined; enter and exit its trigger to test the lighting effect.
+- [ ] Return to the gate room and take the shortcut to the save crystal.
+- [ ] Save, quit and load. The previously opened gate and defeated patrol remain in their recorded states.
 
-- [ ] The room starts in gloomy darkness.
-- [ ] Wall torches reveal wall tiles underneath; optional additive halos provide a warm tint.
-- [ ] Walking with Kris moves the lantern circle smoothly across the floor.
-- [ ] Stepping across water puddles renders inverted character reflections.
-- [ ] Footsteps produce rhythmic tapping sound effects.
-- [ ] Stepping onto the altar trigger fades in the atmospheric highlight and tint, independently of the existing dark-lighting mask.
-- [ ] Stepping away removes the altar spotlight; re-entering activates it again.
+## What you built
 
----
+The Part 5 game now has four additional connected rooms with climbing, an enemy patrol, overworld hazards, a persistent gate, a shortcut, and atmospheric lighting. The room artwork and object configurations belong to the same project.
 
-## Summary: Quick reference for lighting objects
+The light controller draws its shadow layer separately from the room-wide tint controlled by `lighting_on` and `lighting_off`. Room objects place lighting in the world; the light cookie's alpha and scale control the size and falloff of the hole. You can reuse this technique in any room in your own game.
 
-| Object | How to use |
-|---|---|
-| **`o_lb_dl_controller`** | Controls the black overlay surface. Auto-spawned by any `o_lb_dl_light_source`. |
-| **`o_lb_dl_light_source`** | Place over torches/lamps. Change `sprite_index` in instance Variables for custom light shapes, scale for size, alpha for intensity. |
-| **`o_player_torch`** | Parent to `o_lb_dl_light_source`; follow `get_leader()` in its **End Step** event (Step 3). |
-| **`lighting_on(col, fade)`** | Call via GML to create colored room spotlights (altars, cutscenes). |
-| **`lighting_darken_self()`** | Put in custom prop Draw events so they dim when `lighting_on()` is active. |
-
----
-
-## Common problems
-
-| Symptom | Cause |
-|---|---|
-| Darkness surface is completely black and covers lights | Missing `o_lb_dl_light_source` instances, or light sprites have 0 alpha |
-| Light circle has hard square edges | Light source sprite has no alpha feathering (use a soft gradient circle sprite) |
-| Moving torch lags behind player | Position was updated in `Step` instead of `End Step` or after camera update |
-| Reflections do not appear on water | `o_reflection_manager` is missing from the room, or distance between actor and manager exceeds 20 px |
-| Footsteps do not play when walking | `o_dev_ambiance` missing or `footsteps` variable definition is set to `false` |
-
-## Next
-
-This is the last chapter. The two appendices, [More about fonts](../appendix/fonts.md) and [A quick course in pixel art](../appendix/pixel-art.md), and the Reference pages are for when you need them.
+Return to [the game over and export chapter](../your-game/game-over-and-export.md) to build an updated release after testing the expansion.
