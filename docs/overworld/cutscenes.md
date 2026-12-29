@@ -1,7 +1,7 @@
 # Cutscenes and camera
 
 !!! info "Before you begin"
-    Keep your working game, including the meeting cave from Chapter 12 and the sanctuary from Chapters 22–23. We will upgrade the original recruitment scene using a separate fresh test slot with Berto absent. The sanctuary is available for optional practice with camera movement.
+    Keep your working game, including the meeting cave from Chapter 12. We will upgrade the original recruitment scene using a separate fresh test slot with Berto absent. The sanctuary from Chapter 22 is not required for the main exercise; it is available for optional practice with camera movement.
 
 In tlDR Engine, cinematic sequences are not hardcoded timers or complex timeline assets. They are built using an asynchronous **event queue** (`scripts/cutscenes/cutscenes.gml`). You queue up a list of actions — dialogues, actor movements, sound effects, camera pans, variable changes — and the engine starts them in queue order, waiting for events that have a resume condition. Instantaneous events can finish within the same callback.
 

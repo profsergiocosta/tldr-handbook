@@ -1,6 +1,6 @@
 # Reference: dialogue markup
 
-Dialogue text is read by `o_text_typer` as it types. Tags are written in braces; the full list is in `objects/o_text_typer/Other_10.gml`. [NPCs and dialogue](../overworld/npcs-and-dialogue.md#dialogue-markup) introduces the five you need first.
+Dialogue text is read by `o_text_typer` as it types. Tags are written in braces; the full list is in `objects/o_text_typer/Other_10.gml`. [NPCs and dialogue](../overworld/npcs-and-dialogue.md#dialogue-markup) introduces the tags through Grandma’s branching conversation.
 
 
 ## Flow
@@ -43,14 +43,14 @@ Dialogue text is read by `o_text_typer` as it types. Tags are written in braces;
 | `{voice(sound)}` | the blip sound while typing |
 | `{pitch(min, max)}` | voice pitch; with no arguments it resets |
 | `{sound(snd)}` / `{snd(snd)}` | play a sound effect at this point in the text |
-| `{speed(n)}` | typing speed |
+| `{speed(n)}` | typing interval in frames per character (use positive integers; larger is slower) |
 | `{mini(text, …)}` | a small secondary box |
 
 ## Structure
 
 | Tag | Effect |
 |---|---|
-| `{choice(a, b, …)}` | present a choice box to the player |
+| `{choice(a, b, …)}` | present a choice box (up to four options); the selected zero-based index is written to `global.temp_choice` when the chooser closes |
 | `{preset(name)}` | apply a whole style preset: `enemy_text`, `god_text`, `light_world` |
 | `{box_pos(bool)}` | move the box to the top or bottom of the screen |
 | `{link(id)}` / `{unlink(id)}` | animate an NPC while this text types |
