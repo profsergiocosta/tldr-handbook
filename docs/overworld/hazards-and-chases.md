@@ -7,6 +7,14 @@ The top of Crystal Cliff leads into the **Corridor of Lights**. This time the pa
 
 ![A chase leads to a battle, while a dodge zone reduces party HP directly on the map.](../images/overworld/preview/patrol-versus-dodge.svg)
 
+## Room plan — finished layout
+
+See exactly what the finished **`room_dark_crossing`** should look like in the Room Editor. The grid, coordinates and legend identify every placed object, including the four collision blocks, the two overlapping entry markers, the left warp, the patrol, the dodge trigger and the spawner.
+
+![Complete room_dark_crossing editor plan: 320 by 240 pixels, four collision blocks, World and Music, player and landing markers, left warp, Lumo and patrol path, dodge trigger and spawner. The right arch has no warp yet.](../images/expansion/preview/crossing.svg)
+
+**This is your reference for the finished room, not the first step.** Create and test the objects in the order below; do not place any motes manually.
+
 ## Step 1 — Create the corridor
 
 ### 1A — Import the artwork and configure the mote mask
@@ -38,7 +46,7 @@ Use this room plan as a reference while placing the artwork, collision blocks an
 
 ![Initial room_dark_crossing layout: the dark floor, two arches, walkable glowing lane at (120, 60), four wall collision blocks, the World and Music instances and both entry markers at (60, 100).](../images/expansion/preview/crossing-shell.svg)
 
-*P / L0 represents two separate instances at the same position. The yellow outline identifies the glowing artwork, not a collision mask. The [completed room plan in Step 4D](#4d-test-the-complete-dodge-challenge) shows the additional objects you will build and test later.*
+*P / L0 represents two separate instances at the same position. The yellow outline identifies the glowing artwork, not a collision mask. The [finished room plan above](#room-plan-finished-layout) shows the additional objects you will build and test later.*
 
 Place only the artwork, controllers and markers in this table for now.
 
@@ -300,7 +308,7 @@ Place **one instance of `o_p6_mote_spawner`** in `room_dark_crossing` on **`Inst
 
 ### 4D — Test the complete dodge challenge
 
-![Completed room_dark_crossing editor layout: the left warp and two coincident entry markers, the patrol and its path in the western area, the middle dodge trigger, one spawner and the closed right arch.](../images/expansion/preview/crossing.svg)
+Compare the Room Editor with the [complete room plan](#room-plan-finished-layout) at the beginning of this chapter. Verify that every placed instance has the correct position, scale and layer before running the final test.
 
 Use an expendable test save and defeat the patrol first to isolate the dodge system.
 
