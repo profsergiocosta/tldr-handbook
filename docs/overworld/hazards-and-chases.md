@@ -1,192 +1,161 @@
 # Hazards, chases, and dodging
 
-!!! note "Optional chapter"
-    This chapter is part of *More of the world*: mechanics you can add once the game has rooms, dialogue and a fight. Nothing in Parts 1 to 5 depends on it. I checked its object, variable and function names against the engine source (tlDR Engine, November 2026), but I have not built this section in GameMaker; if a step does not behave as written, treat it as a bug in this chapter.
+The top of Crystal Cliff leads into the **Corridor of Lights**. This time the party meets another mushroom like Lumo, then crosses a glowing lane where crystal fragments fall. These are two different ways of creating danger: a chase starts a separate battle; a dodge zone keeps the action on the map.
 
-Exploration does not have to stop whenever a character encounters danger. A roaming enemy can spot and chase the party, opening a turn-based fight on contact. A hazardous area can instead use **real-time dodging**, where moving obstacles can hurt the party without opening the battle screen. DELTARUNE uses both approaches.
+![A chase leads to a battle, while a dodge zone reduces party HP directly on the map.](../images/overworld/preview/patrol-versus-dodge.svg)
 
-tlDR Engine implements both systems:
-1. **Enemy Overworld Actors** (`o_actor_e`, `o_trigger_enemy_chase`) — patrol paths, distance-based chasing, and battle initialization.
-2. **Overworld Dodging System** (`scripts/dodge/dodge.gml`, `o_trigger_dodge`, `o_dodge_controller`) — real-time red SOUL control, ambient bullet collision, and map darken shaders.
+## Step 1 — Create the corridor
 
-This chapter explains both systems, followed by a hands-on tutorial to set up an enemy patrol and a real-time hazard street crossing.
+[Download the Corridor of Lights sprites (ZIP)](../downloads/expansion-hazards.zip){ .md-button .md-button--primary }
 
----
+| Sprite | Size | Origin |
+|---|---:|---|
+| [`spr_p6_crossing.png`](../images/expansion/spr_p6_crossing.png) | 80 × 160 | Top Left |
+| [`spr_p6_mote.png`](../images/expansion/spr_p6_mote.png) | 16 × 16 | Middle Centre (8, 8) |
+| [`spr_dark_wall_2.png`](../images/dark-world/spr_dark_wall_2.png) | 320 × 60 | Top Left (reuse) |
+| [`spr_dark_floor.png`](../images/dark-world/spr_dark_floor.png) | 20 × 20 | Top Left (reuse) |
 
-## How overworld enemies and dodging work
+Import the two new PNGs. On the mote sprite, set **Collision Mask → Manual → Rectangle**: left 3, right 12, top 3, bottom 12. The luminous fringe outside the mask is decoration, not a hit.
 
-![Patrolling enemies notice the leader, chase and start a separate encounter on contact. Entering a dodge zone keeps play on the map, where a hazard hit reduces party HP; leaving the last active zone turns dodge mode off.](../images/overworld/preview/patrol-versus-dodge.svg)
+Create `room_dark_crossing`, 320 × 240, grid 20 × 20, using the same four layers as Crystal Cliff.
 
-1. **Enemy roaming:** An enemy derived from `o_actor_e` can follow a predefined Path. If the party leader enters `chase_dist` (or enters an `o_trigger_enemy_chase`), the enemy alerts with `snd_exclamation` and sprints toward Kris. Touching the enemy starts the battle encounter through `encounter._start()` (`objects/o_actor_e/Step_0.gml`). The alert lasts 30 frames before the active chase starts.
-2. **Real-time dodging:** Stepping into an `o_trigger_dodge` activates `dodge_on()`. A red SOUL (`o_dodge_soul`, the small collision target that follows the leader) appears on the map, background elements configured for dodge dimming can darken (`dodge_darken_self()`), and hazards parented to `o_dodge_bullet` damage party HP directly in real-time.
+![Corridor layout: the left return, patrol in the western half, full-height dodge zone in the middle, and spawner at the north edge of the lane.](../images/expansion/preview/crossing.svg)
 
----
+| Layer | Sprite or object | Position | Settings |
+|---|---|---|---|
+| Background | `spr_dark_floor` | (0, 0) | Tile both axes |
+| walls | `spr_dark_wall_2` | (0, 0) | 1 × 1 |
+| walls | `spr_p6_crossing` | (120, 60) | 1 × 1 |
+| Instances | `o_dev_world` | (0, 0) | DARK |
+| Instances | `o_dev_music` | (20, 0) | `mus = mus_caves` |
+| Instances | `o_dev_playermarker` | (60, 100) | Default |
+| Instances | `o_dev_marker_land` | (60, 100) | ID 0 |
 
-## Tutorial: Your first hazard and chase in 5 steps
+On `collisions`, place the four usual `o_block` instances:
 
-Let's build a hazardous hallway with two connected challenges:
-1. A roaming enemy patrolling back and forth along a hallway that chases the player when spotted.
-2. A street crossing where stepping onto the asphalt spawns the red SOUL to dodge oncoming hazards.
-
----
-
-### Step 0 — Create the patrol path asset
-
-![Closed horizontal patrol from (70, 120) to (250, 120), with separate distance-based chase detection around the enemy.](../images/overworld/preview/patrol-route-and-chase.svg)
-
-1. In the GameMaker **Asset Browser**, right-click `Paths` → **Create** → **Path**.
-2. Name it **`path_corridor_patrol`**.
-3. In the Path Editor:
-   - Click to add Point 0 at `(70, 120)`.
-   - Click to add Point 1 at `(250, 120)` (adjust both points to fit your actual hallway).
-   - Set **Connection** to `Straight Lines` and check **Closed**, so the path returns to its starting point.
-   - Precision: `1`.
-
-This creates a 180-pixel horizontal route with a return segment. The engine starts idle paths with absolute coordinates and `path_action_continue` (`objects/o_actor_e/Alarm_0.gml`); do not leave an open path expecting it to reverse automatically.
-
----
-
-### Step 1 — Place the roaming enemy (`o_actor_e`)
-
-1. Open your room in the Room Editor and select the **`Instances`** layer (depth `300`).
-2. Drag an instance of **`o_actor_e_killercar`** into your hallway near the path. It inherits the base enemy, which has no sprite of its own, and provides a visible test actor.
-3. In the Inspector, open its instance **Variables**:
-
-| Variable | Value | Explanation |
+| Block | Position | Scale X × Y |
 |---|---|---|
-| **`idle_path`** | `path_corridor_patrol` | The path created in Step 0. |
-| **`idle_path_spd`** | `2` | Pacing speed. |
-| **`chase_dist`** | `60` | Distance threshold in pixels (from the enemy bounds to the leader). |
-| **`chase_spd`** | `4` | Sprint speed when chasing Kris. |
-| **`encounter`** | `new enc_set_ex()` | The encounter struct triggered on contact. |
+| Back | (0, 0) | 16 × 3 |
+| Left | (0, 0) | 1 × 12 |
+| Right | (300, 0) | 1 × 12 |
+| Bottom | (0, 220) | 16 × 1 |
 
-When the room boots, the enemy walks back and forth along the path. If Kris walks within 60px, it alerts with an exclamation mark and begins the chase after 30 frames. This test uses a distance threshold, not a line-of-sight system; do not rely on walls automatically hiding the player.
+## Step 2 — Connect Crystal Cliff and the corridor
 
----
+Open `room_dark_climb` from the previous chapter. On Instances, add `o_dev_marker_land` at **(160, 100), ID 1**. Do not delete the climb marker there: both objects have a purpose. Create both warps on Instances:
 
-### Step 2 — Place the dodge zone (`o_trigger_dodge`)
+| Source room | Warp position | Scale | Target room | Target marker | Exit direction |
+|---|---|---|---|---:|---|
+| `room_dark_climb` (upper arch) | (140, 60) | 2 × 1 | `room_dark_crossing` | 0 | `DIR.DOWN` |
+| `room_dark_crossing` (left arch) | (40, 60) | 2 × 1 | `room_dark_climb` | 1 | `DIR.DOWN` |
 
-1. In the next section of the hallway (e.g. a road or obstacle floor), select the **`Instances`** layer.
-2. Drag an instance of **`o_trigger_dodge`** onto the floor.
-3. Stretch its bounding box (`scaleX` and `scaleY`) to cover the entire hazardous floor.
+![Both warp and destination-marker placements in the upper part of the two connected rooms.](../images/expansion/preview/cliff-crossing.svg)
 
-`o_trigger_dodge` handles all state management automatically (`objects/o_trigger_dodge/Create_0.gml`):
-- **Entering:** Calls `dodge_on()` → Spawns `o_dodge_soul` over Kris and enables real-time damage.
-- **Exiting the last active zone:** Calls `dodge_off()` → The controller fades out the dodge effect and the soul removes itself once its alpha reaches zero. The leader is still controlled using ordinary map movement.
+Leave warp sounds empty. Test both directions now, before adding any hazards. The right arch of the corridor will open in the next chapter.
 
----
+## Step 3 — Reuse the mushroom enemy
 
-### Step 3 — Create an overworld hazard bullet (`o_hazard_car`)
-
-Let's make a simple moving obstacle that crosses the road and damages the red SOUL:
-
-1. In the Asset Browser, create an Object named **`o_hazard_car`**.
-2. Set its **Parent** to **`o_dodge_bullet`** (`objects/o_dodge_bullet/`).
-3. Set its **Sprite** — `spr_e_killercar` works for testing, or draw your own. The sprite's collision mask is what hits the SOUL.
-4. Add a **Create Event**:
-   ```gml
-   event_inherited(); // Set up the inherited hazard
-   dmg = 10;          // Gentler than the parent default of 60
-   spd = 5;
-   ```
-5. Add a **Step Event**:
-   ```gml
-   // Move horizontally across the road
-   x -= spd;
-   
-   // Destroy when offscreen
-   if x < -50
-       instance_destroy();
-   ```
-
----
-
-### Step 4 — Place a hazard spawner in the room
-
-![A dodge zone across a road, cars moving left from a spawner, and the recurring 40-frame alarm checking dodge mode before creating a hazard.](../images/overworld/preview/hazard-spawner-alarm.svg)
-
-The spawner is a small object of its own that uses an **alarm** to make a car every 40
-frames ([Alarms](../getting-started/gamemaker-basics.md#alarms) explains them). An alarm
-belongs to its instance, so it stops by itself when the room ends and the spawner goes
-with it.
-
-1. Create an Object named **`o_hazard_spawner`**, with no sprite and no parent.
-2. Add a **Create Event**:
-   ```gml
-   alarm[0] = 40      // the first car in 40 frames
-   ```
-3. Add an **Alarm 0** event (*Add Event → Alarm → Alarm 0*):
-   ```gml
-   // make a car only while the dodge zone is on
-   if instance_exists(o_dodge_controller) && o_dodge_controller.dodge_mode
-       instance_create(o_hazard_car, x, y, depth)
-
-   alarm[0] = 40      // and count down again for the next one
-   ```
-4. Place one **`o_hazard_spawner`** on the `Instances` layer at the right edge of the road,
-   where the cars should come in.
-
-!!! warning "Why not `time_source_create`"
-    GameMaker's time sources are not tied to a room or an instance: one started here keeps
-    firing after the player leaves, and then reads the `x` and `y` of a spawner that no
-    longer exists. The engine stops its own time sources by hand when a room ends
-    (`objects/o_intro_legend/Other_5.gml`). An alarm needs none of that.
-
----
-
-The overworld SOUL checks contact with the hazard, which damages the party and destroys itself (`objects/o_dodge_bullet/Other_11.gml`). The default map dodge system does not award TP for grazing; that mechanic belongs to battle bullets.
-
-### Step 5 — Test and verify checklist
-
-Run your game (`F5`) and test both mechanics:
-
-- [ ] The enemy paces smoothly back and forth along its path.
-- [ ] Approaching the enemy triggers `snd_exclamation` and starts an active pursuit.
-- [ ] Touching the enemy transitions cleanly into the turn-based battle encounter (`enc_set_ex`).
-- [ ] Stepping into `o_trigger_dodge` summons Kris's red SOUL and dims any background configured to react to dodge mode.
-- [ ] Touching an oncoming hazard car flashes the SOUL with invulnerability frames and reduces party HP.
-
-- [ ] Stepping out of `o_trigger_dodge` smoothly removes the SOUL and brightens the screen.
-
----
-
-## Darkening background props (`dodge_darken_self`)
-
-To make trees, signs, and background buildings visually react to the overworld dodge mode (dimming when the battle zone activates, just like in Cyber City), call `dodge_darken_self()` in their **Draw Event**:
+You already made the sprite, actor, enemy data, turn object and fight in [The first fight](../your-game/the-first-fight.md). We reuse them, not the original Lumo's victory flag. Add this constructor at the end of your existing **`rpg_enc_sets`** script:
 
 ```gml
-// Draw Event of your custom prop or sign
-draw_self();
-dodge_darken_self(); // Applies the overworld combat dark shader overlay
-```
-
----
-
-## Overworld Game Over (`dodge_gameover`)
-
-An overworld hazard attacks the party, not just the leader. In the overworld, the defeat condition is **every active party member at 1 HP or less**; if at least one member still has more than 1 HP, downed members are held at 1 HP (`scripts/party_hp/party_hp.gml:96-110` and `:205-216`). The engine then executes `dodge_gameover()` (`scripts/dodge/dodge.gml:34`):
-
-```gml
-function dodge_gameover() {
-    // 1. Captures application_surface as a frozen screenshot
-    // 2. Creates persistent o_gameover at the soul's screen position
-    // 3. Transitions directly to room_gameover
-    // 4. Stops audio and plays snd_hurt (the game-over object handles the animation)
+function rpg_enc_set_lumo_patrol() : rpg_enc_set_lumo() constructor {
+    ev_win = function() {
+        memory_set("dark_world", "patrol_met", true);
+    }
 }
 ```
 
----
+This is a second individual of the same species. Winning the fight against the first Lumo does not remove this one.
 
-## Common problems
+Create → Path, name **`path_cave_patrol`**. In its editor add the points in this order:
 
-| Symptom | Cause |
+| Point | X | Y | Speed (%) |
+|---|---:|---:|---:|
+| 0 | 70 | 150 | 100 |
+| 1 | 90 | 190 | 100 |
+
+Set connection to **Straight Lines**, check **Closed**. A closed two-point path returns along the same line; an open path does not automatically reverse.
+
+Place **`o_actor_lumo`** at (80, 170) on Instances. Open the instance's Variables:
+
+| Variable | Value |
 |---|---|
-| Enemy touches player but battle never starts | `encounter` field on `o_actor_e` is not initialized or invalid |
-| Enemy does not chase when player approaches | `chase_dist` is too small, or the enemy is stuck inside an `o_block` collision |
-| Red SOUL does not appear in hazard zone | Check the `o_trigger_dodge` area and player actor; the actor creates the dodge controller automatically |
-| Dodging remains stuck on after leaving the area | `o_trigger_dodge` was deleted or did not execute `trigger_exit_code` |
-| Overworld bullets do not deal damage | The bullet object was not parented to `o_dodge_bullet` |
+| `idle_path` | `path_cave_patrol` |
+| `idle_path_spd` | 2 |
+| `chase_dist` | 38 |
+| `chase_spd` | 4 |
+| `encounter` | `new rpg_enc_set_lumo_patrol()` |
+
+In this instance's **Instance Creation Code**:
+
+```gml
+if memory_get("dark_world", "patrol_met") {
+    instance_destroy();
+    exit;
+}
+```
+
+The actor's parent, `o_actor_e`, follows the path in absolute room coordinates. Within the chase distance, it alerts for 30 frames, then runs towards the player. Contact starts the encounter. It does not automatically test line of sight.
+
+**Test:** observe the patrol from the spawn, move close, then win (by fighting or sparing). Leave and return: the patrol should be gone. The first Lumo is unaffected.
+
+## Step 4 — Turn the glowing lane into a dodge zone
+
+On Instances, add `o_trigger_dodge` at **(120, 60)**, scale **4 × 8**. It covers the exact 80 × 160 artwork. No code is needed. Walk into it and the red SOUL should appear. Walk back out: the SOUL fades away. The player still uses normal overworld movement.
+
+Create an object **`o_p6_mote`**, sprite `spr_p6_mote`, parent **`o_dodge_bullet`**. Add these events separately:
+
+**Create:**
+
+```gml
+event_inherited();
+dmg = 10;
+spd = 3;
+```
+
+**Step:**
+
+```gml
+y += spd;
+if y > room_height + 20
+    instance_destroy();
+```
+
+Create another object **`o_p6_mote_spawner`**, no sprite, no parent. It controls how often a falling mote appears.
+
+**Create:**
+
+```gml
+alarm[0] = 40;
+```
+
+**Alarm 0:**
+
+```gml
+if instance_exists(o_dodge_controller) && o_dodge_controller.dodge_mode
+    instance_create(o_p6_mote, x, y, depth);
+
+alarm[0] = 40;
+```
+
+Place one `o_p6_mote_spawner` at **(160, 55)** on Instances. Its position is the start of the falling fragments; the Step event moves each mote down 3 pixels per game step until it leaves the room. When dodge mode is off, the alarm keeps counting but does not make a new mote. Alarms belong to their instance and stop when the room ends.
+
+**Test:** approach the lane, wait for fragments, walk across while avoiding the centre. Allow one hit to confirm that party HP falls. Leave the lane to the right, then cross back and heal at the existing save crystal. The usual battle TP graze mechanic is not part of this overworld system.
+
+## Overworld Game Over (`dodge_gameover`)
+
+An overworld hazard attacks the party, not just its leader. The defeat condition is every active party member at 1 HP or less; as long as another member has more than 1 HP, a downed member is held at 1 HP. The engine's `dodge_gameover()` transitions to the game-over room. Your save and CONTINUE work as described in [Game over, and exporting the game](../your-game/game-over-and-export.md).
+
+## Step 5 — Final test
+
+- [ ] Return from the corridor to Crystal Cliff and descend to the crystal.
+- [ ] The patrol starts a battle; its independent memory flag survives leaving the room.
+- [ ] The red SOUL only appears when you enter the lane.
+- [ ] Colliding with a mote hurts the party; leaving the lane restores exploration.
+- [ ] The right arch is closed for now.
+
+For a custom prop that should darken during dodge mode, use `draw_self()` followed by `dodge_darken_self()` in its Draw event. The floor artwork does not need a Draw event.
 
 ## Next
 
-[Shortcut doors and mechanisms](shortcuts-and-triggers.md): fast-travel doors, slides, switches and looping rooms.
+[Shortcut doors and mechanisms →](shortcuts-and-triggers.md): open the right arch, find a switch and unlock the way to a shortcut door.
