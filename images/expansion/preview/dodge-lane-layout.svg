@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 465" role="img" aria-labelledby="title desc">
+<title id="title">One trigger, one spawner, many projectiles</title><desc id="desc">An eighty by one hundred sixty pixel lane, one dodge trigger scaled four by eight, spawner at 160,55, and fragments moving along the center down to y228.</desc>
+<defs><pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" stroke="#887a9d" fill="none" stroke-width="1"/></pattern><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0L9 4.5 0 9Z" fill="#ffd17e"/></marker></defs>
+<rect width="640" height="465" rx="14" fill="#191724"/>
+<g font-family="Arial,sans-serif">
+<text x="25" y="34" fill="#f7f1ff" font-size="23" font-weight="bold">One trigger · one spawner · many motes</text>
+<text x="25" y="57" fill="#c9bedc" font-size="15">Walkable lane in the middle of room_dark_crossing</text>
+<g transform="translate(48 97)">
+<rect width="270" height="300" fill="#302842" stroke="#74668b"/>
+<rect width="270" height="300" fill="url(#grid)"/>
+<rect x="75" y="30" width="120" height="240" fill="#91557d" fill-opacity=".5" stroke="#ffabd9" stroke-width="2.5" stroke-dasharray="5 3"/>
+<path d="M0 30H270 M0 270H270" stroke="#8ad0ef" stroke-width="2"/>
+<path d="M135 22V282" stroke="#ffd17e" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+<circle cx="135" cy="22.5" r="8" fill="#83e9dc" stroke="#fff" stroke-width="2"/>
+<g fill="#ffe4a0" stroke="#fff1c8" stroke-width="1.3"><path d="M135 71L143 83 135 95 127 83Z"/><path d="M135 171L143 183 135 195 127 183Z"/></g>
+<path d="M30 149H240" stroke="#a5efb1" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#arrow)"/>
+<text x="8" y="142" fill="#a5efb1" font-size="13" font-weight="bold">Walk</text>
+<text x="201" y="142" fill="#a5efb1" font-size="13" font-weight="bold">Walk</text>
+<text x="135" y="-8" text-anchor="middle" fill="#83e9dc" font-size="14" font-weight="bold">X = 160</text>
+<text x="72" y="24" text-anchor="end" fill="#ffabd9" font-size="13">Y = 60</text>
+<text x="72" y="286" text-anchor="end" fill="#c9bedc" font-size="13">Y = 220</text>
+<path d="M145 22H288 M195 92H288 M143 183H288" stroke="#c9bedc" fill="none" stroke-width="1.5"/>
+</g>
+<text x="346" y="103" fill="#83e9dc" font-size="18" font-weight="bold">Spawner</text>
+<text x="346" y="125" fill="#f7f1ff" font-size="16">(160, 55), one invisible object</text>
+<text x="346" y="147" fill="#f7f1ff" font-size="16">Alarm 0: every 40 steps</text>
+<text x="346" y="183" fill="#ffabd9" font-size="18" font-weight="bold">Dodge trigger</text>
+<text x="346" y="205" fill="#f7f1ff" font-size="16">(120, 60), scale 4 × 8</text>
+<text x="346" y="227" fill="#f7f1ff" font-size="16">80 × 160 px, no blocking</text>
+<text x="346" y="275" fill="#ffd17e" font-size="18" font-weight="bold">Motes</text>
+<text x="346" y="297" fill="#f7f1ff" font-size="16">Created automatically</text>
+<text x="346" y="319" fill="#f7f1ff" font-size="16">Every Step: y += 3</text>
+<text x="346" y="341" fill="#f7f1ff" font-size="16">Removed at y ≥ 228</text>
+<text x="346" y="379" fill="#a5efb1" font-size="16" font-weight="bold">Cross in a gap between motes.</text>
+<text x="25" y="437" fill="#e5dcf7" font-size="16">Pink: one scaled trigger. Do not place any mote or collision block in the lane.</text>
+</g></svg>
