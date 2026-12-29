@@ -2470,7 +2470,7 @@
 </tr>
 <tr>
 <td><code>cutscene_animate(from, to, frames, curve, inst, "name")</code></td>
-<td>queues an animation of a variable</td>
+<td>queues an animation of a variable; the queue <strong>does not wait</strong> for the tween to finish</td>
 </tr>
 <tr>
 <td><code>cutscene_audio_play(sound)</code></td>
@@ -2541,6 +2541,10 @@
 <li><strong><code>actor_move(_actor, movement)</code></strong> (<code>scripts/actors_scr/actors_scr.gml:128</code>): The core engine function. It spawns an <code>o_actor_mover</code> helper instance that handles step-by-step path interpolation, walking animations, and sound effects. You can use it anywhere in the game, even during regular gameplay or puzzle triggers.</li>
 <li><strong><code>cutscene_actor_move(target, movement, wait = true)</code></strong> (<code>scripts/cutscene_events/cutscene_events.gml:353</code>): The cutscene wrapper. When called during <code>cutscene_create()</code>, it schedules <code>actor_move</code> to execute when its turn arrives in the queue. If <code>wait</code> is <code>true</code>, the cutscene pauses until the character reaches its destination. If <code>wait</code> is <code>false</code>, subsequent cutscene events (like dialogue or camera pans) execute concurrently while the character walks.</li>
 </ul>
+<div class="admonition note">
+<p class="admonition-title">Actors and NPCs are different</p>
+<p><code>actor_move</code> and <code>cutscene_actor_move</code> require an actor with the movement fields supplied by <code>o_actor</code>. For a stationary <code>o_ow_npc</code>, animate its <code>x</code> or <code>y</code> using <code>cutscene_animate</code> and manage its sprite frames separately. Neither method finds a collision-free path. <a href="../../overworld/cutscenes/#tutorial-your-first-cutscene-in-6-steps">The Berto meeting exercise</a> shows both approaches working side by side.</p>
+</div>
 <h2 id="the-actor_movement-constructor">The <code>actor_movement</code> constructor<a class="headerlink" href="#the-actor_movement-constructor" title="Permanent link">&para;</a></h2>
 <p>Every movement command requires an <code>actor_movement</code> struct (<code>scripts/actors_scr/actors_scr.gml:98</code>):</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>new actor_movement(_x, _y, _time, [_seed = ""], [_spd = undefined], [_char_dir = undefined], [_absolute = true], [_play_sfx = true])
