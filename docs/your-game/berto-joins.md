@@ -191,6 +191,10 @@ the first cave, below the middle arch. The fall does not play again.
 
 ---
 
+**Check the first cave after connecting it.** Keep the landing-scene trigger and the original player marker; add the warp and the landing marker by the arch.
+
+![Arrival cave after connecting: warp (140,60), land marker 0 (160,100), original player marker (160,150), and landing scene trigger (140,120).](../images/dark-world/preview/arrival-connected-layout.svg)
+
 ## Step 3 — Berto, standing in the cave
 
 Berto starts as an NPC, like Grandma in [Leaving home, Step 5](leaving-home.md#step-5-grandma),
@@ -237,6 +241,10 @@ down, without moving. Kris stops at his feet and can walk behind him. Pressing +
 front of him does nothing yet.
 
 ---
+
+**Check the second cave.** The two marker instances share one position on the left. If you borrowed the wall with a middle arch, use the alternative coordinates in Step 2 instead.
+
+![Meeting cave with left warp (40,60), both player marker and land marker 0 (60,100), and Berto (240,130); right passage closed.](../images/dark-world/preview/meeting-initial-layout.svg)
 
 ## Step 4 — The talk, and the join
 
