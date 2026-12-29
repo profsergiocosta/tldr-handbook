@@ -1,5 +1,8 @@
 # The bedroom
 
+!!! info "Before you begin"
+    Start with the unmodified working engine from Part 1. Do not change the chapter-select or default party code yet. This chapter introduces rooms, layers, instances, interaction and memory. Keep `room_init` first in Room Order. Use [GameMaker basics](../getting-started/gamemaker-basics.md) if object, sprite and instance are unfamiliar.
+
 Your first playable room in **Beyond the Door** is a bedroom in the ordinary
 **Light World**. Start with a greybox: simple coloured shapes that let you
 test gameplay before drawing finished artwork.
@@ -7,14 +10,6 @@ test gameplay before drawing finished artwork.
 You will create a room, place the player, make walls solid, add a bed and a desk
 the player can examine, and play a short opening scene. Nothing beyond
 [Getting Started](../index.md#part-1-getting-started) is required.
-
-!!! info "Before you begin"
-    Open the engine project you ran in Part 1. Keep `room_init` first in Room Order.
-    You will use the engine's debug console to visit the bedroom while building it;
-    the game's real chapter selection and title screen are built later.
-    A **room** is a level, a **sprite** is a picture, an **object** defines behaviour,
-    and an **instance** is one placed object. See [GameMaker basics](../getting-started/gamemaker-basics.md)
-    if those terms are new.
 
 ---
 
@@ -400,6 +395,12 @@ does not match, treat it as a bug in this chapter and please tell me.
 - **Kris in bed.** The opening could start with Kris lying in bed and getting up. That
   needs a sprite of the character lying down, and a cutscene that swaps it, like the
   engine's couch test does with sitting sprites (`objects/o_ow_test_couch/Create_0.gml:86-97`).
+
+
+!!! success "Checkpoint — Chapter 4"
+    From Run, use Room Select to enter `room_bedroom`. Verify collision on all four walls, read the bed and desk, and verify that the opening plays just once per run. Use Party Select to test with Kris alone. Save all assets before drawing them.
+
+    Once this passes, [save a progress checkpoint](../getting-started/installation.md#saving-your-progress).
 
 ## Next
 

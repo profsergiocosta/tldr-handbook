@@ -1,5 +1,8 @@
 # Berto's stats, equipment and spell
 
+!!! info "Before you begin"
+    Keep the registered `party_m_berto` and the complete battle_sprites helper from Chapter 13. Append item constructors to your own script rather than replacing existing resources.
+
 Berto is in the party and has his own battle sprites. His numbers are the few you set in
 [Making Berto a party member](berto-party-member.md#step-2-the-data-struct) (80 HP, attack 10, the borrowed
 `item_w_wood_blade`), and everything else is still the base `party_m`'s: no armour and
@@ -11,11 +14,6 @@ and the `berto_battle_sprites()` helper from [Berto's battle sprites, Step 4](be
 Keep that helper: the full set includes the MAGIC ready and casting poses. Put the new item constructors in
 **another** script of your own, for example **`rpg_items`**, so that the party data and
 the items stay separate.
-
-!!! info "How Part 2 works"
-    Each chapter adds one piece to the same game. Follow the steps here; links to
-    the later chapters provide optional explanations, not prerequisites. Keep the
-    working project from the previous chapter. See the [learning path](../index.md#part-2-build-your-first-game).
 
 !!! warning "Use a fresh test save while you iterate"
     Party data is part of the save: when a save file exists, the game **loads Berto's
@@ -403,6 +401,12 @@ The last three rows come from reading the engine's own spells, not from breaking
 purpose. I read each step in the engine's code, but did not run a custom character
 through all of it in GameMaker. If one does not behave as written, treat it as a bug
 in this chapter.
+
+
+!!! success "Checkpoint — Chapter 14"
+    Use a fresh slot, add Berto and check the POWER/EQUIP pages; start a DARK-world encounter, fill TP for this temporary test, cast Zap and verify Berto's ready/casting poses and damage. Reopen a fresh test file to confirm defaults.
+
+    Once this passes, [save a progress checkpoint](../getting-started/installation.md#saving-your-progress).
 
 ## Next
 

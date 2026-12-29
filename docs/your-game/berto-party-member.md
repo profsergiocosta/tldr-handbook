@@ -1,5 +1,8 @@
 # Making Berto a party member
 
+!!! info "Before you begin"
+    All four `spr_berto_*` directional sprites have been imported. Keep the manual down-facing collision mask from Chapter 10 and the existing chapter configuration.
+
 In [the last chapter](berto-sprites.md) you drew Berto and checked him with a plain
 test object in the first Dark World room. That object just stands there. This chapter
 makes him a real **party member**: the engine will know who he is, he can be added to
@@ -7,11 +10,6 @@ and removed from the party, he follows the character around the room with the sp
 you drew, and he has a **face and a voice** for the text box. In the
 [next chapter](berto-joins.md) the story puts him in the party; here you only test him
 with the console.
-
-!!! info "How Part 2 works"
-    Each chapter adds one piece to the same game. Follow the steps here; links to
-    the later chapters provide optional explanations, not prerequisites. Keep the
-    working project from the previous chapter. See the [learning path](../index.md#part-2-build-your-first-game).
 
 A party member is three things that must agree with each other:
 
@@ -333,6 +331,12 @@ then expression 1, with the default blip. Delete the sign afterwards.
 I have checked each step against the engine's source, but have not run a custom
 character through it in GameMaker. If one of the table's causes does not match what
 you see, treat it as a bug in this chapter.
+
+
+!!! success "Checkpoint — Chapter 11"
+    Enter a DARK room, add and remove Berto using Party Select, walk near walls, then preview the two face frames. He should follow correctly and appear in the party selector. Use a fresh file when changing party data.
+
+    Once this passes, [save a progress checkpoint](../getting-started/installation.md#saving-your-progress).
 
 ## Next
 

@@ -1,5 +1,8 @@
 # Drawing the bedroom
 
+!!! info "Before you begin"
+    The bedroom must already work, including dialogue and collision. Download the bedroom artwork in this chapter or prepare your own PNGs at the listed native sizes.
+
 At the end of [The bedroom](the-bedroom.md) the room works, but it is made of coloured
 squares: a blue bed, an orange desk, a green door and a purple wall. This chapter is
 where we draw the real things and put them in place of the squares.
@@ -8,11 +11,6 @@ Drawing and placing are two different jobs, and they can be done by two differen
 So the chapter is split the same way: one part about **drawing** a sprite in GameMaker's
 own editor, and one part about **swapping** it into the room. No code changes. Everything the furniture *does* (the
 text, the memory, the walls) stays exactly as the last chapter left it.
-
-!!! info "How Part 2 works"
-    Each chapter adds one piece to the same game. Follow the steps here; links to
-    the later chapters provide optional explanations, not prerequisites. Keep the
-    working project from the previous chapter. See the [learning path](../index.md#part-2-build-your-first-game).
 
 ---
 
@@ -319,6 +317,12 @@ me so I can fix the chapter.
 - **A Light World tileset.** For bigger rooms, such as the rest of the house, painting
   with a tileset is faster than drawing a whole wall picture per room.
   [Tiles and tilesets](../overworld/tiles-and-tilesets.md) is the starting point.
+
+
+!!! success "Checkpoint — Chapter 5"
+    Re-enter the bedroom. Check each sprite, the wall and floor, and repeat the bed/desk/door interactions. A visual replacement must not change dialogue or collision. Keep the original object names.
+
+    Once this passes, [save a progress checkpoint](../getting-started/installation.md#saving-your-progress).
 
 ## Next
 

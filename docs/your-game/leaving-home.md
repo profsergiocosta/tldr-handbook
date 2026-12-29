@@ -1,5 +1,8 @@
 # Leaving home
 
+!!! info "Before you begin"
+    The game starts in the bedroom with Kris alone. Keep `room_bedroom` and the bedroom door object; download the living-room art.
+
 The bedroom door has been a sign until now: you can read it, but it does not open.
 In this chapter it opens. Behind it is the **living room**, where Grandma sits in her
 armchair, knitting, and has a small job for the character before the day can begin.
@@ -11,11 +14,6 @@ everything that happened there.
 You already know rooms, walls, signs and memory flags from
 [The bedroom](the-bedroom.md). Here you will learn two new things: a door that works **both ways**, and a character who
 **moves her mouth** while she talks.
-
-!!! info "How Part 2 works"
-    Each chapter adds one piece to the same game. Follow the steps here; links to
-    the later chapters provide optional explanations, not prerequisites. Keep the
-    working project from the previous chapter. See the [learning path](../index.md#part-2-build-your-first-game).
 
 ---
 
@@ -514,6 +512,12 @@ import and mask options are, treat it as a bug in this chapter and please tell m
 - **Her face in the text box**, with `{char(...)}`: a portrait and a voice, as in
   [Making Berto a party member](berto-party-member.md#step-5-a-face-and-a-voice).
 - **The character's name in her lines.** Grandma says "sleepyhead" for now.
+
+
+!!! success "Checkpoint — Chapter 8"
+    Start a new file, walk bedroom → living room → bedroom, speak to Grandma, then verify that the front door remembers her gift. No warp should put Kris on another trigger. The front door does not yet lead to the Dark World.
+
+    Once this passes, [save a progress checkpoint](../getting-started/installation.md#saving-your-progress).
 
 ## Next
 

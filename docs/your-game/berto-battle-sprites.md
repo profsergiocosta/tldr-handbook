@@ -1,5 +1,8 @@
 # Berto's battle sprites and icons
 
+!!! info "Before you begin"
+    Berto can join and follow in DARK rooms. Use the battle-sprite and icon ZIP, keeping the original names and frame counts. Test with an engine encounter if Lumo does not exist yet.
+
 Berto has joined the party, and the next cave holds the first fight. Right now he would
 fight **as Susie**: you registered him in
 [Making Berto a party member](berto-party-member.md), and everything you did not set in
@@ -10,11 +13,6 @@ ACT, ITEM, SPARE or DEFEND no longer switches him to an inherited character.
 It is the biggest art job in this part, so it is done **one piece at a time**: first you
 see him fight with the borrowed sprites, then you replace them in the order the battle
 needs them, testing after each.
-
-!!! info "How Part 2 works"
-    Each chapter adds one piece to the same game. Follow the steps here; links to
-    the later chapters provide optional explanations, not prerequisites. Keep the
-    working project from the previous chapter. See the [learning path](../index.md#part-2-build-your-first-game).
 
 ---
 
@@ -519,6 +517,12 @@ For `s_icon_weapon`, the engine ships a few weapon icons (`spr_ui_menu_weapon_sw
 I have read each of these steps in the engine's code, but have not run a custom
 character through a full fight in GameMaker. If a step does not behave as written,
 treat it as a bug in this chapter.
+
+
+!!! success "Checkpoint — Chapter 13"
+    Add Berto, enter a DARK room, start a console test encounter and inspect idle, hurt, attack, defend, ACT, item, spell and victory poses where applicable. The speaker/party icons must match Berto. Finish or cancel the test fight; the spell is tested next.
+
+    Once this passes, [save a progress checkpoint](../getting-started/installation.md#saving-your-progress).
 
 ## Next
 

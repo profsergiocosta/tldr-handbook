@@ -1,5 +1,8 @@
 # A save point and music of your own
 
+!!! info "Before you begin"
+    Finish the first fight and preserve the three existing caves. Import the crystal, wall and the original music from this chapter. Use a disposable slot to test saving.
+
 At the end of the last chapter the character and Berto had won their first fight, but
 the game forgot it the moment it closed: run it again and Lumo is back, and Berto is
 back in his cave. In this chapter the tunnel behind Lumo opens onto a quiet fourth
@@ -16,11 +19,6 @@ Almost all of this is old. The new room and its doors are as in
 in [The bedroom](the-bedroom.md). Two things are new: the engine's **save point**, which
 does all the saving for you once you place it, and the engine's **music objects**, which
 decide what plays in each room.
-
-!!! info "How Part 2 works"
-    Each chapter adds one piece to the same game. Follow the steps here; links to
-    the later chapters provide optional explanations, not prerequisites. Keep the
-    working project from the previous chapter. See the [learning path](../index.md#part-2-build-your-first-game).
 
 ---
 
@@ -574,6 +572,12 @@ me.
   [Cutscenes and camera](../overworld/cutscenes.md).
 - **Room sounds.** Footsteps and background sounds come from `o_dev_ambiance`, next to
   `o_dev_music` in [Lighting and atmosphere](../overworld/lighting-and-atmosphere.md#step-5-configure-footsteps-and-music-o_dev_ambiance-o_dev_music).
+
+
+!!! success "Checkpoint — Chapter 16"
+    Travel both ways between the three caves and `room_dark_rest`. Heal and save at the crystal, close the game, reload that slot and check HP, Berto, the defeated Lumo flag and room music. The player appears at the room's player marker.
+
+    Once this passes, [save a progress checkpoint](../getting-started/installation.md#saving-your-progress).
 
 ## Next
 

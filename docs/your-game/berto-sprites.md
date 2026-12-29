@@ -1,5 +1,8 @@
 # A new character: Berto's sprites
 
+!!! info "Before you begin"
+    Use the arrival cave from Chapter 9 and the overworld ZIP. The native sprite frames are 20 × 40; the four-direction strips each have four frames. Berto is not a party member yet.
+
 The character has fallen into the Dark World alone. In the second cave someone will be
 waiting: **Berto**, a character of your own, who joins the party. Before he can exist he
 needs a body, and this chapter and the next four build him at the point the game needs
@@ -16,11 +19,6 @@ It does not make him a *party member* yet. That is
 
 The book calls him **Berto**. Use any name you like, but keep it lowercase and without
 spaces, because it becomes part of every asset name.
-
-!!! info "How Part 2 works"
-    Each chapter adds one piece to the same game. Follow the steps here; links to
-    the later chapters provide optional explanations, not prerequisites. Keep the
-    working project from the previous chapter. See the [learning path](../index.md#part-2-build-your-first-game).
 
 ---
 
@@ -301,6 +299,12 @@ Berto is a grey square, the sprite name is wrong (Step 2).
 | The character walks "into" walls up to the chest | The collision mask covers the body instead of the feet |
 | One direction is a grey 20 × 20 square | That sprite's name is misspelled, or the sprite does not exist |
 | The red box is bigger than the feet | The mask is still *Automatic*; set it to *Manual* |
+
+
+!!! success "Checkpoint — Chapter 10"
+    Inspect all four directions at native resolution. With the temporary test object in the cave, verify the walk cycles, direction, foot origin and the small feet collision mask; do not enlarge the imported images.
+
+    Once this passes, [save a progress checkpoint](../getting-started/installation.md#saving-your-progress).
 
 ## Next
 

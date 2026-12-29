@@ -1,5 +1,8 @@
 # The first fight
 
+!!! info "Before you begin"
+    Berto can fight and cast his spell. Import Lumo's assets. Create the actor, enemy constructor, encounter and turn in dependency order; append to existing scripts if they exist.
+
 At the end of [Berto joins the party](berto-joins.md) the character and Berto stood in
 the second cave, next to a dark cave mouth on the right that did not open. In this chapter it opens. Behind
 it is a third cave, full of small glowing mushrooms, and one of them is in the way:
@@ -18,11 +21,6 @@ the enemy's actor, its data sheet, the encounter, and its attack. Then place it
 in the room. Later, [Mastering the Battle System](../index.md#part-5-mastering-the-battle-system)
 builds a second enemy with more advanced behaviours.
 You do not need those later chapters to complete Lumo.
-
-!!! info "How Part 2 works"
-    Each chapter adds one piece to the same game. Follow the steps here; links to
-    the later chapters provide optional explanations, not prerequisites. Keep the
-    working project from the previous chapter. See the [learning path](../index.md#part-2-build-your-first-game).
 
 !!! note "Berto is ready to fight"
     In a fight, every party member stands in the battle and takes a turn. The last two
@@ -709,6 +707,12 @@ please tell me.
   shows what changes when an encounter has more than one enemy.
 - **The tunnel.** The way on is drawn on the right but blocked.
   [A save point and music of your own](save-and-music.md) opens it.
+
+
+!!! success "Checkpoint — Chapter 15"
+    Play the route from arrival to meeting to glowcave and back. In one fresh playthrough defeat Lumo, in another spare Lumo with ACTs; test Berto's cooperative ACT. Return to the cave to confirm the defeated actor stays gone. No persistence across a restart is expected until saving.
+
+    Once this passes, [save a progress checkpoint](../getting-started/installation.md#saving-your-progress).
 
 ## Next
 

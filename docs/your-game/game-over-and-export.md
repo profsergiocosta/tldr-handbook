@@ -1,5 +1,8 @@
 # Game over, and exporting the game
 
+!!! info "Before you begin"
+    The crystal saves/loads successfully. Use a test slot because the next exercise deliberately loses a fight. Preserve a working build before editing game-over behavior.
+
 At the end of the last chapter the game could save, and a player could close it and
 come back. This chapter finishes the first version of the game in two halves.
 
@@ -22,11 +25,6 @@ Most of this is old. The second save crystal is the one from
 [A save point and music](save-and-music.md#step-2-the-save-crystal), and the game over
 song goes in the way the songs of that chapter did. What is new is the engine's game
 over object, **`o_gameover`**, and GameMaker's **Create Executable**.
-
-!!! info "How Part 2 works"
-    Each chapter adds one piece to the same game. Follow the steps here; links to
-    the later chapters provide optional explanations, not prerequisites. Keep the
-    working project from the previous chapter. See the [learning path](../index.md#part-2-build-your-first-game).
 
 ---
 
@@ -592,6 +590,12 @@ as a bug in this chapter and please tell me.
   enemies and songs. Removing them from the project makes the zip smaller, but it is
   easy to remove something the engine still needs, so do it with a copy of the project.
 - **Other computers.** GameMaker can also export for other platforms, including macOS. This chapter covers Windows and Ubuntu.
+
+
+!!! success "Checkpoint — Chapter 17"
+    Test defeat before and after saving. CONTINUE must load the expected room; restore Lumo's normal damage after deliberate loss tests. Export to your target, run outside the IDE, and check that the developer console is unavailable in that export. Keep the editable build and exported release separately.
+
+    Once this passes, [save a progress checkpoint](../getting-started/installation.md#saving-your-progress).
 
 ## Next
 

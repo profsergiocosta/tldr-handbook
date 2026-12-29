@@ -1,5 +1,8 @@
 # Berto joins the party
 
+!!! info "Before you begin"
+    Berto is registered but absent from the starting party. Use the arrival cave and the meeting cave artwork. Do not add him to the defaults: he must join through the story.
+
 At the end of [The fall to the Dark World](the-fall.md) the character stood alone in a
 purple cave, with a dark arch in the back wall that did not open. In this chapter it opens. On the other side is
 a second cave, and someone is already there: **Berto**, the character you drew and
@@ -17,11 +20,6 @@ Grandma again. Berto himself, his sprites, his registration and his face, comes 
 [A new character](berto-sprites.md) and [Making Berto a party member](berto-party-member.md).
 Two things are new: joining the party, and a character who is a **statue** first and a
 **party member** afterwards, on the same spot.
-
-!!! info "How Part 2 works"
-    Each chapter adds one piece to the same game. Follow the steps here; links to
-    the later chapters provide optional explanations, not prerequisites. Keep the
-    working project from the previous chapter. See the [learning path](../index.md#part-2-build-your-first-game).
 
 ---
 
@@ -398,6 +396,12 @@ please tell me.
   (`rooms/room_test_cutscene/InstanceCreationCode_inst_172DAEE9.gml:9-12`).
 - **Berto leaving.** [Party members](../reference/party-member.md#a-scene-where-he-leaves)
   has the scene for that, when the story needs it.
+
+
+!!! success "Checkpoint — Chapter 12"
+    From a fresh file, traverse arrival → meeting → arrival, then speak to Berto. He joins once, follows through both doors and does not leave a duplicate NPC behind. Check the numbered landing markers.
+
+    Once this passes, [save a progress checkpoint](../getting-started/installation.md#saving-your-progress).
 
 ## Next
 

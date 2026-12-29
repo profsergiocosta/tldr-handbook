@@ -1,5 +1,8 @@
 # The fall to the Dark World
 
+!!! info "Before you begin"
+    Use the house from Chapter 8 and the fall artwork. Make the destination room asset before adding any GML that references it. Test with the solo protagonist and a fresh playthrough.
+
 At the end of the last chapter the character had the house key, and the front door knew
 it, but it still did not open. In this chapter it opens. Behind it there is no street,
 no bakery, nothing at all: the character steps into the dark, falls, and lands in a
@@ -14,11 +17,6 @@ a text that plays once on arrival is the bedroom's opening text, and the queue o
 that makes a scene was explained in [Cutscenes and camera](../overworld/cutscenes.md).
 Two things are new: a scene that **changes room** in the middle, and a character drawn
 somewhere other than where it stands, which is how the fall is done.
-
-!!! info "How Part 2 works"
-    Each chapter adds one piece to the same game. Follow the steps here; links to
-    the later chapters provide optional explanations, not prerequisites. Keep the
-    working project from the previous chapter. See the [learning path](../index.md#part-2-build-your-first-game).
 
 ---
 
@@ -419,7 +417,7 @@ protagonist, also adapt that later story encounter so he is not introduced to hi
 
 | Symptom | Likely cause |
 |---|---|
-| The game will not start: "room_dark_arrival" is not found | Step 2 is done but Step 3 is not; make the room, or test Step 2 later |
+| The game will not start: "room_dark_arrival" is not found | Create the empty room at the beginning of Step 2; finish furnishing it in Step 3 before testing the warp |
 | The screen stays black after the door | The trigger is not over the player marker, or its code has no `fader_fade(1, 0, ...)` (Step 4) |
 | Kris appears standing, then jumps away and falls back | The `yoff` and the fade are in the wrong order; Kris must be moved up before the fade starts |
 | Kris lands in the Light World sweater | `room_dark_arrival`'s `o_dev_world` is set to `WORLD_TYPE.LIGHT`, or missing |
@@ -451,6 +449,12 @@ treat it as a bug in this chapter and please tell me.
 - **Coming back home.** There is no way back to the Light World yet. When there is, it
   is the same trick the other way: a room whose `o_dev_world` is set to
   `WORLD_TYPE.LIGHT`.
+
+
+!!! success "Checkpoint — Chapter 9"
+    From the bedroom, talk to Grandma and leave through the front door. The fall plays once, Kris lands in `room_dark_arrival`, and Dark World sprites/menu appear. Re-enter via Room Select to ensure the landing is not repeated.
+
+    Once this passes, [save a progress checkpoint](../getting-started/installation.md#saving-your-progress).
 
 ## Next
 

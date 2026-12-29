@@ -1,5 +1,8 @@
 # How the game starts
 
+!!! info "Before you begin"
+    The furnished bedroom must pass Chapter 5; Chapter 6 is optional. Preserve any real save files. All changes below belong to the existing project and keep `room_init` first.
+
 You have already created and furnished the bedroom. Until now you tested it using
 Room Select; pressing **Run** on its own usually starts the engine's demo. Now replace
 that startup with the beginning of **Beyond the Door**: chapter select, title card,
@@ -471,6 +474,12 @@ These are real parts of the start sequence, but each one is a chapter's worth of
   (`scripts/save/save.gml:244`).
 - **A second chapter**, and carrying a file over from the first one (the save select's
   *Ch 1 Files* button, `objects/o_ui_save_select/Step_0.gml:499-508`).
+
+
+!!! success "Checkpoint — Chapter 7"
+    Run without the console, choose an unused save slot, enter a name and reach the bedroom with Kris alone. In a clean test profile the title appears; with an existing save it is skipped. Verify the final Game Start block is present exactly once.
+
+    Once this passes, [save a progress checkpoint](../getting-started/installation.md#saving-your-progress).
 
 ## Next
 

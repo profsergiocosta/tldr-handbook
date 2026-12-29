@@ -1,5 +1,8 @@
 # Fonts and accents
 
+!!! info "Before you begin"
+    Optional: do this only when the dialogue needs accented glyphs. Start with the working bedroom, commit before changing font resources, and use the temporary sign described below.
+
 If your game is in English, you can skip this chapter. If it is in Portuguese, Spanish, French, German, Turkish or anything else with diacritics, read it before you write dialogue — the fix is easy, but the failure mode is silent and the wrong fix wastes an afternoon.
 
 ## The symptom
@@ -184,20 +187,30 @@ tlDR dialogue is **monospaced**: every character advances exactly 8 pixels. That
 It is safe because no glyph in the font is drawn wider than 8px, so nothing can bleed into the next character.
 
 1. **Close the project** in GameMaker. The IDE rewrites the `.yy` when it saves, so it must not have the file open.
-2. From the project root:
+2. Download [fix_font_spacing.py](../examples/fix_font_spacing.py) to your game
+   project root (next to `tldr-engine.yyp`). It only edits the generated
+   `fonts/font_main_mono/font_main_mono.yy` advances, and stops without changing
+   the file if the expected format is not found. Python 3 is required for this
+   optional chapter. Run it from that directory:
 
-    ```bash
-    python3 - <<'EOF'
-    import re
-    p = 'fonts/font_main_mono/font_main_mono.yy'
-    s = open(p).read()
-    def fix(m):
-        return f'{m.group(1)}"shift":{16 if int(m.group(2)) > 9000 else 8},'
-    s2, n = re.subn(r'("(\d+)":\{"character":\d+,"h":\d+,"offset":\d+,)"shift":\d+,', fix, s)
-    open(p, 'w').write(s2)
-    print("glyphs set to a fixed advance of 8:", n)
-    EOF
-    ```
+    === "Ubuntu / macOS"
+
+        ```bash
+        python3 fix_font_spacing.py
+        ```
+
+    === "Windows"
+
+        ```powershell
+        py -3 fix_font_spacing.py
+        ```
+
+        If your installation uses `python` rather than the launcher, run
+        `python fix_font_spacing.py`.
+
+    Check the reported count and inspect the Git diff before reopening the
+    project. Keep the script outside your permanent game resources, or remove
+    it after it succeeds.
 
 3. Reopen the project.
 
@@ -264,6 +277,12 @@ Order that works:
 
 Undo:                git restore --source=HEAD -- fonts/
 ```
+
+
+!!! success "Checkpoint — Chapter 6"
+    Read the Portuguese test sentence with all four accented glyphs, check ordinary ASCII text in the bedroom, then delete the temporary sign. Save only the intended font changes. If skipped, no asset or code is needed by the next chapter.
+
+    Once this passes, [save a progress checkpoint](installation.md#saving-your-progress).
 
 ## Next
 
