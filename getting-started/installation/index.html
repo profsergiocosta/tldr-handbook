@@ -480,6 +480,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#verify-the-version-before-opening-gamemaker" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Verify the version before opening GameMaker
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -512,6 +523,17 @@
     <span class="md-ellipsis">
       
         Naming convention
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#saving-your-progress" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Saving your progress
       
     </span>
   </a>
@@ -2314,6 +2336,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#verify-the-version-before-opening-gamemaker" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Verify the version before opening GameMaker
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -2346,6 +2379,17 @@
     <span class="md-ellipsis">
       
         Naming convention
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#saving-your-progress" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Saving your progress
       
     </span>
   </a>
@@ -2392,6 +2436,10 @@
 
 
 <h1 id="installation">Installation<a class="headerlink" href="#installation" title="Permanent link">&para;</a></h1>
+<div class="admonition info">
+<p class="admonition-title">Before you begin</p>
+<p>Have a GitHub account, Git and a compatible GameMaker installation. If you already have a game repository, do not repeat the empty-repository import.</p>
+</div>
 <h2 id="what-you-need">What you need<a class="headerlink" href="#what-you-need" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -2403,11 +2451,11 @@
 <tbody>
 <tr>
 <td><strong>GameMaker</strong></td>
-<td>The upstream project was last saved with IDE <code>2026.1.0.27</code> (<code>IDEVersion</code> in <code>tldr-engine.yyp</code>, as of November 2026). Opening it in an older IDE may fail; a newer one will offer to upgrade the project format. Check that field if GameMaker complains.</td>
+<td>The handbook is based on engine commit <code>0ae53448</code>; that project records IDE <code>2026.1.0.27</code> in <code>tldr-engine.yyp</code>. Opening it in an older IDE may fail; a newer one will offer to upgrade the project format. Check that field if GameMaker complains.</td>
 </tr>
 <tr>
 <td><strong>Git</strong></td>
-<td>Not strictly required, but the engine ships as a Git repository and you will want the safety net. Fonts and rooms are binary-ish assets that are painful to undo by hand.</td>
+<td>Required for the recommended learning path. Fonts and rooms are binary-ish assets that are painful to undo by hand.</td>
 </tr>
 <tr>
 <td><strong>A code editor</strong></td>
@@ -2422,40 +2470,68 @@
 <p>Both methods below give you the same layout. The local project is where you open the <code>.yyp</code> file and make changes; your own GitHub repository stores your progress. The upstream engine remains a separate source of updates.</p>
 <h3 id="using-github-desktop-windows-or-macos">Using GitHub Desktop (Windows or macOS)<a class="headerlink" href="#using-github-desktop-windows-or-macos" title="Permanent link">&para;</a></h3>
 <ol>
-<li>Install <a href="https://desktop.github.com/">GitHub Desktop</a> if you do not have it.</li>
-<li>Create an empty repository on the GitHub website, then clone it with GitHub Desktop.</li>
+<li>Install <a href="https://desktop.github.com/">GitHub Desktop</a> if necessary and create a <strong>new empty repository</strong> on GitHub, without a README or initial commit.</li>
+<li>Clone your empty repository with GitHub Desktop. Open its terminal (Command Prompt is fine on Windows).</li>
 <li>
-<p>Open that repository in a terminal (Command Prompt on Windows) and fetch the engine into it:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>git<span class="w"> </span>fetch<span class="w"> </span>https://github.com/tweenko/tldr-engine.git<span class="w"> </span>main
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>git<span class="w"> </span>reset<span class="w"> </span>--hard<span class="w"> </span>FETCH_HEAD
+<p>Run the commands below from the repository root. Stop if this is not a new empty repository.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>git<span class="w"> </span>remote<span class="w"> </span>add<span class="w"> </span>upstream<span class="w"> </span>https://github.com/tweenko/tldr-engine.git
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>git<span class="w"> </span>fetch<span class="w"> </span>upstream<span class="w"> </span>main
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>git<span class="w"> </span>switch<span class="w"> </span>-c<span class="w"> </span>my-game<span class="w"> </span>0ae53448e0f09920233bf82e57302202f22726d4
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>git<span class="w"> </span>push<span class="w"> </span>-u<span class="w"> </span>origin<span class="w"> </span>my-game
 </code></pre></div>
-<p><strong>Only run this reset in your new, empty repository.</strong> It discards uncommitted changes.</p>
-<p>The official documentation writes the second command with a URL instead of <code>FETCH_HEAD</code>; <code>git reset</code> needs a commit, so <code>FETCH_HEAD</code> (the commit you just fetched) is what actually works.</p>
 </li>
 <li>
-<p>Push the imported history to your own repository using <strong>Push origin</strong> in GitHub Desktop. If you have not created a remote repository yet, publish it first. Check the repository name before pushing; it should be your repository, not the engine’s.</p>
+<p>Return to GitHub Desktop, select <code>my-game</code>, and check that the project files now appear. Push future commits to <strong>your</strong> repository, not the engine owner's repository.</p>
 </li>
 </ol>
 <h3 id="using-git-from-a-terminal-including-ubuntu">Using Git from a terminal (including Ubuntu)<a class="headerlink" href="#using-git-from-a-terminal-including-ubuntu" title="Permanent link">&para;</a></h3>
-<p>Create a <strong>new empty GitHub repository</strong>, with no README or other initial files. Replace <code>YOUR-NAME</code> and <code>YOUR-GAME</code> with its actual owner and name:</p>
+<p>Create a <strong>new empty GitHub repository</strong> (no README, licence or initial commit). Replace
+<code>YOUR-NAME</code> and <code>YOUR-GAME</code> with its actual owner and name:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/YOUR-NAME/YOUR-GAME.git
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="nb">cd</span><span class="w"> </span>YOUR-GAME
-<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>git<span class="w"> </span>fetch<span class="w"> </span>https://github.com/tweenko/tldr-engine.git<span class="w"> </span>main
-<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>git<span class="w"> </span>reset<span class="w"> </span>--hard<span class="w"> </span>FETCH_HEAD
-<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>git<span class="w"> </span>branch<span class="w"> </span>-M<span class="w"> </span>main
-<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>git<span class="w"> </span>push<span class="w"> </span>-u<span class="w"> </span>origin<span class="w"> </span>main
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>git<span class="w"> </span>remote<span class="w"> </span>add<span class="w"> </span>upstream<span class="w"> </span>https://github.com/tweenko/tldr-engine.git
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>git<span class="w"> </span>fetch<span class="w"> </span>upstream<span class="w"> </span>main
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>git<span class="w"> </span>switch<span class="w"> </span>-c<span class="w"> </span>my-game<span class="w"> </span>0ae53448e0f09920233bf82e57302202f22726d4
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>git<span class="w"> </span>push<span class="w"> </span>-u<span class="w"> </span>origin<span class="w"> </span>my-game
 </code></pre></div>
-<p>Do not run the reset in an existing game with work you want to keep. This procedure imports the engine history into your own repository. If you want to reproduce the version used for this December 2026 review, the engine revision is <a href="https://github.com/tweenko/tldr-engine/commit/0ae53448e0f09920233bf82e57302202f22726d4"><code>0ae53448</code></a>. The newest engine may have changes; record the revision you actually use with <code>git rev-parse HEAD</code> before making your own edits.</p>
-<p>Open <code>tldr-engine.yyp</code> in GameMaker. Check that the selected Runtime is compatible with your IDE and platform; see <a href="https://gamemaker.io/en/help/articles/setting-up-for-ubuntu">GameMaker's Ubuntu setup guide</a> for Linux-specific requirements.</p>
-<div class="admonition note">
-<p class="admonition-title">About the repository this book links to</p>
-<p>Every engine link and line reference in this book points to the official engine, <a href="https://github.com/tweenko/tldr-engine"><code>tweenko/tldr-engine</code></a>, and a weekly check runs them against its latest version. If a line number has drifted after an engine update, search the file for the name in the text: the code is usually a few lines away. The engine's own <a href="https://docs.google.com/document/d/14SpnU32P-_HLdNS17gwaIe8Z2mO8AG1KUUGMe_hNdzM/edit?tab=t.0">documentation</a> and <a href="https://discord.gg/x3t8JTyC2p">Discord</a> are the places to ask when this book is silent.</p>
+<p>This imports the reviewed engine revision and its history without resetting or
+force-pushing any branch. <code>origin</code> is where you save your game; <code>upstream</code> is where
+future engine updates come from. <strong>Do not repeat this import in a game that already
+contains your work.</strong> If the repository has an initial commit, stop and create the empty
+repository described above instead of discarding that commit.</p>
+<h3 id="verify-the-version-before-opening-gamemaker">Verify the version before opening GameMaker<a class="headerlink" href="#verify-the-version-before-opening-gamemaker" title="Permanent link">&para;</a></h3>
+<p>The examples and line references were reviewed against
+<a href="https://github.com/tweenko/tldr-engine/commit/0ae53448e0f09920233bf82e57302202f22726d4"><code>0ae53448</code></a>.
+Using the pinned revision is recommended for a first linear reading. You can use a
+newer engine at your own discretion, but the examples may require adaptation.</p>
+<p>From the repository root:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>git<span class="w"> </span>remote<span class="w"> </span>-v
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>git<span class="w"> </span>branch<span class="w"> </span>--show-current
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>git<span class="w"> </span>rev-parse<span class="w"> </span>HEAD
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>git<span class="w"> </span>status<span class="w"> </span>--short
+</code></pre></div>
+<p>Check that the repository is yours, the branch is <code>my-game</code>, HEAD starts with
+<code>0ae53448</code>, and the working copy is clean. If the commit was not found after fetching,
+check your upstream URL and fetch again; do not replace the hash with the latest
+revision silently.</p>
+<p>Open <strong><code>tldr-engine.yyp</code></strong>, not a single GML file, from this directory in GameMaker.
+Select an installed Runtime compatible with the IDE; record the selected <strong>IDE version,
+Runtime version, target platform and VM/YYC target</strong> alongside the commit. The project
+records IDE <code>2026.1.0.27</code>; the exact Runtime is not pinned by that field. On Ubuntu follow
+<a href="https://gamemaker.io/en/help/articles/setting-up-for-ubuntu">GameMaker's Ubuntu setup guide</a>
+for the target's prerequisites. Do not update the engine merely to resolve a missing
+platform SDK.</p>
+<div class="admonition warning">
+<p class="admonition-title">Already following the book?</p>
+<p>Keep the existing game repository. Record its current revision and back it up;
+never use a reset, force push or another import to match the printed hash.
+Use a separate empty repository if you want to test the pinned engine from scratch.</p>
 </div>
-<div class="admonition tip">
-<p class="admonition-title">Work on a branch</p>
-<p>Before you change anything, branch. You will be regenerating font assets and editing rooms, and both produce diffs that are hard to read and easy to get wrong.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>git<span class="w"> </span>switch<span class="w"> </span>-c<span class="w"> </span>my-game
-</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">About source references</p>
+<p>Engine path and line references use the pinned revision above. The weekly automated
+check also detects drift in the latest upstream. Static reference checks do not
+establish that an IDE/Runtime combination or all of the rooms have been play-tested.</p>
 </div>
 <h2 id="first-run">First run<a class="headerlink" href="#first-run" title="Permanent link">&para;</a></h2>
 <p>Press <strong>Run</strong> (<span class="keys"><kbd class="key-f5">F5</kbd></span>). You should land in the engine's demo content. The first build can take a few minutes; later runs are much faster.</p>
@@ -2494,11 +2570,45 @@
 <a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>spr_g_rune_togore_down_happy_light
 </code></pre></div>
 <p>Asset-type prefixes: none for scripts, <code>o_</code> objects, <code>spr_</code> sprites, <code>room_</code> rooms, <code>shd_</code> shaders. The engine's own examples use the project prefix <code>ex_</code>; pick another for your game so your assets never collide with the examples. <em>State</em> and <em>substate</em> let code find a variant by appending to a sprite name.</p>
-<h2 id="updating-the-engine">Updating the engine<a class="headerlink" href="#updating-the-engine" title="Permanent link">&para;</a></h2>
-<p>Updating only works if you set the project up as described above. Commit your work first, then in a terminal opened in your repository:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>git<span class="w"> </span>pull<span class="w"> </span>--no-rebase<span class="w"> </span>https://github.com/tweenko/tldr-engine.git<span class="w"> </span>main
+<h2 id="saving-your-progress">Saving your progress<a class="headerlink" href="#saving-your-progress" title="Permanent link">&para;</a></h2>
+<p>At the end of each practical chapter, save all changed assets in GameMaker and run
+the chapter's checkpoint. Close the game window; then review the project changes
+in GitHub Desktop or from the repository root:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>git<span class="w"> </span>status<span class="w"> </span>--short
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>git<span class="w"> </span>diff<span class="w"> </span>--stat
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>git<span class="w"> </span>add<span class="w"> </span>-A
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>git<span class="w"> </span>diff<span class="w"> </span>--cached<span class="w"> </span>--stat
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"Checkpoint: working bedroom"</span>
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>git<span class="w"> </span>push
 </code></pre></div>
-<p>If an editor opens asking for a commit message, fill it in and close it. Then open GitHub Desktop or use Git and your code editor, resolve any merge conflicts (an editor such as Visual Studio Code makes this easier), and push. Conflicts are most likely in files you edited inside <code>@Engine</code>, which is another reason to keep your content in your own scripts.</p>
+<p>The example message is for Chapter 4; use the actual feature you tested for other
+checkpoints. Before committing, make sure the staged list contains only your intended
+project resources, not passwords, local save files or exported executables. If an
+unexpected path was staged, unstage that path with <code>git restore --staged PATH</code> and
+investigate it without deleting the file.</p>
+<p>A checkpoint is a known-good revision of <strong>your game</strong>, not a downloadable complete
+GameMaker project. If a later chapter fails, inspect the previous commit in a separate
+copy/branch; do not erase your working changes. You can keep local checkpoints even
+when GitHub is temporarily unavailable.</p>
+<h2 id="updating-the-engine">Updating the engine<a class="headerlink" href="#updating-the-engine" title="Permanent link">&para;</a></h2>
+<p>For a first read, finish the working game before updating. If you decide to update,
+commit your project and ensure the working tree is clean. With the <code>upstream</code> remote
+from the import step, try the update on a separate branch:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>git<span class="w"> </span>switch<span class="w"> </span>my-game
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>git<span class="w"> </span>switch<span class="w"> </span>-c<span class="w"> </span>try-engine-update
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>git<span class="w"> </span>fetch<span class="w"> </span>upstream<span class="w"> </span>main
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>git<span class="w"> </span>merge<span class="w"> </span>upstream/main
+</code></pre></div>
+<p>Use <code>git merge --abort</code> if the merge is in progress and you cannot resolve conflicts.
+If it succeeds, compile and replay the previous checkpoints on the update branch.
+Only then integrate the tested branch into <code>my-game</code>. If the build fails, switch back
+to <code>my-game</code> and keep the original working revision. When your project uses a different
+branch name, substitute it for <code>my-game</code>. Never push to the upstream engine repository.</p>
+<div class="admonition success">
+<p class="admonition-title">Checkpoint — Chapter 2</p>
+<p>Record the engine commit, IDE and Runtime; run the demo and open the debug help (<span class="keys"><kbd class="key-tab">Tab</kbd></span> + <span class="keys"><kbd class="key-h">H</kbd></span>). Close the game and keep your baseline commit. Do not proceed if the unmodified engine fails to build.</p>
+<p>Once this passes, <a href="./#saving-your-progress">save a progress checkpoint</a>.</p>
+</div>
 <h2 id="next">Next<a class="headerlink" href="#next" title="Permanent link">&para;</a></h2>
 <p><a href="../gamemaker-basics/">GameMaker in twenty minutes</a>: the editor, events, rooms and the console, explained once, before the first chapter that uses them.</p>
 
