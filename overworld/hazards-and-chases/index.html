@@ -1034,6 +1034,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#room-plan-finished-layout" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Room plan — finished layout
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#step-1-create-the-corridor" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1239,19 +1250,19 @@
   
 </li>
         
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
+          <li class="md-nav__item">
   <a href="#overworld-game-over-dodge_gameover" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Overworld Game Over (dodge_gameover)
+        4E — Overworld Game Over (dodge_gameover)
       
     </span>
   </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -2437,6 +2448,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#room-plan-finished-layout" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Room plan — finished layout
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#step-1-create-the-corridor" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2642,19 +2664,19 @@
   
 </li>
         
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
+          <li class="md-nav__item">
   <a href="#overworld-game-over-dodge_gameover" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Overworld Game Over (dodge_gameover)
+        4E — Overworld Game Over (dodge_gameover)
       
     </span>
   </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -2730,8 +2752,12 @@
 <p class="admonition-title">Before you begin</p>
 <p>Crystal Cliff must be traversable in both directions; keep the existing Lumo definitions. Use a disposable test file for damage and patrol tests.</p>
 </div>
-<p>The top of Crystal Cliff leads into the <strong>Corridor of Lights</strong>. This time the party meets another mushroom like Lumo, then crosses a glowing lane where crystal fragments fall. These are two different ways of creating danger: a chase starts a separate battle; a dodge zone keeps the action on the map.</p>
+<p>The top of Crystal Cliff leads into the <strong>Corridor of Lights</strong>. This time the party meets another mushroom like Lumo, then crosses a glowing lane where crystal fragments fall. These are two different ways of creating danger: a chase starts a separate battle; a dodge zone keeps the action on the map. Build and test each stage in order: the empty room, the two-way passage, the patrol, then the dodge trigger and its falling crystals.</p>
 <p><img alt="A chase leads to a battle, while a dodge zone reduces party HP directly on the map." src="../../images/overworld/preview/patrol-versus-dodge.svg" /></p>
+<h2 id="room-plan-finished-layout">Room plan — finished layout<a class="headerlink" href="#room-plan-finished-layout" title="Permanent link">&para;</a></h2>
+<p>See exactly what the finished <strong><code>room_dark_crossing</code></strong> should look like in the Room Editor. The grid, coordinates and legend identify every placed object, including the four collision blocks, the two overlapping entry markers, the left warp, the patrol, the dodge trigger and the spawner.</p>
+<p><img alt="Complete room_dark_crossing editor plan: 320 by 240 pixels, four collision blocks, World and Music, player and landing markers, left warp, Lumo and patrol path, dodge trigger and spawner. The right arch has no warp yet." src="../../images/expansion/preview/crossing.svg" /></p>
+<p><strong>This is your reference for the finished room, not the first step.</strong> Create and test the objects in the order below; do not place any motes manually.</p>
 <h2 id="step-1-create-the-corridor">Step 1 — Create the corridor<a class="headerlink" href="#step-1-create-the-corridor" title="Permanent link">&para;</a></h2>
 <h3 id="1a-import-the-artwork-and-configure-the-mote-mask">1A — Import the artwork and configure the mote mask<a class="headerlink" href="#1a-import-the-artwork-and-configure-the-mote-mask" title="Permanent link">&para;</a></h3>
 <p><a class="md-button md-button--primary" href="../../downloads/expansion-hazards.zip">Download the Corridor of Lights sprites (ZIP)</a></p>
@@ -2767,7 +2793,7 @@
 </tbody>
 </table>
 <p>Extract the ZIP. In the Asset Browser, create two new <strong>Sprite</strong> assets named <code>spr_p6_crossing</code> and <code>spr_p6_mote</code>. Import the corresponding PNGs and set the origins in the table. Both are single-frame sprites; do not stretch or import them as a strip. The wall and floor already exist from Part 2; reuse those assets.</p>
-<p>The crossing sprite is simply the artwork painted on the floor. The mote sprite represents each small falling crystal. Unlike the floor artwork, the crystal needs a collision mask:</p>
+<p>The crossing sprite is simply the artwork painted on the floor. The mote sprite represents each small falling crystal. Unlike the floor artwork, the crystal needs a collision mask. Set it up now so the projectile object in Step 4B can reuse this Sprite directly:</p>
 <ol>
 <li>Open <strong><code>spr_p6_mote</code></strong> in the Sprite Editor. Check its size is 16 × 16 and its origin is <strong>Middle Centre (8, 8)</strong>.</li>
 <li>Expand <strong>Collision Mask</strong>. Set <strong>Mode = Manual</strong>, <strong>Type = Rectangle</strong>, and enter <strong>Left 3</strong>, <strong>Right 12</strong>, <strong>Top 3</strong>, <strong>Bottom 12</strong>.</li>
@@ -2776,7 +2802,10 @@
 <p><img alt="Mote sprite enlarged with a 16 by 16 pixel grid, its custom 10 by 10 mask at left 3, right 12, top 3, bottom 12 and centred origin at 8, 8." src="../../images/expansion/preview/mote-mask.svg" /></p>
 <h3 id="1b-build-the-room-shell">1B — Build the room shell<a class="headerlink" href="#1b-build-the-room-shell" title="Permanent link">&para;</a></h3>
 <p>Create <strong>Room</strong> → <strong><code>room_dark_crossing</code></strong>, width <strong>320</strong>, height <strong>240</strong>, grid <strong>20 × 20</strong>. Create or rename the four layers in this order, top to bottom: <strong><code>collisions</code></strong> (Instance Layer), <strong><code>Instances</code></strong> (Instance Layer), <strong><code>walls</code></strong> (Asset Layer), <strong><code>Background</code></strong> (Background Layer). These are the same layer types as Crystal Cliff.</p>
-<p>Place only the artwork, controllers and markers in this table for now. The patrol, path and dodge objects will be added and tested in later steps.</p>
+<p>Use this room plan as a reference while placing the artwork, collision blocks and initial markers. It shows the room <strong>at the end of Step 1B</strong>, before adding any warps, patrols or dodge triggers.</p>
+<p><img alt="Initial room_dark_crossing layout: the dark floor, two arches, walkable glowing lane at (120, 60), four wall collision blocks, the World and Music instances and both entry markers at (60, 100)." src="../../images/expansion/preview/crossing-shell.svg" /></p>
+<p><em>P / L0 represents two separate instances at the same position. The yellow outline identifies the glowing artwork, not a collision mask. The <a href="#room-plan-finished-layout">finished room plan above</a> shows the additional objects you will build and test later.</em></p>
+<p>Place only the artwork, controllers and markers in this table for now.</p>
 <table>
 <thead>
 <tr>
@@ -2978,7 +3007,7 @@
 <ol>
 <li>In the Asset Browser, right-click the <strong>Paths</strong> group → <strong>Create → Path</strong>. Name the new Path asset <strong><code>path_cave_patrol</code></strong>.</li>
 <li>Open the Path Editor. Set the connection to <strong>Straight Lines</strong>, and enable <strong>Closed</strong> so the end connects back to the start.</li>
-<li>Add two points in this order. Click in the grid or edit the point coordinates to match the table precisely. Speed is the point's percentage, not the actor's movement speed.</li>
+<li>Add two points in this order. The points are not on the room's 20-pixel grid: disable snapping in the Path Editor or edit each point's coordinates to match the table precisely. Speed is the point's percentage, not the actor's movement speed.</li>
 </ol>
 <table>
 <thead>
@@ -3004,10 +3033,12 @@
 </tr>
 </tbody>
 </table>
-<p><img alt="Path layout in the western part of the corridor: two connected points at (70, 150) and (90, 190), with the actor initially at (80, 170)." src="../../images/expansion/preview/patrol-path.svg" /></p>
-<p>The path is an asset, not a sprite or instance, so do not drag it onto a room layer. The actor will be linked to it in Step 3C. The two-point closed path returns along the same line. The engine starts the path with absolute room coordinates and continues it; a closed path returns to its start without moving the route across the room.</p>
+<p><img alt="Path layout in the western part of the corridor: two connected points at (70, 150) and (90, 190). The actor is not placed until Step 3C." src="../../images/expansion/preview/patrol-path.svg" /></p>
+<p>The path is an asset, not a sprite or instance, so do not drag it onto a room layer. The actor will be linked to it in Step 3C. The two-point closed path returns along the same line. The engine starts the path with absolute room coordinates, so the points go at exactly these room positions. A closed path returns to its start without shifting the route across the map.</p>
 <h3 id="3c-place-and-configure-the-actor">3C — Place and configure the actor<a class="headerlink" href="#3c-place-and-configure-the-actor" title="Permanent link">&para;</a></h3>
-<p>Open <code>room_dark_crossing</code>. From the Asset Browser, drag <strong>the existing <code>o_actor_lumo</code> object</strong> (the parent remains <code>o_actor_e</code>) onto <strong><code>Instances</code></strong> at <strong>(80, 170)</strong>. Double-click this newly placed <strong>instance</strong>, not the global object, and open <strong>Variables</strong>.</p>
+<p>Open <code>room_dark_crossing</code>. From the Asset Browser, drag <strong>the existing <code>o_actor_lumo</code> object</strong> (the parent remains <code>o_actor_e</code>) onto <strong><code>Instances</code></strong> at <strong>(80, 170)</strong>. Turn off grid snapping or type the coordinates in the Inspector: Y = 170 is halfway between two 20-pixel grid lines.</p>
+<p><img alt="Corridor after placing the patrol: the left warp and entry markers remain, and one Lumo actor is added at (80, 170) between the two patrol points. No dodge trigger or spawner has been placed." src="../../images/expansion/preview/crossing-patrol.svg" /></p>
+<p>The gold line illustrates the Path asset, not a new object to place in the room. Double-click this newly placed <strong>instance</strong>, not the global object, and open <strong>Variables</strong>.</p>
 <table>
 <thead>
 <tr>
@@ -3132,7 +3163,7 @@
 </tbody>
 </table>
 <p>Its editor sprite is 20 × 20 pixels, so its area exactly matches the <code>spr_p6_crossing</code> artwork. Unlike the twelve climb grip objects in the previous chapter, <strong>this is one scaled trigger</strong>, not 32 separate instances. The trigger has default code that calls <code>dodge_on()</code> and <code>dodge_off()</code>; leave its Variables and Creation Code unchanged. It does not block movement.</p>
-<p><img alt="One scaled pink trigger covers the full 80 by 160 lane. The invisible spawner at (160, 55) creates individual motes at x 160; nothing needs to be placed in the lane as a collision block." src="../../images/expansion/preview/dodge-lane-layout.svg" /></p>
+<p><img alt="Step 4A: exactly one pink dodge trigger covers the full 80 by 160 walkable lane. No spawner or falling motes yet." src="../../images/expansion/preview/dodge-trigger.svg" /></p>
 <p><strong>Test now, before writing the spawner:</strong> walk onto the lane. The room darkens and the SOUL appears over the leader. You still walk with the normal direction controls. Walk out through either side; the SOUL and darkening fade away. No damage or falling mote should appear yet — the trigger only changes the mode.</p>
 <h3 id="4b-create-the-falling-mote-object">4B — Create the falling mote object<a class="headerlink" href="#4b-create-the-falling-mote-object" title="Permanent link">&para;</a></h3>
 <p>In the Asset Browser, <strong>Create → Object</strong> and name it <strong><code>o_p6_mote</code></strong>. Set:</p>
@@ -3190,7 +3221,7 @@
 <p>The room's Y axis increases downward. This moves the mote straight down; no path asset is needed. Once it is fully past the lane, it destroys itself. The first check also clears existing motes when the mode ends.</p>
 <p><strong>Event 3 — Other → User Events → User Event 1:</strong></p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>// The SOUL can remain visible briefly while dodge mode is fading out.
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>if instance_exists(o_dodge_controller) &amp;&amp; o_dodge_controller.dodge_mode {
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>if (instance_exists(o_dodge_controller) &amp;&amp; o_dodge_controller.dodge_mode) {
 <a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>    event_inherited();
 <a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>}
 <a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>else {
@@ -3198,16 +3229,17 @@
 <a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>}
 </code></pre></div>
 <p>The engine's <code>o_dodge_soul</code> checks collisions against children of <code>o_dodge_bullet</code> and calls User Event 1. The parent event damages the party and destroys the bullet; our check preserves that behavior only while dodge mode is active. This is <strong>not</strong> a separate Collision event with the player. Without the inherited call, the mote would look correct but do no damage.</p>
+<p>You have now defined a projectile asset, but there is still nothing new to drag into the room. The next step creates and places its spawner.</p>
 <h3 id="4c-create-the-object-that-spawns-the-motes">4C — Create the object that spawns the motes<a class="headerlink" href="#4c-create-the-object-that-spawns-the-motes" title="Permanent link">&para;</a></h3>
 <p><strong>Create → Object</strong>, name <strong><code>o_p6_mote_spawner</code></strong>. Leave <strong>Sprite = None</strong> and <strong>Parent = None</strong>, Solid and Persistent unchecked. It is an invisible timer, not a projectile or a trigger.</p>
 <p><strong>Event 1 — Create:</strong></p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>alarm[0] = 40;
 </code></pre></div>
 <p><strong>Event 2 — Alarm 0</strong> (Add Event → Alarm → Alarm 0):</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>if instance_exists(o_dodge_controller)
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>if (instance_exists(o_dodge_controller)
 <a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>    &amp;&amp; o_dodge_controller.dodge_mode
 <a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>    &amp;&amp; !instance_exists(o_enc)
-<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>    &amp;&amp; !instance_exists(o_enc_anim) {
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>    &amp;&amp; !instance_exists(o_enc_anim)) {
 <a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>    instance_create(o_p6_mote, x, y, depth);
 <a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>}
 <a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>
@@ -3215,9 +3247,10 @@
 </code></pre></div>
 <p>The Create event starts a countdown. When Alarm 0 fires, it creates a mote only if dodge mode is active and no battle is starting or running. Setting <code>alarm[0] = 40</code> again restarts the timer. At the reference project's 30 game steps per second, that is approximately 1.33 seconds between attempts. The new mote uses the spawner's position; it then moves independently because of its own Step event.</p>
 <p>Place <strong>one instance of <code>o_p6_mote_spawner</code></strong> in <code>room_dark_crossing</code> on <strong><code>Instances</code></strong>, at <strong>(160, 55)</strong>, scale 1 × 1. Y = 55 is five pixels above the lane, so turn off Snap to Grid and type the exact position. Leave its instance Variables and Creation Code unchanged.</p>
+<p><img alt="Step 4C: one invisible spawner at (160, 55) above the existing pink trigger. The diamonds and downward arrow illustrate motes at run time, not instances to place in the editor." src="../../images/expansion/preview/dodge-lane-layout.svg" /></p>
 <p><strong>Do not place <code>o_p6_mote</code> itself in the room.</strong> The spawner creates all of those instances while the game is running. No mote should fall while the SOUL is off. If you see one permanent mote in the editor, remove that placed projectile, not the spawner.</p>
 <h3 id="4d-test-the-complete-dodge-challenge">4D — Test the complete dodge challenge<a class="headerlink" href="#4d-test-the-complete-dodge-challenge" title="Permanent link">&para;</a></h3>
-<p><img alt="Completed room_dark_crossing editor layout: the left warp and two coincident entry markers, the patrol and its path in the western area, the middle dodge trigger, one spawner and the closed right arch." src="../../images/expansion/preview/crossing.svg" /></p>
+<p>Compare the Room Editor with the <a href="#room-plan-finished-layout">complete room plan</a> at the beginning of this chapter. Verify that every placed instance has the correct position, scale and layer before running the final test.</p>
 <p>Use an expendable test save and defeat the patrol first to isolate the dodge system.</p>
 <ol>
 <li>Enter the lane and wait briefly for fragments. They should move down the centre at X = 160. The timer runs even while dodge mode is off, so the wait after entering can be anywhere from almost zero to 40 game steps.</li>
@@ -3227,7 +3260,7 @@
 <li>Return to Glowing Caves and heal at the existing save crystal. The usual battle TP graze mechanic is not part of this overworld system.</li>
 </ol>
 <p>The lane itself is walkable. You do not need to defeat every mote or create a separate encounter. Vary <code>spd</code>, <code>dmg</code> and the alarm interval only after the basic version works.</p>
-<h2 id="overworld-game-over-dodge_gameover">Overworld Game Over (<code>dodge_gameover</code>)<a class="headerlink" href="#overworld-game-over-dodge_gameover" title="Permanent link">&para;</a></h2>
+<h3 id="overworld-game-over-dodge_gameover">4E — Overworld Game Over (<code>dodge_gameover</code>)<a class="headerlink" href="#overworld-game-over-dodge_gameover" title="Permanent link">&para;</a></h3>
 <p>An overworld hazard attacks the party, not just its leader. The defeat condition is every active party member at 1 HP or less; as long as another member has more than 1 HP, a downed member is held at 1 HP. The engine's <code>dodge_gameover()</code> transitions to the game-over room. Your save and CONTINUE work as described in <a href="../../your-game/game-over-and-export/">Game over, and exporting the game</a>.</p>
 <h2 id="step-5-final-test">Step 5 — Final test<a class="headerlink" href="#step-5-final-test" title="Permanent link">&para;</a></h2>
 <h3 id="if-something-does-not-work">If something does not work<a class="headerlink" href="#if-something-does-not-work" title="Permanent link">&para;</a></h3>

@@ -2796,7 +2796,7 @@
 <h1 id="your-first-room">A larger room: the sanctuary<a class="headerlink" href="#your-first-room" title="Permanent link">&para;</a></h1>
 <div class="admonition info">
 <p class="admonition-title">Before you begin</p>
-<p>Keep the Part 2 game; Part 3 is optional. The sanctuary workshop is separate from Luminous Sanctuary. Use the save cave's free bottom passage; keep its existing marker IDs and shortcut.</p>
+<p>Keep the Part 2 game; Part 3 is optional. Use the save cave's free bottom passage; keep its existing marker IDs and shortcut. If you followed Chapter 21, leave its lights and pool intact.</p>
 </div>
 <p>From an empty canvas to a living overworld area, in eight steps. Every step ends with something you can <strong>run and walk through</strong>, bringing together collision, signs, an NPC with memory, a glowing prophecy mural with atmospheric lighting, and a doorway to the next area.</p>
 <p>This is a larger, optional workshop room in the game you already built. It introduces tile layers and foregrounds, reusing the room and collision concepts from the bedroom. When you want every detail of one of them, the Reference has <a href="../rooms-and-collision/">Rooms and collision</a> and <a href="../tiles-and-tilesets/">Tiles and tilesets</a>. The words <em>layer</em>, <em>Inspector</em>, <em>Variable Definitions</em> and <em>Instance Creation Code</em> are explained in <a href="../../getting-started/gamemaker-basics/#rooms-layers-and-instances">GameMaker in twenty minutes</a>.</p>
@@ -2805,7 +2805,7 @@
 <p>A quiet sanctuary called <strong><code>room_sanctuary</code></strong>, a separate workshop room accessible
 from the save cave (<code>room_dark_rest</code>). Finish Part 2 before starting here.
 Part 3 is optional; the connection below works whether you expanded the caves or not.
-This room is distinct from the Luminous Sanctuary of Part 3 (<code>room_dark_lantern</code>).</p>
+Chapter 21 added lighting to Glowing Caves; this workshop teaches a different set of skills in a larger room.</p>
 <p>The party arrives at the bottom of the room. On the left sits an introductory sign; in the middle, a friendly NPC greets the player and remembers if they speak again. Walking toward the altar at the top of the room triggers an atmospheric shift: the room dims with warm golden light, the camera frames the shrine, and a glowing prophecy mural materializes above the wall. Finally, the passage on the right returns to Glowing Caves.</p>
 <p><img alt="Sanctuary plan with the world controller, spawn, sign, guide, mural, altar trigger, collision walls and open right-hand exit" src="../../images/overworld/preview/sanctuary-plan.svg" /></p>
 <p>This is one suggested layout. The coordinates in the steps below match the plan; you may move things later.</p>
@@ -3121,7 +3121,7 @@ Step 7 will occupy the last 20 pixels of walkable floor immediately before the g
 <h3 id="option-a-open-corridor-transition">Option A: Open corridor transition<a class="headerlink" href="#option-a-open-corridor-transition" title="Permanent link">&para;</a></h3>
 <p>Connect this room to the existing <strong>Glowing Caves</strong> save room, <code>room_dark_rest</code>.
 Do not change its left return, the save crystal or the optional right-hand passage
-from Part 3.</p>
+from Part 3. If you added the pool in Chapter 21, keep it at (40, 160); the central bottom passage remains clear.</p>
 <p>On the <code>walls</code> layer of <code>room_dark_rest</code> place
 <a href="../../images/expansion/spr_p6_bottom_exit.png"><code>spr_p6_bottom_exit.png</code></a> at (140, 220),
 Top Left origin, scale 1 × 1. Import it as <code>spr_p6_bottom_exit</code> if you skipped Part 3.

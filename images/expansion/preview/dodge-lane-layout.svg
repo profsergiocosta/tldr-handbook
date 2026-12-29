@@ -4,7 +4,7 @@
 <rect width="640" height="465" rx="14" fill="#191724"/>
 <g font-family="Arial,sans-serif">
 <text x="25" y="34" fill="#f7f1ff" font-size="23" font-weight="bold">One trigger · one spawner · many motes</text>
-<text x="25" y="57" fill="#c9bedc" font-size="15">Walkable lane in the middle of room_dark_crossing</text>
+<text x="25" y="57" fill="#c9bedc" font-size="15">Step 4C · motes shown at run time, not in the Room Editor</text>
 <g transform="translate(48 97)">
 <rect width="270" height="300" fill="#302842" stroke="#74668b"/>
 <rect width="270" height="300" fill="url(#grid)"/>
@@ -32,5 +32,5 @@
 <text x="346" y="319" fill="#f7f1ff" font-size="16">Every Step: y += 3</text>
 <text x="346" y="341" fill="#f7f1ff" font-size="16">Removed at y ≥ 228</text>
 <text x="346" y="379" fill="#a5efb1" font-size="16" font-weight="bold">Cross in a gap between motes.</text>
-<text x="25" y="437" fill="#e5dcf7" font-size="16">Pink: one scaled trigger. Do not place any mote or collision block in the lane.</text>
+<text x="25" y="437" fill="#e5dcf7" font-size="16">Place only the trigger and spawner. Motes appear automatically during play.</text>
 </g></svg>
