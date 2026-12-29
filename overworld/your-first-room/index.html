@@ -30,7 +30,7 @@
     
     
       
-        <title>Ch 22: A Larger Room: The Sanctuary - The tlDR Engine Handbook</title>
+        <title>Ch 22: A Larger Room: The Sanctuary (optional) - The tlDR Engine Handbook</title>
       
     
     
@@ -113,7 +113,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Ch 22: A Larger Room: The Sanctuary
+              Ch 22: A Larger Room: The Sanctuary (optional)
             
           </span>
         </div>
@@ -917,7 +917,7 @@
   <span class="md-ellipsis">
     
   
-    Part 3 — Expand Your Game (optional)
+    Part 3 — Expand Your Game
   
 
     
@@ -933,7 +933,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Part 3 — Expand Your Game (optional)
+    Part 3 — Expand Your Game
   
 
           </label>
@@ -1135,7 +1135,7 @@
   <span class="md-ellipsis">
     
   
-    Ch 22: A Larger Room: The Sanctuary
+    Ch 22: A Larger Room: The Sanctuary (optional)
   
 
     
@@ -1153,7 +1153,7 @@
   <span class="md-ellipsis">
     
   
-    Ch 22: A Larger Room: The Sanctuary
+    Ch 22: A Larger Room: The Sanctuary (optional)
   
 
     
@@ -2796,7 +2796,7 @@
 <h1 id="your-first-room">A larger room: the sanctuary<a class="headerlink" href="#your-first-room" title="Permanent link">&para;</a></h1>
 <div class="admonition info">
 <p class="admonition-title">Before you begin</p>
-<p>Keep the Part 2 game; Part 3 is optional. Use the save cave's free bottom passage; keep its existing marker IDs and shortcut. If you followed Chapter 21, leave its lights and pool intact.</p>
+<p>This is an optional workshop; keep your working game from Parts 2 and 3. Use the save cave's free bottom passage; keep its existing marker IDs and shortcut. If you followed Chapter 21, leave its lights and pool intact.</p>
 </div>
 <p>From an empty canvas to a living overworld area, in eight steps. Every step ends with something you can <strong>run and walk through</strong>, bringing together collision, signs, an NPC with memory, a glowing prophecy mural with atmospheric lighting, and a doorway to the next area.</p>
 <p>This is a larger, optional workshop room in the game you already built. It introduces tile layers and foregrounds, reusing the room and collision concepts from the bedroom. When you want every detail of one of them, the Reference has <a href="../rooms-and-collision/">Rooms and collision</a> and <a href="../tiles-and-tilesets/">Tiles and tilesets</a>. The words <em>layer</em>, <em>Inspector</em>, <em>Variable Definitions</em> and <em>Instance Creation Code</em> are explained in <a href="../../getting-started/gamemaker-basics/#rooms-layers-and-instances">GameMaker in twenty minutes</a>.</p>
@@ -2804,7 +2804,7 @@
 <h2 id="what-we-are-building">What we are building<a class="headerlink" href="#what-we-are-building" title="Permanent link">&para;</a></h2>
 <p>A quiet sanctuary called <strong><code>room_sanctuary</code></strong>, a separate workshop room accessible
 from the save cave (<code>room_dark_rest</code>). Finish Part 2 before starting here.
-Part 3 is optional; the connection below works whether you expanded the caves or not.
+The sanctuary is optional; the main cave route from Part 3 leads to the bakery in Chapter 25.
 Chapter 21 added lighting to Glowing Caves; this workshop teaches a different set of skills in a larger room.</p>
 <p>The party arrives at the bottom of the room. On the left sits an introductory sign; in the middle, a friendly NPC greets the player and remembers if they speak again. Walking toward the altar at the top of the room triggers an atmospheric shift: the room dims with warm golden light, the camera frames the shrine, and a glowing prophecy mural materializes above the wall. Finally, the passage on the right returns to Glowing Caves.</p>
 <p><img alt="Sanctuary plan with the world controller, spawn, sign, guide, mural, altar trigger, collision walls and open right-hand exit" src="../../images/overworld/preview/sanctuary-plan.svg" /></p>
@@ -3124,7 +3124,7 @@ Do not change its left return, the save crystal or the optional right-hand passa
 from Part 3. If you added the pool in Chapter 21, keep it at (40, 160); the central bottom passage remains clear.</p>
 <p>On the <code>walls</code> layer of <code>room_dark_rest</code> place
 <a href="../../images/expansion/spr_p6_bottom_exit.png"><code>spr_p6_bottom_exit.png</code></a> at (140, 220),
-Top Left origin, scale 1 × 1. Import it as <code>spr_p6_bottom_exit</code> if you skipped Part 3.
+Top Left origin, scale 1 × 1. Import it as <code>spr_p6_bottom_exit</code> if it is not already present.
 Keep the bottom collision wall: the warp is on the walkable row just above the wall.</p>
 <p>On Instances, add the markers first. ID 2 is used in the rest room to avoid
 conflicting with the existing left marker 0 or optional right marker 1.</p>
@@ -3218,7 +3218,7 @@ own room's marker. The party should arrive clear of the return warp.</p>
 <hr />
 <div class="admonition tip">
 <p class="admonition-title">What about DELTARUNE's Fast-Travel Shortcut Door?</p>
-<p>If you are looking for the iconic black door wrapped in red fire that opens a menu with multiple destination choices (<code>{choice(...)}</code>), tlDR Engine provides a specialized object: <strong><code>o_ow_shortcut_door</code></strong>. It is in <a href="../shortcuts-and-triggers/">Shortcut doors and mechanisms</a>, in the optional Part 3.</p>
+<p>If you are looking for the iconic black door wrapped in red fire that opens a menu with multiple destination choices (<code>{choice(...)}</code>), tlDR Engine provides a specialized object: <strong><code>o_ow_shortcut_door</code></strong>. It is in <a href="../shortcuts-and-triggers/">Shortcut doors and mechanisms</a>, in Part 3.</p>
 </div>
 <hr />
 <h2 id="testing-checklist">Testing checklist<a class="headerlink" href="#testing-checklist" title="Permanent link">&para;</a></h2>

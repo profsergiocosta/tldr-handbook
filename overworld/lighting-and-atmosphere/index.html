@@ -917,7 +917,7 @@
   <span class="md-ellipsis">
     
   
-    Part 3 — Expand Your Game (optional)
+    Part 3 — Expand Your Game
   
 
     
@@ -933,7 +933,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Part 3 — Expand Your Game (optional)
+    Part 3 — Expand Your Game
   
 
           </label>
@@ -1367,7 +1367,7 @@
   <span class="md-ellipsis">
     
   
-    Ch 22: A Larger Room: The Sanctuary
+    Ch 22: A Larger Room: The Sanctuary (optional)
   
 
     
@@ -2572,7 +2572,7 @@
 <h1 id="lighting-and-atmosphere">Lighting and atmosphere<a class="headerlink" href="#lighting-and-atmosphere" title="Permanent link">&para;</a></h1>
 <div class="admonition info">
 <p class="admonition-title">Before you begin</p>
-<p>Keep your working game from Chapter 20. In Forgotten Gate, cross the opened partition, face the shortcut door beneath the right arch at (270, 80), press <span class="keys"><kbd class="key-z">Z</kbd></span> and choose <strong>Glowing Caves</strong>. Save at the crystal in a test slot. If you skipped the optional expansion, you can also do this chapter directly after Chapter 17: you need only the save room from Chapter 16.</p>
+<p>Keep your working game from Chapter 20. In Forgotten Gate, cross the opened partition, face the shortcut door beneath the right arch at (270, 80), press <span class="keys"><kbd class="key-z">Z</kbd></span> and choose <strong>Glowing Caves</strong>. Save at the crystal in a test slot.</p>
 </div>
 <p>This time we will <strong>improve an existing room</strong>, rather than build another cave. Glowing Caves already has a save crystal, golden crystals on its back wall, and a comfortable space to rest. Let us make those crystals emit soft light, give the party a light that follows them, and add a little reflective pool that changes the atmosphere when approached.</p>
 <p>No new Room asset, wall, collision block, warp, landing marker or save point is needed. The new feature is lighting, not room construction.</p>
@@ -2623,9 +2623,9 @@
 </table>
 <p>Leave the new layer empty for now. The name <strong>lighting</strong> is only for organization; it does not turn on a lighting effect. The engine's controller draws the darkness when light-source object instances are added in Step 2.</p>
 <h2 id="room-plan-upgrade-glowing-caves">Room plan — upgrade Glowing Caves<a class="headerlink" href="#room-plan-upgrade-glowing-caves" title="Permanent link">&para;</a></h2>
-<p>The familiar right arch and shortcut door are shown below; if you skipped Chapters 18 and 20, leave them absent.</p>
+<p>The familiar right arch and shortcut door are shown below; complete Chapters 18 and 20 first.</p>
 <p><img alt="Finished Glowing Caves upgrade: existing warps, player marker, save crystal and shortcut; two static lights on the crystals, one moving light, water in the lower-left corner with a reflection manager and atmosphere trigger. The central bottom path stays clear." src="../../images/expansion/preview/lantern.svg" /></p>
-<p><strong>Keep everything already in the room.</strong> In particular, do not move the crystal at (160, 120), the left warp and marker 0, the optional right warp and marker 1, or the shortcut door from Chapter 20. If you built the separate lantern room from an earlier version of this chapter, you do not need it for the revised exercise.</p>
+<p><strong>Keep everything already in the room.</strong> In particular, do not move the crystal at (160, 120), the left warp and marker 0, the right warp and marker 1, or the shortcut door from Chapter 20. If you built the separate lantern room from an earlier version of this chapter, you do not need it for the revised exercise.</p>
 <p>Here is everything we will add, in order:</p>
 <table>
 <thead>
