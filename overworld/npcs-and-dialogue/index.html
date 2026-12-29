@@ -2402,6 +2402,10 @@
 
 
 <h1 id="npcs-and-dialogue">NPCs and dialogue<a class="headerlink" href="#npcs-and-dialogue" title="Permanent link">&para;</a></h1>
+<div class="admonition info">
+<p class="admonition-title">Before you begin</p>
+<p>Use the existing sanctuary guide and sign from Chapter 22. Keep their object definitions; replace or temporarily alter the instance code only for the exercise.</p>
+</div>
 <p>Everything the player can talk to, read or open goes through one mechanism. Learn it once and signs, NPCs, chests and examinable scenery all work the same way.</p>
 <h2 id="how-interaction-works">How interaction works<a class="headerlink" href="#how-interaction-works" title="Permanent link">&para;</a></h2>
 <p>When the player presses the confirm key (<span class="keys"><kbd class="key-z">Z</kbd></span> or <span class="keys"><kbd class="key-enter">Enter</kbd></span>), the engine tests the character’s collision mask shifted <strong>ahead of itself</strong>, 2 to 14 pixels in the direction it is facing, for anything it can interact with (<code>objects/o_actor/Step_0.gml:98</code>). At the first offset with matches, eligible instances receive <strong>User Event 0</strong>. The character does not physically move during the scan.</p>
@@ -2626,6 +2630,11 @@ code from the preceding chapter after the experiment.</p>
 </tr>
 </tbody>
 </table>
+<div class="admonition success">
+<p class="admonition-title">Checkpoint — Chapter 23</p>
+<p>Talk to the guide twice, leave and re-enter and try again; check portraits and the memory flag. Restore the earlier conversation if using these snippets as experiments. The sanctuary connection should still work.</p>
+<p>Once this passes, <a href="../../getting-started/installation/#saving-your-progress">save a progress checkpoint</a>.</p>
+</div>
 <h2 id="next">Next<a class="headerlink" href="#next" title="Permanent link">&para;</a></h2>
 <p><a href="../cutscenes/">Cutscenes and camera</a>: a list of steps that makes characters move and talk in a scripted scene.</p>
 

@@ -2492,6 +2492,10 @@
 
 
 <h1 id="shops-and-vendors">Shops and vendors<a class="headerlink" href="#shops-and-vendors" title="Permanent link">&para;</a></h1>
+<div class="admonition info">
+<p class="admonition-title">Before you begin</p>
+<p>The custom items from Chapter 31 compile. Use the sanctuary storefront position and numbered return marker; preserve its marker 0 for cave travel.</p>
+</div>
 <p>A shop is a place where players exchange their in-game money (Dark Dollars, D$) for items. Selling exchanges owned items back for money; talking does not normally change money or inventory. A shopkeeper can also be a character who reveals information about the world.</p>
 <p>Before programming a store, distinguish <strong>catalog</strong> (what the store offers), <strong>stock</strong> (how many are left), <strong>inventory</strong> (what the party owns) and <strong>money</strong> (the balance in the active save). Buying a weapon puts it in the weapon inventory; the player still needs to equip it, as in <a href="../items-and-equipment/">Items and equipment</a>.</p>
 <p>tlDR Engine implements two distinct shopping systems:
@@ -2629,7 +2633,7 @@
 <a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>                "* It gives our world form... but beware the shadows near it."
 <a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>            ]),
 <a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>            new __shop_talk_option("Your friends", [
-<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>                "* That purple dragon girl looks fierce!",
+<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>                "* That adventurer Berto looks determined!",
 <a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>                "* Make sure she gets plenty of snacks."
 <a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a>            ])
 <a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a>        ], function(context) {
@@ -2642,6 +2646,10 @@
 <a id="__codelineno-2-22" name="__codelineno-2-22" href="#__codelineno-2-22"></a>}
 </code></pre></div>
 <hr />
+<div class="admonition tip">
+<p class="admonition-title">The complete constructor</p>
+<p><a href="../../examples/starlight-cafe.gml">Open the complete shop GML</a> if you prefer to compare your assembled Steps 1–3 with a single file. Copy just this constructor into <code>rpg_shops</code>, after creating the three catalog items. Leave other shop constructors intact. Save and build before placing the vendor.</p>
+</div>
 <h3 id="step-4-build-the-overworld-storefront-shop_start">Step 4 — Build the overworld storefront (<code>shop_start</code>)<a class="headerlink" href="#step-4-build-the-overworld-storefront-shop_start" title="Permanent link">&para;</a></h3>
 <p>Now let's place a shopkeeper NPC or stall in your overworld room that opens the shop:</p>
 <ol>
@@ -2747,6 +2755,11 @@
 </tr>
 </tbody>
 </table>
+<div class="admonition success">
+<p class="admonition-title">Checkpoint — Chapter 32</p>
+<p>Buy and sell a test item, check the balance and stock, Talk and Exit; verify the vendor returns the party to its designated marker. Test the overlay separately. Replay the complete game, save and export a new build.</p>
+<p>Once this passes, <a href="../../getting-started/installation/#saving-your-progress">save a progress checkpoint</a>.</p>
+</div>
 <h2 id="next">Next<a class="headerlink" href="#next" title="Permanent link">&para;</a></h2>
 <p>Play the complete game from an unused save slot and export an updated build using <a href="../../your-game/game-over-and-export/#step-8-making-the-executable">Game over and exporting</a>. Experiment with the Reference and appendices as you create your own areas.</p>
 

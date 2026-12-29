@@ -2680,6 +2680,10 @@
 
 
 <h1 id="cutscenes-and-camera">Cutscenes and camera<a class="headerlink" href="#cutscenes-and-camera" title="Permanent link">&para;</a></h1>
+<div class="admonition info">
+<p class="admonition-title">Before you begin</p>
+<p>The sanctuary room and its guide are working. Bring Berto as an active follower. Use the planned trigger position and a fresh test flag.</p>
+</div>
 <p>In tlDR Engine, cinematic sequences are not hardcoded timers or complex timeline assets. They are built using an asynchronous <strong>event queue</strong> (<code>scripts/cutscenes/cutscenes.gml</code>). You queue up a list of actions — dialogues, actor movements, sound effects, camera pans, variable changes — and the engine starts them in queue order, waiting for events that have a resume condition. Instantaneous events can finish within the same callback.</p>
 <p>This chapter covers how the cutscene queue works, then a step-by-step tutorial for your first scripted scene, and then the building blocks for bigger ones. The full lists of functions and arguments are in the <a href="../../reference/cutscene-functions/">cutscene reference</a>.</p>
 <hr />
@@ -2964,6 +2968,11 @@
 </tr>
 </tbody>
 </table>
+<div class="admonition success">
+<p class="admonition-title">Checkpoint — Chapter 24</p>
+<p>Step into the trigger and see Berto walk forward, speak, rejoin and restore player control. Leave and return to confirm the scene is one-shot. If Berto is absent, the trigger must not consume the scene flag.</p>
+<p>Once this passes, <a href="../../getting-started/installation/#saving-your-progress">save a progress checkpoint</a>.</p>
+</div>
 <h2 id="next">Next<a class="headerlink" href="#next" title="Permanent link">&para;</a></h2>
 <p><a href="../light-and-dark-world/">Light World and Dark World</a>: what decides which of the two worlds a room is in, and what changes with it.</p>
 

@@ -2380,6 +2380,10 @@
 
 
 <h1 id="shortcut-doors-and-mechanisms">Shortcut doors and mechanisms<a class="headerlink" href="#shortcut-doors-and-mechanisms" title="Permanent link">&para;</a></h1>
+<div class="admonition info">
+<p class="admonition-title">Before you begin</p>
+<p>The corridor connects to Crystal Cliff. Preserve the crystal and earlier warps; the shortcut is an extra route, not a replacement for the ordinary passage.</p>
+</div>
 <p>Beyond the Corridor of Lights, an old gate blocks the party. A nearby switch opens it, revealing a slope and a shortcut to the save crystal in Glowing Caves. We will use ordinary collision, one persistent flag, and an engine-provided travel menu.</p>
 <p><img alt="The route through the caves, with the unlockable shortcut from Forgotten Gate to the save crystal in Glowing Caves." src="../../images/expansion/preview/expansion-route.svg" /></p>
 <h2 id="why-build-a-shortcut">Why build a shortcut?<a class="headerlink" href="#why-build-a-shortcut" title="Permanent link">&para;</a></h2>
@@ -2666,6 +2670,11 @@
 <h2 id="further-exploration-looping-rooms">Further exploration — looping rooms<a class="headerlink" href="#further-exploration-looping-rooms" title="Permanent link">&para;</a></h2>
 <p>Looping a room is a separate mechanic, not needed for this route. See the engine's example <code>room_ex_infinity_room</code> and its room creation code. In a looping room, move the camera and every party member by the same horizontal offset, then interpolate the followers.</p>
 <p><img alt="Transposing the camera and party together to wrap an endless room." src="../../images/overworld/preview/looping-room-transpose.svg" /></p>
+<div class="admonition success">
+<p class="admonition-title">Checkpoint — Chapter 20</p>
+<p>Approach the closed partition, use the switch and verify collision changes with the artwork. Reach the rest cave via the new shortcut and return using its room menu. Save, reload and verify that the flag keeps the gate open.</p>
+<p>Once this passes, <a href="../../getting-started/installation/#saving-your-progress">save a progress checkpoint</a>.</p>
+</div>
 <h2 id="next">Next<a class="headerlink" href="#next" title="Permanent link">&para;</a></h2>
 <p><a href="../lighting-and-atmosphere/">Lighting and atmosphere →</a>: open that final arch and create a luminous sanctuary.</p>
 

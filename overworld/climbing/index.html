@@ -2336,11 +2336,15 @@
 
 
 <h1 id="climbing-and-traversal">Climbing and traversal<a class="headerlink" href="#climbing-and-traversal" title="Permanent link">&para;</a></h1>
+<div class="admonition info">
+<p class="admonition-title">Before you begin</p>
+<p>Optional extension: complete Part 2 and keep a backup. Start from the save cave, not a different project. Import the cliff artwork before placing its room assets.</p>
+</div>
 <p>Part 3 continues <strong>Beyond the Door</strong>, the game you built in Part 2. We will extend its Dark World rather than start a new test project:</p>
 <p><img alt="The route for Part 3, with Crystal Cliff highlighted. This chapter opens the passage from Glowing Caves; the dashed connections are built in later chapters." src="../../images/expansion/preview/climbing-route.svg" /></p>
 <p><em>In this chapter, connect Glowing Caves to Crystal Cliff and learn how to climb. Later chapters extend the route.</em></p>
 <div class="admonition note">
-<p class="admonition-title">Before you begin</p>
+<p class="admonition-title">Testing scope</p>
 <p>Keep your working Part 2 project and make a backup. The original rooms, Berto, Lumo, inventory, and save system stay in place. These optional chapters are checked against the engine source, but the new room layouts have not yet been play-tested in GameMaker. Use each test before moving on. If you followed the export chapter, the console remains available when running from the editor (see <a href="../../your-game/game-over-and-export/#step-6-the-console-only-while-you-build">Step 6</a>).</p>
 </div>
 <h2 id="step-1-import-the-crystal-cliff-artwork">Step 1 — Import the Crystal Cliff artwork<a class="headerlink" href="#step-1-import-the-crystal-cliff-artwork" title="Permanent link">&para;</a></h2>
@@ -2648,6 +2652,11 @@
 </tbody>
 </table>
 <p>The controller switches the leader's sprite to <code>s_climb</code> and manages movement across grips rather than ordinary walk collision. The current leader must have the climbing animation fields set (the engine's default leader already does). If you later replace that leader with your own character, supply its climb, charge, jump and landing sprites too; Berto is still a follower here. See <code>scripts/climb/climb.gml</code> and <code>objects/o_dev_climb_controller/Step_0.gml</code>.</p>
+<div class="admonition success">
+<p class="admonition-title">Checkpoint — Chapter 18</p>
+<p>Walk from Glowing Caves to Crystal Cliff, climb up and down with the default leader and return to the crystal. Check spawn, numbered warp marker and climb marker separately. Save a checkpoint before adding hazards.</p>
+<p>Once this passes, <a href="../../getting-started/installation/#saving-your-progress">save a progress checkpoint</a>.</p>
+</div>
 <h2 id="next">Next<a class="headerlink" href="#next" title="Permanent link">&para;</a></h2>
 <p><a href="../hazards-and-chases/">Hazards, chases, and dodging →</a>: open the upper arch and let another mushroom patrol a dangerous cave.</p>
 

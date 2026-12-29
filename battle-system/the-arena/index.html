@@ -2724,8 +2724,12 @@
 
 
 <h1 id="the-arena">The arena<a class="headerlink" href="#the-arena" title="Permanent link">&para;</a></h1>
+<div class="admonition info">
+<p class="admonition-title">Before you begin</p>
+<p>Use the finished Sonso turn object, with four events, and the existing encounter script. Before experiments, commit a working copy. Add User Event 2 only when instructed.</p>
+</div>
 <p>Direct continuation of <a href="../your-first-enemy/">Building Sonso</a> and <a href="../the-enemys-attack/">The enemy's attack</a>. There, Sonso became the guardian of our sanctuary. Here the battle space stops being an abstract green grid and transforms into the <strong>Sanctuary Shrine</strong>: the box the soul moves in, the obstacles inside it, and the atmospheric background all reflect the sacred hall we built in <a href="../../overworld/your-first-room/">The sanctuary</a>.</p>
-<p>Nine steps, each testable on its own. You can stop at any of them.</p>
+<p>Nine steps, with checkpoints. Keep the size changes from Step 2. Steps 3–4 are separate experiments; remove the rotation and shape changes before Step 5 so the stone layout uses a stationary rectangular arena.</p>
 <h2 id="before-you-start">Before you start<a class="headerlink" href="#before-you-start" title="Permanent link">&para;</a></h2>
 <p>You need Sonso working: <code>rpg_enemy_sonso()</code>, <code>rpg_enc_set_sonso()</code> and the <code>o_turn_sonso</code> object with its four events. If <span class="keys"><kbd class="key-tab">Tab</kbd></span> + <span class="keys"><kbd class="key-e">E</kbd></span> → <code>rpg_enc_set_sonso</code> opens the fight and the cat attacks, you are ready.</p>
 <h2 id="the-idea">The idea<a class="headerlink" href="#the-idea" title="Permanent link">&para;</a></h2>
@@ -2747,7 +2751,7 @@
 </tr>
 <tr>
 <td><code>annoyed</code></td>
-<td>shrinks to 55×55, shakes, drops altar stones</td>
+<td>shrinks to 55×55; shakes or drops altar stones</td>
 <td>he has cornered you at the altar</td>
 </tr>
 <tr>
@@ -2874,6 +2878,7 @@
 <p><strong>Test:</strong> the difference between <code>sine(4, 2)</code> and <code>sine(40, 12)</code> is the whole point. Run both and notice how the same bullet pattern acquires a different feel.</p>
 <hr />
 <h2 id="step-4-changing-the-arenas-shape">Step 4 — Changing the arena's shape<a class="headerlink" href="#step-4-changing-the-arenas-shape" title="Permanent link">&para;</a></h2>
+<p>Remove the angle-changing lines from Step 3 before this experiment; leave the inherited event call, timer guard, bullet patterns and cleanup intact.</p>
 <p>So far the box is still rectangular. Changing the shape properly takes <strong>three</strong> sprites:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>// Other_12.gml
 <a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>o_enc.mybox.sprite_index = spr_ex_box_complex        // the frame
@@ -2921,35 +2926,36 @@
 <p>The ready-made example in the engine is <strong><code>o_ex_turn_complex_box</code></strong>, the Killer Car's attack in <code>enc_set_ex</code> — worth opening and running (<span class="keys"><kbd class="key-tab">Tab</kbd></span> + <span class="keys"><kbd class="key-e">E</kbd></span> → <code>enc_set_ex</code>) before you draw your own.</p>
 <hr />
 <h2 id="step-5-obstacles-inside-the-arena">Step 5 — Obstacles inside the arena<a class="headerlink" href="#step-5-obstacles-inside-the-arena" title="Permanent link">&para;</a></h2>
+<p>Remove the three sprite assignments and the <code>with</code> block from Step 4. Keep the rectangular arena and the mood-dependent sizes in Step 2. Do not combine the tilt experiment with these stationary stones.</p>
 <p>Here is a detail that opens a lot up: <strong><code>o_enc_box</code> is a child of <code>o_enc_box_solid</code></strong>, and the soul tests collision against the <strong>parent</strong>:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>if !place_meeting(x + xstep + sign(xstep)*1.5, y, o_enc_box_solid)
 </code></pre></div>
 <p>So <strong>any extra <code>o_enc_box_solid</code> instance becomes a solid wall inside the arena</strong> if it has an appropriate collision mask. Pillars, corridors, a wall that descends mid-turn. Bullets are different: their <code>inside</code> setting controls drawing, not collisions with these walls.</p>
 <p><img alt="Two copies of the same arena show unclipped and clipped bullet drawings; the soul collides with walls and an obstacle in both" src="../../images/battle-system/preview/arena-collision-clipping.svg" /></p>
 <p>For Sonso, the idea: when he is annoyed, he knocks <strong>ancient altar stones</strong> into the arena.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>// Create_0.gml — keep the list so you can clean up later
-<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>event_inherited()
-<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>
-<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>_side  = choose(-1, 1)
-<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>_stones = []
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>// Create_0.gml — append to the existing Create event
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>_stones = []
 </code></pre></div>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>// Other_12.gml — after what you already have
 <a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>if pattern == "annoyed" {
-<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>    repeat (2) {
-<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>        var _c = instance_create(o_enc_box_solid,
-<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>            o_enc_box.x + irandom_range(-25, 25),
-<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>            o_enc_box.y + irandom_range(-25, 25),
-<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>            DEPTH_ENCOUNTER.BOX - 1)
-<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>
-<a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a>        _c.sprite_index = spr_pixel
-<a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a>        _c.image_xscale = 14
-<a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a>        _c.image_yscale = 14
-<a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a>        _c.image_blend  = make_color_rgb(180, 160, 140) // ancient altar stone
-<a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a>        _c.visible      = true      // o_enc_box_solid is born invisible
-<a id="__codelineno-6-14" name="__codelineno-6-14" href="#__codelineno-6-14"></a>
-<a id="__codelineno-6-15" name="__codelineno-6-15" href="#__codelineno-6-15"></a>        array_push(_stones, _c)
-<a id="__codelineno-6-16" name="__codelineno-6-16" href="#__codelineno-6-16"></a>    }
-<a id="__codelineno-6-17" name="__codelineno-6-17" href="#__codelineno-6-17"></a>}
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>    // Coordinates relative to the CENTRE of the 55 × 55 arena.
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>    var _offsets = [[-19, -19], [11, 11]]
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>    for (var i = 0; i &lt; array_length(_offsets); i ++) {
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>        var _c = instance_create(o_enc_box_solid,
+<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>            o_enc_box.x + _offsets[i][0],
+<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>            o_enc_box.y + _offsets[i][1],
+<a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a>            DEPTH_ENCOUNTER.BOX - 1)
+<a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a>
+<a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a>        _c.sprite_index = spr_pixel
+<a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a>        _c.mask_index   = spr_pixel
+<a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a>        _c.image_xscale = 8
+<a id="__codelineno-6-14" name="__codelineno-6-14" href="#__codelineno-6-14"></a>        _c.image_yscale = 8
+<a id="__codelineno-6-15" name="__codelineno-6-15" href="#__codelineno-6-15"></a>        _c.image_blend  = make_color_rgb(180, 160, 140)
+<a id="__codelineno-6-16" name="__codelineno-6-16" href="#__codelineno-6-16"></a>        _c.visible      = true
+<a id="__codelineno-6-17" name="__codelineno-6-17" href="#__codelineno-6-17"></a>
+<a id="__codelineno-6-18" name="__codelineno-6-18" href="#__codelineno-6-18"></a>        array_push(_stones, _c)
+<a id="__codelineno-6-19" name="__codelineno-6-19" href="#__codelineno-6-19"></a>    }
+<a id="__codelineno-6-20" name="__codelineno-6-20" href="#__codelineno-6-20"></a>}
 </code></pre></div>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>// Destroy_0.gml
 <a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>event_inherited()
@@ -2960,8 +2966,10 @@
 <a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a>        instance_destroy(_stones[i])
 </code></pre></div>
 <p>Three details:</p>
-<p><strong><code>o_enc_box_solid</code> is born invisible</strong> (<code>"visible": false</code> in its <code>.yy</code>) and without a sprite. It needs <code>sprite_index</code> and <code>visible = true</code> to become something the player can see — otherwise you have made a ghost wall, which is miserable to play against.</p>
-<p><strong><code>spr_pixel</code> is 1×1</strong>, so <code>image_xscale</code> is literally the size in pixels. Handy for prototyping; swap in a real sprite later. The random positions are only a prototype: test for overlap with the soul, the arena wall, and the other stone before accepting a position. Keep a traversable gap; for a first test, use fixed offsets safely away from the starting soul.</p>
+<p><strong><code>o_enc_box_solid</code> is born invisible</strong> (<code>"visible": false</code> in its <code>.yy</code>) with <code>spr_pixel</code> already assigned. The example explicitly assigns the sprite and collision mask, scales it, and sets <code>visible = true</code> to make the stone visible — otherwise you have made a ghost wall, which is miserable to play against.</p>
+<p><strong><code>spr_pixel</code> is 1×1</strong>, with a top-left origin, so each resulting stone is 8×8 pixels. The stones are placed away from the centre and from each other, leaving a 22-pixel horizontal and vertical gap. Their nearest nominal outer-edge clearance is 8.5 pixels before accounting for the arena border; the actual walkable area is smaller. This is a deterministic starting layout, not a guarantee of a balanced attack.</p>
+<p><img alt="A centred 55 by 55 arena with two 8 by 8 stones at offsets minus 19 minus 19 and 11 11, leaving the middle clear" src="../../images/battle-system/preview/arena-stone-layout.svg" /></p>
+<p><strong>Test:</strong> use Call to enter the annoyed round. Verify the stones appear inside the rectangle, the soul reaches the centre without being trapped, there is room to walk around both, and the stones disappear before the next round. If the layout feels cramped, reduce their size or increase the arena width. Keep the blue-wall rule in mind: the player must be able to stop moving safely.</p>
 <p><strong>Cleaning up in Destroy is not optional.</strong> Nothing in the engine collects these objects, exactly as with bullets. Without it, round two starts with round one's boxes still there.</p>
 <div class="admonition tip">
 <p class="admonition-title">A moving obstacle pushes</p>
@@ -3219,8 +3227,8 @@
 <hr />
 <h2 id="step-8-your-own-win-condition">Step 8 — Your own win condition<a class="headerlink" href="#step-8-your-own-win-condition" title="Permanent link">&para;</a></h2>
 <p>By default the fight ends when every enemy has left the field. But <code>win_condition</code> is your function — you can end it for any reason.</p>
-<p>A Sonso who just wants to be left alone: survive three rounds and he leaves on his own. (The code below does not check whether you attacked him; that would need a flag set in your FIGHT handling, for example in <code>ev_hurt</code>.)</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>// in enc_set()
+<p>Try this in a <strong>separate encounter</strong> first, not in the sanctuary encounter. Create another constructor in <code>rpg_enc_sets</code> that inherits from <code>rpg_enc_set_sonso()</code>, register its function in the developer picker, and leave the overworld portal pointing to the original. A Sonso who just wants to be left alone: survive three rounds and he leaves on his own. (The code below does not check whether you attacked him; that would need a flag set in your FIGHT handling, for example in <code>ev_hurt</code>.)</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>function rpg_enc_set_sonso_trial() : rpg_enc_set_sonso() constructor {
 <a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a>    win_condition = function() {
 <a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a>        if o_enc.turn_count &gt;= 3
 <a id="__codelineno-19-4" name="__codelineno-19-4" href="#__codelineno-19-4"></a>            return true
@@ -3231,6 +3239,7 @@
 <a id="__codelineno-19-9" name="__codelineno-19-9" href="#__codelineno-19-9"></a>
 <a id="__codelineno-19-10" name="__codelineno-19-10" href="#__codelineno-19-10"></a>        return true    // the default rule: nobody left fighting
 <a id="__codelineno-19-11" name="__codelineno-19-11" href="#__codelineno-19-11"></a>    }
+<a id="__codelineno-19-12" name="__codelineno-19-12" href="#__codelineno-19-12"></a>}
 </code></pre></div>
 <p>The engine evaluates it <strong>before each queued action</strong> while actions run (<code>o_enc/Step_0.gml:231</code>) and when advancing battle states (<code>__battle_state_advance()</code> in <code>objects/o_enc/Create_0.gml</code>). A satisfied condition can skip the remaining actions or the next phase. Here, <code>turn_count</code> increases before <code>ev_post_turn</code> and the transition back to MENU, so the third completed defence round can end the fight without another choice.</p>
 <p>Other conditions the same structure allows: survive until <code>o_enc.turn_count == N</code>, accumulate TP (<code>o_enc.tp &gt;= 100</code>), defeat one specific enemy, or a flag an ACT flips.</p>
@@ -3293,13 +3302,13 @@
 </tr>
 <tr>
 <td><code>win_condition</code></td>
-<td>force <code>return true</code> and watch the fight end immediately</td>
+<td>use the separate trial encounter; survive three rounds, then confirm the original still requires a normal victory</td>
 </tr>
 </tbody>
 </table>
 <div class="admonition tip">
 <p class="admonition-title">The test worth more than all the others</p>
-<p>Play Sonso's three rounds back to back and ask: <strong>can you tell his mood without reading any text?</strong> If the arena shrank and shook, the answer is yes — and the customisation has done its job, which is to perform alongside the character.</p>
+<p>Play Sonso's three rounds back to back and ask: <strong>can you tell his mood without reading any text?</strong> If the arena shrank and the stones appeared (or you tested the shake), the answer is yes — and the customisation has done its job, which is to perform alongside the character.</p>
 </div>
 <hr />
 <h2 id="common-problems">Common problems<a class="headerlink" href="#common-problems" title="Permanent link">&para;</a></h2>
@@ -3337,7 +3346,7 @@
 </tr>
 <tr>
 <td>Invisible obstacles</td>
-<td><code>o_enc_box_solid</code> is born with <code>visible = false</code> and no sprite</td>
+<td><code>o_enc_box_solid</code> is born with <code>visible = false</code>; set it to true and assign the intended sprite and mask</td>
 </tr>
 <tr>
 <td>Last round's obstacles are still there</td>
@@ -3345,7 +3354,7 @@
 </tr>
 <tr>
 <td>Two identical enemies attack as one</td>
-<td>expected — use <code>buff</code>, or <code>allow_same_turns = true</code></td>
+<td>expected — use <code>buff</code>; multiple independently active turns need per-turn bullet and obstacle ownership</td>
 </tr>
 <tr>
 <td>Your background does not appear</td>
@@ -3415,6 +3424,11 @@
 <a id="__codelineno-22-30" name="__codelineno-22-30" href="#__codelineno-22-30"></a>sine(divisor, amplitude)                            // per-frame sine
 <a id="__codelineno-22-31" name="__codelineno-22-31" href="#__codelineno-22-31"></a>animate(from, to, frames, curve, inst, "field")     // animate any variable
 </code></pre></div>
+<div class="admonition success">
+<p class="admonition-title">Checkpoint — Chapter 29</p>
+<p>Test the rectangular arena, fixed obstacles and cleanup, then try background and double encounter separately. Restore experimental arena changes before testing another section. Leave a normal, winnable Sonso encounter and keep Lumo unaffected.</p>
+<p>Once this passes, <a href="../../getting-started/installation/#saving-your-progress">save a progress checkpoint</a>.</p>
+</div>
 <h2 id="next">Next<a class="headerlink" href="#next" title="Permanent link">&para;</a></h2>
 <p><a href="../advanced-patterns/">Advanced patterns</a>: custom bullets, animated paths, support enemies and difficulty that scales with the encounter.</p>
 

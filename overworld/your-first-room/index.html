@@ -2794,6 +2794,10 @@
 
 
 <h1 id="your-first-room">A larger room: the sanctuary<a class="headerlink" href="#your-first-room" title="Permanent link">&para;</a></h1>
+<div class="admonition info">
+<p class="admonition-title">Before you begin</p>
+<p>Keep the Part 2 game; Part 3 is optional. The sanctuary workshop is separate from Luminous Sanctuary. Use the save cave's free bottom passage; keep its existing marker IDs and shortcut.</p>
+</div>
 <p>From an empty canvas to a living overworld area, in eight steps. Every step ends with something you can <strong>run and walk through</strong>, bringing together collision, signs, an NPC with memory, a glowing prophecy mural with atmospheric lighting, and a doorway to the next area.</p>
 <p>This is a larger, optional workshop room in the game you already built. It introduces tile layers and foregrounds, reusing the room and collision concepts from the bedroom. When you want every detail of one of them, the Reference has <a href="../rooms-and-collision/">Rooms and collision</a> and <a href="../tiles-and-tilesets/">Tiles and tilesets</a>. The words <em>layer</em>, <em>Inspector</em>, <em>Variable Definitions</em> and <em>Instance Creation Code</em> are explained in <a href="../../getting-started/gamemaker-basics/#rooms-layers-and-instances">GameMaker in twenty minutes</a>.</p>
 <hr />
@@ -3179,6 +3183,8 @@ conflicting with the existing left marker 0 or optional right marker 1.</p>
 </tr>
 </tbody>
 </table>
+<p><img alt="The two rooms show the bottom warp in Glowing Caves, the right-edge warp in the sanctuary, and their distinct numbered landing markers" src="../../images/overworld/preview/sanctuary-warp-layout.svg" /></p>
+<p><em>The diagram shows the relevant area of each room, not its full decoration. The two warps target markers in the other room; the markers are placed clear of the warp rectangles.</em></p>
 <p>Leave the sounds empty. In the sanctuary, add <code>o_dev_music</code> on Instances at
 (20, 20), with <code>mus = mus_caves</code>, to keep the cave music. Test both directions
 before continuing. Each warp uses the destination room's marker number, not its
@@ -3274,6 +3280,11 @@ own room's marker. The party should arrive clear of the return warp.</p>
 </tbody>
 </table>
 <hr />
+<div class="admonition success">
+<p class="admonition-title">Checkpoint — Chapter 22</p>
+<p>Reach the 640 × 480 sanctuary from the save cave and return, then test foreground layers, collision, signs, guide and altar. Test from a normal file with Berto in the party. Preserve the existing cave network.</p>
+<p>Once this passes, <a href="../../getting-started/installation/#saving-your-progress">save a progress checkpoint</a>.</p>
+</div>
 <h2 id="what-next">What next?<a class="headerlink" href="#what-next" title="Permanent link">&para;</a></h2>
 <p>The room has a sign and an NPC that speak one box at a time. <a href="../npcs-and-dialogue/">NPCs and dialogue</a> is next: how interaction works, the full dialogue markup, and props of your own. Then <a href="../cutscenes/">Cutscenes and camera</a> makes characters move and talk in a scripted scene.</p>
 

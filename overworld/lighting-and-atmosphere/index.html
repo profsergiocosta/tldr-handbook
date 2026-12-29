@@ -2380,6 +2380,10 @@
 
 
 <h1 id="lighting-and-atmosphere">Lighting and atmosphere<a class="headerlink" href="#lighting-and-atmosphere" title="Permanent link">&para;</a></h1>
+<div class="admonition info">
+<p class="admonition-title">Before you begin</p>
+<p>The gate and both shortcut directions work. Import the lighting artwork and construct the room before enabling darkness; verify the exit first.</p>
+</div>
 <p>The last arch in the Forgotten Gate leads to the <strong>Luminous Sanctuary</strong>. It has no enemy: the party reaches a quiet place with two flames, a reflective pool and a golden altar. We will use the same room-building process, then layer the engine's lighting effects over the artwork.</p>
 <h2 id="step-1-build-the-sanctuary">Step 1 — Build the sanctuary<a class="headerlink" href="#step-1-build-the-sanctuary" title="Permanent link">&para;</a></h2>
 <p><a class="md-button md-button--primary" href="../../downloads/expansion-lighting.zip">Download the Luminous Sanctuary sprites (ZIP)</a></p>
@@ -2617,6 +2621,11 @@
 <p>The Part 2 game now has four additional connected rooms with climbing, an enemy patrol, overworld hazards, a persistent gate, a shortcut, and atmospheric lighting. The room artwork and object configurations belong to the same project.</p>
 <p>The light controller draws its shadow layer separately from the room-wide tint controlled by <code>lighting_on</code> and <code>lighting_off</code>. Room objects place lighting in the world; the light cookie's alpha and scale control the size and falloff of the hole. You can reuse this technique in any room in your own game.</p>
 <p>Return to <a href="../../your-game/game-over-and-export/">the game over and export chapter</a> to build an updated release after testing the expansion.</p>
+<div class="admonition success">
+<p class="admonition-title">Checkpoint — Chapter 21</p>
+<p>Walk from gate to new sanctuary and back in both directions. Check torch lights, moving light, reflection and altar interaction. Revisit the older rooms and crystal to verify their lighting/music and collision remain intact.</p>
+<p>Once this passes, <a href="../../getting-started/installation/#saving-your-progress">save a progress checkpoint</a>.</p>
+</div>
 <h2 id="next">Next<a class="headerlink" href="#next" title="Permanent link">&para;</a></h2>
 <p>Continue to <a href="../your-first-room/">The sanctuary</a> in Part 4 to study larger rooms and more advanced overworld mechanics. Keep the expanded game intact.</p>
 

@@ -1663,6 +1663,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#complete-sonso-code-end-of-step-10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Complete Sonso code (end of Step 10)
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -2753,6 +2764,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#complete-sonso-code-end-of-step-10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Complete Sonso code (end of Step 10)
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -2848,6 +2870,10 @@
 
 
 <h1 id="the-enemys-attack">The enemy's attack<a class="headerlink" href="#the-enemys-attack" title="Permanent link">&para;</a></h1>
+<div class="admonition info">
+<p class="admonition-title">Before you begin</p>
+<p>Sonso's enemy and encounter compile and work. Keep the four events in his turn object as specified below; do not modify Lumo's turn.</p>
+</div>
 <p>Direct continuation of <a href="../your-first-enemy/">Building Sonso</a>. There, Sonso got a
 sheet, an encounter, a voice and three ACTs, but he still attacks with one stationary
 bullet. This chapter gives him claws: his own turn object (step 8), a bullet pattern
@@ -3287,6 +3313,43 @@ other.</p>
 </tbody>
 </table>
 <hr />
+<h3 id="complete-sonso-code-end-of-step-10">Complete Sonso code (end of Step 10)<a class="headerlink" href="#complete-sonso-code-end-of-step-10" title="Permanent link">&para;</a></h3>
+<p>If you have lost track of the incremental changes, these copies consolidate Steps 2–10, without the temporary DEBUG ACT. Create the assets described in Step 1 and Step 8 first. Replace <strong>only Sonso's constructor</strong> in each shared script: leave Lumo and all other functions intact. In the turn object, replace the contents of the four named events. Do not add User Event 2 yet.</p>
+<table>
+<thead>
+<tr>
+<th>Destination</th>
+<th>Complete GML</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Script <code>rpg_enc_enemies</code></td>
+<td><a href="../../examples/sonso-enemy.gml"><code>rpg_enemy_sonso()</code></a></td>
+</tr>
+<tr>
+<td>Script <code>rpg_enc_sets</code></td>
+<td><a href="../../examples/sonso-encounter.gml"><code>rpg_enc_set_sonso()</code></a></td>
+</tr>
+<tr>
+<td><code>o_turn_sonso</code> → Create</td>
+<td><a href="../../examples/sonso-create.gml">Create</a></td>
+</tr>
+<tr>
+<td><code>o_turn_sonso</code> → Other → User Event 0</td>
+<td><a href="../../examples/sonso-user-event-0.gml">User Event 0</a></td>
+</tr>
+<tr>
+<td><code>o_turn_sonso</code> → Step → Step</td>
+<td><a href="../../examples/sonso-step.gml">Step</a></td>
+</tr>
+<tr>
+<td><code>o_turn_sonso</code> → Destroy</td>
+<td><a href="../../examples/sonso-destroy.gml">Destroy</a></td>
+</tr>
+</tbody>
+</table>
+<p>Open the files as plain text and copy into the corresponding GameMaker editors; they are source snippets, not importable asset packages. Register the encounter in the picker as before and test all three moods and SPARE before placing Sonso in the room. The files are assembled from the chapter's examples and statically checked, not play-tested in GameMaker.</p>
 <h2 id="step-11-putting-the-cat-in-the-world">Step 11 — Putting the cat in the world<a class="headerlink" href="#step-11-putting-the-cat-in-the-world" title="Permanent link">&para;</a></h2>
 <p>Only now is it worth returning to <strong><code>room_sanctuary</code></strong>, the room we built in
 <a href="../../overworld/your-first-room/">The sanctuary</a>. There are three ways to start
@@ -3471,6 +3534,11 @@ jump straight into the fight to test a change, without walking to the altar.</p>
 then never leave the edit → <span class="keys"><kbd class="key-f5">F5</kbd></span> → <span class="keys"><kbd class="key-tab">Tab</kbd></span> + <span class="keys"><kbd class="key-e">E</kbd></span> loop until the fight is
 finished.</strong> Rooms come last.</p>
 <p>Next: <a href="../the-arena/">The arena</a>, where the box itself joins the performance.</p>
+<div class="admonition success">
+<p class="admonition-title">Checkpoint — Chapter 28</p>
+<p>Test each mood's attack in separate rounds. Confirm the blue/orange rules, clean-up between rounds and the map encounter. Remove temporary debug ACTs/test exaggerations before moving on. Lumo must still behave normally.</p>
+<p>Once this passes, <a href="../../getting-started/installation/#saving-your-progress">save a progress checkpoint</a>.</p>
+</div>
 
 
 
