@@ -1283,7 +1283,18 @@
   <a href="#step-1-prepare-the-existing-meeting-cave" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Step 1 — Prepare the existing meeting cave
+        Step 1A — Prepare the existing meeting cave
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-1b-import-a-reaction-pose-for-berto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 1B — Import a reaction pose for Berto
       
     </span>
   </a>
@@ -2462,7 +2473,18 @@
   <a href="#step-1-prepare-the-existing-meeting-cave" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Step 1 — Prepare the existing meeting cave
+        Step 1A — Prepare the existing meeting cave
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-1b-import-a-reaction-pose-for-berto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 1B — Import a reaction pose for Berto
       
     </span>
   </a>
@@ -2725,12 +2747,12 @@
 <p>By default the cutscene waits until the character arrives. A few more arguments can set the facing direction, make the position relative, or make it a jump; you will see <code>,,, DIR.RIGHT</code> in the tutorial, which skips two arguments and sets the direction. Every argument and the movement patterns (relative, waypoints, jumps) are in the <a href="../../reference/cutscene-functions/#actor_movement">cutscene reference</a>.</p>
 <hr />
 <h2 id="tutorial-your-first-cutscene-in-6-steps">Tutorial — Make Berto's first meeting cinematic<a class="headerlink" href="#tutorial-your-first-cutscene-in-6-steps" title="Permanent link">&para;</a></h2>
-<p>In <a href="../../your-game/berto-joins/#step-4-the-talk-and-the-join">Chapter 12, Berto joins the party</a>, the player walks up to a stationary Berto and presses <span class="keys"><kbd class="key-z">Z</kbd></span>. That version is deliberately simple. Now we will <strong>replace that interaction with an automatic, staged encounter in the same room</strong>. Berto notices Kris, calls out, walks towards him while Kris moves into position, asks to join, and becomes a party member where he stops. The scene ends by restoring the music, following and controls. No new room, character artwork or engine edits are required.</p>
+<p>In <a href="../../your-game/berto-joins/#step-4-the-talk-and-the-join">Chapter 12, Berto joins the party</a>, the player walks up to a stationary Berto and presses <span class="keys"><kbd class="key-z">Z</kbd></span>. That version is deliberately simple. Now we will <strong>replace that interaction with an automatic, staged encounter in the same room</strong>. Berto notices Kris, calls out, walks towards him while Kris moves into position, asks to join, and becomes a party member where he stops. The scene ends by restoring the music, following and controls. No new room or engine edits are required. We will import one extra reaction pose to give Berto a little more personality.</p>
 <div class="admonition warning">
 <p class="admonition-title">Test before Berto joins</p>
 <p>An existing save with Berto already in its party will correctly skip this scene. Start a <strong>separate fresh test slot</strong> and reach the meeting cave from the arrival cave, or use Room Select (<span class="keys"><kbd class="key-tab">Tab</kbd></span> + <span class="keys"><kbd class="key-r">R</kbd></span>) after starting that slot. Do not remove Berto from your main save or reset the entire game memory. Keep the original Chapter 12 version in your project backup.</p>
 </div>
-<h3 id="step-1-prepare-the-existing-meeting-cave">Step 1 — Prepare the existing meeting cave<a class="headerlink" href="#step-1-prepare-the-existing-meeting-cave" title="Permanent link">&para;</a></h3>
+<h3 id="step-1-prepare-the-existing-meeting-cave">Step 1A — Prepare the existing meeting cave<a class="headerlink" href="#step-1-prepare-the-existing-meeting-cave" title="Permanent link">&para;</a></h3>
 <p>Open <strong><code>room_dark_meeting</code></strong>, not the sanctuary. Keep its wall, floor, four outer collision blocks, chest (if placed in Chapter 15), music and both entrances and markers. In particular, keep the NPC <code>o_dark_berto</code> at <strong>(240, 130)</strong> on <strong>Instances</strong> and its asset's parent <strong><code>o_ow_npc</code></strong>. He is not yet an <code>o_actor</code> party member.</p>
 <p>Add <strong>one existing <code>o_trigger</code></strong> on <strong>Instances</strong>, position <strong>(140, 60)</strong>, scale <strong>1 × 8</strong>. Its 20 × 20 sprite covers the vertical strip x = 140–159, y = 60–219 (below the wall, above the bottom collision). A player walking across from either entrance cannot get past this strip without starting the scene, unless Berto has already joined. The strip is invisible in the running game. This X coordinate leaves a tile of clearance from the chest at (120, 160).</p>
 <table>
@@ -2782,6 +2804,37 @@
 </tbody>
 </table>
 <p><img alt="Meeting cave plan: the purple trigger strip spans the walkable floor, the player moves to (150,130), Berto moves from (240,130) to (180,130), and the existing chest, warps and landing markers stay in place." src="../../images/overworld/preview/berto-meeting-cutscene.svg" /></p>
+<h3 id="step-1b-import-a-reaction-pose-for-berto">Step 1B — Import a reaction pose for Berto<a class="headerlink" href="#step-1b-import-a-reaction-pose-for-berto" title="Permanent link">&para;</a></h3>
+<p><a class="md-button md-button--primary" href="../../downloads/berto-cutscene.zip">Download Berto's reaction sprite (ZIP)</a></p>
+<p>Create a new <strong>Sprite</strong> named <strong><code>spr_berto_surprised_left</code></strong> and import <a href="../../images/berto/spr_berto_surprised_left.png"><code>spr_berto_surprised_left.png</code></a>.</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Frame size</td>
+<td>20 × 40</td>
+</tr>
+<tr>
+<td>Number of frames</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Origin</td>
+<td>Custom (9, 39), the same as <code>spr_berto_left</code></td>
+</tr>
+<tr>
+<td>Animation speed</td>
+<td>0 FPS</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="Berto's neutral standing pose and new surprised pose share the same 20 by 40 canvas and feet origin. The surprised pose opens his mouth and raises one hand." src="../../images/overworld/preview/berto-reaction-poses.svg" /></p>
+<p>Keep the NPC's ordinary Sprite as <code>spr_berto_down</code>. In the <strong>Object Editor</strong> for <code>o_dark_berto</code>, explicitly set <strong>Collision Mask</strong> to <code>spr_berto_down</code> (the existing small feet mask), rather than Same as Sprite. The reaction changes what is drawn, not the area that blocks the player. Do not replace any of the four original walking strips.</p>
 <h3 id="step-2-keep-the-npc-separate-from-the-trigger">Step 2 — Keep the NPC separate from the trigger<a class="headerlink" href="#step-2-keep-the-npc-separate-from-the-trigger" title="Permanent link">&para;</a></h3>
 <p>Select the <strong><code>o_dark_berto</code> instance</strong> in the room; replace its <strong>Instance Creation Code</strong> (including the old <code>interaction_code = function() { ... }</code> from Chapter 12) with just:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>if party_contains("berto", true) {
@@ -2849,31 +2902,43 @@
 <a id="__codelineno-3-55" name="__codelineno-3-55" href="#__codelineno-3-55"></a>    cutscene_set_variable(leader, "dir", DIR.RIGHT);
 <a id="__codelineno-3-56" name="__codelineno-3-56" href="#__codelineno-3-56"></a>    cutscene_wait_dialogue_finish();
 <a id="__codelineno-3-57" name="__codelineno-3-57" href="#__codelineno-3-57"></a>
-<a id="__codelineno-3-58" name="__codelineno-3-58" href="#__codelineno-3-58"></a>    // C — Stop, exchange a few words, then make the decision.
+<a id="__codelineno-3-58" name="__codelineno-3-58" href="#__codelineno-3-58"></a>    // C — Stop and react at a specific dialogue box.
 <a id="__codelineno-3-59" name="__codelineno-3-59" href="#__codelineno-3-59"></a>    cutscene_sleep(10);
 <a id="__codelineno-3-60" name="__codelineno-3-60" href="#__codelineno-3-60"></a>    cutscene_dialogue([
-<a id="__codelineno-3-61" name="__codelineno-3-61" href="#__codelineno-3-61"></a>        "{char(berto, 0)}* Whoa! Did you fall from up there too?",
-<a id="__codelineno-3-62" name="__codelineno-3-62" href="#__codelineno-3-62"></a>        "* I'm Berto. I landed here this morning.",
-<a id="__codelineno-3-63" name="__codelineno-3-63" href="#__codelineno-3-63"></a>        "* Every way out of this cave is dark.",
-<a id="__codelineno-3-64" name="__codelineno-3-64" href="#__codelineno-3-64"></a>        "{char(berto, 1)}* Can I come with you? Nobody should walk in here alone."
-<a id="__codelineno-3-65" name="__codelineno-3-65" href="#__codelineno-3-65"></a>    ]);
-<a id="__codelineno-3-66" name="__codelineno-3-66" href="#__codelineno-3-66"></a>
-<a id="__codelineno-3-67" name="__codelineno-3-67" href="#__codelineno-3-67"></a>    // D — Replace the NPC with the party actor at his NEW position.
-<a id="__codelineno-3-68" name="__codelineno-3-68" href="#__codelineno-3-68"></a>    cutscene_func(instance_destroy, [npc]);
-<a id="__codelineno-3-69" name="__codelineno-3-69" href="#__codelineno-3-69"></a>    cutscene_func(party_member_add, ["berto", meet_x, meet_y, false]);
-<a id="__codelineno-3-70" name="__codelineno-3-70" href="#__codelineno-3-70"></a>    cutscene_party_follow(true);
-<a id="__codelineno-3-71" name="__codelineno-3-71" href="#__codelineno-3-71"></a>    cutscene_party_interpolate();
+<a id="__codelineno-3-61" name="__codelineno-3-61" href="#__codelineno-3-61"></a>        "{char(berto, 0)}* Did you fall from up there too?",
+<a id="__codelineno-3-62" name="__codelineno-3-62" href="#__codelineno-3-62"></a>        "{char(berto, 0)}* Wait... I'm not the only one!",
+<a id="__codelineno-3-63" name="__codelineno-3-63" href="#__codelineno-3-63"></a>        "* I'm Berto. I landed here this morning.",
+<a id="__codelineno-3-64" name="__codelineno-3-64" href="#__codelineno-3-64"></a>        "* Every way out of this cave is dark.",
+<a id="__codelineno-3-65" name="__codelineno-3-65" href="#__codelineno-3-65"></a>        "{char(berto, 1)}* Can I come with you? Nobody should walk in here alone."
+<a id="__codelineno-3-66" name="__codelineno-3-66" href="#__codelineno-3-66"></a>    ], "{p}{e}", false, false);
+<a id="__codelineno-3-67" name="__codelineno-3-67" href="#__codelineno-3-67"></a>
+<a id="__codelineno-3-68" name="__codelineno-3-68" href="#__codelineno-3-68"></a>    // When the player advances from box 1 to box 2, show the reaction.
+<a id="__codelineno-3-69" name="__codelineno-3-69" href="#__codelineno-3-69"></a>    cutscene_wait_dialogue_boxes(1);
+<a id="__codelineno-3-70" name="__codelineno-3-70" href="#__codelineno-3-70"></a>    cutscene_set_variable(npc, "sprite_index", spr_berto_surprised_left);
+<a id="__codelineno-3-71" name="__codelineno-3-71" href="#__codelineno-3-71"></a>    cutscene_set_variable(npc, "image_index", 0);
 <a id="__codelineno-3-72" name="__codelineno-3-72" href="#__codelineno-3-72"></a>
-<a id="__codelineno-3-73" name="__codelineno-3-73" href="#__codelineno-3-73"></a>    cutscene_audio_play(mus_charjoin);
-<a id="__codelineno-3-74" name="__codelineno-3-74" href="#__codelineno-3-74"></a>    cutscene_dialogue("* (Berto joined your party.)");
-<a id="__codelineno-3-75" name="__codelineno-3-75" href="#__codelineno-3-75"></a>    cutscene_dialogue("{char(berto, 1)}* Let's find a way out of here!");
-<a id="__codelineno-3-76" name="__codelineno-3-76" href="#__codelineno-3-76"></a>
-<a id="__codelineno-3-77" name="__codelineno-3-77" href="#__codelineno-3-77"></a>    // E — Restore the normal room state, then remove this trigger.
-<a id="__codelineno-3-78" name="__codelineno-3-78" href="#__codelineno-3-78"></a>    cutscene_func(music_fade, [0, 1, 30]);
-<a id="__codelineno-3-79" name="__codelineno-3-79" href="#__codelineno-3-79"></a>    cutscene_player_canmove(true);
-<a id="__codelineno-3-80" name="__codelineno-3-80" href="#__codelineno-3-80"></a>    cutscene_func(instance_destroy, [id]);
-<a id="__codelineno-3-81" name="__codelineno-3-81" href="#__codelineno-3-81"></a>    cutscene_play();
-<a id="__codelineno-3-82" name="__codelineno-3-82" href="#__codelineno-3-82"></a>};
+<a id="__codelineno-3-73" name="__codelineno-3-73" href="#__codelineno-3-73"></a>    // When the player advances from box 2 to box 3, return to neutral.
+<a id="__codelineno-3-74" name="__codelineno-3-74" href="#__codelineno-3-74"></a>    cutscene_wait_dialogue_boxes(1);
+<a id="__codelineno-3-75" name="__codelineno-3-75" href="#__codelineno-3-75"></a>    cutscene_set_variable(npc, "sprite_index", spr_berto_left);
+<a id="__codelineno-3-76" name="__codelineno-3-76" href="#__codelineno-3-76"></a>    cutscene_set_variable(npc, "image_index", 0);
+<a id="__codelineno-3-77" name="__codelineno-3-77" href="#__codelineno-3-77"></a>    cutscene_wait_dialogue_finish();
+<a id="__codelineno-3-78" name="__codelineno-3-78" href="#__codelineno-3-78"></a>
+<a id="__codelineno-3-79" name="__codelineno-3-79" href="#__codelineno-3-79"></a>    // D — Replace the NPC with the party actor at his NEW position.
+<a id="__codelineno-3-80" name="__codelineno-3-80" href="#__codelineno-3-80"></a>    cutscene_func(instance_destroy, [npc]);
+<a id="__codelineno-3-81" name="__codelineno-3-81" href="#__codelineno-3-81"></a>    cutscene_func(party_member_add, ["berto", meet_x, meet_y, false]);
+<a id="__codelineno-3-82" name="__codelineno-3-82" href="#__codelineno-3-82"></a>    cutscene_party_follow(true);
+<a id="__codelineno-3-83" name="__codelineno-3-83" href="#__codelineno-3-83"></a>    cutscene_party_interpolate();
+<a id="__codelineno-3-84" name="__codelineno-3-84" href="#__codelineno-3-84"></a>
+<a id="__codelineno-3-85" name="__codelineno-3-85" href="#__codelineno-3-85"></a>    cutscene_audio_play(mus_charjoin);
+<a id="__codelineno-3-86" name="__codelineno-3-86" href="#__codelineno-3-86"></a>    cutscene_dialogue("* (Berto joined your party.)");
+<a id="__codelineno-3-87" name="__codelineno-3-87" href="#__codelineno-3-87"></a>    cutscene_dialogue("{char(berto, 1)}* Let's find a way out of here!");
+<a id="__codelineno-3-88" name="__codelineno-3-88" href="#__codelineno-3-88"></a>
+<a id="__codelineno-3-89" name="__codelineno-3-89" href="#__codelineno-3-89"></a>    // E — Restore the normal room state, then remove this trigger.
+<a id="__codelineno-3-90" name="__codelineno-3-90" href="#__codelineno-3-90"></a>    cutscene_func(music_fade, [0, 1, 30]);
+<a id="__codelineno-3-91" name="__codelineno-3-91" href="#__codelineno-3-91"></a>    cutscene_player_canmove(true);
+<a id="__codelineno-3-92" name="__codelineno-3-92" href="#__codelineno-3-92"></a>    cutscene_func(instance_destroy, [id]);
+<a id="__codelineno-3-93" name="__codelineno-3-93" href="#__codelineno-3-93"></a>    cutscene_play();
+<a id="__codelineno-3-94" name="__codelineno-3-94" href="#__codelineno-3-94"></a>};
 </code></pre></div>
 <h3 id="step-4-read-the-scene-in-order">Step 4 — Read the scene in order<a class="headerlink" href="#step-4-read-the-scene-in-order" title="Permanent link">&para;</a></h3>
 <p><img alt="Timeline: lock input and soften music, start the first dialogue and both walks concurrently, wait for the movement and dialogue, then recruit Berto and restore controls." src="../../images/overworld/preview/berto-meeting-timeline.svg" /></p>
@@ -2898,8 +2963,8 @@
 </tr>
 <tr>
 <td>C — Conversation</td>
-<td>They face each other and talk</td>
-<td>Explicit dialogue wait, short beat, then normal blocking dialogue</td>
+<td>They talk; Berto raises his hand in surprise during his second line</td>
+<td>Non-blocking dialogue with two box-count waits; swaps the pose, restores the idle pose, and waits for the whole conversation</td>
 </tr>
 <tr>
 <td>D — Join</td>
@@ -2918,6 +2983,7 @@
 <li><strong>Two kinds of character.</strong> <code>o_dark_berto</code> inherits from <code>o_ow_npc</code>, not <code>o_actor</code>. Its Step event uses <code>talking</code> to start its sprite animation, so here we deliberately borrow that switch for the walking frames. <code>cutscene_animate()</code> moves its X coordinate; it does not walk around collisions or wait for completion. Kris is an actual actor, so <code>cutscene_actor_move()</code> sets his walking animation and waits by default. Neither scripted movement is a pathfinder; keep the paths clear. The planned trigger is away from the chest.</li>
 <li><strong>Events are queued, not executed as the code is read.</strong> The arguments <code>npc.x</code> and <code>npc.y</code> are evaluated while the queue is built. The NPC will still be at his old coordinates then, which is why the join uses <code>meet_x</code> and <code>meet_y</code>, not the old X position. The 40-frame motion is one stage, rather than separate walks. At the engine's 30 FPS, 40 frames is about 1.33 seconds.</li>
 <li><strong>Dialogue can overlap movement.</strong> The third argument <code>false</code> to <code>cutscene_dialogue()</code> lets the queue continue while the first box is on screen; the fourth <code>false</code> puts the box at the top. <code>cutscene_wait_dialogue_finish()</code> ensures the first box is gone before starting the next conversation, even if the player read slowly. If it is already closed, the wait finishes at once.</li>
+<li><strong>A gesture timed to a line.</strong> In stage C the whole five-box conversation starts with <code>wait = false</code>. The first <code>cutscene_wait_dialogue_boxes(1)</code> waits for one advance, from the first box to the second. Only then does the sprite change. The next wait counts one more advance, restoring the normal left pose for box 3. Finally <code>cutscene_wait_dialogue_finish()</code> prevents recruitment until all five boxes are closed. This follows the reader's pace instead of guessing a fixed number of frames. Berto is still an NPC, so <code>cutscene_actor_override()</code> is not needed here: that helper is for real actors.</li>
 <li><strong>One source of truth.</strong> <code>party_contains("berto", true)</code> is our durable completion check: the party list is saved by the engine. The trigger's own <code>triggered</code> flag is set when entered, so it cannot start again while the scene is playing. Its destruction is queued at the end, not done immediately after <code>cutscene_play()</code>. No separate memory flag is needed for this recruitment, because party membership already records it.</li>
 <li><strong>Music and controls.</strong> This example assumes the existing cave music uses slot 0 and gain 1, as in Chapter 16. Adjust the final fade target if you selected another gain, or omit both fade calls if you do not want to change the room music. There is no need to pause or restart the song.</li>
 </ul>
@@ -2925,7 +2991,7 @@
 <ol>
 <li>Start a fresh test slot with <strong>Kris only</strong>. Enter from the arrival cave and walk towards the middle. Both the NPC and trigger should exist before recruitment.</li>
 <li>Cross the trigger at the top, middle or bottom of the walkable floor (repeat using separate test slots if needed). The player should stop responding to movement; Berto calls out and walks left, and Kris approaches the meeting point.</li>
-<li>Try reading the first dialogue slowly and quickly. The next lines must never replace it early. Berto stops on frame 0, faces Kris and delivers his introduction.</li>
+<li>Try reading the first dialogue slowly and quickly. The next lines must never replace it early. Berto stops on frame 0, faces Kris and delivers his introduction. On advancing to his second line ("Wait... I'm not the only one!") his hand rises in the new surprised pose; on advancing to his third line he returns to the normal left pose. Try both slow and quick reading.</li>
 <li>Confirm all dialogue. Berto joins exactly once, follows Kris, and the sound and movement return to normal. Press <span class="keys"><kbd class="key-c">C</kbd></span> to confirm the party list.</li>
 <li>Exit via each arch and return. The purple trigger and standing NPC no longer exist at runtime, and Berto remains in the party. Save at Glowing Caves and reload that slot; the meeting must not replay.</li>
 <li>If the cave is empty but Berto is already a follower, that is correct — it is not a missing sprite. If neither NPC nor follower exists in a fresh slot, check the Chapter 12 NPC asset and its creation code.</li>
@@ -3109,6 +3175,10 @@
 <td>Check <code>spr_berto_left</code>, <code>talking = true</code> while moving and the NPC parent; do not feed an <code>o_ow_npc</code> into <code>cutscene_actor_move</code></td>
 </tr>
 <tr>
+<td>Berto never shows his reaction</td>
+<td>Import the new single-frame sprite with its exact asset name. Make sure stage C starts the dialogue with <code>wait = false</code> and waits for one box before each pose change.</td>
+</tr>
+<tr>
 <td>NPC walks but never stops animating</td>
 <td>Wait for the tween and restore <code>talking</code>, <code>image_speed</code> and <code>image_index</code> after the move</td>
 </tr>
@@ -3128,7 +3198,7 @@
 </table>
 <div class="admonition success">
 <p class="admonition-title">Checkpoint — Chapter 24</p>
-<p>Start with Kris alone and trigger the meeting automatically. Watch the two characters approach while dialogue is open; check that Berto joins exactly once, the music and controls return, and the NPC and trigger disappear on later visits. Test a saved game after recruitment. If you also built the optional sanctuary scene, verify that its separate memory flag persists.</p>
+<p>Start with Kris alone and trigger the meeting automatically. Watch the two characters approach while dialogue is open; advance the introduction to see the surprised pose and then the ordinary pose. Check that Berto joins exactly once, the music and controls return, and the NPC and trigger disappear on later visits. Test a saved game after recruitment. If you also built the optional sanctuary scene, verify that its separate memory flag persists.</p>
 <p>Once this passes, <a href="../../getting-started/installation/#saving-your-progress">save a progress checkpoint</a>.</p>
 </div>
 <h2 id="next">Next<a class="headerlink" href="#next" title="Permanent link">&para;</a></h2>
