@@ -1,5 +1,8 @@
 # GameMaker in twenty minutes
 
+!!! info "Before you begin"
+    Open the project from Chapter 2. The engine demo must already run. Use the optional event lab only for practice.
+
 The rest of this book uses a handful of GameMaker words on almost every page: *event*,
 *Instance Creation Code*, *Variable Definitions*, *Parent*, *constructor*. This chapter
 explains each of them once, with the engine open in front of you, so that later chapters
@@ -18,7 +21,7 @@ If a panel is missing, it is under the **Windows** menu.
 |---|---|---|---|
 | 1 | **Asset Browser** | right-hand side | The tree of everything in the project: `Objects`, `Scripts`, `Sprites`, `Rooms`, `Sounds`. You open files by **double-clicking** them here, and create new ones by **right-clicking** a folder → **Create**. It has a search box at the top. |
 | 2 | **The workspace** | the big middle area | Where the editors open. Each file opens in its own tab. |
-| 3 | **Output** | a tab at the bottom | Compile errors and `show_debug_message()` land here. **When something does not work, look here first.** |
+| 3 | **Output** | a tab at the bottom | Build and runtime output, including `show_debug_message()`. For compiler errors also open **Compile Errors**; start with the first error, since later errors can be consequences. |
 | 4 | **Run** (++f5++) | the ▶ button, top toolbar | Compiles and launches the game. The first build can take a few minutes. |
 | 5 | **Save** (++ctrl+s++) | — | GameMaker does **not** autosave. |
 
@@ -375,6 +378,12 @@ Before going on, you should be able to:
 - [ ] open `room_ex_church` and select an instance on its Instances layer;
 - [ ] say whether `text = "* Hi."` belongs in Variable Definitions or in Instance Creation Code;
 - [ ] hold ++tab++ + ++h++ in the running game and see the command list.
+
+
+!!! success "Checkpoint — Chapter 3"
+    Identify a Sprite, Object, instance and Script in the Asset Browser; open a Create and Step event, locate Compile Errors, and open Room Select. Remove the temporary lab if you made it. Keep `room_init` first.
+
+    Once this passes, [save a progress checkpoint](installation.md#saving-your-progress).
 
 ## Next
 

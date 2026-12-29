@@ -1,5 +1,8 @@
 # What kind of game is this
 
+!!! info "Before you begin"
+    No engine or GameMaker knowledge is required. You do not need to play an existing game first.
+
 Before any GameMaker: this chapter is about the **game style** the engine builds. If you have never played DELTARUNE or Undertale, read it first. The genre makes assumptions that are invisible from the outside, and the engine's design looks arbitrary until you know what it is modelling. If you have played them, skim it: it names things the rest of the book uses.
 
 You do not need to write anything here. A few field names appear in passing, such as `mercy` or `can_spare`; they are there so you recognise them later, and the objects behind each idea come in [How a fight works](../battle-system/overview.md).
@@ -15,7 +18,7 @@ A DELTARUNE-style game moves between two worlds:
 
 ![Light and Dark World settings in two connected rooms of one game](../images/getting-started/preview/two-worlds.svg)
 
-The engine treats them as a setting of each room, not as two games. One object in the room says which world it is, and the sprites, the menu and the equipment follow ([The sanctuary](../overworld/your-first-room.md#step-1-the-two-essential-objects) places it; [Light World and Dark World](../overworld/light-and-dark-world.md) has the details).
+The engine treats them as a setting of each room, not as two games. One object in the room says which world it is, and the sprites, the menu and the equipment follow ([The bedroom](../your-game/the-bedroom.md#step-1-an-empty-light-world-room) introduces it; [Light World and Dark World](../overworld/light-and-dark-world.md) has the details).
 
 ---
 
@@ -124,6 +127,10 @@ Conscious decision followed by real-time reflex. That is why the genre is someti
 ## Time is counted in frames
 
 The game runs at **30 frames per second**, and every duration in this book is given in frames: 30 frames is one second. This trips people up, because most GameMaker material assumes 60.
+
+
+!!! success "Checkpoint — Chapter 1"
+    Explain the difference between exploration and the menu/dodging phases of a battle, and how MERCY differs from HP. There is no project change to commit.
 
 ## Next
 

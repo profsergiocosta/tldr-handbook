@@ -1,11 +1,14 @@
 # Installation
 
+!!! info "Before you begin"
+    Have a GitHub account, Git and a compatible GameMaker installation. If you already have a game repository, do not repeat the empty-repository import.
+
 ## What you need
 
 | Requirement | Notes |
 |---|---|
-| **GameMaker** | The upstream project was last saved with IDE `2026.1.0.27` (`IDEVersion` in `tldr-engine.yyp`, as of November 2026). Opening it in an older IDE may fail; a newer one will offer to upgrade the project format. Check that field if GameMaker complains. |
-| **Git** | Not strictly required, but the engine ships as a Git repository and you will want the safety net. Fonts and rooms are binary-ish assets that are painful to undo by hand. |
+| **GameMaker** | The handbook is based on engine commit `0ae53448`; that project records IDE `2026.1.0.27` in `tldr-engine.yyp`. Opening it in an older IDE may fail; a newer one will offer to upgrade the project format. Check that field if GameMaker complains. |
+| **Git** | Required for the recommended learning path. Fonts and rooms are binary-ish assets that are painful to undo by hand. |
 | **A code editor** | Optional. GameMaker's built-in editor is fine; an external one is handy for the batch edits this book occasionally suggests. |
 
 The engine code is MIT licensed. When distributing your own game, use art, music, fonts and other assets that you made or have permission to distribute; the engine code license does not automatically license third-party content.
@@ -20,47 +23,77 @@ Both methods below give you the same layout. The local project is where you open
 
 ### Using GitHub Desktop (Windows or macOS)
 
-1. Install [GitHub Desktop](https://desktop.github.com/) if you do not have it.
-2. Create an empty repository on the GitHub website, then clone it with GitHub Desktop.
-3. Open that repository in a terminal (Command Prompt on Windows) and fetch the engine into it:
+1. Install [GitHub Desktop](https://desktop.github.com/) if necessary and create a **new empty repository** on GitHub, without a README or initial commit.
+2. Clone your empty repository with GitHub Desktop. Open its terminal (Command Prompt is fine on Windows).
+3. Run the commands below from the repository root. Stop if this is not a new empty repository.
 
     ```bash
-    git fetch https://github.com/tweenko/tldr-engine.git main
-    git reset --hard FETCH_HEAD
+    git remote add upstream https://github.com/tweenko/tldr-engine.git
+    git fetch upstream main
+    git switch -c my-game 0ae53448e0f09920233bf82e57302202f22726d4
+    git push -u origin my-game
     ```
 
-    **Only run this reset in your new, empty repository.** It discards uncommitted changes.
-
-    The official documentation writes the second command with a URL instead of `FETCH_HEAD`; `git reset` needs a commit, so `FETCH_HEAD` (the commit you just fetched) is what actually works.
-
-4. Push the imported history to your own repository using **Push origin** in GitHub Desktop. If you have not created a remote repository yet, publish it first. Check the repository name before pushing; it should be your repository, not the engine’s.
+4. Return to GitHub Desktop, select `my-game`, and check that the project files now appear. Push future commits to **your** repository, not the engine owner's repository.
 
 ### Using Git from a terminal (including Ubuntu)
 
-Create a **new empty GitHub repository**, with no README or other initial files. Replace `YOUR-NAME` and `YOUR-GAME` with its actual owner and name:
+Create a **new empty GitHub repository** (no README, licence or initial commit). Replace
+`YOUR-NAME` and `YOUR-GAME` with its actual owner and name:
 
 ```bash
 git clone https://github.com/YOUR-NAME/YOUR-GAME.git
 cd YOUR-GAME
-git fetch https://github.com/tweenko/tldr-engine.git main
-git reset --hard FETCH_HEAD
-git branch -M main
-git push -u origin main
+git remote add upstream https://github.com/tweenko/tldr-engine.git
+git fetch upstream main
+git switch -c my-game 0ae53448e0f09920233bf82e57302202f22726d4
+git push -u origin my-game
 ```
 
-Do not run the reset in an existing game with work you want to keep. This procedure imports the engine history into your own repository. If you want to reproduce the version used for this December 2026 review, the engine revision is [`0ae53448`](https://github.com/tweenko/tldr-engine/commit/0ae53448e0f09920233bf82e57302202f22726d4). The newest engine may have changes; record the revision you actually use with `git rev-parse HEAD` before making your own edits.
+This imports the reviewed engine revision and its history without resetting or
+force-pushing any branch. `origin` is where you save your game; `upstream` is where
+future engine updates come from. **Do not repeat this import in a game that already
+contains your work.** If the repository has an initial commit, stop and create the empty
+repository described above instead of discarding that commit.
 
-Open `tldr-engine.yyp` in GameMaker. Check that the selected Runtime is compatible with your IDE and platform; see [GameMaker's Ubuntu setup guide](https://gamemaker.io/en/help/articles/setting-up-for-ubuntu) for Linux-specific requirements.
+### Verify the version before opening GameMaker
 
-!!! note "About the repository this book links to"
-    Every engine link and line reference in this book points to the official engine, [`tweenko/tldr-engine`](https://github.com/tweenko/tldr-engine), and a weekly check runs them against its latest version. If a line number has drifted after an engine update, search the file for the name in the text: the code is usually a few lines away. The engine's own [documentation](https://docs.google.com/document/d/14SpnU32P-_HLdNS17gwaIe8Z2mO8AG1KUUGMe_hNdzM/edit?tab=t.0) and [Discord](https://discord.gg/x3t8JTyC2p) are the places to ask when this book is silent.
+The examples and line references were reviewed against
+[`0ae53448`](https://github.com/tweenko/tldr-engine/commit/0ae53448e0f09920233bf82e57302202f22726d4).
+Using the pinned revision is recommended for a first linear reading. You can use a
+newer engine at your own discretion, but the examples may require adaptation.
 
-!!! tip "Work on a branch"
-    Before you change anything, branch. You will be regenerating font assets and editing rooms, and both produce diffs that are hard to read and easy to get wrong.
+From the repository root:
 
-    ```bash
-    git switch -c my-game
-    ```
+```bash
+git remote -v
+git branch --show-current
+git rev-parse HEAD
+git status --short
+```
+
+Check that the repository is yours, the branch is `my-game`, HEAD starts with
+`0ae53448`, and the working copy is clean. If the commit was not found after fetching,
+check your upstream URL and fetch again; do not replace the hash with the latest
+revision silently.
+
+Open **`tldr-engine.yyp`**, not a single GML file, from this directory in GameMaker.
+Select an installed Runtime compatible with the IDE; record the selected **IDE version,
+Runtime version, target platform and VM/YYC target** alongside the commit. The project
+records IDE `2026.1.0.27`; the exact Runtime is not pinned by that field. On Ubuntu follow
+[GameMaker's Ubuntu setup guide](https://gamemaker.io/en/help/articles/setting-up-for-ubuntu)
+for the target's prerequisites. Do not update the engine merely to resolve a missing
+platform SDK.
+
+!!! warning "Already following the book?"
+    Keep the existing game repository. Record its current revision and back it up;
+    never use a reset, force push or another import to match the printed hash.
+    Use a separate empty repository if you want to test the pinned engine from scratch.
+
+!!! note "About source references"
+    Engine path and line references use the pinned revision above. The weekly automated
+    check also detects drift in the latest upstream. Static reference checks do not
+    establish that an IDE/Runtime combination or all of the rooms have been play-tested.
 
 ## First run
 
@@ -110,15 +143,55 @@ spr_g_rune_togore_down_happy_light
 
 Asset-type prefixes: none for scripts, `o_` objects, `spr_` sprites, `room_` rooms, `shd_` shaders. The engine's own examples use the project prefix `ex_`; pick another for your game so your assets never collide with the examples. *State* and *substate* let code find a variant by appending to a sprite name.
 
-## Updating the engine
+## Saving your progress
 
-Updating only works if you set the project up as described above. Commit your work first, then in a terminal opened in your repository:
+At the end of each practical chapter, save all changed assets in GameMaker and run
+the chapter's checkpoint. Close the game window; then review the project changes
+in GitHub Desktop or from the repository root:
 
 ```bash
-git pull --no-rebase https://github.com/tweenko/tldr-engine.git main
+git status --short
+git diff --stat
+git add -A
+git diff --cached --stat
+git commit -m "Checkpoint: working bedroom"
+git push
 ```
 
-If an editor opens asking for a commit message, fill it in and close it. Then open GitHub Desktop or use Git and your code editor, resolve any merge conflicts (an editor such as Visual Studio Code makes this easier), and push. Conflicts are most likely in files you edited inside `@Engine`, which is another reason to keep your content in your own scripts.
+The example message is for Chapter 4; use the actual feature you tested for other
+checkpoints. Before committing, make sure the staged list contains only your intended
+project resources, not passwords, local save files or exported executables. If an
+unexpected path was staged, unstage that path with `git restore --staged PATH` and
+investigate it without deleting the file.
+
+A checkpoint is a known-good revision of **your game**, not a downloadable complete
+GameMaker project. If a later chapter fails, inspect the previous commit in a separate
+copy/branch; do not erase your working changes. You can keep local checkpoints even
+when GitHub is temporarily unavailable.
+
+## Updating the engine
+
+For a first read, finish the working game before updating. If you decide to update,
+commit your project and ensure the working tree is clean. With the `upstream` remote
+from the import step, try the update on a separate branch:
+
+```bash
+git switch my-game
+git switch -c try-engine-update
+git fetch upstream main
+git merge upstream/main
+```
+
+Use `git merge --abort` if the merge is in progress and you cannot resolve conflicts.
+If it succeeds, compile and replay the previous checkpoints on the update branch.
+Only then integrate the tested branch into `my-game`. If the build fails, switch back
+to `my-game` and keep the original working revision. When your project uses a different
+branch name, substitute it for `my-game`. Never push to the upstream engine repository.
+
+!!! success "Checkpoint — Chapter 2"
+    Record the engine commit, IDE and Runtime; run the demo and open the debug help (++tab++ + ++h++). Close the game and keep your baseline commit. Do not proceed if the unmodified engine fails to build.
+
+    Once this passes, [save a progress checkpoint](installation.md#saving-your-progress).
 
 ## Next
 
