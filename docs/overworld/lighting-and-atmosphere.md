@@ -7,9 +7,30 @@ This time we will **improve an existing room**, rather than build another cave. 
 
 No new Room asset, wall, collision block, warp, landing marker or save point is needed. The new feature is lighting, not room construction.
 
+## First — Create the lighting layer { #2a-create-one-extra-layer }
+
+Before importing or placing anything, open **`room_dark_rest`** (Glowing Caves), not `room_dark_glowcave` (the mushroom cave). This is the same 320 × 240 room you built in [Chapter 16](../your-game/save-and-music.md), extended in Chapters 18 and 20.
+
+1. In the **Room Editor**, find the **Layers** panel and select the existing **Instances** layer.
+2. Use the add-layer control and choose **Instance Layer** (the same layer type as Instances and collisions). **Do not create an Asset Layer, Background Layer or Tile Layer.**
+3. Rename the new layer **`lighting`**.
+4. Reorder it if necessary so it sits immediately above **Instances** and below **collisions**. Keep all four original layers, their contents and their order.
+
+Your layer list should now look like this, from top to bottom:
+
+| Layer name | Layer type | Purpose |
+|---|---|---|
+| collisions | Instance Layer | Existing four boundary blocks; unchanged |
+| **lighting** | **Instance Layer (new)** | The fixed lights and moving light |
+| Instances | Instance Layer | Existing gameplay objects; reflection and trigger later |
+| walls | Asset Layer | Existing walls and the new pool |
+| Background | Background Layer | Existing tiled floor |
+
+Leave the new layer empty for now. The name **lighting** is only for organization; it does not turn on a lighting effect. The engine's controller draws the darkness when light-source object instances are added in Step 2.
+
 ## Room plan — upgrade Glowing Caves
 
-Open **`room_dark_rest`** (Glowing Caves), not `room_dark_glowcave` (the mushroom cave). This is the same 320 × 240 room you built in [Chapter 16](../your-game/save-and-music.md), extended in Chapters 18 and 20. The familiar right arch and shortcut door are shown below; if you skipped those chapters, leave them absent.
+The familiar right arch and shortcut door are shown below; if you skipped Chapters 18 and 20, leave them absent.
 
 ![Finished Glowing Caves upgrade: existing warps, player marker, save crystal and shortcut; two static lights on the crystals, one moving light, water in the lower-left corner with a reflection manager and atmosphere trigger. The central bottom path stays clear.](../images/expansion/preview/lantern.svg)
 
@@ -54,21 +75,9 @@ The golden crystals on the wall and the save point are already drawn. They do no
 
 ![The engine has separate darkness cutouts and room-wide atmospheric lighting.](../images/overworld/preview/lighting-systems-compared.svg)
 
-### 2A — Create one extra layer
+### Add the two static lights { #2b-add-the-two-static-lights }
 
-In the Room Editor of `room_dark_rest`, add an **Instance Layer** named **`lighting`**, immediately above `Instances`. Your layers should now be, top to bottom:
-
-| Layer | Type | Purpose |
-|---|---|---|
-| collisions | Instance Layer | Existing four boundary blocks; unchanged |
-| lighting | Instance Layer | The light sources added here |
-| Instances | Instance Layer | Existing gameplay objects; reflection and trigger later |
-| walls | Asset Layer | Existing walls and the new pool |
-| Background | Background Layer | Existing tiled floor |
-
-The layer is a convenient way to organize the light-source instances. The engine's controller itself draws the final darkness at its own depth; the layer name does not turn lighting on.
-
-### 2B — Add the two static lights
+Select the **lighting** Instance Layer you created at the [start of this chapter](#2a-create-one-extra-layer).
 
 Find the existing object **`o_lb_dl_light_source`** in the Asset Browser. Drag it into the **lighting** layer **twice**. Enter the exact positions and scales in each instance's Inspector. For Y = 110, turn off snapping or type the value directly.
 
