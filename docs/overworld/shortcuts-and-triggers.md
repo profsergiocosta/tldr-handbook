@@ -54,6 +54,8 @@ The new room is **Forgotten Gate**, `room_dark_gate`. This is the complete Room 
 
 Extract the ZIP. Create the five new Sprite assets, then use **Import** on each. The two PNG files ending in `_strip2` contain two frames side by side; GameMaker splits them automatically. Name the assets as shown in the second column, without the `_strip2` suffix. Check the size of **one frame**, not the entire PNG. Set the switch and shortcut animation speeds to **0 FPS**; the objects select their appearance in code. For these two upright sprites, use Bottom Centre and type the exact origin in the table if the preset places the origin one pixel lower.
 
+The shortcut now uses weathered purple stone and turquoise runes to match the cave walls. If you already built this chapter using the earlier door, re-import the updated shortcut strip into your **existing** `spr_p6_shortcut` asset. Its name, two 40 × 40 frames, origin and mask stay the same; check these settings after importing. Then update the Create event and gate-room instance in Step 5.
+
 The partition and slide are decorative sprites on the **walls** asset layer. They do not need custom collision masks. The gate, switch and shortcut are objects, so their masks matter: open each of the three Sprite assets in the Sprite Editor, expand **Collision Mask**, choose **Mode = Manual** and **Type = Rectangle**, then enter:
 
 | Sprite | Left | Right | Top | Bottom | Mask size |
@@ -265,28 +267,38 @@ Add **Event → Create**:
 event_inherited();
 image_speed = 0;
 image_index = 0;
+door_draw_offset_y = 0;
 // Keep the engine's menu, but draw only our own door frames.
 drawer = function(sprite_index, image_index, x, y,
                   image_xscale, image_yscale, image_angle,
                   image_blend, image_alpha) {
-    draw_sprite_ext(sprite_index, image_index, x, y,
+    draw_sprite_ext(sprite_index, image_index,
+                    x, y + door_draw_offset_y,
                     image_xscale, image_yscale, image_angle,
                     image_blend, image_alpha);
 };
 ```
 
-The parent's Create event builds the list of destinations from the instance's Variables. Its inherited User Event 0 shows the travel menu, opens the door (frame 1) and changes rooms. Its inherited Draw event calls `drawer`; replacing only this function removes the example fire artwork so it draws your own door frames. Do **not** add a new Draw event, User Event 0 or an ordinary warp next to the door.
+The parent's Create event builds the list of destinations from the instance's Variables. Its inherited User Event 0 shows the travel menu, opens the door (frame 1) and changes rooms. Its inherited Draw event calls `drawer`; replacing only this function removes the example fire artwork so it draws your own door frames. The `door_draw_offset_y` variable lets us move the artwork vertically without moving its collision mask or interaction point. Do **not** add a new Draw event, User Event 0 or an ordinary warp next to the door.
 
 ### 5B — Place one instance in each room
 
-Open **`room_dark_gate`** and add **one instance** on **`Instances`** at **(270, 80)**, scale **1 × 1**, directly in front of the right arch. The door's bottom-centre origin puts its base on the walkable floor, below the back wall (which ends at y = 60). This door is the exit to Glowing Caves. Leave the back-wall collision in place and **do not add an `o_trigger_warp` below this arch**: the door's interaction handles the transition.
+Open **`room_dark_gate`** and add **one instance** on **`Instances`** at **(270, 80)**, scale **1 × 1**, directly in front of the right arch. The door's bottom-centre origin puts its interaction base on the walkable floor, below the back wall (which ends at y = 60). This door is the exit to Glowing Caves. Leave the back-wall collision in place and **do not add an `o_trigger_warp` below this arch**: the door's interaction handles the transition.
 
-![Right arch placement in Forgotten Gate: the shortcut door's feet origin is (270, 80), its base is on the walkable floor below the back wall, and it leads to Glowing Caves through the confirm menu.](../images/expansion/preview/gate-shortcut-arch.svg)
+Select this **gate-room instance**, open **Instance Creation Code** and enter:
+
+```gml
+door_draw_offset_y = -20;
+```
+
+In the game, the door is drawn 20 pixels higher, fitting into the existing stone arch rather than looking like a smaller door standing in front of it. The Room Editor still shows the sprite at its actual instance position; only its drawing changes at runtime. The collision remains at (270, 80) so the party can approach from below and press ++z++. Do not move the instance into the wall.
+
+![Right arch in Forgotten Gate: the stone door artwork is raised by 20 pixels in-game, while its original interaction mask and instance position remain on the walkable floor.](../images/expansion/preview/gate-shortcut-arch.svg)
 
 !!! note "If you built the earlier layout"
     Move your existing gate-room shortcut door from (240, 190) or (260, 190) to (270, 80). Keep its Variables and object code. If you also installed the earlier ordinary right-arch warp to the separate lantern room, remove that warp at (250, 60) from Forgotten Gate and its now-unused marker 1 at (270, 100), but retain marker 0 and the left warp. You do not have to delete the old lantern room or any custom work. The revised route does not use it.
 
-Then open **`room_dark_rest`** — this is **Glowing Caves**, the save room from Chapter 16, extended in Chapter 18, **not** `room_dark_glowcave` (the earlier mushroom cave). Add **one instance of the same object** on **`Instances`** at **(240, 190)**, scale 1 × 1.
+Then open **`room_dark_rest`** — this is **Glowing Caves**, the save room from Chapter 16, extended in Chapter 18, **not** `room_dark_glowcave` (the earlier mushroom cave). Add **one instance of the same object** on **`Instances`** at **(240, 190)**, scale 1 × 1. This door is freestanding, so leave its drawing offset at the default 0.
 
 ![Glowing Caves after Step 5: keep the two existing arch warps, both landing markers and the save crystal; add only the new shortcut door at (240, 190).](../images/expansion/preview/rest-shortcut.svg)
 
@@ -314,6 +326,13 @@ if memory_get("dark_world", "gate_open") != true {
 ```
 
 The rest room has no shortcut before the gate is unlocked. When you visit it after opening the gate, the room creates the matching door and this code leaves it there. The door in Forgotten Gate is already behind the closed partition, so on the normal route the player cannot reach it until the switch opens the gate. Do not copy this destruction code to the gate-room door, or it may disappear before the switch can be used.
+
+| Instance | Instance Creation Code | Before unlock | After unlock |
+|---|---|---|---|
+| Forgotten Gate | Drawing offset from Step 5B only | Door visible on the right, beyond the closed gate | Door still visible |
+| Glowing Caves | Memory check above only | Door absent | Door present |
+
+Neither instance's Creation Code belongs in the shared object's Create event. Arriving in Forgotten Gate through the return shortcut places the party on the **left** side at (60, 100). After a normal unlock, the central gate is open and the switch is cyan.
 
 !!! important "Shortcut versus warp"
     The built-in shortcut calls `room_goto`, not a numbered warp. It arrives at the destination's **player marker**: (50, 100) in Glowing Caves or (60, 100) in Forgotten Gate. Do not add another player marker or give the door a `target_marker`. The open gate is on the path from Forgotten Gate's player marker back to the eastern area; the memory flag keeps it passable.
@@ -348,6 +367,8 @@ Compare the completed room against the [finished room plan](#room-plan-finished-
 | The switch does not respond or changes frames by itself | Check `o_ow_interactable` as parent, its base collision mask, `event_inherited()`, the interaction function, and 0 FPS. |
 | Returning to the corridor puts you on its left side | The gate room's ordinary warp targets marker 1 in `room_dark_crossing`, at (270, 100), not marker 0. |
 | The shortcut menu has the wrong destination | Check the Variables on each placed instance, not on the shared object. Select the correct Room asset for `room_1`. |
+| The door looks too low in the right arch | In the gate-room instance only, set `door_draw_offset_y = -20;` in Instance Creation Code, and use the updated shared Create event. Keep the instance at (270, 80). |
+| The gate-room shortcut door never appears | Check that its Instance Creation Code contains only the drawing offset, not the rest-room destruction code. Also check Visible and the inherited Draw event. |
 | The rest room door is missing | Activate the switch, then enter `room_dark_rest`; check the exact flag `dark_world` / `gate_open` in both the switch and the door's Instance Creation Code. |
 | The gate closes after reopening the game | Save at the crystal after unlocking and reload the same slot. A save from before unlocking should have a closed gate. |
 | CONTINUE after defeat returns to an engine test room | Start through your chapter's menu, select a test slot and save at a crystal. See [Chapter 17](../your-game/game-over-and-export.md#what-continue-brings-back). |
