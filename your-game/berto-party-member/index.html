@@ -2655,8 +2655,8 @@ ignores <code>undefined</code> (<code>scripts/item/item.gml:568-577</code>).</p>
 <a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>]
 <a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>party_apply_equipment()
 </code></pre></div>
-<p>Keep the Chapter 7 default override (<code>save_entry_set_default("PARTY_NAMES", ["kris"])</code>)
-in the chapter configuration; do not put Berto in the active party at startup.</p>
+<p>Keep both Chapter 7 default overrides (<code>save_entry_set_default("PARTY_NAMES", ["kris"])</code>
+and <code>save_entry_set_default("MONEY", 0)</code>) in the chapter configuration; do not put Berto in the active party at startup.</p>
 <p>Next, find the existing <code>save_entry("PARTY_DATA", ...)</code> further down <strong>in the same
 Game Start event</strong>, and replace <strong>only this entry</strong> with:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>save_entry("PARTY_DATA", global.party,

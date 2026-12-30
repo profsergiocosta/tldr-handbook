@@ -3233,8 +3233,14 @@ covers all the other actions.</p>
 then start a fresh test game after changing the constructor. Old development
 saves may still carry the inherited sprite references.</p>
 </div>
-<p><strong>Test:</strong> add Berto and start a battle. Select MAGIC and confirm that the ready pose
-belongs to Berto. When you have created Zap in the next chapter, cast it and verify
+<p><strong>Test:</strong> start a disposable test session, add Berto and enter a DARK room.
+Before opening Encounter Select, supply one healing item: hold <span class="keys"><kbd class="key-tab">Tab</kbd></span> and <span class="keys"><kbd class="key-i">I</kbd></span>
+until <strong>Item Select</strong> opens, release the keys, find <code>item_lightcandy</code>, and
+confirm with <span class="keys"><kbd class="key-enter">Enter</kbd></span>. Check ITEMS in the pause menu. No chest has been built
+yet, so this gives you a consumable for the test without modifying the story.
+Add another only if you need to repeat the ITEM animation. Do not save these
+debug items into your story file.</p>
+<p>Start a battle. Select MAGIC and confirm that the ready pose belongs to Berto. When you have created Zap in the next chapter, cast it and verify
 the casting pose and return to idle. Test ITEM, DEFEND, SPARE, any ACT involving him,
 taking damage and winning a battle. The character should stay Berto for every action.</p>
 <hr />
@@ -3372,7 +3378,7 @@ character through a full fight in GameMaker. If a step does not behave as writte
 treat it as a bug in this chapter.</p>
 <div class="admonition success">
 <p class="admonition-title">Checkpoint — Chapter 13</p>
-<p>Add Berto, enter a DARK room, start a console test encounter and inspect idle, hurt, attack, defend, ACT, item, spell and victory poses where applicable. The speaker/party icons must match Berto. Finish or cancel the test fight; the spell is tested next.</p>
+<p>Add Berto, enter a DARK room, give yourself a test consumable with Item Select, then start a console test encounter and inspect idle, hurt, attack, defend, ACT, item, spell and victory poses where applicable. The speaker/party icons must match Berto. Finish or cancel the test fight; the spell is tested next.</p>
 <p>Once this passes, <a href="../../getting-started/installation/#saving-your-progress">save a progress checkpoint</a>.</p>
 </div>
 <h2 id="next">Next<a class="headerlink" href="#next" title="Permanent link">&para;</a></h2>

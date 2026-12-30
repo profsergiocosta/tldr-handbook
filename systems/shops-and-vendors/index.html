@@ -2641,7 +2641,12 @@
 </table>
 <hr />
 <h2 id="tutorial-your-first-shop-in-5-steps">Tutorial: Your first shop in 5 steps<a class="headerlink" href="#tutorial-your-first-shop-in-5-steps" title="Permanent link">&para;</a></h2>
-<p>Let's build a custom vendor — the <strong>Starlight Cafe</strong> — in Glowing Caves, as a Dark World counterpart to the friendly baker from Chapter 24. The engine's built-in shops work with Dark Dollars and the Dark World inventories; the bakery remains a dialogue NPC in the Light World. Meet <strong>Mira</strong>, a lantern moth who runs the cave cafe. Her teal apron, gold antennae and warm shelves use the established cave palette. The Light World baker remains a different NPC. Sell the two snacks for 8 and 16 D$, and stock one Lumen Charm for 20 D$. The Starlight Sword remains an exploration reward, not an item sold here. These prices fit the small early battle rewards (Lumo, the patrol and Sonso carry 5, 5 and 12 D$ respectively before battle bonuses). Players who skip fights may need to earn more or sell spare items.</p>
+<p>Let's build a custom vendor — the <strong>Starlight Cafe</strong> — in Glowing Caves, as a Dark World counterpart to the friendly baker from Chapter 24. The engine's built-in shops work with Dark Dollars and the Dark World inventories; the bakery remains a dialogue NPC in the Light World. Meet <strong>Mira</strong>, a lantern moth who runs the cave cafe. Her teal apron, gold antennae and warm shelves use the established cave palette. The Light World baker remains a different NPC. Sell the two snacks for 8 and 16 D$, and stock one Lumen Charm for 20 D$. The Starlight Sword remains an exploration reward, not an item sold here. These prices fit the small early battle rewards (Lumo, the patrol and Sonso carry 5, 5 and 12 D$ respectively before battle bonuses). Players who skip fights may need to earn more or sell spare items. This balance
+assumes the chapter starts with <strong>0 D$</strong>, as configured in <a href="../../your-game/how-the-game-starts/#step-2-register-your-chapter">Chapter 7</a>.
+Existing saves retain the balance they already had. The engine's optional Light
+Candy from Chapter 15 has a much higher resale price (100 D$); if you kept that
+practice chest, treat it as an optional bonus rather than a representative
+battle reward.</p>
 <hr />
 <h3 id="step-0-create-your-shop-script">Step 0 — Import Mira and create your shop script<a class="headerlink" href="#step-0-create-your-shop-script" title="Permanent link">&para;</a></h3>
 <p><img alt="Mira's original full shop scene and small overworld sprite" src="../../images/systems/preview/starlight-cafe-art.png" /></p>
@@ -2866,17 +2871,62 @@
 <p><strong>Test:</strong> on a disposable save, approach the machine from below and interact. The BUY and EXIT options appear over the cave, with no new room, no portrait and no music change. Buy a snack, check your money, then exit. The leader should be standing at the same position, able to move, with the original save point and paths unchanged. On EXIT the overlay destroys <code>o_shop</code>, rather than using a room warp. Delete only the temporary vending-machine instance (and discard its test save) after the exercise. Keep Mira's full shop in the game.</p>
 <hr />
 <h3 id="step-5-test-and-verify-checklist">Step 5 — Test and verify checklist<a class="headerlink" href="#step-5-test-and-verify-checklist" title="Permanent link">&para;</a></h3>
-<p>Run your game (<code>F5</code>) and test your new shop:</p>
+<p>Run your game (<code>F5</code>). Use two disposable test sessions with <strong>unopened shop
+stock</strong>, and keep your actual play-through separate. A genuinely unused slot
+has neither an ordinary save nor a completion record. In each session, start
+through our chapter's menu, then use Room Select to visit Glowing Caves
+(<code>room_dark_rest</code>). Use Party Select to add Berto if necessary.</p>
+<p><strong>A — Money and consumable capacity</strong></p>
+<ol>
+<li>On a new file without any battle rewards, open the shop with <strong>0 D$</strong> and try
+   buying Star Candy. Expect <code>NOT_ENOUGH</code>, no item added, and no balance change.
+   This uses the starting-money override from Chapter 7.</li>
+<li>Exit the shop. Use Item Select (<span class="keys"><kbd class="key-tab">Tab</kbd></span> + <span class="keys"><kbd class="key-i">I</kbd></span>) to grant one
+   <code>item_lightcandy</code> in the overworld, then reopen the shop and sell it for
+   100 D$. This funds the remaining <strong>test</strong> actions without adding debug
+   money to the story. Note the balance before each purchase.</li>
+<li>Exit again and fill the bag to 12 consumables using
+   <a href="../items-and-equipment/#4c-prepare-and-test-a-full-inventory">Chapter 30's inventory test instructions</a>.
+   Leave at least one storage slot free, reopen the cafe, and buy Star Candy
+   for 8 D$. Confirm the <code>BOUGHT_STORAGE</code> message, 8 D$ deducted and one
+   additional item in storage.</li>
+<li>Exit, fill the rest of storage (24 slots in total with the default two
+   pages), and reopen. Try to buy another Star Candy while still having at
+   least 8 D$. Expect <code>NO_SPACE</code>, unchanged money and no additional item.
+   Sell a Star Candy from the bag to verify that it removes the item and
+   credits 3 D$. Quit without saving the debug inventory.</li>
+</ol>
+<p><strong>B — Armor capacity and limited stock (test the failure first)</strong></p>
+<ol>
+<li>Start another genuinely unused test session. As above, sell a test Light
+   Candy to obtain at least 20 D$. Verify that the charm has <strong>not</strong> been
+   purchased. Exit the shop and grant Amber Cards with Item Select until the
+   unequipped armor inventory contains 48 items. Do not equip the test copies.</li>
+<li>Reopen the cafe, record the money and try to buy Lumen Charm. Expect
+   <code>NO_SPACE</code>: the inventory remains full, the balance is unchanged and
+   the charm remains in stock. This tests the corrected non-consumable branch
+   from Step 2B, <strong>before</strong> the one available charm can be bought.</li>
+<li>Sell one Amber Card to free a slot. Record the new balance, then buy Lumen
+   Charm. Check that one charm was added, exactly 20 D$ was deducted and its
+   entry shows SOLD OUT. Exit and reopen the shop: it should remain sold out.</li>
+<li>To test equipping and selling the charm, first sell another spare Amber
+   Card if necessary to leave room for unequipping. Exit the shop, equip the
+   charm and compare defense and magic with the stats of the slot's previous
+   armor (an empty slot gives the full +2 DEF and +1 MAGIC bonus). Unequip the
+   charm into a free inventory slot before selling it. A sale does not
+   replenish its stock. Discard this test session afterward.</li>
+</ol>
+<p><strong>C — Presentation and return path (either session)</strong></p>
 <ul>
 <li>[ ] Interacting with the shopkeeper transitions cleanly to the shop screen with the existing original <code>mus_caves</code> at a softer gain.</li>
 <li>[ ] Mira’s mouth moves only while the linked greeting, small-talk or conversation is typing. The backdrop fills the upper pane and the menu stays unobstructed.</li>
 <li>[ ] The <strong>BUY</strong> menu displays Star Candy (8 D$), Star Cake (16 D$) and Lumen Charm (20 D$). The sword does not appear in the catalog.</li>
-<li>[ ] With 20 D$ or more and a free slot in the shared armor inventory, buying the charm adds one accessory, deducts 20 D$ and shows SOLD OUT. Closing and reopening this store does not reset its stock. Equip the charm on either ally to check its bonuses; unequip it before selling.</li>
-<li>[ ] Attempting to buy an in-stock item without enough money displays the custom <code>NOT_ENOUGH</code> message without removing money. Test full consumable bag with room in storage, then full bag and storage.</li>
-<li>[ ] With full armor inventory, enough money and the charm still in stock, BUY returns NO_SPACE and leaves the balance and stock unchanged; free one slot and try again.</li>
-<li>[ ] The <strong>SELL</strong> menu lists the categories and selling a candy credits 3 D$ and removes it. The TALK menu displays your 3 topics and renders the formatted dialogue.</li>
+<li>[ ] The <strong>SELL</strong> menu lists the categories. The TALK menu displays the three topics and renders the formatted dialogue.</li>
 <li>[ ] Selecting <strong>EXIT</strong> returns the party to marker 3 at (200, 150) in Glowing Caves, not the cave entrance or the player marker.</li>
 </ul>
+<p>When testing persistence, save the stock and balance only in a dedicated test
+slot at the crystal, reload that slot and reopen the cafe. Finish the story
+play-through with normal rewards and without debug items.</p>
 <hr />
 <h2 id="animated-shopkeeper-portraits-o_shop_shopkeep">Animated shopkeeper portraits (<code>o_shop_shopkeep</code>)<a class="headerlink" href="#animated-shopkeeper-portraits-o_shop_shopkeep" title="Permanent link">&para;</a></h2>
 <p>The base object <code>o_shop_shopkeep</code> is deliberately small: its Create event only sets <code>link_id = 0</code> and <code>talking = false</code>. The text typer turns <code>talking</code> on while linked text is typing, and <strong>your</strong> object decides what to draw with it. You already created Mira in Step 0. The following is the general recipe for replacing the artwork or making another original shopkeeper. The engine’s example uses the same parent.</p>
@@ -2958,7 +3008,7 @@
 <tr>
 <td>House (4–9, 22)</td>
 <td>Start a new file, refuse then accept Grandma's errand, leave</td>
-<td>Door is locked until accepted; fall scene plays once</td>
+<td>Door is locked until accepted; fall scene plays once; new Dark World balance is 0 D$</td>
 </tr>
 <tr>
 <td>Meeting (10–14, 23)</td>
@@ -3007,7 +3057,7 @@
 </tr>
 <tr>
 <td>Cafe (31)</td>
-<td>Buy, sell, talk, exit; test full armor separately</td>
+<td>Buy, sell, talk, exit; test full armor before buying the limited charm in a separate session</td>
 <td>Portrait, accurate stock/balance and marker 3</td>
 </tr>
 <tr>

@@ -1620,6 +1620,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#4c-prepare-and-test-a-full-inventory" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4C — Prepare and test a full inventory
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#step-5-test-along-the-route" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2476,6 +2487,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#4c-prepare-and-test-a-full-inventory" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4C — Prepare and test a full inventory
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#step-5-test-along-the-route" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2853,38 +2875,80 @@
 <a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a>}
 <a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a>event_inherited();
 </code></pre></div>
-<p><strong>Test the guard before continuing:</strong> in a disposable save, fill the relevant inventory (and storage for consumables), interact with the chest, and confirm that it remains closed. Make room and interact again; the item should be delivered once. The guard leaves inherited memory and reward logic intact.</p>
+<h3 id="4c-prepare-and-test-a-full-inventory">4C — Prepare and test a full inventory<a class="headerlink" href="#4c-prepare-and-test-a-full-inventory" title="Permanent link">&para;</a></h3>
+<p>Use a separate, genuinely unused test slot, not your normal play-through. Start
+through the chapter menu, then use Room Select to visit the DARK room containing
+the unopened chest. For a quick test, use the <a href="../../reference/console/">debug console</a>
+to give yourself items:</p>
+<ol>
+<li>Hold <span class="keys"><kbd class="key-tab">Tab</kbd></span> + <span class="keys"><kbd class="key-i">I</kbd></span> to open <strong>Item Select</strong>. Release the keys, search for the
+   constructor you want (for example <code>item_star_candy</code>), then hold <span class="keys"><kbd class="key-shift">Shift</kbd></span> and
+   press <span class="keys"><kbd class="key-enter">Enter</kbd></span> repeatedly. Holding Shift keeps the picker open; each
+   confirmation grants one item. Press <span class="keys"><kbd class="key-escape">Esc</kbd></span> when done.</li>
+<li>For a bag-capacity test, grant <strong>12</strong> consumables if the bag is empty. Additional
+   consumables go to storage. Grant <strong>24</strong> more to fill the default two storage
+   pages. If testing a weapon or armor reward, fill the corresponding unequipped
+   inventory to <strong>48</strong> occupied slots (use <code>item_w_starlight_sword</code> or
+   <code>item_a_ambercard</code> for test copies). Equipped gear does not count toward those
+   inventory slots.</li>
+<li>
+<p>Check the actual contents. The console message alone is not proof of an
+   addition; it can still print a success message when space runs out. If you
+   need exact counts for a test, temporarily add these diagnostic lines to the
+   target room's <strong>Room Creation Code</strong>, then re-enter it using Room Select:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>show_debug_message("Bag: " + string(item_get_count(ITEM_TYPE.CONSUMABLE)));
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>show_debug_message("Storage: " + string(item_get_count(ITEM_TYPE.STORAGE)));
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>show_debug_message("Weapons: " + string(item_get_count(ITEM_TYPE.WEAPON)));
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>show_debug_message("Armor: " + string(item_get_count(ITEM_TYPE.ARMOR)));
+</code></pre></div>
+<p>Read the GameMaker Output panel. Remove the temporary diagnostic code before
+exporting or committing your working game.
+4. With both bag and storage full, interact with the unopened candy chest.
+   It must display the no-room message and remain closed. Use or toss one
+   candy from ITEMS, interact again and confirm that the chest opens and
+   supplies exactly one reward. For the weapon chest, repeat in a separate test
+   session with 48 unequipped weapons. It must stay closed; repeat with a fresh
+   test session containing 47 or fewer weapons to verify it opens. Swapping two
+   weapons does not free an inventory slot.
+5. Quit without saving the debug inventory, or use a separate saved test slot
+   if checking persistence. Restart from your real play-through for Step 5.</p>
+</li>
+</ol>
+<p>The guard leaves inherited memory and reward logic intact. For the shop's
+consumable overflow and full-armor tests, reuse this same preparation method
+in a separate test session in Chapter 31.</p>
 <h3 id="step-5-test-along-the-route">Step 5 — Test along the route<a class="headerlink" href="#step-5-test-along-the-route" title="Permanent link">&para;</a></h3>
-<p>Run the game (F5), preferably from a save before the mushroom cave. Revisit the rooms through their normal doors.</p>
+<p>Run the game (F5), preferably from a save made <strong>before opening any of the new chests</strong>. Revisit the rooms through their normal doors. Keep the full-inventory test separate from this play-through.</p>
 <ul>
-<li>[ ] Open the mushroom chest; consume the candy with a character below maximum HP. In battle, use ITEM to select the candy and target.</li>
+<li>[ ] Open the mushroom chest and confirm exactly one Star Candy is added. Consume it in the overworld with a character below maximum HP, and verify that it heals up to 40 HP.</li>
+<li>[ ] For the separate battle test, reload the test checkpoint from before consuming the candy, or grant a second Star Candy via Item Select in a disposable test session. Start a battle with Encounter Select, use ITEM and choose an injured ally. Verify the healing and removal of that one copy. Do not expect the original consumed candy to reappear.</li>
 <li>[ ] Cross the Corridor of Lights, open the cake chest, and test healing both allies with one cake.</li>
 <li>[ ] Open the partition in Forgotten Gate and find the sword. Equip it on Kris (Berto cannot use it); verify the stats after swapping.</li>
-<li>[ ] Leave and re-enter each room. Open chests remain open and cannot give a second reward.</li>
+<li>[ ] Leave and re-enter each room in the story play-through. Open chests remain open and cannot give a second reward.</li>
 <li>[ ] Save and reload. The inventory, equipment and opened chests are preserved.</li>
 <li>[ ] Once Chapter 31 is complete, buy and equip the Lumen Charm on Kris or Berto. Check +2 defense and +1 magic relative to empty armor slots.</li>
 </ul>
 <hr />
 <h2 id="giving-and-managing-items-via-script">Giving and managing items via script<a class="headerlink" href="#giving-and-managing-items-via-script" title="Permanent link">&para;</a></h2>
 <p>You can grant items directly in cutscenes, dialogue scripts, or battle rewards. <code>item_add()</code> returns pickup-message text, not a boolean success flag. The default call already redirects a full consumable bag to storage. If both destinations are full, it returns a no-space message without adding an item. The count below counts occupied item slots rather than the array length; weapons, armor and storage may contain empty slots:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>// Add an item to the player's inventory
-<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>item_add(new item_star_candy());
-<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>
-<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>// Check if player has inventory space for a consumable
-<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>if item_get_count(ITEM_TYPE.CONSUMABLE) &lt; item_get_maxcount(ITEM_TYPE.CONSUMABLE) {
-<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>    item_add(new item_star_candy());
-<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>} else {
-<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a>    if item_get_count(ITEM_TYPE.STORAGE) &lt; item_get_maxcount(ITEM_TYPE.STORAGE) {
-<a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a>        item_add(new item_star_candy(), ITEM_TYPE.STORAGE);
-<a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a>    } else {
-<a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a>        dialogue_start("* There is no room for the candy.");
-<a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a>    }
-<a id="__codelineno-5-13" name="__codelineno-5-13" href="#__codelineno-5-13"></a>}
-<a id="__codelineno-5-14" name="__codelineno-5-14" href="#__codelineno-5-14"></a>
-<a id="__codelineno-5-15" name="__codelineno-5-15" href="#__codelineno-5-15"></a>// Check if party possesses a specific key item
-<a id="__codelineno-5-16" name="__codelineno-5-16" href="#__codelineno-5-16"></a>if item_inventory_contains(item_key_cell_phone) {
-<a id="__codelineno-5-17" name="__codelineno-5-17" href="#__codelineno-5-17"></a>    // Trigger special dialogue
-<a id="__codelineno-5-18" name="__codelineno-5-18" href="#__codelineno-5-18"></a>}
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>// Add an item to the player's inventory
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>item_add(new item_star_candy());
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>// Check if player has inventory space for a consumable
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>if item_get_count(ITEM_TYPE.CONSUMABLE) &lt; item_get_maxcount(ITEM_TYPE.CONSUMABLE) {
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>    item_add(new item_star_candy());
+<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>} else {
+<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>    if item_get_count(ITEM_TYPE.STORAGE) &lt; item_get_maxcount(ITEM_TYPE.STORAGE) {
+<a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a>        item_add(new item_star_candy(), ITEM_TYPE.STORAGE);
+<a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a>    } else {
+<a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a>        dialogue_start("* There is no room for the candy.");
+<a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a>    }
+<a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a>}
+<a id="__codelineno-6-14" name="__codelineno-6-14" href="#__codelineno-6-14"></a>
+<a id="__codelineno-6-15" name="__codelineno-6-15" href="#__codelineno-6-15"></a>// Check if party possesses a specific key item
+<a id="__codelineno-6-16" name="__codelineno-6-16" href="#__codelineno-6-16"></a>if item_inventory_contains(item_key_cell_phone) {
+<a id="__codelineno-6-17" name="__codelineno-6-17" href="#__codelineno-6-17"></a>    // Trigger special dialogue
+<a id="__codelineno-6-18" name="__codelineno-6-18" href="#__codelineno-6-18"></a>}
 </code></pre></div>
 <hr />
 <h2 id="magic-spells">Magic spells<a class="headerlink" href="#magic-spells" title="Permanent link">&para;</a></h2>

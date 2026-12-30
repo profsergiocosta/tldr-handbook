@@ -2682,13 +2682,14 @@ so our list simply overwrites theirs.</p>
 <a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>        SAVE_SELECT_THEME.FOUNTAIN,
 <a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a>        function() {
 <a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a>            save_entry_set_default("PARTY_NAMES", ["kris"])
-<a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a>        }
-<a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a>    ),
-<a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a>    -1,
+<a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a>            save_entry_set_default("MONEY", 0)
+<a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a>        }
+<a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a>    ),
 <a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a>    -1,
-<a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a>]
+<a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a>    -1,
+<a id="__codelineno-2-21" name="__codelineno-2-21" href="#__codelineno-2-21"></a>]
 </code></pre></div>
-<p>Four details matter more than they look:</p>
+<p>Five details matter more than they look:</p>
 <ul>
 <li><strong>The chapter number must match the position in the list.</strong> Chapter 1 goes first,
   chapter 2 second. The save select finds its theme with
@@ -2709,6 +2710,12 @@ so our list simply overwrites theirs.</p>
   the default for new files; the engine's party marker constructs the party using
   that list. Existing saved files keep their own members
   (<code>scripts/chapter_select/chapter_select.gml:14</code> and <code>:43</code>).</li>
+<li><strong>Start with 0 Dark Dollars.</strong> The engine seeds its demo with 12,800 D$
+  (<code>objects/o_world/Other_2.gml:70</code>). Our prices and battle rewards will be much
+  smaller, so <code>save_entry_set_default("MONEY", 0)</code> overrides the starting balance
+  for a new file. It does not alter existing saves or the separate Light World
+  balance (<code>LW_MONEY</code>). Keep both default lines in the callback when changing
+  the title later.</li>
 </ul>
 <p><code>spr_ui_chs_ch1</code> and <code>snd_ui_scary</code> are the icon and sound of the engine's own
 chapter 1 (<code>objects/o_world/Create_0.gml:143</code>). Drawing an icon of your own is left for
@@ -2736,7 +2743,7 @@ you straight back there (<code>objects/o_ui_save_select/Step_0.gml:133-135</code
 <li><strong>The save select</strong>, with three files (empty on a fresh installation).</li>
 <li>Choose a file and confirm. <strong>The naming screen</strong> opens: type a name with the arrow
    keys and <span class="keys"><kbd class="key-enter">Enter</kbd></span>, pick <strong>END</strong>, then <strong>YES</strong>.</li>
-<li>After a flash, <strong>Kris is alone in <code>room_bedroom</code></strong>. After a moment the opening dialogue should appear. If companions are present, check that you chose an unused slot and kept the complete default-party callback.</li>
+<li>After a flash, <strong>Kris is alone in <code>room_bedroom</code></strong>. After a moment the opening dialogue should appear. If companions are present, check that you chose an unused slot and kept both lines of the default callback. The Dark World balance is checked when you reach the first cave in <a href="../the-fall/#testing-checklist">Chapter 9</a>; the Light World menu displays a different currency.</li>
 </ol>
 <div class="admonition info">
 <p class="admonition-title">The file is not on disk yet</p>
@@ -2835,12 +2842,13 @@ an array is wrapped into one for you (<code>scripts/cutscene_events/cutscene_eve
 <a id="__codelineno-8-13" name="__codelineno-8-13" href="#__codelineno-8-13"></a>        SAVE_SELECT_THEME.FOUNTAIN,
 <a id="__codelineno-8-14" name="__codelineno-8-14" href="#__codelineno-8-14"></a>        function() {
 <a id="__codelineno-8-15" name="__codelineno-8-15" href="#__codelineno-8-15"></a>            save_entry_set_default("PARTY_NAMES", ["kris"])
-<a id="__codelineno-8-16" name="__codelineno-8-16" href="#__codelineno-8-16"></a>        }
-<a id="__codelineno-8-17" name="__codelineno-8-17" href="#__codelineno-8-17"></a>    ),
-<a id="__codelineno-8-18" name="__codelineno-8-18" href="#__codelineno-8-18"></a>    -1,
+<a id="__codelineno-8-16" name="__codelineno-8-16" href="#__codelineno-8-16"></a>            save_entry_set_default("MONEY", 0)
+<a id="__codelineno-8-17" name="__codelineno-8-17" href="#__codelineno-8-17"></a>        }
+<a id="__codelineno-8-18" name="__codelineno-8-18" href="#__codelineno-8-18"></a>    ),
 <a id="__codelineno-8-19" name="__codelineno-8-19" href="#__codelineno-8-19"></a>    -1,
-<a id="__codelineno-8-20" name="__codelineno-8-20" href="#__codelineno-8-20"></a>]
-<a id="__codelineno-8-21" name="__codelineno-8-21" href="#__codelineno-8-21"></a>room_goto(room_chapter_select)   // the last line, from Step 3
+<a id="__codelineno-8-20" name="__codelineno-8-20" href="#__codelineno-8-20"></a>    -1,
+<a id="__codelineno-8-21" name="__codelineno-8-21" href="#__codelineno-8-21"></a>]
+<a id="__codelineno-8-22" name="__codelineno-8-22" href="#__codelineno-8-22"></a>room_goto(room_chapter_select)   // the last line, from Step 3
 </code></pre></div>
 <p>Do not paste a second copy of the block: there is only one chapter list, and you are
 editing it. If you have two, the one further down wins, because it runs last.</p>
@@ -2949,9 +2957,8 @@ written here, treat it as a bug in this chapter and please tell me.</p>
 <li><strong>Chapter defaults.</strong> <code>chapter_option</code>'s <code>_set_defaults_method</code> runs just before the
   saves are read (<code>scripts/chapter_select/chapter_select.gml:43</code>). It is the place to
   give a new file a different party, money or items per chapter, with
-  <code>save_entry_set_default</code> (<code>scripts/save_entries/save_entries.gml:34</code>). The next
-  chapter uses it for the party, in
-  <a href="#step-2-register-your-chapter">Step 2</a>; money and items work the same way.</li>
+  <code>save_entry_set_default</code> (<code>scripts/save_entries/save_entries.gml:34</code>). We used it for the starting party and Dark Dollars in
+  <a href="#step-2-register-your-chapter">Step 2</a>; use the same mechanism for other defaults.</li>
 <li><strong>Completing a chapter</strong> (implemented in <a href="../../overworld/light-and-dark-world/#step-4b-finish-grandmas-errand">Chapter 24</a>) with <code>save_complete</code>, which is what makes the "Chapter 1 was
   completed" text, the completed icon and the fountain theme of the save select appear
   (<code>scripts/save/save.gml:244</code>).</li>
@@ -2960,7 +2967,7 @@ written here, treat it as a bug in this chapter and please tell me.</p>
 </ul>
 <div class="admonition success">
 <p class="admonition-title">Checkpoint — Chapter 7</p>
-<p>Run without the console, choose an unused save slot, enter a name and reach the bedroom with Kris alone. In a clean test profile the title appears; with an existing save it is skipped. Verify the final Game Start block is present exactly once.</p>
+<p>Run without the console, choose an unused save slot, enter a name and reach the bedroom with Kris alone. In a clean test profile the title appears; with an existing save it is skipped. Verify the final Game Start block is present exactly once, including the two default overrides (Kris alone, 0 D$).</p>
 <p>Once this passes, <a href="../../getting-started/installation/#saving-your-progress">save a progress checkpoint</a>.</p>
 </div>
 <h2 id="next">Next<a class="headerlink" href="#next" title="Permanent link">&para;</a></h2>
