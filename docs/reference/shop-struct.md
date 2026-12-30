@@ -42,7 +42,7 @@ function my_shop() : shop() constructor {
 
 An array of 4 shop option constructors:
 
-### 1. `new shop_option_buy(items_array, [dialogue_callback])`
+### 1. `new shop_option_buy(items_array, dialogue_callback)`
 - `items_array`: Array of item struct instances (e.g. `[new item_lightcandy(), new item_w_spookysword()]`).
 - `dialogue_callback`: Function receiving a `context` parameter from `SHOP_TALK_CONTEXT`:
   - `SHOP_TALK_CONTEXT.IDLE`
@@ -52,15 +52,20 @@ An array of 4 shop option constructors:
   - `SHOP_TALK_CONTEXT.NO_SPACE`
   - `SHOP_TALK_CONTEXT.CANCELED`
 
-### 2. `new shop_option_sell([dialogue_callback])`
+### 2. `new shop_option_sell([sell_options], [dialogue_callback], [refuse_items])`
+
+The first argument is an array of category structs, not a callback; the second is the callback and the third is an optional array of refused item constructors. To use default categories with custom dialogue, call `new shop_option_sell(, dialogue_callback)`. For a full example, see [Chapter 31](../systems/shops-and-vendors.md#step-2-configure-contextual-buy-and-sell-dialogue).
 - `dialogue_callback`: Function receiving `SHOP_TALK_CONTEXT`:
   - `SHOP_TALK_CONTEXT.IDLE`
   - `SHOP_TALK_CONTEXT.SOLD`
   - `SHOP_TALK_CONTEXT.NO_ITEMS`
+  - `SHOP_TALK_CONTEXT.SELL_CONSUMABLE`
+  - `SHOP_TALK_CONTEXT.SELL_WEAPON`
+  - `SHOP_TALK_CONTEXT.SELL_ARMOR`
   - `SHOP_TALK_CONTEXT.REFUSE`
   - `SHOP_TALK_CONTEXT.CANCELED`
 
-### 3. `new shop_option_talk(topics_array, [dialogue_callback])`
+### 3. `new shop_option_talk(topics_array, dialogue_callback)`
 - `topics_array`: Array of `new __shop_talk_option(title, dialogue)` instances.
 
 ### 4. `new shop_option_exit(leave_text)`

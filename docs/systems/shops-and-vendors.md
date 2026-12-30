@@ -36,11 +36,36 @@ GameMaker provides the room transitions, instances and structs. The catalog, sto
 
 ## Tutorial: Your first shop in 5 steps
 
-Let's build a custom vendor — the **Starlight Cafe** — in Glowing Caves, as a Dark World counterpart to the friendly baker from Chapter 24. The engine's built-in shops work with Dark Dollars and the Dark World inventories; the bakery remains a dialogue NPC in the Light World. Reuse the baker artwork for this first shop. Sell the two snacks for 8 and 16 D$, and stock one Lumen Charm for 20 D$. The Starlight Sword remains an exploration reward, not an item sold here. These prices fit the small early battle rewards (Lumo, the patrol and Sonso carry 5, 5 and 12 D$ respectively before battle bonuses). Players who skip fights may need to earn more or sell spare items.
+Let's build a custom vendor — the **Starlight Cafe** — in Glowing Caves, as a Dark World counterpart to the friendly baker from Chapter 24. The engine's built-in shops work with Dark Dollars and the Dark World inventories; the bakery remains a dialogue NPC in the Light World. Meet **Mira**, a lantern moth who runs the cave cafe. Her teal apron, gold antennae and warm shelves use the established cave palette. The Light World baker remains a different NPC. Sell the two snacks for 8 and 16 D$, and stock one Lumen Charm for 20 D$. The Starlight Sword remains an exploration reward, not an item sold here. These prices fit the small early battle rewards (Lumo, the patrol and Sonso carry 5, 5 and 12 D$ respectively before battle bonuses). Players who skip fights may need to earn more or sell spare items.
 
 ---
 
-### Step 0 — Create your shop script
+### Step 0 — Import Mira and create your shop script { #step-0-create-your-shop-script }
+
+![Mira's original full shop scene and small overworld sprite](../images/systems/preview/starlight-cafe-art.png)
+
+[Download Mira and the Starlight Cafe sprites (.zip)](../downloads/starlight-cafe.zip){ .md-button .md-button--primary }
+
+| File | Sprite asset | Frame size | Frames | Origin | FPS |
+|---|---|---|---:|---|---:|
+| [spr_starlight_vendor.png](../images/systems/spr_starlight_vendor.png) | `spr_starlight_vendor` | 24 × 40 | 1 | (12, 39) | 0 |
+| [spr_starlight_shop_strip2.png](../images/systems/spr_starlight_shop_strip2.png) | `spr_starlight_shop` | 320 × 120 | 2 | (160, 120) | 0 |
+
+Import the shop scene as two horizontal frames (640 × 120 total). Only Mira's mouth changes; the counter and backdrop remain fixed. Give the overworld sprite a manual rectangle mask left 6, right 17, top 31, bottom 38. The shop scene has no gameplay collision.
+
+Create **Object → `o_starlight_shopkeep`**, Sprite `spr_starlight_shop`, Parent `o_shop_shopkeep`. Do not override Create: the parent sets `link_id = 0` and `talking = false`. Add only **Step**:
+
+```gml
+image_speed = 0;
+if talking
+    image_index = (image_index + 0.25) mod image_number;
+else
+    image_index = 0;
+```
+
+The upper half of the full shop screen is 320 × 120 game pixels; the GUI menus begin below it. The sprite's bottom-centre origin and shop position (160, 120) anchor its scene at (0, 0). This object is created by the engine when opening the store; never place it in the cave.
+
+**Create the script:**
 
 1. In the GameMaker **Asset Browser**, right-click `scripts` → **Create** → **Script**.
 2. Name it **`rpg_shops`**. It uses the items from [Items and equipment](items-and-equipment.md), so make those first. Delete only the new script’s default template. Steps 1–3 are consecutive fragments of **one constructor**: paste them in order without closing the constructor early, then compile after Step 3.
@@ -54,8 +79,12 @@ In `rpg_shops`, define your shop struct:
 ```gml
 function shop_starlight_cafe() : shop() constructor {
     // 1. Soundtrack and presentation
-    bgm = mus_ex_hip_shop;
-    bgm_gain = 0.95;
+    bgm = mus_caves;
+    bgm_gain = 0.55;
+    shopkeeper = o_starlight_shopkeep;
+    shopkeeper_x = 160;
+    shopkeeper_y = 120;
+    flavor_prefix = "{link(0, true, `o_shop_shopkeep`)}";
     
     // 2. Greeting flavor text when entering the shop
     flavor = "* Welcome to the Starlight Cafe! How can I help you today?";
@@ -137,7 +166,31 @@ For example, with 25 D$ and room in the armor inventory, buying the 20 D$ charm 
 ![Illustrative balance, equipment inventory and shop stock before buying the charm, after buying, and after selling it](../images/systems/preview/shop-transaction.svg)
 
 !!! warning "Check equipment capacity before testing purchases"
-    The diagram describes the consumable branch. In the engine revision used by this book, the separate non-consumable branch in `scripts/shop_options/shop_options.gml` can report `NO_SPACE` but still attempt `item_add()`, decrement stock and subtract money when its count check fails. Test weapon and armor purchases with free inventory slots. Before releasing a custom game, correct or guard that branch so an unsuccessful equipment purchase cannot charge the player. The book does not modify the engine itself.
+    The diagram describes the consumable branch. In the engine revision used by this book, the separate non-consumable branch in `scripts/shop_options/shop_options.gml` can report `NO_SPACE` but still attempt `item_add()`, decrement stock and subtract money when its count check fails. Step 2B below shows the minimal correction to apply in your local game before testing.
+
+### Step 2B — Make equipment purchases safe
+
+The pinned engine revision has a missing block in its non-consumable purchase branch. Make this one local engine fix before proceeding, and commit it separately in your game project if possible. It affects every store using that shared purchase option, so test the original consumable path too.
+
+Open **Scripts → `shop_options`** and locate `shop_option_buy`. Find the non-consumable branch immediately after the consumable bag/storage handling. Replace only that final `else` block (the one containing `item_add(_item)`, not `item_add(_item, ITEM_TYPE.CONSUMABLE)`) with:
+
+```gml
+else {
+    if item_get_count(item_type) + 1 > item_get_maxcount(item_type) {
+        talk_context = SHOP_TALK_CONTEXT.NO_SPACE;
+    }
+    else {
+        var _item = {};
+        with (_item) script_execute(__sc);
+        item_add(_item);
+        shop_data_item_eval(o_shop.shop_data, items[selection]);
+        global.save.MONEY -= item_get_buy_price(items[selection]);
+        audio_play(snd_locker);
+    }
+}
+```
+
+No-space now leaves the money and stock unchanged. Do not move or replace the surrounding confirmation, price check, or consumable branches. If an updated engine already guards all three transaction operations inside its success block, do not patch it twice. This is a correction in the student's engine copy, not a change to the upstream repository. Full behavior still needs a runtime test in GameMaker.
 
 ### Step 3 — Add conversational talk topics
 
@@ -147,15 +200,15 @@ The `shop_option_talk` constructor takes an array of `__shop_talk_option(title, 
         // --- TALK MENU ---
         new shop_option_talk([
             new __shop_talk_option("About this cafe", [
-                "* This cafe was built from fallen stardust long ago.",
+                "{link(0, true, `o_shop_shopkeep`)}* This cafe was built from fallen stardust long ago.",
                 "* Travelers from all over the Dark World rest here."
             ]),
             new __shop_talk_option("The way home", [
-                "* The portal beyond Forgotten Gate?",
+                "{link(0, true, `o_shop_shopkeep`)}* The portal beyond Forgotten Gate?",
                 "* It leads back to your world. The shortcut makes the return simpler."
             ]),
             new __shop_talk_option("Your friends", [
-                "* That adventurer Berto looks determined!",
+                "{link(0, true, `o_shop_shopkeep`)}* That adventurer Berto looks determined!",
                 "* Make sure he gets plenty of snacks."
             ])
         ], function(context) {
@@ -163,7 +216,7 @@ The `shop_option_talk` constructor takes an array of `__shop_talk_option(title, 
         }),
         
         // --- EXIT ---
-        new shop_option_exit("* Safe travels, Lightners! Come back soon.")
+        new shop_option_exit("{link(0, true, `o_shop_shopkeep`)}* Safe travels, Lightners! Come back soon.")
     ];
 }
 ```
@@ -177,7 +230,7 @@ The `shop_option_talk` constructor takes an array of `__shop_talk_option(title, 
 
 Now let's place a shopkeeper NPC or stall in your overworld room that opens the shop:
 
-1. Create a new Object named `o_starlight_vendor`, with Parent `o_ow_npc` and Sprite `spr_bakery_vendor` (already imported in Chapter 24; or your own NPC sprite). Do not modify the parent.
+1. Create a new Object named `o_starlight_vendor`, with Parent `o_ow_npc` and Sprite `spr_starlight_vendor` (from Step 0). Do not modify the parent.
 2. In **`room_dark_rest`**, place the vendor on **Instances** at **(200, 120)**. Turn off grid snapping or enter the coordinates directly. Do not move the save crystal at (160, 120), the pool or the shortcut door.
 3. In its **Instance Creation Code**, write:
 
@@ -211,6 +264,7 @@ interaction_code = function() {
     var quick_shop = new shop_starlight_cafe();
     quick_shop.bgm = undefined;        // Don't interrupt room music
     quick_shop.shopkeeper = undefined; // No shopkeeper portrait
+    quick_shop.flavor_prefix = "";    // No linked portrait on the overlay
     
     // Open the shop menu without changing rooms
     shop_ow_start(quick_shop);
@@ -225,10 +279,12 @@ This example deliberately uses the same catalog and stock as the cafe, but remov
 
 Run your game (`F5`) and test your new shop:
 
-- [ ] Interacting with the shopkeeper transitions cleanly to the shop screen with `mus_ex_hip_shop`.
+- [ ] Interacting with the shopkeeper transitions cleanly to the shop screen with the existing original `mus_caves` at a softer gain.
+- [ ] Mira’s mouth moves only while the linked greeting, small-talk or conversation is typing. The backdrop fills the upper pane and the menu stays unobstructed.
 - [ ] The **BUY** menu displays Star Candy (8 D$), Star Cake (16 D$) and Lumen Charm (20 D$). The sword does not appear in the catalog.
 - [ ] With 20 D$ or more and a free slot in the shared armor inventory, buying the charm adds one accessory, deducts 20 D$ and shows SOLD OUT. Closing and reopening this store does not reset its stock. Equip the charm on either ally to check its bonuses; unequip it before selling.
 - [ ] Attempting to buy an in-stock item without enough money displays the custom `NOT_ENOUGH` message without removing money. Test full consumable bag with room in storage, then full bag and storage.
+- [ ] With full armor inventory, enough money and the charm still in stock, BUY returns NO_SPACE and leaves the balance and stock unchanged; free one slot and try again.
 - [ ] The **SELL** menu lists the categories and selling a candy credits 3 D$ and removes it. The TALK menu displays your 3 topics and renders the formatted dialogue.
 - [ ] Selecting **EXIT** returns the party to marker 3 at (200, 150) in Glowing Caves, not the cave entrance or the player marker.
 
@@ -236,7 +292,7 @@ Run your game (`F5`) and test your new shop:
 
 ## Animated shopkeeper portraits (`o_shop_shopkeep`)
 
-The base object `o_shop_shopkeep` is deliberately small: its Create event only sets `link_id = 0` and `talking = false`. The text typer turns `talking` on while linked text is typing, and **your** object decides what to draw with it. The engine's example is `o_ex_shop_shopkeep_swatch` (used by `scripts/ex_shop/ex_shop.gml`).
+The base object `o_shop_shopkeep` is deliberately small: its Create event only sets `link_id = 0` and `talking = false`. The text typer turns `talking` on while linked text is typing, and **your** object decides what to draw with it. You already created Mira in Step 0. The following is the general recipe for replacing the artwork or making another original shopkeeper. The engine’s example uses the same parent.
 
 1. Draw a shopkeeper sprite whose frames are the **mouth animation** (frame 0 = mouth closed).
 2. Create an object, set its **Sprite** to it and its **Parent** to **`o_shop_shopkeep`**.

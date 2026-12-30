@@ -584,7 +584,7 @@ as a bug in this chapter and please tell me.
   a party with nobody above 1 HP goes to the same screen
   ([Hazards, chases and dodging](../overworld/hazards-and-chases.md#overworld-game-over-dodge_gameover)).
 - **The parts of the start still borrowed from the engine**: a logo of your own, your
-  own chapter icon, marking the chapter as completed with `save_complete`, and a second
+  own chapter icon, marking the chapter as completed with `save_complete` (the first story ending is implemented in [Chapter 24](../overworld/light-and-dark-world.md#step-4b-finish-grandmas-errand)), and a second
   chapter ([How the game starts, Left for later](how-the-game-starts.md#left-for-later-chapters)).
 - **A smaller download.** The exported game still carries the engine's example rooms,
   enemies and songs. Removing them from the project makes the zip smaller, but it is

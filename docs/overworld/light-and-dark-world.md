@@ -81,15 +81,25 @@ Double-click her instance and paste this **Instance Creation Code**:
 
 ```gml
 interaction_code = function() {
-    dialogue_start([
+    if memory_get("house", "got_bread") {
+        dialogue_start("* I hope Grandma enjoys the bread!");
+        return;
+    }
+
+    cutscene_create();
+    cutscene_player_canmove(false);
+    cutscene_dialogue([
         "* Welcome to the Starlight Bakery!",
         "* You two look like you've had quite a day.",
-        "* The fresh bread will be ready soon."
+        "* Here is the bread for Grandma."
     ]);
+    cutscene_func(memory_set, ["house", "got_bread", true]);
+    cutscene_player_canmove(true);
+    cutscene_play();
 };
 ```
 
-For now the baker only talks. Later, [Shops and vendors](../systems/shops-and-vendors.md) builds a Dark World counterpart of this character in Glowing Caves, using the engine’s Dark Dollar transaction system. In the Light World she remains a friendly NPC; Light World transactions are a separate extension.
+The baker gives the bread once through a story flag, not a new inventory item. This lets the story end without requiring Light World transactions. Later, [Shops and vendors](../systems/shops-and-vendors.md) builds a Dark World counterpart of this character in Glowing Caves, using the engine’s Dark Dollar transaction system. In the Light World she remains a friendly NPC; Light World transactions are a separate extension.
 
 **Test:** face the baker and press ++z++. The Light World dialogue box appears. The sprite is one frame, so she is stationary; no new portrait or talking animation is required.
 
@@ -146,6 +156,39 @@ No separate doorway sprite is needed: it is already part of the new bakery wall.
 **Test:** walk into the bakery door. Arrive in the living room beside its original front door, with Berto still following, in ordinary clothes. Grandma remembers giving the key. If you go into the front door again, the existing cave arrival scene knows you already landed. You can revisit the caves and the portal. The bakery is a Light World epilogue. Chapter 31 adds a separate Starlight Cafe in the Dark World, using Dark Dollars and battle equipment; the baker here remains a dialogue NPC.
 
 ---
+
+## Step 4B — Finish Grandma's errand
+
+The door to the house already works. Now the story should recognise why the player travelled. Open the **existing** `o_living_grandma` instance in `room_living_room` and its Instance Creation Code from [Chapter 22](npcs-and-dialogue.md#step-2-let-the-player-decide). Keep its `link_id`, choice dialogue and key logic. Inside `interaction_code`, immediately **after** `cutscene_player_canmove(false);` and **before** the `if memory_get("house", "got_key")` branch, insert:
+
+```gml
+if memory_get("house", "got_bread") {
+    if memory_get("house", "errand_complete") {
+        cutscene_dialogue("{link(1)}* Have another slice, both of you.");
+    }
+    else {
+        cutscene_dialogue([
+            "{link(1)}* There you are! And you brought a friend.",
+            "* Thank you for the bread, dear.",
+            "* Sit down. You can tell me about your adventure."
+        ]);
+        cutscene_dialogue("* (Beyond the Door - The End.)");
+        cutscene_func(memory_set, ["house", "errand_complete", true]);
+        cutscene_func(function() {
+            save_complete();
+        });
+    }
+    cutscene_player_canmove(true);
+    cutscene_play();
+    return;
+}
+```
+
+This branch runs first because a player who has bread also normally has the key. Grandma displays the ending once per active story state. Talking to her again gives the shorter reply. Players who return without speaking to the baker still receive the original reminder and may go back.
+
+`save_complete()` writes the current slot's separate completion record (see `scripts/save/save.gml:244-246`). It does **not** replace the ordinary crystal save or change the startup room. The game intentionally remains explorable after the ending. Save again at the crystal on a later visit to persist the ordinary memory flags. If you reload an earlier crystal save, you can repeat the ending; the completion record remains separate. This also keeps Chapters 25–32 available for continued development.
+
+**Test:** return home without collecting bread, then return after talking to the baker. The first case gives a reminder, the second gives the ending. Speak again, check control returns, and confirm the front door still leads to the caves. On a test slot, check `save_is_slot_completed()` using a temporary Output message; remove it after testing.
 
 ## What makes a room a Light World room
 
@@ -232,7 +275,7 @@ These fields take **constructor references**, not strings. Check both new and ol
 | The bakery is silent | Intended for this chapter; the exit warp stops the cave music |
 
 !!! success "Checkpoint — Chapter 24"
-    In a test save, travel from the house through the complete Dark World route to Forgotten Gate. Unlock the switch, test the original shortcut and then enter the new portal. Compare the menu, equipment and all four walking directions in the bakery; talk to the baker and return home via the blue door. Verify that Berto remains in the party and that the existing door, flags and cave route still work.
+    In a test save, travel from the house through the complete Dark World route to Forgotten Gate. Unlock the switch, test the original shortcut and then enter the new portal. Compare the menu, equipment and all four walking directions in the bakery; talk to the baker and return home via the blue door. Verify that Berto remains in the party, Grandma recognises the bread, the completion record is created, and the existing door, flags and cave route still work.
 
     Save at the existing cave crystal when you revisit the Dark World and [save a progress checkpoint](../getting-started/installation.md#saving-your-progress). The steps have been checked against the engine source; the new room and transition still need a real GameMaker play-through.
 

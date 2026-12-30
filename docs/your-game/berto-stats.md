@@ -385,6 +385,28 @@ and test with fresh party data.
 
 ---
 
+## Berto's sprite checklist
+
+Use this as a compact import checklist after Chapters 10–14. The example's dimensions are frame sizes, not strip sizes. Keep exact asset names; strip suffixes belong to filenames. For individual sprite links, use [Chapter 10](berto-sprites.md), [Chapter 11](berto-party-member.md) and [Chapter 13](berto-battle-sprites.md#an-example-set-to-start-from).
+
+| Sprite asset(s) | Frame size | Frames / FPS | Origin |
+|---|---|---|---|
+| `spr_berto_down`, `spr_berto_up`, `spr_berto_right` | 20 × 40 | 4 / 4 | (10, 39) |
+| `spr_berto_left` | 20 × 40 | 4 / 4 | (9, 39) |
+| `spr_face_berto` | 54 × 62 | 2 / 0 | (27, 31) |
+| `spr_bberto_idle` | 24 × 40 | 2 / 6 | (10, 39) |
+| `spr_bberto_hurt`, `spr_bberto_defeat` | 24 × 40 | 1 / 0 | (10, 39) |
+| `spr_bberto_attackready` | 28 × 40 | 1 / 0 | (10, 39) |
+| `spr_bberto_attack` | 36 × 40 | 3 / 10 | (10, 39) |
+| `spr_bberto_attackeff` | 32 × 32 | 3 / 15 | (16, 16) |
+| `spr_bberto_spellready`, `spr_bberto_actready`, `spr_bberto_itemready`, `spr_bberto_defend` | 36 × 40 | 1 / 0 | (10, 39) |
+| `spr_bberto_spell` | 36 × 40 | 3 / 8 | (10, 39) |
+| `spr_bberto_act`, `spr_bberto_actend`, `spr_bberto_item`, `spr_bberto_spare`, `spr_bberto_victory` | 36 × 40 | 2 / 6 | (10, 39) |
+| `spr_ui_berto_icon`, `spr_ui_berto_icon_hurt` | 35 × 24 | 1 / 0 | (0, 0) |
+| `spr_ui_berto_head` | 25 × 20 | 1 / 0 | (0, 0) |
+
+The four walking sprites are found by name; the actor uses `spr_berto_down` as its collision mask (manual rectangle, left 3, right 17, top 31, bottom 38). Battle poses come from `berto_battle_sprites()`, not automatic asset-name lookup. Their feet origin is deliberately not the middle of the wide canvas: there is room for the staff. Portrait and menu sprites are presentation only, not actor collision masks. Later chapters supply [climbing poses](../overworld/climbing.md), [a surprise pose](../overworld/cutscenes.md), and [Light World walking strips](../overworld/light-and-dark-world.md#step-1-import-the-new-artwork).
+
 ## Common problems
 
 | Symptom | Likely cause |

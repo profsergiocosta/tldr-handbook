@@ -1,9 +1,45 @@
 # Advanced patterns
 
 !!! info "Before you begin"
-    Sonso's turn and arena work. These recipes are alternatives, not consecutive edits; use a separate test encounter or restore a checkpoint between recipes.
+    Sonso's five-event turn object and permanent arena from Chapter 28 work. Implement the first exercise below in the story fight; all following recipes are optional alternatives. Checkpoint the main version before experimenting.
 
-Everything here builds on [Building Sonso](your-first-enemy.md), [The enemy's attack](the-enemys-attack.md) and [The arena](the-arena.md). These are techniques rather than a walkthrough — pick the ones your fight needs.
+Everything here builds on [Building Sonso](your-first-enemy.md), [The enemy's attack](the-enemys-attack.md) and [The arena](the-arena.md).
+
+## Main exercise — Sonso's curved claws
+
+The calm attack already sends three parallel projectiles from alternating sides. Give those projectiles a small, predictable curved motion; the annoyed and curious patterns remain unchanged. We will use a dedicated child of the bullet object, not edit the base class.
+
+![Three original claw projectiles curve gently across the rectangular arena](../images/battle-system/preview/sonso-curved-claws.svg)
+
+[Download the claw sprite (.zip)](../downloads/sonso-claws.zip){ .md-button }
+
+1. Create Sprite `spr_sonso_claw`; import [spr_sonso_claw.png](../images/battle-system/spr_sonso_claw.png), 9 × 5, one frame, Middle Centre (4, 2), 0 FPS. Set a manual rectangle mask to left 1, right 7, top 1, bottom 3.
+2. Create Object `o_bullet_sonso_claw`, sprite `spr_sonso_claw`, Parent `o_enc_bullet`. Add **Create**, accepting the inherited event:
+
+    ```gml
+    event_inherited();
+    age = 0;
+    heading = undefined;
+    ```
+
+3. Add **Step**:
+
+    ```gml
+    event_inherited();
+    if is_undefined(heading)
+        heading = direction;
+    age++;
+    direction = heading + dsin(age * 8) * 7;
+    image_xscale = (heading == 180 ? -1 : 1);
+    ```
+
+    The instance's initial direction is supplied after Create by the existing spawn code. Capture it on the first Step. The sine changes the heading by at most seven degrees; it does not accumulate endless rotation or chase the soul.
+
+4. Open **`o_turn_sonso` → Step**. Inside the `pattern == "calm"` branch only, change the existing projectile creation from `instance_create(o_enc_bullet, ...)` to `instance_create(o_bullet_sonso_claw, ...)`. Keep the existing coordinates, speed, damage, graze and alternating direction. Do not paste the ellipsis into GML. Do not change the other two patterns or the Destroy event from Chapter 28: its existing `instance_destroy(o_enc_bullet)` also removes instances of child objects. This is appropriate for the solo encounter and the default merged attack; independent turn controllers need owner-specific cleanup, as explained below.
+
+5. Test a calm round, then Call and Ignore. The custom claws appear only in calm; the original blue and orange rules still apply. Complete a second round and spare the cat. Leave and revisit the cave with a fresh test save to verify the story encounter uses the upgraded attack.
+
+**Keep this object and the single replacement in the final game.** The following techniques are optional recipes. Practice on a disposable variant or restore your saved revision before moving on; do not replace Sonso's finished attack with unrelated demonstration code.
 
 ---
 
@@ -415,7 +451,7 @@ Before you call a pattern finished:
 
 
 !!! success "Checkpoint — Chapter 29"
-    Select one custom-bullet/pattern exercise, test two consecutive rounds and a win, and ensure its own instances are cleaned up. Do not paste incomplete pseudocode into the working turn object. Test recruit progress only if you implement that optional recipe.
+    Keep Sonso’s curved claws, Chapter 28 arena, three mood attacks and cleanup. Test two consecutive rounds and both FIGHT and peaceful victory in fresh test sessions. Test optional recipes only in isolated practice; remove unfinished variants.
 
     Once this passes, [save a progress checkpoint](../getting-started/installation.md#saving-your-progress).
 

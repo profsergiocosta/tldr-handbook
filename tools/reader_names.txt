@@ -225,3 +225,11 @@ spr_face_sanctuary_guide_strip2
 spr_sanctuary_sign
 o_sanctuary_sign
 o_sanctuary_prophecy
+
+# Chapters 29 and 31 — original claw and shop artwork
+o_bullet_sonso_claw
+spr_sonso_claw
+o_starlight_shopkeep
+spr_starlight_shop
+spr_starlight_vendor
+spr_starlight_shop_strip2

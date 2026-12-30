@@ -5,7 +5,7 @@
 
 Direct continuation of [Building Sonso](your-first-enemy.md) and [The enemy's attack](the-enemys-attack.md). There, Sonso claimed the existing mushroom cave. Here the battle space stops being an abstract green grid and takes on the atmosphere of the **Mushroom Cave**: the box the soul moves in, the obstacles and the background reflect the cavern from [Chapter 15](../your-game/the-first-fight.md).
 
-Nine steps, with checkpoints. Keep the size changes from Step 2. Steps 3–4 are separate experiments; remove the rotation and shape changes before Step 5 so the stone layout uses a stationary rectangular arena.
+**Main route:** keep Step 2 (mood-specific rectangle), Step 5 (two stones only in the annoyed round), and the mood colours in Step 6.2. Steps 3–4, 6.3–6.4 and 7–9 are independent optional experiments; restore the main route after each. The optional two-cat encounter can be retained only after testing it separately. This way the player meets a recognisable cave-themed Sonso fight rather than a succession of test rooms.
 
 ## Before you start
 
@@ -102,7 +102,7 @@ switch pattern {                    // remember: pattern IS the cat's mood
 
 ---
 
-## Step 3 — The arena shakes and turns
+## Step 3 — The arena shakes and turns (optional experiment) { #step-3-the-arena-shakes-and-turns }
 
 Size is a state; movement is an emotion. Let us make the box shake when the cat is annoyed and turn slowly when he is curious.
 
@@ -143,7 +143,7 @@ __support_destroy_check()
 
 ---
 
-## Step 4 — Changing the arena's shape
+## Step 4 — Changing the arena's shape (optional experiment) { #step-4-changing-the-arenas-shape }
 
 Remove the angle-changing lines from Step 3 before this experiment; leave the inherited event call, timer guard, bullet patterns and cleanup intact.
 
@@ -278,16 +278,14 @@ Layers 1 and 2 only appear with `bg_type = ENC_BG.GRID`. Layer 3 **always** exis
 
 The grid is drawn with `image_blend`, so changing the colour of the whole background is **one line**. And since Sonso already has moods, you can tie the two together.
 
-In `o_turn_sonso`'s `Step_0.gml`, alongside the arena block:
+In `o_turn_sonso`'s Step, after the existing `timer == 0` guard, add this colour-only block before the existing attack branches. Keep the rectangle and stones; do not reintroduce rotation:
 
 ```gml
 // ---------- the arena reacts to the mood ----------
 if pattern == "annoyed" {
-    o_enc.mybox.image_angle = sine(4, 2)
     o_eff_bg.image_blend = make_color_rgb(255, 120, 90)   // the world heats up
 }
 else if pattern == "curious" {
-    o_enc.mybox.image_angle = sine(40, 12)
     o_eff_bg.image_blend = make_color_rgb(150, 190, 255)  // and cools down
 }
 else
@@ -299,7 +297,7 @@ Two test rounds and you will see how much this changes the reading of the scene 
 !!! warning "`o_eff_bg` does not exist outside a battle"
     It is born with the fight and destroys itself at the end. Inside a `turn_object` that is safe — if the turn exists, the battle exists. Anywhere else, guard with `if instance_exists(o_eff_bg)`.
 
-### 6.3 Level 2 — your own background
+### 6.3 Level 2 — your own background (optional experiment) { #63-level-2-your-own-background }
 
 When the grid does not fit, turn it off and draw your own.
 
@@ -379,7 +377,7 @@ Three decisions worth explaining:
 | `-6000` `BACKGROUND` | `o_eff_bg` — grid and veil |
 | `-5990` | **your background** |
 
-### 6.4 The dark veil, as a dramatic tool
+### 6.4 The dark veil, as a dramatic tool (optional experiment) { #64-the-dark-veil-as-a-dramatic-tool }
 
 Layer 3 (`o_eff_bg.fade`) is a black rectangle over everything. The engine animates it to `0.75` when the defence turn starts (`o_enc/Step_0.gml:256`) and back to `0` when it ends.
 
@@ -405,7 +403,7 @@ if pattern == "annoyed"
 
 ---
 
-## Step 7 — Two Sonsos
+## Step 7 — Two Sonsos (optional experiment) { #step-7-two-sonsos }
 
 More enemies is just the array in `enc_set()`:
 
@@ -519,7 +517,7 @@ The flags are independent and use the same `"dark_world"` category. Do not chang
 
 ---
 
-## Step 8 — Your own win condition
+## Step 8 — Your own win condition (optional experiment) { #step-8-your-own-win-condition }
 
 By default the fight ends when every enemy has left the field. But `win_condition` is your function — you can end it for any reason.
 
@@ -547,7 +545,7 @@ Other conditions the same structure allows: survive until `o_enc.turn_count == N
 
 ---
 
-## Step 9 — Where the party stands
+## Step 9 — Where the party stands (optional experiment) { #step-9-where-the-party-stands }
 
 The team is positionable too, from `enc_set()`:
 
@@ -658,8 +656,12 @@ animate(from, to, frames, curve, inst, "field")     // animate any variable
 ```
 
 
+## Keep this version of Sonso
+
+Return to `rpg_enc_set_sonso` with the default GRID background, normal victory condition and party positions. Keep the five events in `o_turn_sonso`: Create (side and stone array); User Event 0 (mood and duration); User Event 2 (rectangle and stones); Step (timer guard, mood colours and the three attacks); Destroy (bullets and stones). Restore any experimental rotation, masks, custom backgrounds or altered victory conditions. Keep Lumo unchanged. The optional two-cat encounter is a separate constructor, never a replacement for the single cat.
+
 !!! success "Checkpoint — Chapter 28"
-    Test the rectangular arena, fixed obstacles and cleanup, then try background and double encounter separately. Restore experimental arena changes before testing another section. Leave a normal, winnable Sonso encounter and keep Lumo unaffected.
+    Test the three rectangular arena sizes, mood colours, fixed obstacles and cleanup through two rounds. Restore optional experiments before continuing. Leave the permanent version above playable and keep Lumo unaffected.
 
     Once this passes, [save a progress checkpoint](../getting-started/installation.md#saving-your-progress).
 

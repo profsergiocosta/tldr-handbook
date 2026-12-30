@@ -1,7 +1,7 @@
 # Climbing and traversal
 
 !!! info "Before you begin"
-    Optional extension: complete Part 2 and keep a backup. Start from the save cave, not a different project. Import the cliff artwork before placing its room assets.
+    Complete Part 2 and keep a backup. This is the first required extension on the main route to the bakery in Chapter 24. Start from the save cave, not a different project. Import the cliff artwork before placing its room assets.
 
 Part 3 continues **Beyond the Door**, the game you built in Part 2. We will extend its Dark World rather than start a new test project:
 

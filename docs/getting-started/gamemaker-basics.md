@@ -239,6 +239,21 @@ Forgetting it is one of the most common reasons something "does nothing" in this
 
 ---
 
+## A small working vocabulary
+
+![A sprite supplies appearance, an object supplies behaviour, and a room contains placed instances; events invoke scripts](../images/overworld/preview/gamemaker-vocabulary.svg)
+
+GameMaker is the editor and runtime. The tlDR Engine is the reusable GML project providing the RPG rules. *Beyond the Door* is your own project: the rooms, characters, dialogue and encounters you create with those rules.
+
+| Term | Think of it as | Example |
+|---|---|---|
+| Sprite | Image or animation frames | Bedroom furniture |
+| Object | Blueprint with variables and events | Interactable bed |
+| Instance | One placed copy of that blueprint | This bed at this coordinate |
+| Room | Level containing layers and instances | The bedroom |
+| Event | When code runs | Create once, Step every frame |
+| Script | Reusable GML functions | A party-member constructor |
+
 ## Rooms, layers and instances
 
 A **room** is a level or a screen. Double-click one in the Asset Browser to open the

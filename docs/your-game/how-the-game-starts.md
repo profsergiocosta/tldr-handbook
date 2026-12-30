@@ -469,7 +469,7 @@ These are real parts of the start sequence, but each one is a chapter's worth of
   `save_entry_set_default` (`scripts/save_entries/save_entries.gml:34`). The next
   chapter uses it for the party, in
   [Step 2](#step-2-register-your-chapter); money and items work the same way.
-- **Completing a chapter** with `save_complete`, which is what makes the "Chapter 1 was
+- **Completing a chapter** (implemented in [Chapter 24](../overworld/light-and-dark-world.md#step-4b-finish-grandmas-errand)) with `save_complete`, which is what makes the "Chapter 1 was
   completed" text, the completed icon and the fountain theme of the save select appear
   (`scripts/save/save.gml:244`).
 - **A second chapter**, and carrying a file over from the first one (the save select's

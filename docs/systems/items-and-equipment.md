@@ -252,7 +252,7 @@ Keep the optional original Light Candy chest in `room_dark_meeting` from Chapter
 ![Default chest reward routing: bag, storage, or no space](../images/systems/preview/chest-inventory-flow.svg)
 
 !!! warning "A full bag and storage"
-    If neither the bag nor storage has capacity, the default chest still opens and records its opened state. Give yourself space before testing. To make your custom chest safer without changing the engine, add **Other → User Event 0** to `o_starlight_chest` and paste the guard below. The inherited event still handles normal opening and memory.
+    If neither the bag nor storage has capacity, the default chest still opens and records its opened state. The course uses a protected chest so a full inventory never permanently consumes a reward. **Add** **Other → User Event 0** to `o_starlight_chest` and paste the guard below. The inherited event still handles normal opening and memory.
 
 ```gml
 if image_index == 0 && is_struct(item_inside) {
@@ -268,6 +268,8 @@ if image_index == 0 && is_struct(item_inside) {
 }
 event_inherited();
 ```
+
+**Test the guard before continuing:** in a disposable save, fill the relevant inventory (and storage for consumables), interact with the chest, and confirm that it remains closed. Make room and interact again; the item should be delivered once. The guard leaves inherited memory and reward logic intact.
 
 ### Step 5 — Test along the route
 

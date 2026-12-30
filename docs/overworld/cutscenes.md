@@ -387,6 +387,9 @@ cutscene_func(party_heal, ["kris", 50]);
 
 ---
 
+!!! tip "Keep the story upgrade"
+    Retain the Chapter 23 recruitment scene after testing. The earlier Chapter 12 dialogue is replaced, not a second way to recruit Berto. Use a fresh slot to test the initial scene and a later slot to test that it does not repeat.
+
 ## Common problems
 
 | Symptom | Cause |

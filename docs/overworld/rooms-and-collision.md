@@ -113,6 +113,47 @@ Give landing markers distinct IDs within each destination room. For two doors in
 
 `MARKER_LAND` is just the string `"land"` (`scripts/macro_markers/macro_markers.gml:4`) — markers are grouped by kind, and landing spots are one kind.
 
+## Beyond the Door transition checklist
+
+![Complete route through all story rooms and the optional sanctuary](../images/overworld/preview/beyond-the-door-world.svg)
+
+This table describes the finished game, including Chapters 18–24 and the optional Chapter 32. During earlier chapters, later doors do not exist yet. For custom artwork, measure the actual door position and keep the marker outside its trigger. All entries use `o_trigger_warp` on Instances unless explicitly stated.
+
+| Ch. | Source room | Warp position / scale | Destination room | `target_marker` | Landing position | Direction |
+|---:|---|---|---|---:|---|---|
+| 8 | bedroom | (140, 60), 2×1 | living_room | 0 | (60, 100) | DOWN |
+| 8 | living_room | (40, 60), 2×1 | bedroom | 0 | (160, 100) | DOWN |
+| 12 | dark_arrival | (140, 60), 2×1 | dark_meeting | 0 | (60, 100) | DOWN |
+| 12 | dark_meeting | (40, 60), 2×1 | dark_arrival | 0 | (160, 100) | DOWN |
+| 15 | dark_meeting | (250, 60), 2×1 | dark_glowcave | 0 | (50, 100) | DOWN |
+| 15 | dark_glowcave | (30, 60), 2×1 | dark_meeting | 1 | (270, 100) | DOWN |
+| 16 | dark_glowcave | (250, 60), 2×1 | dark_rest | 0 | (50, 100) | DOWN |
+| 16 | dark_rest | (30, 60), 2×1 | dark_glowcave | 1 | (280, 100) | DOWN |
+| 18 | dark_rest | (250, 60), 2×1 | dark_climb | 0 | (160, 260) | UP |
+| 18 | dark_climb | (140, 280), 2×1 | dark_rest | 1 | (270, 100) | DOWN |
+| 19 | dark_climb | (140, 60), 2×1 | dark_crossing | 0 | (60, 100) | DOWN |
+| 19 | dark_crossing | (40, 60), 2×1 | dark_climb | 1 | (160, 100) | DOWN |
+| 20 | dark_crossing | (250, 60), 2×1 | dark_gate | 0 | (60, 100) | DOWN |
+| 20 | dark_gate | (40, 60), 2×1 | dark_crossing | 1 | (270, 100) | DOWN |
+| 24 | dark_gate | (250, 190), 2×1 | light_bakery | 0 | (276, 100) | DOWN |
+| 24 | light_bakery | (256, 60), 2×1 | living_room | 1 | (280, 100) | DOWN |
+| 32 | dark_rest | (140, 200), 2×1 | sanctuary | 0 | (560, 270) | LEFT |
+| 32 | sanctuary | (580, 240), 1×3 | dark_rest | 2 | (160, 180) | UP |
+
+Room names in the table omit the shared `room_` prefix only to fit the screen. Enter the complete asset names in GameMaker. Directions are values of `DIR`, e.g. `DIR.DOWN`. Each destination needs one distinct `o_dev_marker_land` with `m_id` equal to the target number. Do not confuse it with the player or climb marker.
+
+Other transitions use different mechanisms:
+
+| Ch. | Entrance | Destination | How the landing works |
+|---:|---|---|---|
+| 9 | Living Room front door interaction | Arrival | Cutscene changes room; player marker (160, 150); fall scene plays once. |
+| 20 | Glowing Caves shortcut at (240, 190) | Forgotten Gate | Shortcut menu after gate unlocked; player marker (60, 100), not a numbered warp. |
+| 20 | Forgotten Gate shortcut at (270, 80) | Glowing Caves | Shortcut menu; player marker (50, 100). |
+| 31 | Mira at (200, 120) in Glowing Caves | engine shop room | `shop_start()` opens `room_shop`, not a new exploration room. |
+| 31 | EXIT from the cafe | Glowing Caves | `return_marker_id = 3`, landing (200, 150). |
+
+For room-by-room placement plans, follow the chapter that introduces the room. Keep a separate player marker for Room Select and normal room initialization.
+
 ## Triggers
 
 `o_trigger` runs your code when the player walks into it. It is the general-purpose "something happens here" object. Put the code in the instance's **Instance Creation Code**:
