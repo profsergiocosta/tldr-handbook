@@ -20,6 +20,7 @@ In the Room, Encounter, Item and Intro pickers, ++up++ / ++down++ move, ++left++
 
 ## Things to know
 
+- **Item Select can grant several copies without closing.** Hold ++shift++ while pressing ++enter++ on the selected item; each confirmation adds one copy. Release Shift and press ++esc++ when finished (`objects/o_dev_itemselect/Create_0.gml:4-14`). A consumable overflows into storage if the bag is full. Check the actual inventory, not just the console message: the picker may report an addition even if both destinations are full. Use this only in disposable tests.
 - **Triggers do not fire while you hold ++tab++.** The console sets `global.console = true`, and the leader's `_checkmove()` fails while it is up ([Rooms and collision](../overworld/rooms-and-collision.md#3-the-player-must-be-in-control)).
 - **Encounter Select only lists what is in its list.** A new encounter must be added to `item_list` in `o_dev_encselect`'s Create event ([Building Sonso](../battle-system/your-first-enemy.md#step-4-register-the-encounter-in-the-console-picker)).
 - **Party Select lists every registered party member**, three at a time; a fifth character is reached with the right arrow ([Making Berto a party member](../your-game/berto-party-member.md#step-4-test-add-berto-to-the-party)).

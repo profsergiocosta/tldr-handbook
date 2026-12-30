@@ -417,8 +417,15 @@ the casting animation finishes, through `objects/o_actor/Other_7.gml`.
     then start a fresh test game after changing the constructor. Old development
     saves may still carry the inherited sprite references.
 
-**Test:** add Berto and start a battle. Select MAGIC and confirm that the ready pose
-belongs to Berto. When you have created Zap in the next chapter, cast it and verify
+**Test:** start a disposable test session, add Berto and enter a DARK room.
+Before opening Encounter Select, supply one healing item: hold ++tab++ and ++i++
+until **Item Select** opens, release the keys, find `item_lightcandy`, and
+confirm with ++enter++. Check ITEMS in the pause menu. No chest has been built
+yet, so this gives you a consumable for the test without modifying the story.
+Add another only if you need to repeat the ITEM animation. Do not save these
+debug items into your story file.
+
+Start a battle. Select MAGIC and confirm that the ready pose belongs to Berto. When you have created Zap in the next chapter, cast it and verify
 the casting pose and return to idle. Test ITEM, DEFEND, SPARE, any ACT involving him,
 taking damage and winning a battle. The character should stay Berto for every action.
 
@@ -520,7 +527,7 @@ treat it as a bug in this chapter.
 
 
 !!! success "Checkpoint — Chapter 13"
-    Add Berto, enter a DARK room, start a console test encounter and inspect idle, hurt, attack, defend, ACT, item, spell and victory poses where applicable. The speaker/party icons must match Berto. Finish or cancel the test fight; the spell is tested next.
+    Add Berto, enter a DARK room, give yourself a test consumable with Item Select, then start a console test encounter and inspect idle, hurt, attack, defend, ACT, item, spell and victory poses where applicable. The speaker/party icons must match Berto. Finish or cancel the test fight; the spell is tested next.
 
     Once this passes, [save a progress checkpoint](../getting-started/installation.md#saving-your-progress).
 

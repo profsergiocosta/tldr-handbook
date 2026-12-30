@@ -196,6 +196,7 @@ global.registered_chapters = [   // <-- yours
         SAVE_SELECT_THEME.FOUNTAIN,
         function() {
             save_entry_set_default("PARTY_NAMES", ["kris"])
+            save_entry_set_default("MONEY", 0)
         }
     ),
     -1,
@@ -203,7 +204,7 @@ global.registered_chapters = [   // <-- yours
 ]
 ```
 
-Four details matter more than they look:
+Five details matter more than they look:
 
 - **The chapter number must match the position in the list.** Chapter 1 goes first,
   chapter 2 second. The save select finds its theme with
@@ -224,6 +225,12 @@ Four details matter more than they look:
   the default for new files; the engine's party marker constructs the party using
   that list. Existing saved files keep their own members
   (`scripts/chapter_select/chapter_select.gml:14` and `:43`).
+- **Start with 0 Dark Dollars.** The engine seeds its demo with 12,800 D$
+  (`objects/o_world/Other_2.gml:70`). Our prices and battle rewards will be much
+  smaller, so `save_entry_set_default("MONEY", 0)` overrides the starting balance
+  for a new file. It does not alter existing saves or the separate Light World
+  balance (`LW_MONEY`). Keep both default lines in the callback when changing
+  the title later.
 
 `spr_ui_chs_ch1` and `snd_ui_scary` are the icon and sound of the engine's own
 chapter 1 (`objects/o_world/Create_0.gml:143`). Drawing an icon of your own is left for
@@ -261,7 +268,7 @@ you straight back there (`objects/o_ui_save_select/Step_0.gml:133-135`).
 3. **The save select**, with three files (empty on a fresh installation).
 4. Choose a file and confirm. **The naming screen** opens: type a name with the arrow
    keys and ++enter++, pick **END**, then **YES**.
-5. After a flash, **Kris is alone in `room_bedroom`**. After a moment the opening dialogue should appear. If companions are present, check that you chose an unused slot and kept the complete default-party callback.
+5. After a flash, **Kris is alone in `room_bedroom`**. After a moment the opening dialogue should appear. If companions are present, check that you chose an unused slot and kept both lines of the default callback. The Dark World balance is checked when you reach the first cave in [Chapter 9](the-fall.md#testing-checklist); the Light World menu displays a different currency.
 
 !!! info "The file is not on disk yet"
     Naming does not write a save file: it fills `global.save` with the defaults and the
@@ -371,6 +378,7 @@ game's title fades in, stays, and fades out. No sprite needed.
             SAVE_SELECT_THEME.FOUNTAIN,
             function() {
                 save_entry_set_default("PARTY_NAMES", ["kris"])
+                save_entry_set_default("MONEY", 0)
             }
         ),
         -1,
@@ -466,9 +474,8 @@ These are real parts of the start sequence, but each one is a chapter's worth of
 - **Chapter defaults.** `chapter_option`'s `_set_defaults_method` runs just before the
   saves are read (`scripts/chapter_select/chapter_select.gml:43`). It is the place to
   give a new file a different party, money or items per chapter, with
-  `save_entry_set_default` (`scripts/save_entries/save_entries.gml:34`). The next
-  chapter uses it for the party, in
-  [Step 2](#step-2-register-your-chapter); money and items work the same way.
+  `save_entry_set_default` (`scripts/save_entries/save_entries.gml:34`). We used it for the starting party and Dark Dollars in
+  [Step 2](#step-2-register-your-chapter); use the same mechanism for other defaults.
 - **Completing a chapter** (implemented in [Chapter 24](../overworld/light-and-dark-world.md#step-4b-finish-grandmas-errand)) with `save_complete`, which is what makes the "Chapter 1 was
   completed" text, the completed icon and the fountain theme of the save select appear
   (`scripts/save/save.gml:244`).
@@ -477,7 +484,7 @@ These are real parts of the start sequence, but each one is a chapter's worth of
 
 
 !!! success "Checkpoint — Chapter 7"
-    Run without the console, choose an unused save slot, enter a name and reach the bedroom with Kris alone. In a clean test profile the title appears; with an existing save it is skipped. Verify the final Game Start block is present exactly once.
+    Run without the console, choose an unused save slot, enter a name and reach the bedroom with Kris alone. In a clean test profile the title appears; with an existing save it is skipped. Verify the final Game Start block is present exactly once, including the two default overrides (Kris alone, 0 D$).
 
     Once this passes, [save a progress checkpoint](../getting-started/installation.md#saving-your-progress).
 

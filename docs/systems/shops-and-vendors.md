@@ -36,7 +36,12 @@ GameMaker provides the room transitions, instances and structs. The catalog, sto
 
 ## Tutorial: Your first shop in 5 steps
 
-Let's build a custom vendor — the **Starlight Cafe** — in Glowing Caves, as a Dark World counterpart to the friendly baker from Chapter 24. The engine's built-in shops work with Dark Dollars and the Dark World inventories; the bakery remains a dialogue NPC in the Light World. Meet **Mira**, a lantern moth who runs the cave cafe. Her teal apron, gold antennae and warm shelves use the established cave palette. The Light World baker remains a different NPC. Sell the two snacks for 8 and 16 D$, and stock one Lumen Charm for 20 D$. The Starlight Sword remains an exploration reward, not an item sold here. These prices fit the small early battle rewards (Lumo, the patrol and Sonso carry 5, 5 and 12 D$ respectively before battle bonuses). Players who skip fights may need to earn more or sell spare items.
+Let's build a custom vendor — the **Starlight Cafe** — in Glowing Caves, as a Dark World counterpart to the friendly baker from Chapter 24. The engine's built-in shops work with Dark Dollars and the Dark World inventories; the bakery remains a dialogue NPC in the Light World. Meet **Mira**, a lantern moth who runs the cave cafe. Her teal apron, gold antennae and warm shelves use the established cave palette. The Light World baker remains a different NPC. Sell the two snacks for 8 and 16 D$, and stock one Lumen Charm for 20 D$. The Starlight Sword remains an exploration reward, not an item sold here. These prices fit the small early battle rewards (Lumo, the patrol and Sonso carry 5, 5 and 12 D$ respectively before battle bonuses). Players who skip fights may need to earn more or sell spare items. This balance
+assumes the chapter starts with **0 D$**, as configured in [Chapter 7](../your-game/how-the-game-starts.md#step-2-register-your-chapter).
+Existing saves retain the balance they already had. The engine's optional Light
+Candy from Chapter 15 has a much higher resale price (100 D$); if you kept that
+practice chest, treat it as an optional bonus rather than a representative
+battle reward.
 
 ---
 
@@ -288,16 +293,63 @@ This example deliberately uses the same catalog and stock as the cafe and remove
 
 ### Step 5 — Test and verify checklist
 
-Run your game (`F5`) and test your new shop:
+Run your game (`F5`). Use two disposable test sessions with **unopened shop
+stock**, and keep your actual play-through separate. A genuinely unused slot
+has neither an ordinary save nor a completion record. In each session, start
+through our chapter's menu, then use Room Select to visit Glowing Caves
+(`room_dark_rest`). Use Party Select to add Berto if necessary.
+
+**A — Money and consumable capacity**
+
+1. On a new file without any battle rewards, open the shop with **0 D$** and try
+   buying Star Candy. Expect `NOT_ENOUGH`, no item added, and no balance change.
+   This uses the starting-money override from Chapter 7.
+2. Exit the shop. Use Item Select (++tab++ + ++i++) to grant one
+   `item_lightcandy` in the overworld, then reopen the shop and sell it for
+   100 D$. This funds the remaining **test** actions without adding debug
+   money to the story. Note the balance before each purchase.
+3. Exit again and fill the bag to 12 consumables using
+   [Chapter 30's inventory test instructions](items-and-equipment.md#4c-prepare-and-test-a-full-inventory).
+   Leave at least one storage slot free, reopen the cafe, and buy Star Candy
+   for 8 D$. Confirm the `BOUGHT_STORAGE` message, 8 D$ deducted and one
+   additional item in storage.
+4. Exit, fill the rest of storage (24 slots in total with the default two
+   pages), and reopen. Try to buy another Star Candy while still having at
+   least 8 D$. Expect `NO_SPACE`, unchanged money and no additional item.
+   Sell a Star Candy from the bag to verify that it removes the item and
+   credits 3 D$. Quit without saving the debug inventory.
+
+**B — Armor capacity and limited stock (test the failure first)**
+
+1. Start another genuinely unused test session. As above, sell a test Light
+   Candy to obtain at least 20 D$. Verify that the charm has **not** been
+   purchased. Exit the shop and grant Amber Cards with Item Select until the
+   unequipped armor inventory contains 48 items. Do not equip the test copies.
+2. Reopen the cafe, record the money and try to buy Lumen Charm. Expect
+   `NO_SPACE`: the inventory remains full, the balance is unchanged and
+   the charm remains in stock. This tests the corrected non-consumable branch
+   from Step 2B, **before** the one available charm can be bought.
+3. Sell one Amber Card to free a slot. Record the new balance, then buy Lumen
+   Charm. Check that one charm was added, exactly 20 D$ was deducted and its
+   entry shows SOLD OUT. Exit and reopen the shop: it should remain sold out.
+4. To test equipping and selling the charm, first sell another spare Amber
+   Card if necessary to leave room for unequipping. Exit the shop, equip the
+   charm and compare defense and magic with the stats of the slot's previous
+   armor (an empty slot gives the full +2 DEF and +1 MAGIC bonus). Unequip the
+   charm into a free inventory slot before selling it. A sale does not
+   replenish its stock. Discard this test session afterward.
+
+**C — Presentation and return path (either session)**
 
 - [ ] Interacting with the shopkeeper transitions cleanly to the shop screen with the existing original `mus_caves` at a softer gain.
 - [ ] Mira’s mouth moves only while the linked greeting, small-talk or conversation is typing. The backdrop fills the upper pane and the menu stays unobstructed.
 - [ ] The **BUY** menu displays Star Candy (8 D$), Star Cake (16 D$) and Lumen Charm (20 D$). The sword does not appear in the catalog.
-- [ ] With 20 D$ or more and a free slot in the shared armor inventory, buying the charm adds one accessory, deducts 20 D$ and shows SOLD OUT. Closing and reopening this store does not reset its stock. Equip the charm on either ally to check its bonuses; unequip it before selling.
-- [ ] Attempting to buy an in-stock item without enough money displays the custom `NOT_ENOUGH` message without removing money. Test full consumable bag with room in storage, then full bag and storage.
-- [ ] With full armor inventory, enough money and the charm still in stock, BUY returns NO_SPACE and leaves the balance and stock unchanged; free one slot and try again.
-- [ ] The **SELL** menu lists the categories and selling a candy credits 3 D$ and removes it. The TALK menu displays your 3 topics and renders the formatted dialogue.
+- [ ] The **SELL** menu lists the categories. The TALK menu displays the three topics and renders the formatted dialogue.
 - [ ] Selecting **EXIT** returns the party to marker 3 at (200, 150) in Glowing Caves, not the cave entrance or the player marker.
+
+When testing persistence, save the stock and balance only in a dedicated test
+slot at the crystal, reload that slot and reopen the cafe. Finish the story
+play-through with normal rewards and without debug items.
 
 ---
 
@@ -353,7 +405,7 @@ This checklist tests the full game through Chapter 31; you do not need to build 
 
 | Checkpoint | Action | Expected result |
 |---|---|---|
-| House (4–9, 22) | Start a new file, refuse then accept Grandma's errand, leave | Door is locked until accepted; fall scene plays once |
+| House (4–9, 22) | Start a new file, refuse then accept Grandma's errand, leave | Door is locked until accepted; fall scene plays once; new Dark World balance is 0 D$ |
 | Meeting (10–14, 23) | Enter Meeting Cave, watch the scene | Berto joins once; no duplicate NPC; four walking directions |
 | First battle (15, 25) | Use Check, Wave, Hum, SPARE; test FIGHT on a separate slot | Mood text, target hint, MERCY and Berto's own battle poses |
 | Save (16–17) | Save at Glowing Caves; reload, lose a practice battle and CONTINUE | Correct cave and party; no demo select room |
@@ -363,7 +415,7 @@ This checklist tests the full game through Chapter 31; you do not need to build 
 | Bakery (24) | Cross the portal, talk to baker, go home, speak to Grandma | Light World sprites, errand confirmed once, separate completion record; short return to the caves |
 | Sonso (26–29) | Re-enter Mushroom Cave after resolving Lumo; test all moods | Single cat, all three arena sizes, stones, curved claws, clean consecutive rounds; two Ignores give 100% MERCY |
 | Rewards (30) | Open the three chests; test full inventory separately | Items obtained once; full chest remains closed |
-| Cafe (31) | Buy, sell, talk, exit; test full armor separately | Portrait, accurate stock/balance and marker 3 |
+| Cafe (31) | Buy, sell, talk, exit; test full armor before buying the limited charm in a separate session | Portrait, accurate stock/balance and marker 3 |
 | Sanctuary (32, optional) | Visit via Glowing Caves; test mural/camera/return | No misplaced foreground or player; camera restores; normal route still works |
 
 Finishing Grandma’s errand does not remove any cave access: after returning home, use the front door to revisit Sonso, collect outstanding rewards and visit the shop or sanctuary. If you need money for the cafe, fight Lumo, its patrol and Sonso before buying, or sell spare items. Do not rely on the debug encounter picker to fund the real story.

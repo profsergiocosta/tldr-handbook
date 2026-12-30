@@ -180,8 +180,8 @@ global.party_names = [   // <-- keep the engine's default list here
 party_apply_equipment()
 ```
 
-Keep the Chapter 7 default override (`save_entry_set_default("PARTY_NAMES", ["kris"])`)
-in the chapter configuration; do not put Berto in the active party at startup.
+Keep both Chapter 7 default overrides (`save_entry_set_default("PARTY_NAMES", ["kris"])`
+and `save_entry_set_default("MONEY", 0)`) in the chapter configuration; do not put Berto in the active party at startup.
 
 Next, find the existing `save_entry("PARTY_DATA", ...)` further down **in the same
 Game Start event**, and replace **only this entry** with:

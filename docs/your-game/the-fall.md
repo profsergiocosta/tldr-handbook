@@ -422,6 +422,7 @@ protagonist, also adapt that later story encounter so he is not introduced to hi
 - [ ] Kris falls in as a ball, lands with a thud and a shake, and gets up facing down.
 - [ ] The three lines appear in the Dark World text box, and Kris can walk after them.
 - [ ] Kris is in the Dark World sprites, ++c++ opens the big menu, and walking is slower.
+- [ ] On a genuinely new file started through our chapter select, the Dark World menu shows **0 D$** before the first battle. If it shows 12,800 D$, verify the [Chapter 7 default callback](how-the-game-starts.md#step-2-register-your-chapter), or start a new file instead of loading an old save.
 - [ ] Going to `room_dark_arrival` again with ++tab++ + ++r++ does not replay the fall.
 
 ---

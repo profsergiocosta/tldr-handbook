@@ -269,16 +269,60 @@ if image_index == 0 && is_struct(item_inside) {
 event_inherited();
 ```
 
-**Test the guard before continuing:** in a disposable save, fill the relevant inventory (and storage for consumables), interact with the chest, and confirm that it remains closed. Make room and interact again; the item should be delivered once. The guard leaves inherited memory and reward logic intact.
+### 4C — Prepare and test a full inventory
+
+Use a separate, genuinely unused test slot, not your normal play-through. Start
+through the chapter menu, then use Room Select to visit the DARK room containing
+the unopened chest. For a quick test, use the [debug console](../reference/console.md)
+to give yourself items:
+
+1. Hold ++tab++ + ++i++ to open **Item Select**. Release the keys, search for the
+   constructor you want (for example `item_star_candy`), then hold ++shift++ and
+   press ++enter++ repeatedly. Holding Shift keeps the picker open; each
+   confirmation grants one item. Press ++esc++ when done.
+2. For a bag-capacity test, grant **12** consumables if the bag is empty. Additional
+   consumables go to storage. Grant **24** more to fill the default two storage
+   pages. If testing a weapon or armor reward, fill the corresponding unequipped
+   inventory to **48** occupied slots (use `item_w_starlight_sword` or
+   `item_a_ambercard` for test copies). Equipped gear does not count toward those
+   inventory slots.
+3. Check the actual contents. The console message alone is not proof of an
+   addition; it can still print a success message when space runs out. If you
+   need exact counts for a test, temporarily add these diagnostic lines to the
+   target room's **Room Creation Code**, then re-enter it using Room Select:
+
+    ```gml
+    show_debug_message("Bag: " + string(item_get_count(ITEM_TYPE.CONSUMABLE)));
+    show_debug_message("Storage: " + string(item_get_count(ITEM_TYPE.STORAGE)));
+    show_debug_message("Weapons: " + string(item_get_count(ITEM_TYPE.WEAPON)));
+    show_debug_message("Armor: " + string(item_get_count(ITEM_TYPE.ARMOR)));
+    ```
+
+    Read the GameMaker Output panel. Remove the temporary diagnostic code before
+    exporting or committing your working game.
+4. With both bag and storage full, interact with the unopened candy chest.
+   It must display the no-room message and remain closed. Use or toss one
+   candy from ITEMS, interact again and confirm that the chest opens and
+   supplies exactly one reward. For the weapon chest, repeat in a separate test
+   session with 48 unequipped weapons. It must stay closed; repeat with a fresh
+   test session containing 47 or fewer weapons to verify it opens. Swapping two
+   weapons does not free an inventory slot.
+5. Quit without saving the debug inventory, or use a separate saved test slot
+   if checking persistence. Restart from your real play-through for Step 5.
+
+The guard leaves inherited memory and reward logic intact. For the shop's
+consumable overflow and full-armor tests, reuse this same preparation method
+in a separate test session in Chapter 31.
 
 ### Step 5 — Test along the route
 
-Run the game (F5), preferably from a save before the mushroom cave. Revisit the rooms through their normal doors.
+Run the game (F5), preferably from a save made **before opening any of the new chests**. Revisit the rooms through their normal doors. Keep the full-inventory test separate from this play-through.
 
-- [ ] Open the mushroom chest; consume the candy with a character below maximum HP. In battle, use ITEM to select the candy and target.
+- [ ] Open the mushroom chest and confirm exactly one Star Candy is added. Consume it in the overworld with a character below maximum HP, and verify that it heals up to 40 HP.
+- [ ] For the separate battle test, reload the test checkpoint from before consuming the candy, or grant a second Star Candy via Item Select in a disposable test session. Start a battle with Encounter Select, use ITEM and choose an injured ally. Verify the healing and removal of that one copy. Do not expect the original consumed candy to reappear.
 - [ ] Cross the Corridor of Lights, open the cake chest, and test healing both allies with one cake.
 - [ ] Open the partition in Forgotten Gate and find the sword. Equip it on Kris (Berto cannot use it); verify the stats after swapping.
-- [ ] Leave and re-enter each room. Open chests remain open and cannot give a second reward.
+- [ ] Leave and re-enter each room in the story play-through. Open chests remain open and cannot give a second reward.
 - [ ] Save and reload. The inventory, equipment and opened chests are preserved.
 - [ ] Once Chapter 31 is complete, buy and equip the Lumen Charm on Kris or Berto. Check +2 defense and +1 magic relative to empty armor slots.
 
