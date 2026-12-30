@@ -2876,10 +2876,10 @@ memories, who is in the party and their HP. The party appears at the room's
 (<a href="../save-and-music/#step-4-saving-and-coming-back">A save point and music, Step 4</a>).</p>
 <p><strong>And if the player never saved?</strong> Then that slot has no file, and <code>save_load</code> loads
 the <strong>default</strong> value of every save entry instead
-(<code>scripts/save/save.gml:143-146</code>). Our chapter changed two of those defaults when the
+(<code>scripts/save/save.gml:143-146</code>). Our chapter changed three of those defaults when the
 player chose it: the room is <code>room_bedroom</code>
-(<a href="../how-the-game-starts/#step-2-register-your-chapter">How the game starts, Step 2</a>)
-and the party is Kris alone
+(<a href="../how-the-game-starts/#step-2-register-your-chapter">How the game starts, Step 2</a>),
+the party is Kris alone, and the Dark Dollars balance is 0
 (<a href="../how-the-game-starts/#step-2-register-your-chapter">How the game starts, Step 2</a>). So a player who loses
 before saving starts the game again, in the bedroom, with every memory gone. (The name
 typed at the start goes back to the engine's default, <code>"PLAYER"</code>,
@@ -2955,10 +2955,10 @@ so now about 150 HP: one or two spores put a party member down.</p>
 <strong>GIVE UP</strong>. The text is typed, a short song plays, and the game closes.</p>
 <p><strong>Test 3, losing before any save.</strong> Start a new file in an unused slot, jump to the
 mushroom cave and lose <strong>without touching the crystal</strong>. CONTINUE puts Kris alone in the
-bedroom, as at the start of a new game.</p>
+bedroom, as at the start of a new game. After falling into the Dark World again, check the pause menu before fighting: the balance should be 0 D$ (the Light World uses a separate money balance).</p>
 <div class="admonition warning">
 <p class="admonition-title">Choose the chapter before jumping with <span class="keys"><kbd class="key-tab">Tab</kbd></span> + <span class="keys"><kbd class="key-r">R</kbd></span></p>
-<p>The new-file defaults (the bedroom, Kris alone) are set when the chapter is chosen in
+<p>The new-file defaults (the bedroom, Kris alone, 0 D$) are set when the chapter is chosen in
 the chapter select. If you jump to a room with the console <strong>before</strong> choosing it,
 the defaults are still the engine's, and CONTINUE with no save sends you to the
 engine's test room, with Kris, Susie and Ralsei

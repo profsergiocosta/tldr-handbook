@@ -3017,7 +3017,7 @@ button rule?</strong></p>
 <p>The irritated and curious images are used in Step 6–7 when we connect the graphics to Sonso's mood. For now, just import all five.</p>
 <div class="admonition tip">
 <p class="admonition-title">Already built Sonso with placeholder artwork?</p>
-<p>Import these five assets, update the Sprite and Collision Mask of <code>o_actor_sonso</code>, and its <code>s_intro</code> in Step 1 below. If you have already completed Chapter 27, replace only the existing Sonso enemy constructor with the <a href="../../examples/sonso-enemy.gml">complete updated enemy source</a>; keep the encounter constructor, its victory flag, the turn object and Lumo's code. If you are still working through this chapter, follow Steps 2–7 in order.</p>
+<p>Import these five assets, update the Sprite and Collision Mask of <code>o_actor_sonso</code>, and its <code>s_intro</code> in Step 1 below. If you have already completed Chapter 27, first install <a href="../../examples/sonso-recruit.gml">Sonso's recruit constructor</a> in <code>rpg_enc_recruits</code> (do not duplicate it), then replace only the existing Sonso enemy constructor with the <a href="../../examples/sonso-enemy.gml">complete updated enemy source</a>; keep the encounter constructor, its victory flag, the turn object and Lumo's code. If you are still working through this chapter, follow Steps 2–7 in order.</p>
 </div>
 <h3 id="create-the-actor-object-o_actor_sonso">Create the actor object: <code>o_actor_sonso</code><a class="headerlink" href="#create-the-actor-object-o_actor_sonso" title="Permanent link">&para;</a></h3>
 <p>Create the actor <strong>before</strong> writing the enemy constructor that references it. If a script names an object or sprite that does not exist in the Asset Browser yet, the compiler may fail even if the function has never been called. For this first pass the attack uses the existing <code>o_turn_default</code>; do not reference <code>o_turn_sonso</code> until you create it in <a href="../the-enemys-attack/#step-8-his-own-turn-object">Chapter 27, Step 8</a>. Every enemy needs an actor representation in the world and battle. By creating a dedicated object inheriting from <code>o_actor_e</code>, your custom enemy stays cleanly decoupled from engine files and always has a valid sprite from birth:</p>
@@ -3060,27 +3060,44 @@ constructors as you like.</p>
 </div>
 <hr />
 <h2 id="step-2-the-minimum-enemy-that-compiles">Step 2 — The minimum enemy that compiles<a class="headerlink" href="#step-2-the-minimum-enemy-that-compiles" title="Permanent link">&para;</a></h2>
-<p>Append this to the end of your existing <code>rpg_enc_enemies</code> script, outside the braces of Lumo’s constructor (or into the blank script in a separate practice project), then save with <span class="keys"><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-s">S</kbd></span>:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>function rpg_enemy_sonso() : enemy() constructor {
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>    name = "Sonso"
-<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>    obj  = o_actor_sonso      // our custom actor with spr_sonso_idle assigned
-<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>
-<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>    // stats
-<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>    hp      = 400
-<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>    max_hp  = 400             // mind the underscore: maxhp does NOT exist
+<p>Open the existing <code>rpg_enc_recruits</code> from Chapter 15 (create a script with that name if you are in a separate practice project). Append this function outside Lumo's constructor. Leave Lumo's record intact.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>function enemy_recruit_sonso(data = {progress: 0}) : enemy_recruit(data) constructor {
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>    need    = 1
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>    name    = "Sonso"
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>    desc    = "A cave cat that likes being ignored."
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>    sprite  = spr_sonso_idle
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>    bgcolor = c_orange
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>    chapter = 1
 <a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>    attack  = 4
 <a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>    defense = 1
-<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>    carrying_money = 12
-<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>
-<a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a>    // original sprites imported in Step 1
-<a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a>    s_idle  = spr_sonso_idle
-<a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a>    s_hurt  = spr_sonso_hurt
-<a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a>    s_spare = spr_sonso_spare
-<a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a>
-<a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a>    dialogue = "* Meow."
-<a id="__codelineno-1-18" name="__codelineno-1-18" href="#__codelineno-1-18"></a>
-<a id="__codelineno-1-19" name="__codelineno-1-19" href="#__codelineno-1-19"></a>    turn_object = o_turn_default   // for now: one stationary bullet
-<a id="__codelineno-1-20" name="__codelineno-1-20" href="#__codelineno-1-20"></a>}
+<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>    element = "NONE"
+<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>    like    = "Being ignored"
+<a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a>    dislike = "Being called"
+<a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a>}
+</code></pre></div>
+<p>Sonso has a different recruit constructor from Lumo, so their progress and LOST status are independent. One Sonso is enough on the main route.</p>
+<p>Append this to the end of your existing <code>rpg_enc_enemies</code> script, outside the braces of Lumo’s constructor (or into the blank script in a separate practice project), then save with <span class="keys"><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-s">S</kbd></span>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>function rpg_enemy_sonso() : enemy() constructor {
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>    name = "Sonso"
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>    obj  = o_actor_sonso      // our custom actor with spr_sonso_idle assigned
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>    // stats
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>    hp      = 400
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>    max_hp  = 400             // mind the underscore: maxhp does NOT exist
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>    attack  = 4
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>    defense = 1
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>    carrying_money = 12
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>    recruit = new enemy_recruit_sonso()
+<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>
+<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>    // original sprites imported in Step 1
+<a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a>    s_idle  = spr_sonso_idle
+<a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a>    s_hurt  = spr_sonso_hurt
+<a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a>    s_spare = spr_sonso_spare
+<a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a>
+<a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a>    dialogue = "* Meow."
+<a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a>
+<a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a>    turn_object = o_turn_default   // for now: one stationary bullet
+<a id="__codelineno-2-21" name="__codelineno-2-21" href="#__codelineno-2-21"></a>}
 </code></pre></div>
 <p>That is the whole enemy. Everything else — <code>mercy</code>, <code>acts</code>, <code>can_spare</code>, the
 hooks — comes from the <code>enemy()</code> base with usable defaults
@@ -3113,16 +3130,16 @@ music.</p>
 <p>Open the existing <strong><code>rpg_enc_sets</code></strong> from Lumo, and append the new constructor below
 after the last closing brace. Keep Lumo's encounter and the patrol encounter (if
 you made it). If this is a standalone practice project, create the script first.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>function rpg_enc_set_sonso() : enc_set() constructor {
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>    debug_name = "sonso"
-<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>
-<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>    enemies = [ new rpg_enemy_sonso() ]     // note the `new`
-<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>
-<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>    flavor = "* A cat has claimed the mushroom cave."
-<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>
-<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>    enemies_pos = [ [0, 0, true] ]          // [x, y, relative to default spot]
-<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>    bgm = mus_battle
-<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>}
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>function rpg_enc_set_sonso() : enc_set() constructor {
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>    debug_name = "sonso"
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>    enemies = [ new rpg_enemy_sonso() ]     // note the `new`
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>    flavor = "* A cat has claimed the mushroom cave."
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>
+<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>    enemies_pos = [ [0, 0, true] ]          // [x, y, relative to default spot]
+<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>    bgm = mus_battle
+<a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a>}
 </code></pre></div>
 <p>Save (<span class="keys"><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-s">S</kbd></span>).</p>
 <p>Same shape as before: inherit from <code>enc_set()</code>
@@ -3156,24 +3173,24 @@ appear by themselves.</p>
 <li>You will see this array (<code>objects/o_dev_encselect/Create_0.gml:3</code>), with the
    engine's own invitation in the comment:</li>
 </ol>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>item_list = [
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>    enc_set_ex,
-<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>    enc_set_virovirokun,
-<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>    ex_enc_set_shadowguys,
-<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>    ex_enc_set_spawn,
-<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>]
-<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>// feel free to add your encounters to the item list
-</code></pre></div>
-<ol>
-<li>Append your encounter as one more entry. Preserve all existing entries, including Lumo and any patrol you registered; the following shows the original list plus Sonso as an example:</li>
-</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>item_list = [
 <a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>    enc_set_ex,
 <a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>    enc_set_virovirokun,
 <a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>    ex_enc_set_shadowguys,
 <a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>    ex_enc_set_spawn,
-<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>    rpg_enc_set_sonso,      // ←— yours
-<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>]
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>]
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>// feel free to add your encounters to the item list
+</code></pre></div>
+<ol>
+<li>Append your encounter as one more entry. Preserve all existing entries, including Lumo and any patrol you registered; the following shows the original list plus Sonso as an example:</li>
+</ol>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>item_list = [
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>    enc_set_ex,
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>    enc_set_virovirokun,
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>    ex_enc_set_shadowguys,
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>    ex_enc_set_spawn,
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>    rpg_enc_set_sonso,      // ←— yours
+<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>]
 </code></pre></div>
 <ol>
 <li>Save (<span class="keys"><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-s">S</kbd></span>).</li>
@@ -3252,44 +3269,44 @@ structs accept new fields without complaint, and the <code>enemy()</code> surviv
 fight, so it is the right place for short-term memory.</p>
 <p>Back in <code>rpg_enc_enemies</code>, replace <code>dialogue = "* Meow."</code> with this, and add the
 two new fields and the <code>set_mood()</code> method above it:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>    // --- Sonso's own state (our fields, not the engine's) ---
-<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>    mood  = "calm"      // "calm" | "annoyed" | "curious"
-<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>    calls = 0           // how many times the player insisted on calling
-<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>
-<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>    // Change both the battle data and the actor's visible pose.
-<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>    set_mood = method(self, function(value) {
-<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>        mood = value
-<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a>        switch mood {
-<a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a>            case "annoyed": s_idle = spr_sonso_annoyed; break
-<a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a>            case "curious": s_idle = spr_sonso_curious; break
-<a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a>            default:        s_idle = spr_sonso_idle; break
-<a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a>        }
-<a id="__codelineno-5-13" name="__codelineno-5-13" href="#__codelineno-5-13"></a>        if actor_id != -1 &amp;&amp; instance_exists(actor_id) {
-<a id="__codelineno-5-14" name="__codelineno-5-14" href="#__codelineno-5-14"></a>            actor_id.sprite_index = s_idle
-<a id="__codelineno-5-15" name="__codelineno-5-15" href="#__codelineno-5-15"></a>            actor_id.image_index = 0
-<a id="__codelineno-5-16" name="__codelineno-5-16" href="#__codelineno-5-16"></a>            actor_id.image_speed = 1
-<a id="__codelineno-5-17" name="__codelineno-5-17" href="#__codelineno-5-17"></a>        }
-<a id="__codelineno-5-18" name="__codelineno-5-18" href="#__codelineno-5-18"></a>    })
-<a id="__codelineno-5-19" name="__codelineno-5-19" href="#__codelineno-5-19"></a>
-<a id="__codelineno-5-20" name="__codelineno-5-20" href="#__codelineno-5-20"></a>    dialogue = method(self, function() {
-<a id="__codelineno-5-21" name="__codelineno-5-21" href="#__codelineno-5-21"></a>        switch mood {
-<a id="__codelineno-5-22" name="__codelineno-5-22" href="#__codelineno-5-22"></a>            case "annoyed":
-<a id="__codelineno-5-23" name="__codelineno-5-23" href="#__codelineno-5-23"></a>                return "* Sonso hisses. His ears are flat."
-<a id="__codelineno-5-24" name="__codelineno-5-24" href="#__codelineno-5-24"></a>
-<a id="__codelineno-5-25" name="__codelineno-5-25" href="#__codelineno-5-25"></a>            case "curious":
-<a id="__codelineno-5-26" name="__codelineno-5-26" href="#__codelineno-5-26"></a>                return "* Sonso tries not to look interested."
-<a id="__codelineno-5-27" name="__codelineno-5-27" href="#__codelineno-5-27"></a>
-<a id="__codelineno-5-28" name="__codelineno-5-28" href="#__codelineno-5-28"></a>            default:
-<a id="__codelineno-5-29" name="__codelineno-5-29" href="#__codelineno-5-29"></a>                if o_enc.turn_count == 0
-<a id="__codelineno-5-30" name="__codelineno-5-30" href="#__codelineno-5-30"></a>                    return "* A cat stares at you. He is not impressed."
-<a id="__codelineno-5-31" name="__codelineno-5-31" href="#__codelineno-5-31"></a>
-<a id="__codelineno-5-32" name="__codelineno-5-32" href="#__codelineno-5-32"></a>                return choose(
-<a id="__codelineno-5-33" name="__codelineno-5-33" href="#__codelineno-5-33"></a>                    "* Sonso licks a paw.",
-<a id="__codelineno-5-34" name="__codelineno-5-34" href="#__codelineno-5-34"></a>                    "* Sonso yawns.",
-<a id="__codelineno-5-35" name="__codelineno-5-35" href="#__codelineno-5-35"></a>                    "* Sonso does nothing. On purpose."
-<a id="__codelineno-5-36" name="__codelineno-5-36" href="#__codelineno-5-36"></a>                )
-<a id="__codelineno-5-37" name="__codelineno-5-37" href="#__codelineno-5-37"></a>        }
-<a id="__codelineno-5-38" name="__codelineno-5-38" href="#__codelineno-5-38"></a>    })
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>    // --- Sonso's own state (our fields, not the engine's) ---
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>    mood  = "calm"      // "calm" | "annoyed" | "curious"
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>    calls = 0           // how many times the player insisted on calling
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>    // Change both the battle data and the actor's visible pose.
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>    set_mood = method(self, function(value) {
+<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>        mood = value
+<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>        switch mood {
+<a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a>            case "annoyed": s_idle = spr_sonso_annoyed; break
+<a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a>            case "curious": s_idle = spr_sonso_curious; break
+<a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a>            default:        s_idle = spr_sonso_idle; break
+<a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a>        }
+<a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a>        if actor_id != -1 &amp;&amp; instance_exists(actor_id) {
+<a id="__codelineno-6-14" name="__codelineno-6-14" href="#__codelineno-6-14"></a>            actor_id.sprite_index = s_idle
+<a id="__codelineno-6-15" name="__codelineno-6-15" href="#__codelineno-6-15"></a>            actor_id.image_index = 0
+<a id="__codelineno-6-16" name="__codelineno-6-16" href="#__codelineno-6-16"></a>            actor_id.image_speed = 1
+<a id="__codelineno-6-17" name="__codelineno-6-17" href="#__codelineno-6-17"></a>        }
+<a id="__codelineno-6-18" name="__codelineno-6-18" href="#__codelineno-6-18"></a>    })
+<a id="__codelineno-6-19" name="__codelineno-6-19" href="#__codelineno-6-19"></a>
+<a id="__codelineno-6-20" name="__codelineno-6-20" href="#__codelineno-6-20"></a>    dialogue = method(self, function() {
+<a id="__codelineno-6-21" name="__codelineno-6-21" href="#__codelineno-6-21"></a>        switch mood {
+<a id="__codelineno-6-22" name="__codelineno-6-22" href="#__codelineno-6-22"></a>            case "annoyed":
+<a id="__codelineno-6-23" name="__codelineno-6-23" href="#__codelineno-6-23"></a>                return "* Sonso hisses. His ears are flat."
+<a id="__codelineno-6-24" name="__codelineno-6-24" href="#__codelineno-6-24"></a>
+<a id="__codelineno-6-25" name="__codelineno-6-25" href="#__codelineno-6-25"></a>            case "curious":
+<a id="__codelineno-6-26" name="__codelineno-6-26" href="#__codelineno-6-26"></a>                return "* Sonso tries not to look interested."
+<a id="__codelineno-6-27" name="__codelineno-6-27" href="#__codelineno-6-27"></a>
+<a id="__codelineno-6-28" name="__codelineno-6-28" href="#__codelineno-6-28"></a>            default:
+<a id="__codelineno-6-29" name="__codelineno-6-29" href="#__codelineno-6-29"></a>                if o_enc.turn_count == 0
+<a id="__codelineno-6-30" name="__codelineno-6-30" href="#__codelineno-6-30"></a>                    return "* A cat stares at you. He is not impressed."
+<a id="__codelineno-6-31" name="__codelineno-6-31" href="#__codelineno-6-31"></a>
+<a id="__codelineno-6-32" name="__codelineno-6-32" href="#__codelineno-6-32"></a>                return choose(
+<a id="__codelineno-6-33" name="__codelineno-6-33" href="#__codelineno-6-33"></a>                    "* Sonso licks a paw.",
+<a id="__codelineno-6-34" name="__codelineno-6-34" href="#__codelineno-6-34"></a>                    "* Sonso yawns.",
+<a id="__codelineno-6-35" name="__codelineno-6-35" href="#__codelineno-6-35"></a>                    "* Sonso does nothing. On purpose."
+<a id="__codelineno-6-36" name="__codelineno-6-36" href="#__codelineno-6-36"></a>                )
+<a id="__codelineno-6-37" name="__codelineno-6-37" href="#__codelineno-6-37"></a>        }
+<a id="__codelineno-6-38" name="__codelineno-6-38" href="#__codelineno-6-38"></a>    })
 </code></pre></div>
 <p>Three things matter here.</p>
 <p><strong>Data and appearance are separate.</strong> Changing <code>mood</code> alone changes the dialogue and attack rule but does not change what GameMaker draws. <code>set_mood()</code> updates <code>s_idle</code> and the battle actor currently on screen. The four-frame idle loops again if the mood returns to calm. The engine still draws <code>s_hurt</code> temporarily on a hit and switches to <code>s_spare</code> on a successful SPARE.</p>
@@ -3305,78 +3322,79 @@ If you need the index, use <code>self.slot</code>, which the engine fills in
 (<code>objects/o_enc_anim/Alarm_1.gml:69</code>).</p>
 <p>The encounter's <code>flavor</code> can react too. Back in <code>rpg_enc_sets</code>, replace the
 <code>flavor</code> string with a function:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>    flavor = function() {
-<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>        if o_enc.turn_count == 0
-<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>            return "* A cat has claimed the mushroom cave."
-<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>
-<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>        switch o_enc.encounter_data.enemies[0].mood {
-<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>            case "annoyed": return "* The cave air is tense. And furry."
-<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>            case "curious": return "* Sonso approaches from the mushrooms."
-<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>            default:        return "* The cave smells faintly of catnip."
-<a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a>        }
-<a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a>    }
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>    flavor = function() {
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>        if o_enc.turn_count == 0
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>            return "* A cat has claimed the mushroom cave."
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>
+<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>        switch o_enc.encounter_data.enemies[0].mood {
+<a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a>            case "annoyed": return "* The cave air is tense. And furry."
+<a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a>            case "curious": return "* Sonso approaches from the mushrooms."
+<a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a>            default:        return "* The cave smells faintly of catnip."
+<a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a>        }
+<a id="__codelineno-7-10" name="__codelineno-7-10" href="#__codelineno-7-10"></a>    }
 </code></pre></div>
 <p><strong>Test.</strong> The text does not change yet — nothing touches the mood — but round 0
 already reads differently from the rest.</p>
 <h3 id="checkpoint-what-the-enemy-file-should-look-like-now">Checkpoint: what the enemy file should look like now<a class="headerlink" href="#checkpoint-what-the-enemy-file-should-look-like-now" title="Permanent link">&para;</a></h3>
-<p>If your braces have drifted, compare against this. Everything is one function:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>function rpg_enemy_sonso() : enemy() constructor {
-<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>    name = "Sonso"
-<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>    obj  = o_actor_sonso      // our custom actor with spr_sonso_idle assigned
-<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>
-<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>    // stats
-<a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a>    hp      = 400
-<a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a>    max_hp  = 400             // mind the underscore: maxhp does NOT exist
-<a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a>    attack  = 4
-<a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a>    defense = 1
-<a id="__codelineno-7-10" name="__codelineno-7-10" href="#__codelineno-7-10"></a>    carrying_money = 12
-<a id="__codelineno-7-11" name="__codelineno-7-11" href="#__codelineno-7-11"></a>
-<a id="__codelineno-7-12" name="__codelineno-7-12" href="#__codelineno-7-12"></a>    // original sprites imported in Step 1
-<a id="__codelineno-7-13" name="__codelineno-7-13" href="#__codelineno-7-13"></a>    s_idle  = spr_sonso_idle
-<a id="__codelineno-7-14" name="__codelineno-7-14" href="#__codelineno-7-14"></a>    s_hurt  = spr_sonso_hurt
-<a id="__codelineno-7-15" name="__codelineno-7-15" href="#__codelineno-7-15"></a>    s_spare = spr_sonso_spare
-<a id="__codelineno-7-16" name="__codelineno-7-16" href="#__codelineno-7-16"></a>
-<a id="__codelineno-7-17" name="__codelineno-7-17" href="#__codelineno-7-17"></a>    // --- Sonso's own state (our fields, not the engine's) ---
-<a id="__codelineno-7-18" name="__codelineno-7-18" href="#__codelineno-7-18"></a>    mood  = "calm"      // "calm" | "annoyed" | "curious"
-<a id="__codelineno-7-19" name="__codelineno-7-19" href="#__codelineno-7-19"></a>    calls = 0           // how many times the player insisted on calling
-<a id="__codelineno-7-20" name="__codelineno-7-20" href="#__codelineno-7-20"></a>
-<a id="__codelineno-7-21" name="__codelineno-7-21" href="#__codelineno-7-21"></a>    // Change both the battle data and the actor's visible pose.
-<a id="__codelineno-7-22" name="__codelineno-7-22" href="#__codelineno-7-22"></a>    set_mood = method(self, function(value) {
-<a id="__codelineno-7-23" name="__codelineno-7-23" href="#__codelineno-7-23"></a>        mood = value
-<a id="__codelineno-7-24" name="__codelineno-7-24" href="#__codelineno-7-24"></a>        switch mood {
-<a id="__codelineno-7-25" name="__codelineno-7-25" href="#__codelineno-7-25"></a>            case "annoyed": s_idle = spr_sonso_annoyed; break
-<a id="__codelineno-7-26" name="__codelineno-7-26" href="#__codelineno-7-26"></a>            case "curious": s_idle = spr_sonso_curious; break
-<a id="__codelineno-7-27" name="__codelineno-7-27" href="#__codelineno-7-27"></a>            default:        s_idle = spr_sonso_idle; break
-<a id="__codelineno-7-28" name="__codelineno-7-28" href="#__codelineno-7-28"></a>        }
-<a id="__codelineno-7-29" name="__codelineno-7-29" href="#__codelineno-7-29"></a>        if actor_id != -1 &amp;&amp; instance_exists(actor_id) {
-<a id="__codelineno-7-30" name="__codelineno-7-30" href="#__codelineno-7-30"></a>            actor_id.sprite_index = s_idle
-<a id="__codelineno-7-31" name="__codelineno-7-31" href="#__codelineno-7-31"></a>            actor_id.image_index = 0
-<a id="__codelineno-7-32" name="__codelineno-7-32" href="#__codelineno-7-32"></a>            actor_id.image_speed = 1
-<a id="__codelineno-7-33" name="__codelineno-7-33" href="#__codelineno-7-33"></a>        }
-<a id="__codelineno-7-34" name="__codelineno-7-34" href="#__codelineno-7-34"></a>    })
-<a id="__codelineno-7-35" name="__codelineno-7-35" href="#__codelineno-7-35"></a>
-<a id="__codelineno-7-36" name="__codelineno-7-36" href="#__codelineno-7-36"></a>    dialogue = method(self, function() {
-<a id="__codelineno-7-37" name="__codelineno-7-37" href="#__codelineno-7-37"></a>        switch mood {
-<a id="__codelineno-7-38" name="__codelineno-7-38" href="#__codelineno-7-38"></a>            case "annoyed":
-<a id="__codelineno-7-39" name="__codelineno-7-39" href="#__codelineno-7-39"></a>                return "* Sonso hisses. His ears are flat."
-<a id="__codelineno-7-40" name="__codelineno-7-40" href="#__codelineno-7-40"></a>
-<a id="__codelineno-7-41" name="__codelineno-7-41" href="#__codelineno-7-41"></a>            case "curious":
-<a id="__codelineno-7-42" name="__codelineno-7-42" href="#__codelineno-7-42"></a>                return "* Sonso tries not to look interested."
-<a id="__codelineno-7-43" name="__codelineno-7-43" href="#__codelineno-7-43"></a>
-<a id="__codelineno-7-44" name="__codelineno-7-44" href="#__codelineno-7-44"></a>            default:
-<a id="__codelineno-7-45" name="__codelineno-7-45" href="#__codelineno-7-45"></a>                if o_enc.turn_count == 0
-<a id="__codelineno-7-46" name="__codelineno-7-46" href="#__codelineno-7-46"></a>                    return "* A cat stares at you. He is not impressed."
-<a id="__codelineno-7-47" name="__codelineno-7-47" href="#__codelineno-7-47"></a>
-<a id="__codelineno-7-48" name="__codelineno-7-48" href="#__codelineno-7-48"></a>                return choose(
-<a id="__codelineno-7-49" name="__codelineno-7-49" href="#__codelineno-7-49"></a>                    "* Sonso licks a paw.",
-<a id="__codelineno-7-50" name="__codelineno-7-50" href="#__codelineno-7-50"></a>                    "* Sonso yawns.",
-<a id="__codelineno-7-51" name="__codelineno-7-51" href="#__codelineno-7-51"></a>                    "* Sonso does nothing. On purpose."
-<a id="__codelineno-7-52" name="__codelineno-7-52" href="#__codelineno-7-52"></a>                )
-<a id="__codelineno-7-53" name="__codelineno-7-53" href="#__codelineno-7-53"></a>        }
-<a id="__codelineno-7-54" name="__codelineno-7-54" href="#__codelineno-7-54"></a>    })
-<a id="__codelineno-7-55" name="__codelineno-7-55" href="#__codelineno-7-55"></a>
-<a id="__codelineno-7-56" name="__codelineno-7-56" href="#__codelineno-7-56"></a>    turn_object = o_turn_default   // for now: one stationary bullet
-<a id="__codelineno-7-57" name="__codelineno-7-57" href="#__codelineno-7-57"></a>}
+<p>If your braces have drifted, compare against this. The enemy sheet is one function; keep the separate recruit constructor from Step 2 in <code>rpg_enc_recruits</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>function rpg_enemy_sonso() : enemy() constructor {
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>    name = "Sonso"
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>    obj  = o_actor_sonso      // our custom actor with spr_sonso_idle assigned
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>
+<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>    // stats
+<a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>    hp      = 400
+<a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a>    max_hp  = 400             // mind the underscore: maxhp does NOT exist
+<a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a>    attack  = 4
+<a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a>    defense = 1
+<a id="__codelineno-8-10" name="__codelineno-8-10" href="#__codelineno-8-10"></a>    carrying_money = 12
+<a id="__codelineno-8-11" name="__codelineno-8-11" href="#__codelineno-8-11"></a>    recruit = new enemy_recruit_sonso()
+<a id="__codelineno-8-12" name="__codelineno-8-12" href="#__codelineno-8-12"></a>
+<a id="__codelineno-8-13" name="__codelineno-8-13" href="#__codelineno-8-13"></a>    // original sprites imported in Step 1
+<a id="__codelineno-8-14" name="__codelineno-8-14" href="#__codelineno-8-14"></a>    s_idle  = spr_sonso_idle
+<a id="__codelineno-8-15" name="__codelineno-8-15" href="#__codelineno-8-15"></a>    s_hurt  = spr_sonso_hurt
+<a id="__codelineno-8-16" name="__codelineno-8-16" href="#__codelineno-8-16"></a>    s_spare = spr_sonso_spare
+<a id="__codelineno-8-17" name="__codelineno-8-17" href="#__codelineno-8-17"></a>
+<a id="__codelineno-8-18" name="__codelineno-8-18" href="#__codelineno-8-18"></a>    // --- Sonso's own state (our fields, not the engine's) ---
+<a id="__codelineno-8-19" name="__codelineno-8-19" href="#__codelineno-8-19"></a>    mood  = "calm"      // "calm" | "annoyed" | "curious"
+<a id="__codelineno-8-20" name="__codelineno-8-20" href="#__codelineno-8-20"></a>    calls = 0           // how many times the player insisted on calling
+<a id="__codelineno-8-21" name="__codelineno-8-21" href="#__codelineno-8-21"></a>
+<a id="__codelineno-8-22" name="__codelineno-8-22" href="#__codelineno-8-22"></a>    // Change both the battle data and the actor's visible pose.
+<a id="__codelineno-8-23" name="__codelineno-8-23" href="#__codelineno-8-23"></a>    set_mood = method(self, function(value) {
+<a id="__codelineno-8-24" name="__codelineno-8-24" href="#__codelineno-8-24"></a>        mood = value
+<a id="__codelineno-8-25" name="__codelineno-8-25" href="#__codelineno-8-25"></a>        switch mood {
+<a id="__codelineno-8-26" name="__codelineno-8-26" href="#__codelineno-8-26"></a>            case "annoyed": s_idle = spr_sonso_annoyed; break
+<a id="__codelineno-8-27" name="__codelineno-8-27" href="#__codelineno-8-27"></a>            case "curious": s_idle = spr_sonso_curious; break
+<a id="__codelineno-8-28" name="__codelineno-8-28" href="#__codelineno-8-28"></a>            default:        s_idle = spr_sonso_idle; break
+<a id="__codelineno-8-29" name="__codelineno-8-29" href="#__codelineno-8-29"></a>        }
+<a id="__codelineno-8-30" name="__codelineno-8-30" href="#__codelineno-8-30"></a>        if actor_id != -1 &amp;&amp; instance_exists(actor_id) {
+<a id="__codelineno-8-31" name="__codelineno-8-31" href="#__codelineno-8-31"></a>            actor_id.sprite_index = s_idle
+<a id="__codelineno-8-32" name="__codelineno-8-32" href="#__codelineno-8-32"></a>            actor_id.image_index = 0
+<a id="__codelineno-8-33" name="__codelineno-8-33" href="#__codelineno-8-33"></a>            actor_id.image_speed = 1
+<a id="__codelineno-8-34" name="__codelineno-8-34" href="#__codelineno-8-34"></a>        }
+<a id="__codelineno-8-35" name="__codelineno-8-35" href="#__codelineno-8-35"></a>    })
+<a id="__codelineno-8-36" name="__codelineno-8-36" href="#__codelineno-8-36"></a>
+<a id="__codelineno-8-37" name="__codelineno-8-37" href="#__codelineno-8-37"></a>    dialogue = method(self, function() {
+<a id="__codelineno-8-38" name="__codelineno-8-38" href="#__codelineno-8-38"></a>        switch mood {
+<a id="__codelineno-8-39" name="__codelineno-8-39" href="#__codelineno-8-39"></a>            case "annoyed":
+<a id="__codelineno-8-40" name="__codelineno-8-40" href="#__codelineno-8-40"></a>                return "* Sonso hisses. His ears are flat."
+<a id="__codelineno-8-41" name="__codelineno-8-41" href="#__codelineno-8-41"></a>
+<a id="__codelineno-8-42" name="__codelineno-8-42" href="#__codelineno-8-42"></a>            case "curious":
+<a id="__codelineno-8-43" name="__codelineno-8-43" href="#__codelineno-8-43"></a>                return "* Sonso tries not to look interested."
+<a id="__codelineno-8-44" name="__codelineno-8-44" href="#__codelineno-8-44"></a>
+<a id="__codelineno-8-45" name="__codelineno-8-45" href="#__codelineno-8-45"></a>            default:
+<a id="__codelineno-8-46" name="__codelineno-8-46" href="#__codelineno-8-46"></a>                if o_enc.turn_count == 0
+<a id="__codelineno-8-47" name="__codelineno-8-47" href="#__codelineno-8-47"></a>                    return "* A cat stares at you. He is not impressed."
+<a id="__codelineno-8-48" name="__codelineno-8-48" href="#__codelineno-8-48"></a>
+<a id="__codelineno-8-49" name="__codelineno-8-49" href="#__codelineno-8-49"></a>                return choose(
+<a id="__codelineno-8-50" name="__codelineno-8-50" href="#__codelineno-8-50"></a>                    "* Sonso licks a paw.",
+<a id="__codelineno-8-51" name="__codelineno-8-51" href="#__codelineno-8-51"></a>                    "* Sonso yawns.",
+<a id="__codelineno-8-52" name="__codelineno-8-52" href="#__codelineno-8-52"></a>                    "* Sonso does nothing. On purpose."
+<a id="__codelineno-8-53" name="__codelineno-8-53" href="#__codelineno-8-53"></a>                )
+<a id="__codelineno-8-54" name="__codelineno-8-54" href="#__codelineno-8-54"></a>        }
+<a id="__codelineno-8-55" name="__codelineno-8-55" href="#__codelineno-8-55"></a>    })
+<a id="__codelineno-8-56" name="__codelineno-8-56" href="#__codelineno-8-56"></a>
+<a id="__codelineno-8-57" name="__codelineno-8-57" href="#__codelineno-8-57"></a>    turn_object = o_turn_default   // for now: one stationary bullet
+<a id="__codelineno-8-58" name="__codelineno-8-58" href="#__codelineno-8-58"></a>}
 </code></pre></div>
 <hr />
 <h2 id="step-7-the-acts-the-puzzle">Step 7 — The ACTs: the puzzle<a class="headerlink" href="#step-7-the-acts-the-puzzle" title="Permanent link">&para;</a></h2>
@@ -3391,16 +3409,16 @@ MERCY at 100 makes <strong>SPARE</strong> succeed if the enemy has <code>can_spa
 <h3 id="where-the-code-goes">Where the code goes<a class="headerlink" href="#where-the-code-goes" title="Permanent link">&para;</a></h3>
 <p><code>acts</code> is <strong>a field of the <code>enemy()</code> struct</strong>, like <code>hp</code> or <code>s_idle</code>. It goes
 <strong>inside</strong> the function you wrote in step 2. The following is a placement sketch only (the ellipses are not valid GML). Paste the complete ACT array from the next section instead:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>function rpg_enemy_sonso() : enemy() constructor {
-<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>    name = "Sonso"
-<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>    hp   = 400
-<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>    // ... everything else you already wrote ...
-<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>
-<a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>    acts = [        // ←— HERE, still inside the constructor's braces
-<a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a>        { ... },    // each struct is one button in the submenu
-<a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a>        { ... },
-<a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a>    ]
-<a id="__codelineno-8-10" name="__codelineno-8-10" href="#__codelineno-8-10"></a>}                   // ←— the brace that closes the constructor
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>function rpg_enemy_sonso() : enemy() constructor {
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>    name = "Sonso"
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>    hp   = 400
+<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>    // ... everything else you already wrote ...
+<a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>
+<a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a>    acts = [        // ←— HERE, still inside the constructor's braces
+<a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a>        { ... },    // each struct is one button in the submenu
+<a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a>        { ... },
+<a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a>    ]
+<a id="__codelineno-9-10" name="__codelineno-9-10" href="#__codelineno-9-10"></a>}                   // ←— the brace that closes the constructor
 </code></pre></div>
 <p>It is an <strong>array of structs</strong>: each <code>{ ... }</code> is a button, in the order you write
 them. The <code>enemy()</code> base ships with a sample "Check" ACT, and whatever you write
@@ -3414,50 +3432,50 @@ has the details and the field that gives others an action).</p>
 <h3 id="sonsos-three-acts">Sonso's three ACTs<a class="headerlink" href="#sonsos-three-acts" title="Permanent link">&para;</a></h3>
 <p>One that informs, one that <strong>looks</strong> right and is wrong, and one that looks
 useless and is the answer:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>    acts = [
-<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>        {
-<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>            name: "Check",
-<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>            desc: "Useless analysis",
-<a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>            party: [],
-<a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a>            exec: function(slot, user) {
-<a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a>                encounter_scene_dialogue(
-<a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a>                    "* SONSO - ATK 4 DEF 1{br}{resetx}"
-<a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a>                  + "* Stray cat. Decides for himself who he likes.{br}{resetx}"
-<a id="__codelineno-9-10" name="__codelineno-9-10" href="#__codelineno-9-10"></a>                  + "* Hates being called."
-<a id="__codelineno-9-11" name="__codelineno-9-11" href="#__codelineno-9-11"></a>                )
-<a id="__codelineno-9-12" name="__codelineno-9-12" href="#__codelineno-9-12"></a>            }
-<a id="__codelineno-9-13" name="__codelineno-9-13" href="#__codelineno-9-13"></a>        },
-<a id="__codelineno-9-14" name="__codelineno-9-14" href="#__codelineno-9-14"></a>        {
-<a id="__codelineno-9-15" name="__codelineno-9-15" href="#__codelineno-9-15"></a>            name: "Call",
-<a id="__codelineno-9-16" name="__codelineno-9-16" href="#__codelineno-9-16"></a>            desc: "Here, kitty kitty",
-<a id="__codelineno-9-17" name="__codelineno-9-17" href="#__codelineno-9-17"></a>            party: [],
-<a id="__codelineno-9-18" name="__codelineno-9-18" href="#__codelineno-9-18"></a>            exec: function(slot, user) {
-<a id="__codelineno-9-19" name="__codelineno-9-19" href="#__codelineno-9-19"></a>                var me = o_enc.encounter_data.enemies[slot]
-<a id="__codelineno-9-20" name="__codelineno-9-20" href="#__codelineno-9-20"></a>                me.calls ++
-<a id="__codelineno-9-21" name="__codelineno-9-21" href="#__codelineno-9-21"></a>                me.set_mood("annoyed")
-<a id="__codelineno-9-22" name="__codelineno-9-22" href="#__codelineno-9-22"></a>
-<a id="__codelineno-9-23" name="__codelineno-9-23" href="#__codelineno-9-23"></a>                audio_play(snd_ui_cant_select)
-<a id="__codelineno-9-24" name="__codelineno-9-24" href="#__codelineno-9-24"></a>
-<a id="__codelineno-9-25" name="__codelineno-9-25" href="#__codelineno-9-25"></a>                if me.calls == 1
-<a id="__codelineno-9-26" name="__codelineno-9-26" href="#__codelineno-9-26"></a>                    encounter_scene_dialogue("* " + party_getname(user) + " called Sonso.{br}{resetx}* His ears went flat.")
-<a id="__codelineno-9-27" name="__codelineno-9-27" href="#__codelineno-9-27"></a>                else
-<a id="__codelineno-9-28" name="__codelineno-9-28" href="#__codelineno-9-28"></a>                    encounter_scene_dialogue("* " + party_getname(user) + " called again.{br}{resetx}* Now he is OFFENDED.")
-<a id="__codelineno-9-29" name="__codelineno-9-29" href="#__codelineno-9-29"></a>            }
-<a id="__codelineno-9-30" name="__codelineno-9-30" href="#__codelineno-9-30"></a>        },
-<a id="__codelineno-9-31" name="__codelineno-9-31" href="#__codelineno-9-31"></a>        {
-<a id="__codelineno-9-32" name="__codelineno-9-32" href="#__codelineno-9-32"></a>            name: "Ignore",
-<a id="__codelineno-9-33" name="__codelineno-9-33" href="#__codelineno-9-33"></a>            desc: "Stare intently at literally anything else",
-<a id="__codelineno-9-34" name="__codelineno-9-34" href="#__codelineno-9-34"></a>            party: [],
-<a id="__codelineno-9-35" name="__codelineno-9-35" href="#__codelineno-9-35"></a>            exec: function(slot, user) {
-<a id="__codelineno-9-36" name="__codelineno-9-36" href="#__codelineno-9-36"></a>                var me = o_enc.encounter_data.enemies[slot]
-<a id="__codelineno-9-37" name="__codelineno-9-37" href="#__codelineno-9-37"></a>                me.set_mood("curious")
-<a id="__codelineno-9-38" name="__codelineno-9-38" href="#__codelineno-9-38"></a>
-<a id="__codelineno-9-39" name="__codelineno-9-39" href="#__codelineno-9-39"></a>                enc_enemy_add_spare(slot, 50)   // half the MERCY bar
-<a id="__codelineno-9-40" name="__codelineno-9-40" href="#__codelineno-9-40"></a>
-<a id="__codelineno-9-41" name="__codelineno-9-41" href="#__codelineno-9-41"></a>                encounter_scene_dialogue("* " + party_getname(user) + " stared at nothing.{br}{resetx}* Sonso perked up.")
-<a id="__codelineno-9-42" name="__codelineno-9-42" href="#__codelineno-9-42"></a>            }
-<a id="__codelineno-9-43" name="__codelineno-9-43" href="#__codelineno-9-43"></a>        }
-<a id="__codelineno-9-44" name="__codelineno-9-44" href="#__codelineno-9-44"></a>    ]
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>    acts = [
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>        {
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>            name: "Check",
+<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>            desc: "Useless analysis",
+<a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a>            party: [],
+<a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a>            exec: function(slot, user) {
+<a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a>                encounter_scene_dialogue(
+<a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a>                    "* SONSO - ATK 4 DEF 1{br}{resetx}"
+<a id="__codelineno-10-9" name="__codelineno-10-9" href="#__codelineno-10-9"></a>                  + "* Stray cat. Decides for himself who he likes.{br}{resetx}"
+<a id="__codelineno-10-10" name="__codelineno-10-10" href="#__codelineno-10-10"></a>                  + "* Hates being called."
+<a id="__codelineno-10-11" name="__codelineno-10-11" href="#__codelineno-10-11"></a>                )
+<a id="__codelineno-10-12" name="__codelineno-10-12" href="#__codelineno-10-12"></a>            }
+<a id="__codelineno-10-13" name="__codelineno-10-13" href="#__codelineno-10-13"></a>        },
+<a id="__codelineno-10-14" name="__codelineno-10-14" href="#__codelineno-10-14"></a>        {
+<a id="__codelineno-10-15" name="__codelineno-10-15" href="#__codelineno-10-15"></a>            name: "Call",
+<a id="__codelineno-10-16" name="__codelineno-10-16" href="#__codelineno-10-16"></a>            desc: "Here, kitty kitty",
+<a id="__codelineno-10-17" name="__codelineno-10-17" href="#__codelineno-10-17"></a>            party: [],
+<a id="__codelineno-10-18" name="__codelineno-10-18" href="#__codelineno-10-18"></a>            exec: function(slot, user) {
+<a id="__codelineno-10-19" name="__codelineno-10-19" href="#__codelineno-10-19"></a>                var me = o_enc.encounter_data.enemies[slot]
+<a id="__codelineno-10-20" name="__codelineno-10-20" href="#__codelineno-10-20"></a>                me.calls ++
+<a id="__codelineno-10-21" name="__codelineno-10-21" href="#__codelineno-10-21"></a>                me.set_mood("annoyed")
+<a id="__codelineno-10-22" name="__codelineno-10-22" href="#__codelineno-10-22"></a>
+<a id="__codelineno-10-23" name="__codelineno-10-23" href="#__codelineno-10-23"></a>                audio_play(snd_ui_cant_select)
+<a id="__codelineno-10-24" name="__codelineno-10-24" href="#__codelineno-10-24"></a>
+<a id="__codelineno-10-25" name="__codelineno-10-25" href="#__codelineno-10-25"></a>                if me.calls == 1
+<a id="__codelineno-10-26" name="__codelineno-10-26" href="#__codelineno-10-26"></a>                    encounter_scene_dialogue("* " + party_getname(user) + " called Sonso.{br}{resetx}* His ears went flat.")
+<a id="__codelineno-10-27" name="__codelineno-10-27" href="#__codelineno-10-27"></a>                else
+<a id="__codelineno-10-28" name="__codelineno-10-28" href="#__codelineno-10-28"></a>                    encounter_scene_dialogue("* " + party_getname(user) + " called again.{br}{resetx}* Now he is OFFENDED.")
+<a id="__codelineno-10-29" name="__codelineno-10-29" href="#__codelineno-10-29"></a>            }
+<a id="__codelineno-10-30" name="__codelineno-10-30" href="#__codelineno-10-30"></a>        },
+<a id="__codelineno-10-31" name="__codelineno-10-31" href="#__codelineno-10-31"></a>        {
+<a id="__codelineno-10-32" name="__codelineno-10-32" href="#__codelineno-10-32"></a>            name: "Ignore",
+<a id="__codelineno-10-33" name="__codelineno-10-33" href="#__codelineno-10-33"></a>            desc: "Stare intently at literally anything else",
+<a id="__codelineno-10-34" name="__codelineno-10-34" href="#__codelineno-10-34"></a>            party: [],
+<a id="__codelineno-10-35" name="__codelineno-10-35" href="#__codelineno-10-35"></a>            exec: function(slot, user) {
+<a id="__codelineno-10-36" name="__codelineno-10-36" href="#__codelineno-10-36"></a>                var me = o_enc.encounter_data.enemies[slot]
+<a id="__codelineno-10-37" name="__codelineno-10-37" href="#__codelineno-10-37"></a>                me.set_mood("curious")
+<a id="__codelineno-10-38" name="__codelineno-10-38" href="#__codelineno-10-38"></a>
+<a id="__codelineno-10-39" name="__codelineno-10-39" href="#__codelineno-10-39"></a>                enc_enemy_add_spare(slot, 50)   // half the MERCY bar
+<a id="__codelineno-10-40" name="__codelineno-10-40" href="#__codelineno-10-40"></a>
+<a id="__codelineno-10-41" name="__codelineno-10-41" href="#__codelineno-10-41"></a>                encounter_scene_dialogue("* " + party_getname(user) + " stared at nothing.{br}{resetx}* Sonso perked up.")
+<a id="__codelineno-10-42" name="__codelineno-10-42" href="#__codelineno-10-42"></a>            }
+<a id="__codelineno-10-43" name="__codelineno-10-43" href="#__codelineno-10-43"></a>        }
+<a id="__codelineno-10-44" name="__codelineno-10-44" href="#__codelineno-10-44"></a>    ]
 </code></pre></div>
 <h3 id="three-rules-about-exec">Three rules about <code>exec</code><a class="headerlink" href="#three-rules-about-exec" title="Permanent link">&para;</a></h3>
 <p><strong>The signature is <code>function(slot, user)</code>.</strong> <code>slot</code> is the enemy's index in
@@ -3501,6 +3519,10 @@ the <strong>SPARE</strong> button lights up. Spare him — the cat should switch
 <td><a href="../../examples/sonso-actor-create.gml">sonso-actor-create.gml</a></td>
 </tr>
 <tr>
+<td><code>rpg_enc_recruits</code> → <code>enemy_recruit_sonso()</code></td>
+<td><a href="../../examples/sonso-recruit.gml">sonso-recruit.gml</a></td>
+</tr>
+<tr>
 <td><code>rpg_enc_enemies</code> → <code>rpg_enemy_sonso()</code></td>
 <td><a href="../../examples/sonso-enemy-ch26.gml">sonso-enemy-ch26.gml</a></td>
 </tr>
@@ -3512,10 +3534,10 @@ the <strong>SPARE</strong> button lights up. Spare him — the cat should switch
 </table>
 <!-- end-code-zip -->
 
-<p>These are plain-text source snippets, not GameMaker asset packages. Open the files and paste into the named event, instance Creation Code or constructor. Replace only the named constructors inside shared scripts; never overwrite Lumo, Berto or other game content. Keep the artwork, parent, mask, room placement and console picker settings from the chapter. The snapshots are checked against the written instructions, not compiled or play-tested in GameMaker.</p>
+<p>These are plain-text source snippets, not GameMaker asset packages. Open the files and paste into the named event, instance Creation Code or constructor. Add or replace only the named constructors inside shared scripts (one definition of each); never overwrite Lumo, Berto or other game content. The recruit file uses the main-route requirement of one Sonso; if you later choose the optional three-cat recruitment exercise, keep that intentional change. Keep the artwork, parent, mask, room placement and console picker settings from the chapter. The snapshots are checked against the written instructions, not compiled or play-tested in GameMaker.</p>
 <div class="admonition success">
 <p class="admonition-title">Checkpoint — Chapter 26</p>
-<p>Start Sonso through Encounter Select in a DARK room. Test Call, Ignore, both mood sprites, the hurt pose, and MERCY; verify a Lumo encounter can still be started on a fresh test file. The next chapter adds Sonso's attack and places him on the map.</p>
+<p>Start Sonso through Encounter Select in a DARK room. Test Call, Ignore, both mood sprites, the hurt pose, and MERCY; verify a Lumo encounter can still be started on a fresh test file. Sparing Sonso should complete Sonso's own 1/1 recruit record (RECRUITED at a Dark World save crystal) without advancing Lumo's. The Chapter 29 test checks both records together. The next chapter adds Sonso's attack and places him on the map.</p>
 <p>Once this passes, <a href="../../getting-started/installation/#saving-your-progress">save a progress checkpoint</a>.</p>
 </div>
 <h2 id="next">Next<a class="headerlink" href="#next" title="Permanent link">&para;</a></h2>

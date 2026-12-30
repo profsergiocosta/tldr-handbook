@@ -3240,9 +3240,8 @@ confirm with <span class="keys"><kbd class="key-enter">Enter</kbd></span>. Check
 yet, so this gives you a consumable for the test without modifying the story.
 Add another only if you need to repeat the ITEM animation. Do not save these
 debug items into your story file.</p>
-<p>Start a battle. Select MAGIC and confirm that the ready pose belongs to Berto. When you have created Zap in the next chapter, cast it and verify
-the casting pose and return to idle. Test ITEM, DEFEND, SPARE, any ACT involving him,
-taking damage and winning a battle. The character should stay Berto for every action.</p>
+<p>Start a battle. Test idle, FIGHT, ITEM, DEFEND, SPARE, taking damage and winning a battle. Berto should keep his own appearance for every action. Finish the test without saving its rewards.</p>
+<p><strong>Leave two action tests for later.</strong> In Chapter 14 you will replace the inherited test spell with Zap. Opening MAGIC only opens the spell list; Berto's ready pose appears after you confirm a usable spell and its target. Follow the <a href="../berto-stats/#step-4-a-spell">Zap test</a> there to verify both the ready and casting sprites. In Chapter 15, <a href="../the-first-fight/#step-7-the-acts-and-one-with-berto">Hum</a> uses Berto in a cooperative ACT, so you can check those sprites then. For now, verify that their sprite fields in this chapter point to Berto's assets.</p>
 <hr />
 <h2 id="step-5-icons">Step 5 — Icons<a class="headerlink" href="#step-5-icons" title="Permanent link">&para;</a></h2>
 <p>Three small sprites represent him in the menus. Berto currently uses the engine's
@@ -3378,7 +3377,7 @@ character through a full fight in GameMaker. If a step does not behave as writte
 treat it as a bug in this chapter.</p>
 <div class="admonition success">
 <p class="admonition-title">Checkpoint — Chapter 13</p>
-<p>Add Berto, enter a DARK room, give yourself a test consumable with Item Select, then start a console test encounter and inspect idle, hurt, attack, defend, ACT, item, spell and victory poses where applicable. The speaker/party icons must match Berto. Finish or cancel the test fight; the spell is tested next.</p>
+<p>Add Berto, enter a DARK room, give yourself a test consumable with Item Select, then start a console test encounter and inspect idle, hurt, attack, defend, item, spare and victory poses where applicable. The speaker/party icons must match Berto. Finish the test fight without saving its rewards. Test MAGIC with Zap in Chapter 14 and the cooperative ACT in Chapter 15.</p>
 <p>Once this passes, <a href="../../getting-started/installation/#saving-your-progress">save a progress checkpoint</a>.</p>
 </div>
 <h2 id="next">Next<a class="headerlink" href="#next" title="Permanent link">&para;</a></h2>

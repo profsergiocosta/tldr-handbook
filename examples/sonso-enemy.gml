@@ -8,6 +8,7 @@ function rpg_enemy_sonso() : enemy() constructor {
     attack  = 4
     defense = 1
     carrying_money = 12
+    recruit = new enemy_recruit_sonso()
 
     // original sprites imported in Chapter 26
     s_idle  = spr_sonso_idle

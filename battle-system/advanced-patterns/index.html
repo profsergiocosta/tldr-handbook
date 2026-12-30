@@ -3022,21 +3022,29 @@
 <h2 id="recruits">Recruits<a class="headerlink" href="#recruits" title="Permanent link">&para;</a></h2>
 <p>In DELTARUNE Chapter 2, sparing the same kind of enemy enough times recruits it to Castle Town. tlDR Engine tracks recruit progress in <code>scripts/recruits/recruits.gml</code>.</p>
 <h3 id="how-recruits-work">How recruits work<a class="headerlink" href="#how-recruits-work" title="Permanent link">&para;</a></h3>
-<p>An enemy is recruitable when its <code>recruit</code> field holds a recruit struct. The base <code>enemy()</code> sets <code>recruit = new enemy_recruit()</code>; the virovirokun overrides it with its own (<code>scripts/enc_enemies/enc_enemies.gml:261</code>). Recruit structs live in <code>scripts/enc_enemies_recruits/enc_enemies_recruits.gml</code> and inherit from <code>enemy_recruit()</code>, whose <code>need</code> field is how many spares it takes (default <code>2</code>):</p>
+<p>An enemy is recruitable when its <code>recruit</code> field holds a recruit struct. The base <code>enemy()</code> sets <code>recruit = new enemy_recruit()</code>; the engine's own enemies can override it (<code>scripts/enc_enemies/enc_enemies.gml:261</code>). Recruit structs inherit from <code>enemy_recruit()</code>, whose <code>need</code> field is how many individuals of that species must be spared (default <code>2</code>). The engine matches records by <strong>constructor type</strong>, not the display name (<code>recruit_is_same</code> and <code>recruit_lose</code> in <code>scripts/recruits/recruits.gml</code>). That is why we created separate constructors in Chapters 15 and 26.</p>
+<p>Open <code>rpg_enc_recruits</code> and inspect the existing Sonso constructor. Do not create a second copy:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a>// scripts/rpg_enc_recruits/rpg_enc_recruits.gml
 <a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a>function enemy_recruit_sonso(data = {progress: 0}) : enemy_recruit(data) constructor {
-<a id="__codelineno-23-3" name="__codelineno-23-3" href="#__codelineno-23-3"></a>    need    = 3                 // spare three cats of this type
+<a id="__codelineno-23-3" name="__codelineno-23-3" href="#__codelineno-23-3"></a>    need    = 1                 // one cat on the main route
 <a id="__codelineno-23-4" name="__codelineno-23-4" href="#__codelineno-23-4"></a>    name    = "Sonso"
 <a id="__codelineno-23-5" name="__codelineno-23-5" href="#__codelineno-23-5"></a>    desc    = "A cave cat that likes being ignored."
 <a id="__codelineno-23-6" name="__codelineno-23-6" href="#__codelineno-23-6"></a>    sprite  = spr_sonso_idle
 <a id="__codelineno-23-7" name="__codelineno-23-7" href="#__codelineno-23-7"></a>    bgcolor = c_orange
-<a id="__codelineno-23-8" name="__codelineno-23-8" href="#__codelineno-23-8"></a>}
-<a id="__codelineno-23-9" name="__codelineno-23-9" href="#__codelineno-23-9"></a>
-<a id="__codelineno-23-10" name="__codelineno-23-10" href="#__codelineno-23-10"></a>// inside rpg_enemy_sonso()
-<a id="__codelineno-23-11" name="__codelineno-23-11" href="#__codelineno-23-11"></a>recruit = new enemy_recruit_sonso()
+<a id="__codelineno-23-8" name="__codelineno-23-8" href="#__codelineno-23-8"></a>    chapter = 1
+<a id="__codelineno-23-9" name="__codelineno-23-9" href="#__codelineno-23-9"></a>    attack  = 4
+<a id="__codelineno-23-10" name="__codelineno-23-10" href="#__codelineno-23-10"></a>    defense = 1
+<a id="__codelineno-23-11" name="__codelineno-23-11" href="#__codelineno-23-11"></a>    element = "NONE"
+<a id="__codelineno-23-12" name="__codelineno-23-12" href="#__codelineno-23-12"></a>    like    = "Being ignored"
+<a id="__codelineno-23-13" name="__codelineno-23-13" href="#__codelineno-23-13"></a>    dislike = "Being called"
+<a id="__codelineno-23-14" name="__codelineno-23-14" href="#__codelineno-23-14"></a>}
+<a id="__codelineno-23-15" name="__codelineno-23-15" href="#__codelineno-23-15"></a>
+<a id="__codelineno-23-16" name="__codelineno-23-16" href="#__codelineno-23-16"></a>// inside rpg_enemy_sonso()
+<a id="__codelineno-23-17" name="__codelineno-23-17" href="#__codelineno-23-17"></a>recruit = new enemy_recruit_sonso()
 </code></pre></div>
 <p>Sparing advances progress with <code>recruit_advance(enemy)</code> (<code>scripts/recruits/recruits.gml:3</code>), called from the spare cutscene in <code>scripts/cutscene_shortcuts/cutscene_shortcuts.gml</code>. Defeating a recruitable enemy calls <code>recruit_lose</code>, after which it can no longer be recruited (<code>recruit_islost</code>).</p>
-<p><strong>Test through the game:</strong> if you added the optional two-cat encounter in <a href="../the-arena/#optional-put-the-two-cat-encounter-on-the-map">Chapter 28</a>, a fresh test playthrough with the recruit constructor already installed has three Sonso individuals to spare: one in the mushroom cave and two in the meeting cave (one map actor starts the latter encounter). Spare all three, not just defeat them. Old victories do not retroactively grant recruit progress. Keep this an optional practice exercise; there is no new recruitment town required.</p>
+<p><strong>Test through the game:</strong> use a fresh file with both recruit constructors installed before any fights. Spare the original Lumo and the patrol Lumo to reach 2/2; spare Sonso in Mushroom Cave to reach 1/1. At a Dark World save crystal open <strong>Recruits</strong> and check that the two species have independent records (the menu displays RECRUITED instead of the completed fraction). In a separate test file, defeat Lumo and spare Sonso: Lumo's LOST status must not prevent Sonso's recruitment. The Recruits list only shows records that have been added, so a species defeated before it was ever spared may simply be absent; use the script check below if you need to verify LOST explicitly. The individual encounter flags still control whether each actor returns to its room. Save and reload a disposable file to verify that the records persist. Old victories do not retroactively grant progress to a new recruit constructor.</p>
+<p><strong>Optional extension:</strong> if you retained the two-cat encounter in <a href="../the-arena/#optional-put-the-two-cat-encounter-on-the-map">Chapter 28</a>, change Sonso's <code>need</code> from 1 to 3 <strong>before starting a fresh test file</strong>. Spare all three Sonso individuals (one in Mushroom Cave and two in the meeting cave). The 3/3 target applies only to that variant; otherwise keep 1. No recruitment town or additional room is required.</p>
 <h3 id="checking-recruit-status-in-scripts">Checking recruit status in scripts<a class="headerlink" href="#checking-recruit-status-in-scripts" title="Permanent link">&para;</a></h3>
 <p>All the recruit functions take an <strong>enemy struct</strong>:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a>var _sonso = new rpg_enemy_sonso();
@@ -3046,6 +3054,7 @@
 <a id="__codelineno-24-5" name="__codelineno-24-5" href="#__codelineno-24-5"></a>}
 <a id="__codelineno-24-6" name="__codelineno-24-6" href="#__codelineno-24-6"></a>var _progress = recruit_get_progress(_sonso);   // how many spares so far
 <a id="__codelineno-24-7" name="__codelineno-24-7" href="#__codelineno-24-7"></a>var _need     = recruit_getneed(_sonso);        // how many it takes
+<a id="__codelineno-24-8" name="__codelineno-24-8" href="#__codelineno-24-8"></a>var _lost     = recruit_islost(_sonso);         // whether recruitment was lost
 </code></pre></div>
 <hr />
 <h2 id="a-checklist-for-a-new-attack">A checklist for a new attack<a class="headerlink" href="#a-checklist-for-a-new-attack" title="Permanent link">&para;</a></h2>
@@ -3075,6 +3084,10 @@
 <tr>
 <td><code>o_actor_sonso</code> → Create</td>
 <td><a href="../../examples/sonso-actor-create.gml">sonso-actor-create.gml</a></td>
+</tr>
+<tr>
+<td><code>rpg_enc_recruits</code> → <code>enemy_recruit_sonso()</code></td>
+<td><a href="../../examples/sonso-recruit.gml">sonso-recruit.gml</a></td>
 </tr>
 <tr>
 <td><code>rpg_enc_enemies</code> → <code>rpg_enemy_sonso()</code></td>
@@ -3120,7 +3133,7 @@
 </table>
 <!-- end-code-zip -->
 
-<p>These are plain-text source snippets, not GameMaker asset packages. Open the files and paste into the named event, instance Creation Code or constructor. Replace only the named constructors inside shared scripts; never overwrite Lumo, Berto or other game content. Keep the artwork, parent, mask, room placement and console picker settings from the chapter. The snapshots are checked against the written instructions, not compiled or play-tested in GameMaker.</p>
+<p>These are plain-text source snippets, not GameMaker asset packages. Open the files and paste into the named event, instance Creation Code or constructor. Add or replace only the named constructors inside shared scripts (one definition of each); never overwrite Lumo, Berto or other game content. The recruit file uses the main-route requirement of one Sonso; if you later choose the optional three-cat recruitment exercise, keep that intentional change. Keep the artwork, parent, mask, room placement and console picker settings from the chapter. The snapshots are checked against the written instructions, not compiled or play-tested in GameMaker.</p>
 <div class="admonition success">
 <p class="admonition-title">Checkpoint — Chapter 29</p>
 <p>Keep Sonso’s curved claws, Chapter 28 arena, three mood attacks and cleanup. Test two consecutive rounds and both FIGHT and peaceful victory in fresh test sessions. Test optional recipes only in isolated practice; remove unfinished variants.</p>

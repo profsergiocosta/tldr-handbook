@@ -3063,7 +3063,7 @@
 </tr>
 </tbody>
 </table>
-<p>Winning against the first Lumo does not defeat this one. This chapter creates a second <strong>instance</strong> of the same actor object, with a different encounter and different flag.</p>
+<p>Winning against the first Lumo does not defeat this one. This chapter creates a second <strong>instance</strong> of the same actor object, with a different encounter and different flag. Both encounters intentionally share <code>enemy_recruit_lumo()</code> from Chapter 15: sparing both individuals on a fresh playthrough completes Lumo's 2/2 recruit record. Defeating either may mark Lumo LOST, but does not affect other species. The room flags above track individual encounters, not recruit progress.</p>
 <h3 id="3b-draw-its-patrol-path">3B — Draw its patrol path<a class="headerlink" href="#3b-draw-its-patrol-path" title="Permanent link">&para;</a></h3>
 <ol>
 <li>In the Asset Browser, right-click the <strong>Paths</strong> group → <strong>Create → Path</strong>. Name the new Path asset <strong><code>path_cave_patrol</code></strong>.</li>
@@ -3174,7 +3174,7 @@
 </ul>
 <div class="admonition note">
 <p class="admonition-title">A patrol path is not a chase boundary</p>
-<p>The path controls idle movement. When the actor detects the player, it ends the path and moves directly toward the leader, respecting normal blocking objects. The engine does not automatically check line of sight or restrict the actor to the western side. The example intentionally tests this patrol first, before the dodge challenge. A dedicated <code>o_trigger_enemy_chase</code> area can restrict a later design, but is not needed for this exercise.</p>
+<p>The path controls idle movement. When the actor detects the player, it ends the path and moves directly toward the leader, respecting normal blocking objects. The engine does not automatically check line of sight or restrict the actor to the western side. Test the patrol first, before the dodge challenge. The patrol can follow you into the lane once both systems are installed; Step 4D tests this combination. A dedicated <code>o_trigger_enemy_chase</code> area can restrict a later design, but is not needed for the basic room layout.</p>
 </div>
 <h2 id="step-4-turn-the-glowing-lane-into-a-dodge-zone">Step 4 — Turn the glowing lane into a dodge zone<a class="headerlink" href="#step-4-turn-the-glowing-lane-into-a-dodge-zone" title="Permanent link">&para;</a></h2>
 <p>Unlike the chase, this challenge does not enter a separate battle. It keeps normal overworld movement and creates a red SOUL on the leader to detect incoming hazards. Three different object types work together:</p>
@@ -3266,30 +3266,34 @@
 </code></pre></div>
 <p>The inherited event sets up the base projectile. We then override the default damage (the parent's default is 60) and introduce our own speed of 3 pixels per game step.</p>
 <p><strong>Event 2 — Step</strong> (Add Event → Step → Step):</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>// Do not leave damaging projectiles behind after the challenge ends.
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>if !(instance_exists(o_dodge_controller) &amp;&amp; o_dodge_controller.dodge_mode) {
-<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>    instance_destroy();
-<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>    exit;
-<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>}
-<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>
-<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>y += spd;
-<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>
-<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>// The lane ends at y = 220. Remove the mote once its 16px sprite is past it.
-<a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a>if y &gt;= 228 {
-<a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a>    instance_destroy();
-<a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a>}
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>// Clear motes outside dodge mode or when a battle begins.
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>if (!(instance_exists(o_dodge_controller) &amp;&amp; o_dodge_controller.dodge_mode)
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>    || instance_exists(o_enc) || instance_exists(o_enc_anim)) {
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>    instance_destroy();
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>    exit;
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>}
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>
+<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>y += spd;
+<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>
+<a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a>// The lane ends at y = 220. Remove the mote once its 16px sprite is past it.
+<a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a>if y &gt;= 228 {
+<a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a>    instance_destroy();
+<a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a>}
 </code></pre></div>
-<p>The room's Y axis increases downward. This moves the mote straight down; no path asset is needed. Once it is fully past the lane, it destroys itself. The first check also clears existing motes when the mode ends.</p>
+<p>The room's Y axis increases downward. This moves the mote straight down; no path asset is needed. Once it is fully past the lane, it destroys itself. The first check also clears existing motes when the mode ends or a battle starts. The spawner in Step 4C uses the same battle exclusion.</p>
 <p><strong>Event 3 — Other → User Events → User Event 1:</strong></p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>// The SOUL can remain visible briefly while dodge mode is fading out.
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>if (instance_exists(o_dodge_controller) &amp;&amp; o_dodge_controller.dodge_mode) {
-<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>    event_inherited();
-<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>}
-<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>else {
-<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>    instance_destroy();
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>// The SOUL can remain visible briefly during a transition.
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>if (instance_exists(o_dodge_controller)
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>    &amp;&amp; o_dodge_controller.dodge_mode
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>    &amp;&amp; !instance_exists(o_enc)
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>    &amp;&amp; !instance_exists(o_enc_anim)) {
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>    event_inherited();
 <a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>}
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>else {
+<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>    instance_destroy();
+<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a>}
 </code></pre></div>
-<p>The engine's <code>o_dodge_soul</code> checks collisions against children of <code>o_dodge_bullet</code> and calls User Event 1. The parent event damages the party and destroys the bullet; our check preserves that behavior only while dodge mode is active. This is <strong>not</strong> a separate Collision event with the player. Without the inherited call, the mote would look correct but do no damage.</p>
+<p>The engine's <code>o_dodge_soul</code> checks collisions against children of <code>o_dodge_bullet</code> and calls User Event 1. The parent event damages the party and destroys the bullet; our check preserves that behavior only while dodge mode is active and no battle is starting or running. This is <strong>not</strong> a separate Collision event with the player. Without the inherited call, the mote would look correct but do no damage.</p>
 <p>You have now defined a projectile asset, but there is still nothing new to drag into the room. The next step creates and places its spawner.</p>
 <h3 id="4c-create-the-object-that-spawns-the-motes">4C — Create the object that spawns the motes<a class="headerlink" href="#4c-create-the-object-that-spawns-the-motes" title="Permanent link">&para;</a></h3>
 <p><strong>Create → Object</strong>, name <strong><code>o_p6_mote_spawner</code></strong>. Leave <strong>Sprite = None</strong> and <strong>Parent = None</strong>, Solid and Persistent unchecked. It is an invisible timer, not a projectile or a trigger.</p>
@@ -3320,6 +3324,8 @@
 <li>Leave the lane. Check that spawning stops, remaining motes disappear and the SOUL fades out. Re-enter and confirm the challenge starts again.</li>
 <li>Return to Glowing Caves and heal at the existing save crystal. The usual battle TP graze mechanic is not part of this overworld system.</li>
 </ol>
+<p><strong>Integration test — keep the patrol alive this time.</strong> Reload a disposable checkpoint from before resolving the patrol (do not use the saved result of the isolated test). Let it notice you, lead it into the glowing lane and deliberately allow contact while a mote is falling. Expect the overworld projectiles to disappear as the encounter begins, and only the battle's own hazards to deal damage. Win or spare the patrol, then leave the lane and enter it again: the SOUL and motes should turn off and on correctly. Check that the original Lumo's individual encounter flag is unchanged. In a peaceful story test in which the original Lumo was also spared, verify Lumo is marked RECRUITED in Recruits at the save crystal (2/2). Do not save debug battles into your story file.</p>
+<p>If the transition behaves differently in your installed engine, test the individual systems again and check the Step/User Event 1 guards and spawner condition before continuing. This combined test needs a real GameMaker run.</p>
 <p>The lane itself is walkable. You do not need to defeat every mote or create a separate encounter. Vary <code>spd</code>, <code>dmg</code> and the alarm interval only after the basic version works.</p>
 <h3 id="overworld-game-over-dodge_gameover">4E — Overworld Game Over (<code>dodge_gameover</code>)<a class="headerlink" href="#overworld-game-over-dodge_gameover" title="Permanent link">&para;</a></h3>
 <p>An overworld hazard attacks the party, not just its leader. The defeat condition is every active party member at 1 HP or less; as long as another member has more than 1 HP, a downed member is held at 1 HP. The engine's <code>dodge_gameover()</code> transitions to the game-over room. Your save and CONTINUE work as described in <a href="../../your-game/game-over-and-export/">Game over, and exporting the game</a>.</p>
@@ -3382,7 +3388,7 @@
 <p>For a custom prop that should darken during dodge mode, use <code>draw_self()</code> followed by <code>dodge_darken_self()</code> in its Draw event. The floor artwork does not need a Draw event.</p>
 <div class="admonition success">
 <p class="admonition-title">Checkpoint — Chapter 19</p>
-<p>Cross the corridor in both directions. Trigger the patrol's encounter, win/spare it, verify that original Lumo still has independent memory, and confirm the red SOUL/damage only functions in the dodge zone.</p>
+<p>Cross the corridor in both directions. Trigger the patrol's encounter, win/spare it, verify that original Lumo still has independent memory, and confirm the red SOUL/damage only functions in the dodge zone. Repeat from before the patrol battle and check the transition into and out of an encounter inside the lane.</p>
 <p>Once this passes, <a href="../../getting-started/installation/#saving-your-progress">save a progress checkpoint</a>.</p>
 </div>
 <h2 id="next">Next<a class="headerlink" href="#next" title="Permanent link">&para;</a></h2>

@@ -3403,7 +3403,7 @@ other.</p>
 </table>
 <hr />
 <h3 id="complete-sonso-code-end-of-step-10">Complete Sonso code (end of Step 10)<a class="headerlink" href="#complete-sonso-code-end-of-step-10" title="Permanent link">&para;</a></h3>
-<p>If you have lost track of the incremental changes, these copies consolidate Steps 2–10, without the temporary DEBUG ACT. Create the assets described in Step 1 and Step 8 first. Replace <strong>only Sonso's constructor</strong> in each shared script: leave Lumo and all other functions intact. In the turn object, replace the contents of the four named events. Do not add User Event 2 yet.</p>
+<p>If you have lost track of the incremental changes, these copies consolidate Steps 2–10, without the temporary DEBUG ACT. Create the assets described in Step 1 and Step 8 first. Add or replace <strong>only the named Sonso constructors</strong> in each shared script: leave Lumo and all other functions intact. In the turn object, replace the contents of the four named events. Do not add User Event 2 yet.</p>
 <table>
 <thead>
 <tr>
@@ -3412,6 +3412,10 @@ other.</p>
 </tr>
 </thead>
 <tbody>
+<tr>
+<td><code>rpg_enc_recruits</code> → <code>enemy_recruit_sonso()</code></td>
+<td><a href="../../examples/sonso-recruit.gml">sonso-recruit.gml</a></td>
+</tr>
 <tr>
 <td>Script <code>rpg_enc_enemies</code></td>
 <td><a href="../../examples/sonso-enemy.gml"><code>rpg_enemy_sonso()</code></a></td>
@@ -3634,6 +3638,10 @@ finished.</strong> Rooms come last.</p>
 <td><a href="../../examples/sonso-actor-create.gml">sonso-actor-create.gml</a></td>
 </tr>
 <tr>
+<td><code>rpg_enc_recruits</code> → <code>enemy_recruit_sonso()</code></td>
+<td><a href="../../examples/sonso-recruit.gml">sonso-recruit.gml</a></td>
+</tr>
+<tr>
 <td><code>rpg_enc_enemies</code> → <code>rpg_enemy_sonso()</code></td>
 <td><a href="../../examples/sonso-enemy.gml">sonso-enemy.gml</a></td>
 </tr>
@@ -3665,7 +3673,7 @@ finished.</strong> Rooms come last.</p>
 </table>
 <!-- end-code-zip -->
 
-<p>These are plain-text source snippets, not GameMaker asset packages. Open the files and paste into the named event, instance Creation Code or constructor. Replace only the named constructors inside shared scripts; never overwrite Lumo, Berto or other game content. Keep the artwork, parent, mask, room placement and console picker settings from the chapter. The snapshots are checked against the written instructions, not compiled or play-tested in GameMaker.</p>
+<p>These are plain-text source snippets, not GameMaker asset packages. Open the files and paste into the named event, instance Creation Code or constructor. Add or replace only the named constructors inside shared scripts (one definition of each); never overwrite Lumo, Berto or other game content. The recruit file uses the main-route requirement of one Sonso; if you later choose the optional three-cat recruitment exercise, keep that intentional change. Keep the artwork, parent, mask, room placement and console picker settings from the chapter. The snapshots are checked against the written instructions, not compiled or play-tested in GameMaker.</p>
 <div class="admonition success">
 <p class="admonition-title">Checkpoint — Chapter 27</p>
 <p>Test each mood's attack in separate rounds. Confirm the blue/orange rules, clean-up between rounds and the map encounter. Remove temporary debug ACTs/test exaggerations before moving on. Lumo must still behave normally.</p>
