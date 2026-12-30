@@ -1,7 +1,7 @@
 # Items and equipment
 
 !!! info "Before you begin"
-    Keep Berto's `rpg_items` and current inventory. The sanctuary is accessible; append items rather than replacing the existing weapon, armour and spell.
+    Keep Berto's `rpg_items` and current inventory. The mushroom cave is accessible; append items rather than replacing the existing weapon, armour and spell.
 
 In tlDR Engine, all items (snacks, key items, swords, defensive ribbons and magic spells) inherit from a single structure: the **`item()` constructor** (`scripts/item/item.gml`). Each kind has its own child to start from: `item_consumable()` for snacks, `item_weapon()` and `item_armor()` for equipment, `item_spell()` for spells. Items can be used from the overworld pause menu, selected during turn-based combat, equipped by specific party members, bought/sold in shops, or discovered inside chests.
 
@@ -198,15 +198,17 @@ The character has one weapon slot and two armor slots (`weapon`, `armor1`, `armo
 
 ### Step 4 — Place a treasure chest in your room (`o_ow_chest`)
 
-1. Open the sanctuary (`room_sanctuary`) in the GameMaker Room Editor.
-2. Select the **`Instances`** layer (depth `300`).
-3. Place an instance of **`o_ow_chest`** at (180, 260), away from the altar and the return passage.
+1. Open the existing mushroom cave (`room_dark_glowcave`) in the GameMaker Room Editor.
+2. Select the **`Instances`** layer; keep its existing depth.
+3. Place a new **`o_ow_chest`** at **(60, 180)**, away from both passages and the Sonso instance. Keep the existing cave objects (including any earlier chest in the meeting cave) unchanged.
 4. In the Inspector, open its **Variable Definitions**:
    - Set **`item_inside`** to your struct instantiation:
      ```gml
      new item_star_candy()
      ```
    - An `o_ow_chest` holds one item. For anything else (money, a cutscene), set `open_override` to a function in the Creation Code — it is called instead of the normal opening (`objects/o_ow_chest/Create_0.gml`).
+
+![The mushroom cave plan reserves the lower-left position (60, 180) for the new chest.](../images/battle-system/preview/sonso-cave-plan.svg)
 
 `o_ow_chest` handles everything automatically (`objects/o_ow_chest/`):
 - Plays the opening sound (`snd_locker`) and shakes the screen.
@@ -276,8 +278,8 @@ Spells are items too, but they inherit from `item_spell()` and their `use` funct
 | Chest resets to closed every time you enter the room | Chest ID memory was overwritten or not saved properly |
 
 
-!!! success "Checkpoint — Chapter 31"
-    Open a chest in the sanctuary, verify the reward in the menu, test healing from a reduced-HP state, equip the new weapon, and check that a second interaction does not grant a duplicate. Save and reload to test inventory persistence.
+!!! success "Checkpoint — Chapter 30"
+    Open the new chest in the mushroom cave, verify the reward in the menu, test healing from a reduced-HP state, equip the new weapon, and check that a second interaction does not grant a duplicate. Save and reload to test inventory persistence.
 
     Once this passes, [save a progress checkpoint](../getting-started/installation.md#saving-your-progress).
 

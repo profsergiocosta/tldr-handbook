@@ -9,7 +9,7 @@ Beyond the Corridor of Lights, an old gate blocks the party. A nearby switch ope
 
 ## Why build a shortcut?
 
-The first time through these caves, the player follows the long route: climbing the cliff, crossing the corridor and opening the gate. Once the gate is open, the shortcut doors connect the Forgotten Gate directly to the familiar save room. From then on, the party can return in either direction without repeating those challenges. This completes a loop through the caves: the right arch of Forgotten Gate is the shortcut itself, not an unfinished passage to a fifth cave. Chapter 21 takes place back in Glowing Caves; [Chapter 25](light-and-dark-world.md) later adds a separate portal on the eastern floor to return to the Light World.
+The first time through these caves, the player follows the long route: climbing the cliff, crossing the corridor and opening the gate. Once the gate is open, the shortcut doors connect the Forgotten Gate directly to the familiar save room. From then on, the party can return in either direction without repeating those challenges. This completes a loop through the caves: the right arch of Forgotten Gate is the shortcut itself, not an unfinished passage to a fifth cave. Chapter 21 takes place back in Glowing Caves; [Chapter 24](light-and-dark-world.md) later adds a separate portal on the eastern floor to return to the Light World.
 
 | Exit from Forgotten Gate | How to use it | Destination |
 |---|---|---|

@@ -10,7 +10,7 @@ Part 3 continues **Beyond the Door**, the game you built in Part 2. We will exte
 *In this chapter, connect Glowing Caves to Crystal Cliff and learn how to climb. Later chapters extend the route.*
 
 !!! note "Testing scope"
-    Keep your working Part 2 project and make a backup. The original rooms, Berto, Lumo, inventory, and save system stay in place. These chapters form the main route to the Light World in Chapter 25 and are checked against the engine source, but the new room layouts have not yet been play-tested in GameMaker. Use each test before moving on. If you followed the export chapter, the console remains available when running from the editor (see [Step 6](../your-game/game-over-and-export.md#step-6-the-console-only-while-you-build)).
+    Keep your working Part 2 project and make a backup. The original rooms, Berto, Lumo, inventory, and save system stay in place. These chapters form the main route to the Light World in Chapter 24 and are checked against the engine source, but the new room layouts have not yet been play-tested in GameMaker. Use each test before moving on. If you followed the export chapter, the console remains available when running from the editor (see [Step 6](../your-game/game-over-and-export.md#step-6-the-console-only-while-you-build)).
 
 ## Step 1 — Import the Crystal Cliff artwork
 

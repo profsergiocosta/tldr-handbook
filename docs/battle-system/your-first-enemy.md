@@ -1,7 +1,7 @@
 # Building a second enemy: Sonso { #your-first-enemy }
 
 !!! info "Before you begin"
-    Use the existing working Lumo scripts and the sanctuary. Create Sonso's actor before referring to it. Append both constructors and preserve the existing debug-picker entries.
+    Use the existing working Lumo scripts and the mushroom cave (`room_dark_glowcave`) from Chapter 15. The sanctuary is not needed. Create Sonso's actor before referring to it. Append both constructors and preserve the existing debug-picker entries.
 
 After Lumo, build a more expressive fight, in seven steps. The enemy gets a sheet,
 an encounter, a voice and the ACTs that make him a puzzle;
@@ -18,11 +18,9 @@ ACTs in [What kind of game is this](../getting-started/what-kind-of-game.md).
 
 ## What we are building
 
-In [The sanctuary](../overworld/your-first-room.md), we built a quiet sanctuary
-with an altar and a glowing prophecy mural. Now let us give it a guardian:
-**SONSO**, a stray cat who decided the sanctuary belongs to him.
+Return to the mushroom cave from [The first fight](../your-game/the-first-fight.md), where Lumo first met the party. After Lumo's encounter is resolved, a new visitor appears: **SONSO**, a stray cat who decided the cave belongs to him.
 
-He is not a monster. He is a cat guarding the sacred altar — and the design joke
+He is not a monster. He is a cat guarding his favourite patch of mushrooms — and the design joke
 is that **the obvious button is the wrong one**. The player will try to `Call`
 the cat ("here, kitty"), because that is what you do with a cat. Sonso will turn
 his back, offended, and attack harder.
@@ -70,7 +68,7 @@ Create the actor first, append the enemy constructor below, add the encounter co
 
 ### Create the actor object: `o_actor_sonso`
 
-Create the actor **before** writing the enemy constructor that references it. If a script names an object or sprite that does not exist in the Asset Browser yet, the compiler may fail even if the function has never been called. For this first pass the attack uses the existing `o_turn_default`; do not reference `o_turn_sonso` until you create it in [Chapter 28, Step 8](the-enemys-attack.md#step-8-his-own-turn-object). Every enemy needs an actor representation in the world and battle. By creating a dedicated object inheriting from `o_actor_e`, your custom enemy stays cleanly decoupled from engine files and always has a valid sprite from birth:
+Create the actor **before** writing the enemy constructor that references it. If a script names an object or sprite that does not exist in the Asset Browser yet, the compiler may fail even if the function has never been called. For this first pass the attack uses the existing `o_turn_default`; do not reference `o_turn_sonso` until you create it in [Chapter 27, Step 8](the-enemys-attack.md#step-8-his-own-turn-object). Every enemy needs an actor representation in the world and battle. By creating a dedicated object inheriting from `o_actor_e`, your custom enemy stays cleanly decoupled from engine files and always has a valid sprite from birth:
 
 1. In the **Asset Browser** (on the right-hand side), right-click **Objects** → **Create** → **Object**.
 2. Name it **`o_actor_sonso`** and press ++enter++.
@@ -193,7 +191,7 @@ function rpg_enc_set_sonso() : enc_set() constructor {
 
     enemies = [ new rpg_enemy_sonso() ]     // note the `new`
 
-    flavor = "* A cat is blocking the sanctuary altar."
+    flavor = "* A cat has claimed the mushroom cave."
 
     enemies_pos = [ [0, 0, true] ]          // [x, y, relative to default spot]
     bgm = mus_battle
@@ -281,7 +279,7 @@ enemy is simply not there.
 
 ## Step 5 — Run it
 
-1. Press ++f5++, select your chapter and an unused test file, and use Room Select to reach the DARK sanctuary. Add Berto using Party Select if needed.
+1. Press ++f5++, select your chapter and an unused test file, and use Room Select to reach the DARK mushroom cave (`room_dark_glowcave`). Add Berto using Party Select if needed.
 2. When the game window has focus, **hold ++tab++**. The `tab+` box appears
    top-left.
 3. Still holding ++tab++, **hold ++e++** until the little bar fills.
@@ -291,7 +289,7 @@ enemy is simply not there.
 The fight opens immediately. You should see the cat and the five-button menu. After confirming actions, look for the "* Meow." bubble and a black box with one stationary bullet.
 
 **This loop is how you will work for the rest of this chapter and the next:** edit →
-++f5++ → ++tab++ + ++e++ → pick the cat. **Do not place the actor in the sanctuary until Step 11.**
+++f5++ → ++tab++ + ++e++ → pick the cat. **Do not place the actor in the room until Step 11.**
 
 ### If it did not work
 
@@ -364,12 +362,12 @@ The encounter's `flavor` can react too. Back in `rpg_enc_sets`, replace the
 ```gml
     flavor = function() {
         if o_enc.turn_count == 0
-            return "* A cat is blocking the sanctuary altar."
+            return "* A cat has claimed the mushroom cave."
 
         switch o_enc.encounter_data.enemies[0].mood {
-            case "annoyed": return "* The sanctuary air is tense. And furry."
-            case "curious": return "* Sonso approaches from the altar steps."
-            default:        return "* The altar smells faintly of catnip."
+            case "annoyed": return "* The cave air is tense. And furry."
+            case "curious": return "* Sonso approaches from the mushrooms."
+            default:        return "* The cave smells faintly of catnip."
         }
     }
 ```
@@ -551,7 +549,7 @@ the **SPARE** button lights up. Spare him — the cat should switch to
 ---
 
 
-!!! success "Checkpoint — Chapter 27"
+!!! success "Checkpoint — Chapter 26"
     Start Sonso through Encounter Select in a DARK room. Test Call, Ignore and MERCY; verify a Lumo encounter can still be started on a fresh test file. The next chapter adds Sonso's attack and map actor.
 
     Once this passes, [save a progress checkpoint](../getting-started/installation.md#saving-your-progress).
@@ -560,5 +558,5 @@ the **SPARE** button lights up. Spare him — the cat should switch to
 
 Sonso talks, reacts to Call and Ignore, and can be spared, but he still attacks with
 one stationary bullet. [The enemy's attack](the-enemys-attack.md) gives him his own
-turn object, a bullet pattern for each mood, and a place in the sanctuary. Its end
+turn object, a bullet pattern for each mood, and a place in the mushroom cave. Its end
 has a table of common problems for both chapters.

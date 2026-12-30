@@ -6,7 +6,7 @@
 Direct continuation of [Building Sonso](your-first-enemy.md). There, Sonso got a
 sheet, an encounter, a voice and three ACTs, but he still attacks with one stationary
 bullet. This chapter gives him claws: his own turn object (step 8), a bullet pattern
-for each mood (step 9), some polish (step 10), and finally a place in the sanctuary
+for each mood (step 9), some polish (step 10), and finally a place in the mushroom cave
 (step 11). The steps keep their numbers from the previous chapter, so a reference such
 as "step 4" means that chapter's step 4.
 
@@ -430,7 +430,7 @@ What to watch for **after that hit**:
 | A TIRED icon (`spr_ui_enc_tiredmark`) appears next to the name | same |
 | The status now reads `(Tired)` | same |
 | The line becomes "Sonso hisses. His ears are flat." | the speech bubble |
-| The flavor becomes "The sanctuary air is tense. And furry." | above the menu |
+| The flavor becomes "The cave air is tense. And furry." | above the menu |
 | The attack becomes the **Hiss** | the dodging phase |
 
 If the name does not change colour, `ev_hurt` did not run: put
@@ -495,60 +495,61 @@ Open the files as plain text and copy into the corresponding GameMaker editors; 
 
 ## Step 11 — Putting the cat in the world
 
-Only now is it worth returning to **`room_sanctuary`**, the room we built in
-[The sanctuary](../overworld/your-first-room.md). There are three ways to start
-Sonso’s encounter from the world or code.
+Return to **`room_dark_glowcave`**, the existing mushroom cave from [Chapter 15](../your-game/the-first-fight.md). Keep its two warps, both landing markers, and Lumo's original instance. Sonso appears on a **later visit**, only after Lumo's fight has been resolved. No new room is required.
 
 ![Actor contact, room trigger and direct script or debug picker each start the same encounter definition](../images/battle-system/preview/encounter-entry.svg)
 
 ### A. From an actor on the map (the canonical way)
 
-In the **Asset Browser** → **Rooms**, double-click **`room_sanctuary`** to open
-the Room Editor:
-
-1. In the layer panel, select the **`Instances`** layer (depth `300`).
-2. Find **`o_actor_sonso`** in the Asset Browser and drag it into the central aisle
-   at `(320, 240)` — guarding the path to the prophecy altar. (Because we assigned `spr_ex_e_tasque` when creating the object in Step 1, it already appears as the cat!).
-3. In the instance inspector, open **Variable Definitions** and configure:
-   - **`encounter`**: `new rpg_enc_set_sonso()`
-   - **`enable_chasing`**: `true` (optional: the cat rushes the party when Kris
-     approaches)
-   - **`chase_dist`**: `60`
-
-Touching the cat starts the fight. A bonus of this route: the actor on the map
-**is reused** as the battle enemy (`o_enc_anim/Alarm_4.gml` tries `actor_find`
-before creating a new one), so the transition into combat is seamless (and thanks to `s_intro = spr_ex_e_tasque_hurt` configured in Step 1, Sonso flashes his startled pose right as Kris touches him!).
-
-### B. From an altar trigger
-
-If you prefer an ambush when approaching the prophecy mural:
-
-1. In **`room_sanctuary`**, drag an **`o_trigger`** across the walkway at
-   `(250, 210)`.
-2. With it selected, click **Instance Creation Code** in the inspector — a small
-   code window opens. Enter:
+First, in the existing `rpg_enc_set_sonso()` constructor in `rpg_enc_sets`, add this field before its closing brace:
 
 ```gml
-trigger_code = function() {
-    enc_start(new rpg_enc_set_sonso())
-}
+    ev_win = function() {
+        memory_set("dark_world", "sonso_met", true)
+    }
+```
 
-trigger_exit_code = function() {
-    triggered = false     // re-arm when the player leaves the area
+As with Lumo, this remembers both a successful SPARE and a victory by FIGHT. The earlier complete source example builds the fight; this is the extra field that connects it to world progress. Test-only victories also write that flag to the active save state, so use an unused test slot and do not save a debug victory if you want to test the overworld encounter.
+
+1. Open **`room_dark_glowcave`** in the Room Editor.
+2. Select the **Instances** layer. Place one **`o_actor_sonso`** at **(220, 160)**. Leave the two upper passages and their markers untouched.
+3. Open its **Variables** and set `encounter` = `new rpg_enc_set_sonso()`, `enable_chasing` = `true`. Leave `chase_dist` undefined for now, so the cat waits to be touched. Set `chase_dist = 60` later if you want him to chase the party.
+4. In this **placed instance's Creation Code**, not in the actor object's Create event, enter:
+
+```gml
+if !memory_get("dark_world", "lumo_met") ||
+   memory_get("dark_world", "sonso_met") {
+    instance_destroy()
+    exit
 }
 ```
 
-The code is the easy part. What usually makes a trigger "not work" are the
-[three things about triggers](../overworld/your-first-room.md#three-things-about-triggers):
-stretch it, re-arm it, and let go of ++tab++. Re-arming matters most here: when the
-fight ends, the party returns to where it started, **standing on the trigger**, and
-without `trigger_exit_code` it never fires again until the room reloads.
+![Mushroom cave placement: the existing Lumo instance and the new Sonso are in separate locations; only one is present according to the flags. The future chest location is reserved.](../images/battle-system/preview/sonso-cave-plan.svg)
 
-!!! info "When NOT to re-arm"
-    Omitting `trigger_exit_code` only makes the trigger one-shot for the current visit.
-    It is recreated on the next room entry. To keep an enemy defeated, use a
-    memory flag in the encounter's `ev_win` and check it before starting, exactly as
-    [Lumo](../your-game/the-first-fight.md#step-6-staying-beaten) does.
+Touching Sonso starts the fight. The actor on the map is reused as the battle enemy (`objects/o_enc_anim/Alarm_4.gml` tries `actor_find` before creating a new one). His `s_intro` from Step 1 supplies the startled pose.
+
+**Test the story route:** start a fresh test file, resolve Lumo, leave the mushroom cave and return. Sonso should now be waiting. Defeat or spare him, return to the room and confirm he is absent. The original warp to Glowing Caves still works. Save and reload to check that the two memory flags persist.
+
+### B. From a room trigger (alternative practice) { #b-from-an-altar-trigger }
+
+If you prefer an ambush, try this as a separate temporary exercise in a test copy, **instead of** placing Sonso as an actor. Do not leave both encounter starters in the finished game.
+
+1. In `room_dark_glowcave`, select **Instances** and drag in an **`o_trigger`** at **(140, 140)**. Set scale X = 2, Y = 1.
+2. Open the placed trigger's **Instance Creation Code**:
+
+```gml
+trigger_code = function() {
+    if memory_get("dark_world", "lumo_met") &&
+       !memory_get("dark_world", "sonso_met")
+        enc_start(new rpg_enc_set_sonso())
+}
+
+trigger_exit_code = function() {
+    triggered = false
+}
+```
+
+The rectangle is the trigger's activation region. Walk into it without holding ++tab++. Clearing `triggered` on exit allows it to detect another entry, but the victory flag now prevents another fight after Sonso has been resolved. The party may finish the fight standing on the trigger; walk off it before trying it again. Remove the temporary trigger after testing and keep the actor route for this book.
 
 ### C. From code, anywhere
 
@@ -566,7 +567,7 @@ fight (`scripts/enc_scripts/enc_scripts.gml:157`).
 !!! tip "You can leave the console entry in"
     Nothing forces you to remove `rpg_enc_set_sonso` from `o_dev_encselect`'s
     `item_list` once the cat is in a room. Keeping it there means you can always
-    jump straight into the fight to test a change, without walking to the altar.
+    jump straight into the fight to test a change, without walking through the cave.
 
 ---
 
@@ -621,7 +622,7 @@ finished.** Rooms come last.
 
 Next: [The arena](the-arena.md), where the box itself joins the performance.
 
-!!! success "Checkpoint — Chapter 28"
+!!! success "Checkpoint — Chapter 27"
     Test each mood's attack in separate rounds. Confirm the blue/orange rules, clean-up between rounds and the map encounter. Remove temporary debug ACTs/test exaggerations before moving on. Lumo must still behave normally.
 
     Once this passes, [save a progress checkpoint](../getting-started/installation.md#saving-your-progress).

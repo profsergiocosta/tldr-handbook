@@ -1,7 +1,7 @@
 # Shops and vendors
 
 !!! info "Before you begin"
-    The custom items from Chapter 31 compile. Use the sanctuary storefront position and numbered return marker; preserve its marker 0 for cave travel.
+    The custom items from Chapter 30 compile. Return to Glowing Caves (`room_dark_rest`) with the lighting from Chapter 21. Keep its existing passages, save crystal, pool and shortcut. Use a separate return marker for the shop.
 
 A shop is a place where players exchange their in-game money (Dark Dollars, D$) for items. Selling exchanges owned items back for money; talking does not normally change money or inventory. A shopkeeper can also be a character who reveals information about the world.
 
@@ -36,7 +36,7 @@ GameMaker provides the room transitions, instances and structs. The catalog, sto
 
 ## Tutorial: Your first shop in 5 steps
 
-Let's build a custom vendor — the **Starlight Cafe** — complete with items for sale, stock limits, conversational topics, and an overworld storefront.
+Let's build a custom vendor — the **Starlight Cafe** — in Glowing Caves, as a Dark World counterpart to the friendly baker from Chapter 24. The engine's built-in shops work with Dark Dollars and the Dark World inventories; the bakery remains a dialogue NPC in the Light World. Reuse the baker artwork for this first shop.
 
 ---
 
@@ -150,13 +150,13 @@ The `shop_option_talk` constructor takes an array of `__shop_talk_option(title, 
                 "* This cafe was built from fallen stardust long ago.",
                 "* Travelers from all over the Dark World rest here."
             ]),
-            new __shop_talk_option("The Dark Fountain", [
-                "* The towering fountain to the east?",
-                "* It gives our world form... but beware the shadows near it."
+            new __shop_talk_option("The way home", [
+                "* The portal beyond Forgotten Gate?",
+                "* It leads back to your world. The shortcut makes the return simpler."
             ]),
             new __shop_talk_option("Your friends", [
                 "* That adventurer Berto looks determined!",
-                "* Make sure she gets plenty of snacks."
+                "* Make sure he gets plenty of snacks."
             ])
         ], function(context) {
             return "* What would you like to chat about?";
@@ -177,13 +177,13 @@ The `shop_option_talk` constructor takes an array of `__shop_talk_option(title, 
 
 Now let's place a shopkeeper NPC or stall in your overworld room that opens the shop:
 
-1. Create a new Object named `o_starlight_vendor`, with Parent `o_ow_npc` and Sprite `spr_ex_ow_npc_swatch` (or your own NPC sprite). Do not modify the parent.
-2. In `room_sanctuary`, place the vendor on Instances at (480, 360).
+1. Create a new Object named `o_starlight_vendor`, with Parent `o_ow_npc` and Sprite `spr_bakery_vendor` (already imported in Chapter 24; or your own NPC sprite). Do not modify the parent.
+2. In **`room_dark_rest`**, place the vendor on **Instances** at **(200, 120)**. Turn off grid snapping or enter the coordinates directly. Do not move the save crystal at (160, 120), the pool or the shortcut door.
 3. In its **Instance Creation Code**, write:
 
 ```gml
 // Instance Creation Code of the shop NPC
-return_marker = 1; // ID of the o_dev_marker_land where Kris spawns upon exiting
+return_marker = 3; // ID of the o_dev_marker_land where Kris spawns upon exiting
 
 interaction_code = function() {
     // Launch full shop room
@@ -191,7 +191,9 @@ interaction_code = function() {
 };
 ```
 
-Place an **`o_dev_marker_land`** in `room_sanctuary` on Instances at (480, 400), below the vendor and above the bottom wall. Set its `m_id = 1` (match `return_marker` in the code); the room already uses marker 0 for the cave entrance. It is a landing location, not an NPC or an exit trigger.
+Place an **`o_dev_marker_land`** in `room_dark_rest` on **Instances** at **(200, 150)**, below the vendor. Set its **`m_id = 3`** (match `return_marker` in the code). Keep markers 0 and 1 for cave travel; reserve marker 2 and the central bottom passage for the final sanctuary workshop. It is a landing location, not an NPC or an exit trigger.
+
+![Glowing Caves shop plan with the existing room objects and the new vendor and marker 3.](../images/systems/preview/rest-shop-plan.svg)
 
 ![The full store moves to room_shop and uses the original room and marker ID to return; the overlay never changes rooms](../images/systems/preview/shop-return-marker.svg)
 
@@ -228,7 +230,7 @@ Run your game (`F5`) and test your new shop:
 - [ ] With 450 D$ or more and a free slot in the shared weapon inventory, buying the sword adds one weapon, deducts 450 D$ and shows SOLD OUT. Closing and reopening this store does not reset its stock.
 - [ ] Attempting to buy an in-stock item without enough money displays the custom `NOT_ENOUGH` message without removing money. Test full consumable bag with room in storage, then full bag and storage.
 - [ ] The **SELL** menu lists the categories and selling a candy credits 40 D$ and removes it. The TALK menu displays your 3 topics and renders the formatted dialogue.
-- [ ] Selecting **EXIT** returns the party to `o_dev_marker_land` in the overworld.
+- [ ] Selecting **EXIT** returns the party to marker 3 at (200, 150) in Glowing Caves, not the cave entrance or the player marker.
 
 ---
 
@@ -273,11 +275,11 @@ The `flavor_prefix` link is used for the greeting and small-talk sidebar. For ot
 | Portrait cycles even when silent | Set `image_speed = 0` when manually controlling `image_index` |
 
 
-!!! success "Checkpoint — Chapter 32"
+!!! success "Checkpoint — Chapter 31"
     Buy and sell a test item, check the balance and stock, Talk and Exit; verify the vendor returns the party to its designated marker. Test the overlay separately. Replay the complete game, save and export a new build.
 
     Once this passes, [save a progress checkpoint](../getting-started/installation.md#saving-your-progress).
 
 ## Next
 
-Play the complete game from an unused save slot and export an updated build using [Game over and exporting](../your-game/game-over-and-export.md#step-8-making-the-executable). Experiment with the Reference and appendices as you create your own areas.
+Play the complete game from an unused save slot and export an updated build using [Game over and exporting](../your-game/game-over-and-export.md#step-8-making-the-executable). Then, if you want to combine the skills from the whole book in a larger location, continue to the [final workshop: The sanctuary](../overworld/your-first-room.md).

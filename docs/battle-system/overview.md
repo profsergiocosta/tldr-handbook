@@ -1,7 +1,7 @@
 # How a fight works
 
 !!! info "Before you begin"
-    Keep the same *Beyond the Door* project. You need Lumo's complete fight from [Chapter 15](../your-game/the-first-fight.md), including the **Check**, **Wave** and **Hum** ACTs, and Kris and Berto in the party. The sanctuary is not needed. If you finished Chapter 25 in the Light World, return to the caves before testing combat.
+    Keep the same *Beyond the Door* project. You need Lumo's complete fight from [Chapter 15](../your-game/the-first-fight.md), including the **Check**, **Wave** and **Hum** ACTs, and Kris and Berto in the party. The sanctuary is not needed. If you finished Chapter 24 in the Light World, return to the caves before testing combat.
 
 You have already made a fight. Now we will use that same fight to understand its implementation, and make two small improvements that remain in the game:
 
@@ -265,7 +265,7 @@ if place_meeting(x, y, o_enc_bullet) {
 }
 ```
 
-So **User Event 0 on `o_enc_bullet` is the hit event**. That is where the engine checks the colour rule, applies invincibility frames and deals damage. The single red soul represents the whole party: check the HP of the character whose target indicator you saw. While invincible, a contact does not cause another hit. Chapter 28 will introduce the coloured patterns; Lumo's existing spores are SOLID.
+So **User Event 0 on `o_enc_bullet` is the hit event**. That is where the engine checks the colour rule, applies invincibility frames and deals damage. The single red soul represents the whole party: check the HP of the character whose target indicator you saw. While invincible, a contact does not cause another hit. Chapter 27 will introduce the coloured patterns; Lumo's existing spores are SOLID.
 
 ## Graze
 
@@ -372,7 +372,7 @@ if !is_undefined(timer_end) && timer > timer_end
 - [The arena](the-arena.md) — make the box part of the performance.
 - [Reference](../reference/enemy-struct.md) — the field tables.
 
-!!! success "Checkpoint — Chapter 26"
+!!! success "Checkpoint — Chapter 25"
     Complete the three-round Wave → Hum → SPARE exercise in a test session. Check that the menu text changes, the target indicator appears, and the round trace confirms the event order. Try one graze. Remove the temporary diagnostic hooks, keep the two encounter improvements, and return to your real save without recording the practice rewards.
 
     No new room or sprite was needed. These edits were checked against the engine source, but the new encounter feedback and trace still need a GameMaker play-through. [Save a progress checkpoint](../getting-started/installation.md#saving-your-progress) for the project files.

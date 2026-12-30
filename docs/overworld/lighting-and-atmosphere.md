@@ -266,4 +266,4 @@ Return to [the game over and export chapter](../your-game/game-over-and-export.m
 
 ## Next
 
-Continue to [A larger room: the sanctuary](your-first-room.md) in Part 4 when you are ready to learn tile layers, NPCs, camera movement and larger rooms. Keep the existing game intact; the central bottom path in Glowing Caves remains free for that workshop.
+Continue to [NPCs and advanced dialogue](npcs-and-dialogue.md): improve the conversation with Grandma in the living room. Keep the central bottom path in Glowing Caves free for the [final sanctuary workshop](your-first-room.md) in Chapter 32.

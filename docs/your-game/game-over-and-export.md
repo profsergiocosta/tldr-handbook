@@ -599,4 +599,4 @@ as a bug in this chapter and please tell me.
 
 ## Next
 
-The first playable version is ready. Continue to [Climbing and traversal](../overworld/climbing.md) to expand the caves along the main route. You will return to the Light World through Forgotten Gate in [Chapter 25](../overworld/light-and-dark-world.md). Keep the exported version and a Git checkpoint.
+The first playable version is ready. Continue to [Climbing and traversal](../overworld/climbing.md) to expand the caves along the main route. You will return to the Light World through Forgotten Gate in [Chapter 24](../overworld/light-and-dark-world.md). Keep the exported version and a Git checkpoint.

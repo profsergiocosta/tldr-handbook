@@ -1,7 +1,7 @@
 # NPCs and advanced dialogue
 
 !!! info "Before you begin"
-    Keep the game completed in Part 2. This chapter uses **Grandma in the living room** from [Chapter 8](../your-game/leaving-home.md#step-5-grandma), and keeps the front door from [Chapter 9](../your-game/the-fall.md). The exercise modifies only the house. Complete Part 3 for the main route in Chapter 25; the sanctuary from Chapter 22 is not required here. Back up your project and use a fresh test save: an existing save that already has the house key will correctly skip the new choice.
+    Keep the game completed in Part 2. This chapter uses **Grandma in the living room** from [Chapter 8](../your-game/leaving-home.md#step-5-grandma), and keeps the front door from [Chapter 9](../your-game/the-fall.md). The exercise modifies only the house. Complete Part 3 for the main route in Chapter 24; the sanctuary from Chapter 32 is not required here. Back up your project and use a fresh test save: an existing save that already has the house key will correctly skip the new choice.
 
 In the original version of *Beyond the Door*, Grandma gives Kris the house key as soon as they speak. Now she will ask whether Kris wants to buy bread. Accepting gives the key; refusing leaves the front door locked and lets the player ask again.
 
@@ -67,7 +67,7 @@ method_call(interaction_code, interaction_args)
 
 So the pattern is always the same: **place the instance, fill in `interaction_code` in its Instance Creation Code.**
 
-Grandma is an `o_ow_npc`, which belongs to the first family. She changes frames while speaking but remains seated. An `o_actor_interactable` has the actor movement system and can face different directions if its sprite data is configured. Do not change Grandma's parent: she does not need actor movement. Berto's meeting in [Chapter 24](cutscenes.md) demonstrates the difference between animating a stationary NPC and moving an actor.
+Grandma is an `o_ow_npc`, which belongs to the first family. She changes frames while speaking but remains seated. An `o_actor_interactable` has the actor movement system and can face different directions if its sprite data is configured. Do not change Grandma's parent: she does not need actor movement. Berto's meeting in [Chapter 23](cutscenes.md) demonstrates the difference between animating a stationary NPC and moving an actor.
 
 ## A sign
 
@@ -249,7 +249,7 @@ Using the wrong one is a classic bug: `dialogue_start()` inside a battle opens t
 
 ## Environmental text: the prophecy mural (`o_ow_prophecy`)
 
-Murals and sacred inscriptions use **`o_ow_prophecy`**, which draws glowing text over a picture instead of in a dialogue box. It does not wait for the confirm key: it is invisible until the room's lighting is turned on with `lighting_on()`, usually from a trigger (`objects/o_ow_prophecy/Step_0.gml`). [The sanctuary](your-first-room.md#step-5-the-prophecy-mural) builds one, step by step. Leave it for later if you skipped Chapter 22; it is not part of Grandma’s conversation.
+Murals and sacred inscriptions use **`o_ow_prophecy`**, which draws glowing text over a picture instead of in a dialogue box. It does not wait for the confirm key: it is invisible until the room's lighting is turned on with `lighting_on()`, usually from a trigger (`objects/o_ow_prophecy/Step_0.gml`). [The sanctuary](your-first-room.md#step-5-the-prophecy-mural) builds one, step by step. It is not part of Grandma’s conversation; you will build it in the final chapter.
 
 ## Chests and other props
 
@@ -279,7 +279,7 @@ Both parents can block movement. Use **`o_actor_interactable`** when the object 
 | Accents missing only in battle bubbles | `{preset(enemy_text)}` uses a different font — see [More about fonts](../appendix/fonts.md#font_dotumche-the-enemy-bubble) |
 
 
-!!! success "Checkpoint — Chapter 23"
+!!! success "Checkpoint — Chapter 22"
     On a fresh test file, refuse first and verify that the front door is still locked. Then accept and read the gift to the end. Check that Grandma offers only the reminder after you revisit the living room, animation and controls work, and the existing door takes Kris into the Dark World. Keep the upgraded conversation.
 
     The exercise was checked against the engine's source; it still needs a play-through in GameMaker.

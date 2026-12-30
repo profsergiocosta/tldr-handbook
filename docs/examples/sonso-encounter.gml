@@ -5,12 +5,12 @@ function rpg_enc_set_sonso() : enc_set() constructor {
 
     flavor = function() {
         if o_enc.turn_count == 0
-            return "* A cat is blocking the sanctuary altar."
+            return "* A cat has claimed the mushroom cave."
 
         switch o_enc.encounter_data.enemies[0].mood {
-            case "annoyed": return "* The sanctuary air is tense. And furry."
-            case "curious": return "* Sonso approaches from the altar steps."
-            default:        return "* The altar smells faintly of catnip."
+            case "annoyed": return "* The cave air is tense. And furry."
+            case "curious": return "* Sonso approaches from the mushrooms."
+            default:        return "* The cave smells faintly of catnip."
         }
     }
 

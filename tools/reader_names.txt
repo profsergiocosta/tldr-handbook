@@ -3,6 +3,7 @@
 o_actor_sonso
 o_turn_sonso
 o_bg_sanctuary
+o_bg_glowcave
 o_bullet_feather
 o_my_helper_object
 o_my_turn

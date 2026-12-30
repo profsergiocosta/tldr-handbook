@@ -247,7 +247,7 @@ front of him does nothing yet.
 ## Step 4 — The talk, and the join
 
 !!! tip "A more cinematic meeting later"
-    Keep this simple press-Z version for your first play-through. [Chapter 24 — Cutscenes and camera](../overworld/cutscenes.md#tutorial-your-first-cutscene-in-6-steps) returns to this room and upgrades the same encounter into an automatic cutscene with movement, timed dialogue and sound.
+    Keep this simple press-Z version for your first play-through. [Chapter 23 — Cutscenes and camera](../overworld/cutscenes.md#tutorial-your-first-cutscene-in-6-steps) returns to this room and upgrades the same encounter into an automatic cutscene with movement, timed dialogue and sound.
 
 Add the scene under the lines from Step 3, so that the whole Instance Creation Code
 reads:

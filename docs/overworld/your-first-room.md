@@ -1,24 +1,24 @@
 # A larger room: the sanctuary { #your-first-room }
 
 !!! info "Before you begin"
-    This is an optional workshop; keep your working game from Parts 2 and 3. Use the save cave's free bottom passage; keep its existing marker IDs and shortcut. If you followed Chapter 21, leave its lights and pool intact.
+    This is the optional final workshop (Part 7). Start with the game through Part 6, including the main route to the bakery, Sonso, items and the Dark World vendor. Build this room as an extension, not a new project. Use Glowing Caves' free central bottom passage; leave its existing exits, shortcut, save crystal, lights, pool and vendor in place.
 
-From an empty canvas to a living overworld area, in eight steps. Every step ends with something you can **run and walk through**, bringing together collision, signs, an NPC with memory, a glowing prophecy mural with atmospheric lighting, and a doorway to the next area.
+From an empty canvas to a living overworld area, in nine steps. Every step ends with something you can **run and walk through**, bringing together collision, signs, an NPC with memory, a glowing prophecy mural with atmospheric lighting, a two-way passage back to Glowing Caves, and a final camera scene with Berto.
 
-This is a larger, optional workshop room in the game you already built. It introduces tile layers and foregrounds, reusing the room and collision concepts from the bedroom. When you want every detail of one of them, the Reference has [Rooms and collision](rooms-and-collision.md) and [Tiles and tilesets](tiles-and-tilesets.md). The words *layer*, *Inspector*, *Variable Definitions* and *Instance Creation Code* are explained in [GameMaker in twenty minutes](../getting-started/gamemaker-basics.md#rooms-layers-and-instances).
+This is the final integration exercise in the game you already built. It introduces tile layers and foregrounds, reusing the room and collision concepts from the bedroom. When you want every detail of one of them, the Reference has [Rooms and collision](rooms-and-collision.md) and [Tiles and tilesets](tiles-and-tilesets.md). The words *layer*, *Inspector*, *Variable Definitions* and *Instance Creation Code* are explained in [GameMaker in twenty minutes](../getting-started/gamemaker-basics.md#rooms-layers-and-instances).
 
 ---
 
 ## What we are building
 
 A quiet sanctuary called **`room_sanctuary`**, a separate workshop room accessible
-from the save cave (`room_dark_rest`). Finish Part 2 before starting here.
-The sanctuary is optional; the main cave route from Part 3 leads to the bakery in Chapter 25.
+from the save cave (`room_dark_rest`). Complete the previous chapters before starting here.
+The sanctuary is an optional extension; the main cave route from Part 3 leads to the bakery in Chapter 24, and none of Chapters 22–31 depends on this room.
 Chapter 21 added lighting to Glowing Caves; this workshop teaches a different set of skills in a larger room.
 
 The party arrives at the bottom of the room. On the left sits an introductory sign; in the middle, a friendly NPC greets the player and remembers if they speak again. Walking toward the altar at the top of the room triggers an atmospheric shift: the room dims with warm golden light, the camera frames the shrine, and a glowing prophecy mural materializes above the wall. Finally, the passage on the right returns to Glowing Caves.
 
-![Sanctuary plan with the world controller, spawn, sign, guide, mural, altar trigger, collision walls and open right-hand exit](../images/overworld/preview/sanctuary-plan.svg)
+![Sanctuary plan with the world controller, spawn, sign, guide, mural, altar trigger, Berto scene trigger, collision walls and open right-hand exit](../images/overworld/preview/sanctuary-plan.svg)
 
 This is one suggested layout. The coordinates in the steps below match the plan; you may move things later.
 
@@ -32,6 +32,7 @@ This is one suggested layout. The coordinates in the steps below match the plan;
 | The Prophecy Mural | `o_ow_prophecy` | Surface shaders, animated auras, floating text |
 | The Altar Trigger | `o_trigger` | Ambient lighting (`lighting_on`) and camera panning |
 | The Exit Door | `o_trigger_warp` | Room transition with landing marker |
+| Berto’s scene | `o_trigger` | Parallel character and camera choreography |
 
 ---
 
@@ -79,7 +80,7 @@ Switch to the **`Instances`** layer and place these two objects:
 2. **`o_dev_playermarker`**: Place it at `(320, 380)` where the party should spawn.
 
 !!! danger "Do not place `o_camera` in any room"
-    The engine creates the camera by itself when the game starts (`objects/o_world/Other_2.gml:6`), and `o_dev_playermarker` points it at the party leader. A second `o_camera` placed in a room steals the view and **turns the screen completely black**. This is the one place the book explains it; later chapters only link here.
+    The engine creates the camera by itself when the game starts (`objects/o_world/Other_2.gml:6`), and `o_dev_playermarker` points it at the party leader. A second `o_camera` placed in a room steals the view and **turns the screen completely black**. This is the same camera that followed the party through the previous chapters.
 
 ### Test now
 
@@ -283,8 +284,7 @@ Finally, let us connect your sanctuary to the rest of the world. In tlDR Engine,
 ### Option A: Open corridor transition
 
 Connect this room to the existing **Glowing Caves** save room, `room_dark_rest`.
-Do not change its left return, the save crystal or the optional right-hand passage
-from Part 3. If you added the pool in Chapter 21, keep it at (40, 160); the central bottom passage remains clear.
+Do not change its left return, the save crystal, the right-hand passage from Part 3, the shortcut door, or the shop added in Chapter 31. Keep the pool at (40, 160); the central bottom passage remains clear. Compare the [shop room plan from Chapter 31](../systems/shops-and-vendors.md#step-4-build-the-overworld-storefront-shop_start) before placing the new exit.
 
 On the `walls` layer of `room_dark_rest` place
 [`spr_p6_bottom_exit.png`](../images/expansion/spr_p6_bottom_exit.png) at (140, 220),
@@ -292,14 +292,14 @@ Top Left origin, scale 1 × 1. Import it as `spr_p6_bottom_exit` if it is not al
 Keep the bottom collision wall: the warp is on the walkable row just above the wall.
 
 On Instances, add the markers first. ID 2 is used in the rest room to avoid
-conflicting with the existing left marker 0 or optional right marker 1.
+conflicting with the existing left marker 0, right marker 1 or shop return marker 3.
 
 | Room | Landing marker | Position | `m_id` |
 |---|---|---|---:|
 | `room_dark_rest` | `o_dev_marker_land` | (160, 180) | 2 |
 | `room_sanctuary` | `o_dev_marker_land` | (560, 270) | 0 |
 
-Both player markers stay at their original positions. Add the two warps on Instances:
+Both player markers stay at their original positions. The shop return marker 3 stays at (200, 150). Add the two warps on Instances:
 
 | Room | Warp position | Scale X × Y | `target_room` | `target_marker` | `exit_direction` |
 |---|---|---|---|---:|---|
@@ -351,6 +351,58 @@ Whichever transition style you use, the destination room **must** know where the
 
 ---
 
+## Step 8 — A final cutscene with Berto
+
+With the sanctuary connected and Berto already in the party, put one `o_trigger` on Instances at (280, 360), scale 2 × 1. This is independent of the recruitment scene; the existing Berto is already an actor, and the story party does not change. Use a memory key for an event that does not change party membership. The room is large enough to pan the camera towards the northern shrine and then return to Kris. Select this trigger and place the following in its **Instance Creation Code**. If Berto has been chosen as the leader in a custom project, test with Kris as leader instead; the scene moves Berto independently.
+
+```gml
+if memory_get("cutscenes", "sanctuary_berto_scene") {
+    instance_destroy();
+    exit;
+}
+
+trigger_code = function() {
+    var berto = party_get_inst("berto");
+    if !instance_exists(berto) {
+        triggered = false;
+        return;
+    }
+
+    var leader = get_leader();
+    cutscene_create();
+    cutscene_player_canmove(false);
+    cutscene_party_follow(false);
+
+    cutscene_audio_play(snd_exclamation);
+    cutscene_actor_move(berto,
+        new actor_movement(leader.x + 60, leader.y, 20,,, DIR.RIGHT));
+    cutscene_sleep(10);
+    cutscene_set_variable(berto, "dir", DIR.LEFT);
+    cutscene_dialogue([
+        "{char(berto, 0)}* Did you hear that, Kris?",
+        "{char(berto, 1)}* The crystals sound like music up here!"
+    ]);
+
+    // Frame the northern shrine, then return to the leader.
+    cutscene_set_variable(o_camera, "target", noone);
+    cutscene_camera_pan(320, 160, 30, true, "sine_out");
+    cutscene_sleep(15);
+    cutscene_camera_pan(leader.x, leader.y, 30, true, "sine_in_out");
+    cutscene_set_variable(o_camera, "target", leader);
+
+    cutscene_party_follow(true);
+    cutscene_party_interpolate();
+    cutscene_func(memory_set, ["cutscenes", "sanctuary_berto_scene", true]);
+    cutscene_player_canmove(true);
+    cutscene_func(instance_destroy, [id]);
+    cutscene_play();
+};
+```
+
+The memory is written **at the end** so a scene that never completes is not permanently marked as finished. Test by crossing the trigger, listening to the dialogue, watching the camera look north and return, then leaving and returning. Panning alone does not reveal the prophecy mural; its existing altar trigger still controls its lighting. If Berto is absent, the trigger must not consume the flag. This optional scene demonstrates the contrast between a persistent event flag and the recruitment scene's party membership check.
+
+---
+
 ## Testing checklist
 
 Play through your new room and verify each interaction:
@@ -360,6 +412,7 @@ Play through your new room and verify each interaction:
 - [ ] **Sign:** Facing `o_ow_sign` and pressing confirm displays the formatted text box.
 - [ ] **NPC Memory:** The NPC gives the initial speech first, and switches to the short dialogue on repeated visits.
 - [ ] **Prophecy & Lighting:** Walking into the altar area smoothly dims the room into golden light, frames the camera, and renders the shimmering mural text.
+- [ ] **Berto’s camera scene:** The camera pans and returns, both characters resume normal movement, and the event does not repeat after leaving and returning.
 - [ ] **Exit Transition:** Returning from the sanctuary to the save cave and back works without moving the previous markers. Walking into `o_trigger_warp` fades the screen (playing `snd_dooropen` and `snd_doorclose` if configured as a door) and warps cleanly to the destination room marker.
 
 ---
@@ -381,11 +434,11 @@ Play through your new room and verify each interaction:
 ---
 
 
-!!! success "Checkpoint — Chapter 22"
-    Reach the 640 × 480 sanctuary from the save cave and return, then test foreground layers, collision, signs, guide and altar. Test from a normal file with Berto in the party. Preserve the existing cave network.
+!!! success "Checkpoint — Chapter 32"
+    Reach the 640 × 480 sanctuary from the save cave and return, then test foreground layers, collision, signs, guide and altar. Test the camera scene with Berto in the party, save and reload, and verify that the main cave network, shop, Sonso and bakery still work.
 
     Once this passes, [save a progress checkpoint](../getting-started/installation.md#saving-your-progress).
 
 ## What next?
 
-The room has a sign and an NPC that speak one box at a time. [NPCs and dialogue](npcs-and-dialogue.md) is next: how interaction works, the full dialogue markup, and props of your own. Then [Cutscenes and camera](cutscenes.md) makes characters move and talk in a scripted scene.
+You have completed *Beyond the Door*, from its first bedroom to a connected world with battles, shops, quests and an optional large sanctuary. Replay from a fresh test file, then [export the completed project](../your-game/game-over-and-export.md#step-8-making-the-executable). Use the appendices and Reference as you design your own original game.

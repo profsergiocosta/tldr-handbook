@@ -1,7 +1,7 @@
 # Light World and Dark World
 
 !!! info "Before you begin"
-    Complete the game through Chapter 21, including the open partition and the shortcut in Forgotten Gate. Keep your working bedroom, living room and caves, together with Berto's party data. Chapters 23 and 24 improve those existing scenes; the sanctuary workshop in Chapter 22 is not needed. Back up your project and use a test save.
+    Complete the game through Chapter 21, including the open partition and the shortcut in Forgotten Gate. Keep your working bedroom, living room and caves, together with Berto's party data. Chapters 22 and 23 improve those existing scenes; the sanctuary workshop in Chapter 32 is not needed. Back up your project and use a test save.
 
 When Grandma asked Kris to buy bread in [Chapter 8](../your-game/leaving-home.md), nobody expected a journey underground. The party has now crossed the caves, opened the Forgotten Gate and found the way back. In this chapter we finish that first adventure: **open a passage to the Starlight Bakery in the Light World**.
 
@@ -89,7 +89,7 @@ interaction_code = function() {
 };
 ```
 
-For now the baker only talks. Later, in [Shops and vendors](../systems/shops-and-vendors.md), we can turn this character into a real merchant. We deliberately keep the transaction system out of this chapter.
+For now the baker only talks. Later, [Shops and vendors](../systems/shops-and-vendors.md) builds a Dark World counterpart of this character in Glowing Caves, using the engine’s Dark Dollar transaction system. In the Light World she remains a friendly NPC; Light World transactions are a separate extension.
 
 **Test:** face the baker and press ++z++. The Light World dialogue box appears. The sprite is one frame, so she is stationary; no new portrait or talking animation is required.
 
@@ -143,7 +143,7 @@ Do not leave a completed trip in a room with no way out. The blue door in the ba
 
 No separate doorway sprite is needed: it is already part of the new bakery wall. The existing front door in the living room stays interactive and still leads to the Dark World; do not replace its Chapter 9 code.
 
-**Test:** walk into the bakery door. Arrive in the living room beside its original front door, with Berto still following, in ordinary clothes. Grandma remembers giving the key. If you go into the front door again, the existing cave arrival scene knows you already landed. You can revisit the caves and the portal. Until Chapter 32, the bakery acts as a small epilogue rather than a working shop.
+**Test:** walk into the bakery door. Arrive in the living room beside its original front door, with Berto still following, in ordinary clothes. Grandma remembers giving the key. If you go into the front door again, the existing cave arrival scene knows you already landed. You can revisit the caves and the portal. The bakery is a Light World epilogue. Chapter 31 adds a separate Starlight Cafe in the Dark World, using Dark Dollars and battle equipment; the baker here remains a dialogue NPC.
 
 ---
 
@@ -231,7 +231,7 @@ These fields take **constructor references**, not strings. Check both new and ol
 | The staff does not appear as a pencil | Only the leader's equipment is converted, and a counterpart must be defined |
 | The bakery is silent | Intended for this chapter; the exit warp stops the cave music |
 
-!!! success "Checkpoint — Chapter 25"
+!!! success "Checkpoint — Chapter 24"
     In a test save, travel from the house through the complete Dark World route to Forgotten Gate. Unlock the switch, test the original shortcut and then enter the new portal. Compare the menu, equipment and all four walking directions in the bakery; talk to the baker and return home via the blue door. Verify that Berto remains in the party and that the existing door, flags and cave route still work.
 
     Save at the existing cave crystal when you revisit the Dark World and [save a progress checkpoint](../getting-started/installation.md#saving-your-progress). The steps have been checked against the engine source; the new room and transition still need a real GameMaker play-through.

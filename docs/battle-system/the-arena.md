@@ -3,7 +3,7 @@
 !!! info "Before you begin"
     Use the finished Sonso turn object, with four events, and the existing encounter script. Before experiments, commit a working copy. Add User Event 2 only when instructed.
 
-Direct continuation of [Building Sonso](your-first-enemy.md) and [The enemy's attack](the-enemys-attack.md). There, Sonso became the guardian of our sanctuary. Here the battle space stops being an abstract green grid and transforms into the **Sanctuary Shrine**: the box the soul moves in, the obstacles inside it, and the atmospheric background all reflect the sacred hall we built in [The sanctuary](../overworld/your-first-room.md).
+Direct continuation of [Building Sonso](your-first-enemy.md) and [The enemy's attack](the-enemys-attack.md). There, Sonso claimed the existing mushroom cave. Here the battle space stops being an abstract green grid and takes on the atmosphere of the **Mushroom Cave**: the box the soul moves in, the obstacles and the background reflect the cavern from [Chapter 15](../your-game/the-first-fight.md).
 
 Nine steps, with checkpoints. Keep the size changes from Step 2. Steps 3–4 are separate experiments; remove the rotation and shape changes before Step 5 so the stone layout uses a stationary rectangular arena.
 
@@ -15,13 +15,13 @@ You need Sonso working: `rpg_enemy_sonso()`, `rpg_enc_set_sonso()` and the `o_tu
 
 In the previous chapters, Sonso's mood changed the **bullet pattern**. Here it will also change **the size, tilt and contents of the arena**.
 
-This matters because the box is the player's personal space. Shrinking it is not "raising the difficulty" — it is the cat cornering you against the sanctuary altar. Rotating it is not a pretty effect — it is you losing your footing. The player feels it before understanding it.
+This matters because the box is the player's personal space. Shrinking it is not "raising the difficulty" — it is the cat cornering you against the cave wall. Rotating it is not a pretty effect — it is you losing your footing. The player feels it before understanding it.
 
 | Mood | What the arena does | What it says |
 |---|---|---|
 | `calm` | plain square, 75×75 | he is relaxed |
-| `annoyed` | shrinks to 55×55; shakes or drops altar stones | he has cornered you at the altar |
-| `curious` | grows to 90×90 and turns slowly | he is circling you under the skylight |
+| `annoyed` | shrinks to 55×55; shakes or drops loose stones | he has cornered you against the cave wall |
+| `curious` | grows to 90×90 and turns slowly | he is circling you among the glowing mushrooms |
 
 ---
 
@@ -194,7 +194,7 @@ So **any extra `o_enc_box_solid` instance becomes a solid wall inside the arena*
 
 ![Two copies of the same arena show unclipped and clipped bullet drawings; the soul collides with walls and an obstacle in both](../images/battle-system/preview/arena-collision-clipping.svg)
 
-For Sonso, the idea: when he is annoyed, he knocks **ancient altar stones** into the arena.
+For Sonso, the idea: when he is annoyed, he knocks **loose cave stones** into the arena.
 
 ```gml
 // Create_0.gml — append to the existing Create event
@@ -311,10 +311,10 @@ When the grid does not fit, turn it off and draw your own.
 
 That kills layers 1 and 2. Layer 3, the veil, remains — and it is still what gives the arena focus.
 
-**Then create the object.** In the Asset Browser, **Objects → Create → Object**, name it `o_bg_sanctuary`, and leave both **Sprite** and **Parent** empty. Add the three events below (Create, Draw, Step). A night sanctuary shrine for the cat, with no new sprites at all — everything with `spr_pixel`, which is 1×1 with its origin at the corner, so `image_xscale` is literally the width in pixels:
+**Then create the object.** In the Asset Browser, **Objects → Create → Object**, name it `o_bg_glowcave`, and leave both **Sprite** and **Parent** empty. Add the three events below (Create, Draw, Step). A dim, glowing cavern for the cat, with no new sprites at all — everything with `spr_pixel`, which is 1×1 with its origin at the corner, so `image_xscale` is literally the width in pixels:
 
 ```gml
-// ---------- o_bg_sanctuary / Create_0.gml ----------
+// ---------- o_bg_glowcave / Create_0.gml ----------
 depth = DEPTH_ENCOUNTER.BACKGROUND + 10   // LARGER number = further back
 
 // the stars/motes of light are rolled once, not every frame
@@ -328,11 +328,11 @@ repeat (40)
 ```
 
 ```gml
-// ---------- o_bg_sanctuary / Draw_0.gml ----------
+// ---------- o_bg_glowcave / Draw_0.gml ----------
 var _ox = guipos_x()
 var _oy = guipos_y()
 
-// the sanctuary dome ceiling (matching room_sanctuary's palette)
+// the cave darkness (matching room_dark_glowcave's palette)
 draw_sprite_ext(spr_pixel, 0, _ox, _oy, 320, 240, 0, make_color_rgb(22, 18, 36), 1)
 
 // mystical light motes, drifting out of phase
@@ -343,12 +343,12 @@ for (var i = 0; i < array_length(stars); i ++) {
     draw_sprite_ext(spr_pixel, 0, _ox + _s.xx, _oy + _s.yy, 1, 1, 0, make_color_rgb(255, 240, 170), _bright)
 }
 
-// the sacred altar silhouette along the bottom
+// the shadowed cave floor along the bottom
 draw_sprite_ext(spr_pixel, 0, _ox, _oy + 170, 320, 70, 0, make_color_rgb(10, 8, 18), 1)
 ```
 
 ```gml
-// ---------- o_bg_sanctuary / Step_0.gml ----------
+// ---------- o_bg_glowcave / Step_0.gml ----------
 if !instance_exists(o_enc)
     instance_destroy()
 ```
@@ -357,7 +357,7 @@ if !instance_exists(o_enc)
 
 ```gml
     ev_init = function() {
-        instance_create(o_bg_sanctuary)
+        instance_create(o_bg_glowcave)
     }
 ```
 
@@ -399,7 +399,7 @@ if pattern == "annoyed"
 |---|---|---|
 | 1 | Set `o_eff_bg.image_blend = c_red` and run | if it does not go red, `bg_type` is already `NONE` or your code is in the wrong event |
 | 2 | Switch to `ENC_BG.NONE` with no object at all | the grid and black curtain disappear; the map remains behind the dark veil during defence. If the grid persists, you edited the wrong `enc_set()` |
-| 3 | Create `o_bg_sanctuary` with a garish colour (`c_lime`) | if it does not appear, it is the depth; if it appears **in front of** the enemies, also the depth |
+| 3 | Create `o_bg_glowcave` with a garish colour (`c_lime`) | if it does not appear, it is the depth; if it appears **in front of** the enemies, also the depth |
 | 4 | Move the camera before entering the fight | if the background slides, you forgot `guipos_x()` / `guipos_y()` |
 | 5 | Win or flee the fight | the background must vanish with it; if it lingers in the overworld, the `Step` is missing |
 
@@ -486,10 +486,11 @@ That is the same trick `o_turn_default_dark` uses.
 
 By default the fight ends when every enemy has left the field. But `win_condition` is your function — you can end it for any reason.
 
-Try this in a **separate encounter** first, not in the sanctuary encounter. Create another constructor in `rpg_enc_sets` that inherits from `rpg_enc_set_sonso()`, register its function in the developer picker, and leave the overworld portal pointing to the original. A Sonso who just wants to be left alone: survive three rounds and he leaves on his own. (The code below does not check whether you attacked him; that would need a flag set in your FIGHT handling, for example in `ev_hurt`.)
+Try this in a **separate encounter** first, not in the main story encounter. Create another constructor in `rpg_enc_sets` that inherits from `rpg_enc_set_sonso()`, register its function in the developer picker, and leave the overworld actor pointing to the original. A Sonso who just wants to be left alone: survive three rounds and he leaves on his own. (The code below does not check whether you attacked him; that would need a flag set in your FIGHT handling, for example in `ev_hurt`.)
 
 ```gml
 function rpg_enc_set_sonso_trial() : rpg_enc_set_sonso() constructor {
+    ev_win = -1    // do not mark the story encounter as resolved
     win_condition = function() {
         if o_enc.turn_count >= 3
             return true
@@ -620,7 +621,7 @@ animate(from, to, frames, curve, inst, "field")     // animate any variable
 ```
 
 
-!!! success "Checkpoint — Chapter 29"
+!!! success "Checkpoint — Chapter 28"
     Test the rectangular arena, fixed obstacles and cleanup, then try background and double encounter separately. Restore experimental arena changes before testing another section. Leave a normal, winnable Sonso encounter and keep Lumo unaffected.
 
     Once this passes, [save a progress checkpoint](../getting-started/installation.md#saving-your-progress).

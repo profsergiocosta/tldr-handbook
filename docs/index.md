@@ -25,7 +25,7 @@ If you have never played DELTARUNE or Undertale, the first chapter, **[What kind
 !!! tip "Start by making a game"
     **Recommended learning path:** follow Parts 1 and 2 in order to build *Beyond the Door*. You begin with a room you can walk around in, then add artwork, dialogue, transitions, a companion, a battle, music, saving and an export. You do not need to study the later parts first.
 
-    **Continue the same project:** Part 3 expands the caves and is part of the main route. Parts 4–6 upgrade existing scenes, return the party to the Light World and deepen combat and shops. The larger sanctuary workshop in Chapter 22 can be saved for later.
+    **Continue the same project:** Part 3 expands the caves and is part of the main route. Parts 4–6 upgrade existing scenes, return the party to the Light World and deepen combat and shops. Part 7 finishes with Chapter 32, an optional sanctuary workshop that combines the skills from the entire book. No earlier chapter requires that room.
 
     **Already know GameMaker?** Skim Part 1, then start at [The bedroom](your-game/the-bedroom.md). If you came to look up a particular mechanic, use the Reference or the chapters by topic.
 
@@ -83,7 +83,7 @@ Get the engine running and learn the editor, events and console. The small movem
 
 ### 🎮 Part 2 — Build Your First Game
 
-Build **Beyond the Door** one working feature at a time. The first three practical chapters give you a furnished room and working dialogue before you replace the demo startup. Leave the engine in place, create your own resources and use later chapters as optional explanations. Download the original example artwork and audio in [one ZIP](downloads/all-example-files.zip) or the individual bundles in each chapter.
+Build **Beyond the Door** one working feature at a time. The first three practical chapters give you a furnished room and working dialogue before you replace the demo startup. Leave the engine in place, create your own resources and use the Reference for deeper explanations. Download the original example artwork and audio in [one ZIP](downloads/all-example-files.zip) or the individual bundles in each chapter.
 
 **What you need:** a working engine checkout from Part 1. Keep the same project, and reuse existing scripts (including `rpg_items`, `rpg_enc_enemies` and `rpg_enc_sets`) instead of replacing them. You can skip Fonts and Accents if you only use the default ASCII glyphs. The original artwork includes 46 distinct sprite assets (81 frames) in this part, counting the optional protagonist fall and landing sprites.
 
@@ -127,9 +127,8 @@ Continue from the save crystal in Glowing Caves. The first three chapters open c
 
 ### 📙 Part 4 — Mastering the Overworld
 
-Now that you have a working game, deepen its overworld mechanics. The examples in Chapters 23 and 24 return to the existing living room and meeting cave. Chapter 22 is a separate larger-room workshop; you can postpone it for tile layers and camera practice. Complete the Part 3 cave route before Chapter 25, which takes the party back to the Light World.
+Now that you have a working game, deepen its overworld mechanics. Chapters 22 and 23 return to the living room and meeting cave. Chapter 24 completes the Part 3 cave route by bringing the party back to the Light World. The larger-room workshop is reserved for the final chapter.
 
-* **[A larger room: the sanctuary](overworld/your-first-room.md)** — layers, walls, painting tiles, a sign, an NPC with memory, a glowing prophecy mural, triggers and a doorway
 * **[NPCs and advanced dialogue](overworld/npcs-and-dialogue.md)** — return to Grandma: choices, branching conversations, text effects and the timing of cutscene callbacks
 * **[Cutscenes and camera](overworld/cutscenes.md)** — the event queue, moving characters, a first scripted scene, and camera choreography
 * **[Light World and Dark World](overworld/light-and-dark-world.md)** — enter the return portal at Forgotten Gate, build the bakery, and see how sprites, menu and items change with the world
@@ -138,7 +137,7 @@ Now that you have a working game, deepen its overworld mechanics. The examples i
 
 ### 📗 Part 5 — Mastering the Battle System
 
-Study the implementation of the fight you already built by improving Lumo’s battle feedback. Then add Sonso, a second enemy with distinct behaviours, learn how to design his attacks and arena, and explore advanced patterns.
+Study the implementation of the fight you already built by improving Lumo’s battle feedback. Then bring Sonso, a second enemy with distinct behaviours, into the existing mushroom cave, design his attacks and arena, and explore advanced patterns.
 
 * **[How a fight works](battle-system/overview.md)** — revisit Lumo, improve his battle feedback and trace the real order of events
 * **[Building a second enemy: Sonso](battle-system/your-first-enemy.md)** — seven steps from a new constructor to a cat with moods and ACTs
@@ -150,10 +149,14 @@ Study the implementation of the fight you already built by improving Lumo’s ba
 
 ### 🎒 Part 6 — Items, Equipment and Shops
 
-Add new rewards and a vendor to your existing world. Learn how item constructors, inventory, equipment, shop stock and return markers fit together.
+Add new rewards to the mushroom cave and a Dark World vendor to Glowing Caves. Learn how item constructors, inventory, equipment, shop stock and return markers fit together.
 
 * **[Items and equipment](systems/items-and-equipment.md)** — consumables, weapons and treasure chests
 * **[Shops and vendors](systems/shops-and-vendors.md)** — shop rooms, shopkeeper reactions, talk topics, and vending machines
+
+### 🏛️ Part 7 — Final Workshop
+
+* **[A larger room: the sanctuary](overworld/your-first-room.md)** — Chapter 32, an optional capstone: extend Glowing Caves with a 640 × 480 sanctuary, tile and foreground layers, an NPC, a prophecy mural, lighting and a camera sequence with Berto. Everything you have built so far stays in place.
 
 ### 📎 Appendices
 

@@ -410,7 +410,7 @@ Before you call a pattern finished:
 - [ ] Does the turn actually end — every path, including the ones you did not plan?
 
 
-!!! success "Checkpoint — Chapter 30"
+!!! success "Checkpoint — Chapter 29"
     Select one custom-bullet/pattern exercise, test two consecutive rounds and a win, and ensure its own instances are cleaned up. Do not paste incomplete pseudocode into the working turn object. Test recruit progress only if you implement that optional recipe.
 
     Once this passes, [save a progress checkpoint](../getting-started/installation.md#saving-your-progress).

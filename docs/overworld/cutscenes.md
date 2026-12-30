@@ -1,7 +1,7 @@
 # Cutscenes and camera
 
 !!! info "Before you begin"
-    Keep your working game, including the meeting cave from Chapter 12. We will upgrade the original recruitment scene using a separate fresh test slot with Berto absent. The sanctuary from Chapter 22 is not required for the main exercise; it is available for optional practice with camera movement.
+    Keep your working game, including the meeting cave from Chapter 12. We will upgrade the original recruitment scene using a separate fresh test slot with Berto absent. The sanctuary from Chapter 32 is not required for the main exercise; it is available for optional practice with camera movement.
 
 In tlDR Engine, cinematic sequences are not hardcoded timers or complex timeline assets. They are built using an asynchronous **event queue** (`scripts/cutscenes/cutscenes.gml`). You queue up a list of actions — dialogues, actor movements, sound effects, camera pans, variable changes — and the engine starts them in queue order, waiting for events that have a resume condition. Instantaneous events can finish within the same callback.
 
@@ -254,59 +254,13 @@ There are several details worth understanding:
 
 ### Step 6 — Why not pan the camera here?
 
-The meeting cave is 320 × 240, exactly the engine's normal world view. A confined camera cannot pan far in a room that is the size of its viewport. Forcing an unconfined camera outside its bounds would reveal empty space. The encounter already uses simultaneous action, dialogue, timed animation and sound. Save larger camera movements for the optional sanctuary in Chapter 22, where there is real space beyond the viewport.
+The meeting cave is 320 × 240, exactly the engine's normal world view. A confined camera cannot pan far in a room that is the size of its viewport. Forcing an unconfined camera outside its bounds would reveal empty space. The encounter already uses simultaneous action, dialogue, timed animation and sound. Save larger camera movements for the optional sanctuary in Chapter 32, where there is real space beyond the viewport.
 
 The [camera choreography](#4-camera-choreography) section below explains how to detach, pan and restore the target; try that technique in the sanctuary rather than creating another cave.
 
 ## Optional practice — a later scene in the sanctuary
 
-If you have built the optional sanctuary and already have Berto in your current save, you can also practice cutscenes without restarting it. Open the sanctuary from Chapter 22 and put one `o_trigger` on Instances at (280, 360), scale 2 × 1. This is independent of the recruitment scene; the existing Berto is already an actor, and the story party does not change. Use a memory key for an event that does not change party membership. The room is large enough to pan the camera towards the northern shrine and then return to Kris.
-
-```gml
-if memory_get("cutscenes", "sanctuary_berto_scene") {
-    instance_destroy();
-    exit;
-}
-
-trigger_code = function() {
-    var berto = party_get_inst("berto");
-    if !instance_exists(berto) {
-        triggered = false;
-        return;
-    }
-
-    var leader = get_leader();
-    cutscene_create();
-    cutscene_player_canmove(false);
-    cutscene_party_follow(false);
-
-    cutscene_audio_play(snd_exclamation);
-    cutscene_actor_move(berto,
-        new actor_movement(leader.x + 60, leader.y, 20,,, DIR.RIGHT));
-    cutscene_sleep(10);
-    cutscene_set_variable(berto, "dir", DIR.LEFT);
-    cutscene_dialogue([
-        "{char(berto, 0)}* Did you hear that, Kris?",
-        "{char(berto, 1)}* The crystals sound like music up here!"
-    ]);
-
-    // Frame the northern shrine, then return to the leader.
-    cutscene_set_variable(o_camera, "target", noone);
-    cutscene_camera_pan(320, 160, 30, true, "sine_out");
-    cutscene_sleep(15);
-    cutscene_camera_pan(leader.x, leader.y, 30, true, "sine_in_out");
-    cutscene_set_variable(o_camera, "target", leader);
-
-    cutscene_party_follow(true);
-    cutscene_party_interpolate();
-    cutscene_func(memory_set, ["cutscenes", "sanctuary_berto_scene", true]);
-    cutscene_player_canmove(true);
-    cutscene_func(instance_destroy, [id]);
-    cutscene_play();
-};
-```
-
-The memory is written **at the end** so a scene that never completes is not permanently marked as finished. Test by crossing the trigger, listening to the dialogue, watching the camera look north and return, then leaving and returning. Panning alone does not reveal the prophecy mural; its existing altar trigger still controls its lighting. If Berto is absent, the trigger must not consume the flag. This optional scene demonstrates the contrast between a persistent event flag and the recruitment scene's party membership check.
+The complete camera exercise is now in the [final workshop, Step 8](your-first-room.md#step-8-a-final-cutscene-with-berto). There is no need to build a large room now.
 
 ---
 
@@ -447,12 +401,11 @@ cutscene_func(party_heal, ["kris", 50]);
 | Berto never shows his reaction | Import the new single-frame sprite with its exact asset name. Make sure stage C starts the dialogue with `wait = false` and waits for one box before each pose change. |
 | NPC walks but never stops animating | Wait for the tween and restore `talking`, `image_speed` and `image_index` after the move |
 | Nothing happens when crossing the strip | Put `trigger_code` in the **o_trigger instance**, not Berto's NPC; first check that Berto is not already recruited |
-| Optional sanctuary cutscene repeats on each visit | Set and check the matching `sanctuary_berto_scene` memory key |
 | Camera snaps violently instead of panning smoothly | Forgot to set `o_camera.target = noone` before calling `cutscene_camera_pan()` |
 
 
-!!! success "Checkpoint — Chapter 24"
-    Start with Kris alone and trigger the meeting automatically. Watch the two characters approach while dialogue is open; advance the introduction to see the surprised pose and then the ordinary pose. Check that Berto joins exactly once, the music and controls return, and the NPC and trigger disappear on later visits. Test a saved game after recruitment. If you also built the optional sanctuary scene, verify that its separate memory flag persists.
+!!! success "Checkpoint — Chapter 23"
+    Start with Kris alone and trigger the meeting automatically. Watch the two characters approach while dialogue is open; advance the introduction to see the surprised pose and then the ordinary pose. Check that Berto joins exactly once, the music and controls return, and the NPC and trigger disappear on later visits. Test a saved game after recruitment.
 
     Once this passes, [save a progress checkpoint](../getting-started/installation.md#saving-your-progress).
 
