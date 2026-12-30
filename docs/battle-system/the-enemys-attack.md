@@ -623,6 +623,29 @@ finished.** Rooms come last.
 
 Next: [The arena](the-arena.md), where the box itself joins the performance.
 
+## Complete code — Chapter 27
+
+This is the end of Step 11, including the world-progress flag and the cave instance guard. Unlike the earlier Step 10 checkpoint, it is ready for the story encounter. Create the turn object described in Step 8; User Event 2 is added in Chapter 28.
+
+[Download the Chapter 27 code (.zip)](../downloads/sonso-code-ch27.zip){ .md-button .md-button--primary }
+
+<!-- code-zip: sonso-code-ch27 -->
+
+| Destination | Complete GML |
+|---|---|
+| `o_actor_sonso` → Create | [sonso-actor-create.gml](../examples/sonso-actor-create.gml) |
+| `rpg_enc_enemies` → `rpg_enemy_sonso()` | [sonso-enemy.gml](../examples/sonso-enemy.gml) |
+| `rpg_enc_sets` → `rpg_enc_set_sonso()` | [sonso-encounter-world.gml](../examples/sonso-encounter-world.gml) |
+| `room_dark_glowcave` → Sonso instance Creation Code | [sonso-world-instance.gml](../examples/sonso-world-instance.gml) |
+| `o_turn_sonso` → Create | [sonso-create.gml](../examples/sonso-create.gml) |
+| `o_turn_sonso` → User Event 0 | [sonso-user-event-0.gml](../examples/sonso-user-event-0.gml) |
+| `o_turn_sonso` → Step | [sonso-step.gml](../examples/sonso-step.gml) |
+| `o_turn_sonso` → Destroy | [sonso-destroy.gml](../examples/sonso-destroy.gml) |
+
+<!-- end-code-zip -->
+
+These are plain-text source snippets, not GameMaker asset packages. Open the files and paste into the named event, instance Creation Code or constructor. Replace only the named constructors inside shared scripts; never overwrite Lumo, Berto or other game content. Keep the artwork, parent, mask, room placement and console picker settings from the chapter. The snapshots are checked against the written instructions, not compiled or play-tested in GameMaker.
+
 !!! success "Checkpoint — Chapter 27"
     Test each mood's attack in separate rounds. Confirm the blue/orange rules, clean-up between rounds and the map encounter. Remove temporary debug ACTs/test exaggerations before moving on. Lumo must still behave normally.
 

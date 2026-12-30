@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the .zip downloads of the example files (sprites and songs).
+"""Build the .zip downloads of the example files (sprites, songs and code).
 
 The zips are not kept in the repository. They are made from the pages
 every time the book is built, so they can never fall behind the files the
@@ -15,6 +15,9 @@ How it works:
 * A page with multiple zips must mark each group using
   `<!-- example-zip: zip-name -->`; subsequent asset links belong to that
   group until the next marker. Each linked zip needs its own group.
+* A code snapshot uses `<!-- code-zip: zip-name -->` and
+  `<!-- end-code-zip -->` around the table of GML links under `../examples/`.
+  Code bundles are independent of the artwork ZIP on the same page.
 * `all-example-files.zip` is special: it gets every example file of the
   book, one folder per zip (or per page, for a page with no zip of its own).
 
@@ -42,6 +45,8 @@ ALL = "all-example-files"
 ZIP_LINK = re.compile(r"\]\((?:\.\./)*downloads/([a-z0-9-]+)\.zip\)")
 ASSET_LINK = re.compile(r"\]\(((?:\.\./)+(?:images|audio)/[^)\s]+)\)")
 GROUP = re.compile(r"<!--\s*example-zip:\s*([a-z0-9-]+)\s*-->")
+CODE_GROUP = re.compile(r"<!--\s*code-zip:\s*([a-z0-9-]+)\s*-->(.*?)<!--\s*end-code-zip\s*-->", re.S)
+CODE_LINK = re.compile(r"\]\(((?:\.\./)+examples/[^)\s]+\.gml)\)")
 FIXED_TIME = (1980, 1, 1, 0, 0, 0)
 
 
@@ -61,6 +66,23 @@ def plan(docs=DOCS):
             if ALL in wanted:
                 wanted_all = True
                 wanted.discard(ALL)
+            # Code archives use explicit groups so that adding an example
+            # link cannot accidentally alter an existing artwork bundle.
+            rel = os.path.relpath(page, docs)
+            for zname, section in CODE_GROUP.findall(text):
+                if zname not in wanted or zname in zips:
+                    raise SystemExit(f"{rel}: invalid code-zip group {zname}")
+                paths = []
+                for link in CODE_LINK.findall(section):
+                    path = os.path.normpath(os.path.join(root, link))
+                    if not os.path.isfile(path):
+                        raise SystemExit(f"{rel}: {os.path.relpath(path, docs)} does not exist")
+                    if path not in paths:
+                        paths.append(path)
+                if not paths:
+                    raise SystemExit(f"{rel}: empty code-zip group {zname}")
+                zips[zname] = [(p, f"{zname}/{os.path.basename(p)}") for p in paths]
+                wanted.remove(zname)
             assets = []
             for link in ASSET_LINK.findall(text):
                 if "/preview/" in link:

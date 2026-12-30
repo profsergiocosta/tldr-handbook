@@ -37,7 +37,7 @@ The calm attack already sends three parallel projectiles from alternating sides.
 
 4. Open **`o_turn_sonso` → Step**. Inside the `pattern == "calm"` branch only, change the existing projectile creation from `instance_create(o_enc_bullet, ...)` to `instance_create(o_bullet_sonso_claw, ...)`. Keep the existing coordinates, speed, damage, graze and alternating direction. Do not paste the ellipsis into GML. Do not change the other two patterns or the Destroy event from Chapter 28: its existing `instance_destroy(o_enc_bullet)` also removes instances of child objects. This is appropriate for the solo encounter and the default merged attack; independent turn controllers need owner-specific cleanup, as explained below.
 
-5. Test a calm round, then Call and Ignore. The custom claws appear only in calm; the original blue and orange rules still apply. Complete a second round and spare the cat. Leave and revisit the cave with a fresh test save to verify the story encounter uses the upgraded attack.
+5. Start a fresh test encounter. Choose **Check** (calm), **Call** (annoyed), then **Ignore** (curious, 50% MERCY); survive each attack. Choose **Ignore** again (100% MERCY), then **SPARE**. If an ally selects SPARE in the same round as the second Ignore, the ACT executes first. The custom claws appear only in calm; the original blue and orange rules still apply. On a separate fresh story test file, resolve Lumo, leave and revisit the mushroom cave, then meet Sonso to verify the upgraded attack and flag.
 
 **Keep this object and the single replacement in the final game.** The following techniques are optional recipes. Practice on a disposable variant or restore your saved revision before moving on; do not replace Sonso's finished attack with unrelated demonstration code.
 
@@ -449,6 +449,32 @@ Before you call a pattern finished:
 - [ ] Does the turn object clean up everything it spawned?
 - [ ] Does the turn actually end — every path, including the ones you did not plan?
 
+
+## Complete code — Chapter 29
+
+The final main-route version of Sonso: Chapter 28 arena plus curved claws in calm. Create and configure `o_bullet_sonso_claw` and import its sprite before replacing the turn Step. Keep the original blue and orange projectiles in the other patterns. No other optional patterns are included.
+
+[Download the Chapter 29 code (.zip)](../downloads/sonso-code-ch29.zip){ .md-button .md-button--primary }
+
+<!-- code-zip: sonso-code-ch29 -->
+
+| Destination | Complete GML |
+|---|---|
+| `o_actor_sonso` → Create | [sonso-actor-create.gml](../examples/sonso-actor-create.gml) |
+| `rpg_enc_enemies` → `rpg_enemy_sonso()` | [sonso-enemy.gml](../examples/sonso-enemy.gml) |
+| `rpg_enc_sets` → `rpg_enc_set_sonso()` | [sonso-encounter-world.gml](../examples/sonso-encounter-world.gml) |
+| `room_dark_glowcave` → Sonso instance Creation Code | [sonso-world-instance.gml](../examples/sonso-world-instance.gml) |
+| `o_turn_sonso` → Create | [sonso-create-ch28.gml](../examples/sonso-create-ch28.gml) |
+| `o_turn_sonso` → User Event 0 | [sonso-user-event-0.gml](../examples/sonso-user-event-0.gml) |
+| `o_turn_sonso` → User Event 2 | [sonso-user-event-2-ch28.gml](../examples/sonso-user-event-2-ch28.gml) |
+| `o_turn_sonso` → Step | [sonso-step-ch29.gml](../examples/sonso-step-ch29.gml) |
+| `o_turn_sonso` → Destroy | [sonso-destroy-ch28.gml](../examples/sonso-destroy-ch28.gml) |
+| `o_bullet_sonso_claw` → Create | [sonso-claw-create.gml](../examples/sonso-claw-create.gml) |
+| `o_bullet_sonso_claw` → Step | [sonso-claw-step.gml](../examples/sonso-claw-step.gml) |
+
+<!-- end-code-zip -->
+
+These are plain-text source snippets, not GameMaker asset packages. Open the files and paste into the named event, instance Creation Code or constructor. Replace only the named constructors inside shared scripts; never overwrite Lumo, Berto or other game content. Keep the artwork, parent, mask, room placement and console picker settings from the chapter. The snapshots are checked against the written instructions, not compiled or play-tested in GameMaker.
 
 !!! success "Checkpoint — Chapter 29"
     Keep Sonso’s curved claws, Chapter 28 arena, three mood attacks and cleanup. Test two consecutive rounds and both FIGHT and peaceful victory in fresh test sessions. Test optional recipes only in isolated practice; remove unfinished variants.

@@ -91,7 +91,7 @@ Get the engine running and learn the editor, events and console. The small movem
 
 ### 🎮 Part 2 — Build Your First Game
 
-Build **Beyond the Door** one working feature at a time. The first three practical chapters give you a furnished room and working dialogue before you replace the demo startup. Leave the engine in place, create your own resources and use the Reference for deeper explanations. Download the original example artwork and audio in [one ZIP](downloads/all-example-files.zip) or the individual bundles in each chapter.
+Build **Beyond the Door** one working feature at a time. The first three practical chapters give you a furnished room and working dialogue before you replace the demo startup. Leave the engine in place, create your own resources and use the Reference for deeper explanations. Download the example artwork, audio and Sonso code checkpoints in [one ZIP](downloads/all-example-files.zip) or the individual bundles in each chapter.
 
 **What you need:** a working engine checkout from Part 1. Keep the same project, and reuse existing scripts (including `rpg_items`, `rpg_enc_enemies` and `rpg_enc_sets`) instead of replacing them. You can skip Fonts and Accents if you only use the default ASCII glyphs. The original artwork includes 46 distinct sprite assets (81 frames) in this part, counting the optional protagonist fall and landing sprites.
 

@@ -128,6 +128,19 @@ interaction_code = function() {
     cutscene_create()
     cutscene_player_canmove(false)
 
+    // Later visits: this is now a familiar passage.
+    if memory_get("dark_world", "landed") {
+        cutscene_audio_play(snd_dooropen)
+        cutscene_set_variable(o_living_front_door, "sprite_index", spr_living_front_door_open)
+        cutscene_actor_move(get_leader(), new actor_movement(280, 62, 12,,, DIR.UP))
+        cutscene_func(fader_fade, [0, 1, 15])
+        cutscene_sleep(15)
+        cutscene_func(room_goto, room_dark_arrival)
+        cutscene_play()
+        return
+    }
+
+    // First visit: discover the doorway and fall.
     cutscene_dialogue("* (You unlock the front door with Grandma's key.)")
     cutscene_audio_play(snd_dooropen)
     cutscene_set_variable(o_living_front_door, "sprite_index", spr_living_front_door_open)
@@ -151,7 +164,7 @@ interaction_code = function() {
 }
 ```
 
-The locked branch is the one from the last chapter. Everything else is a cutscene, as
+The locked branch is the one from the last chapter. The second branch checks the same `dark_world/landed` flag that Step 4 sets when the first landing begins. It opens the familiar passage without replaying the discovery dialogue or the long falling sound. It sends the party to the same room and the existing landing trigger fades the screen back in. Do not set the flag in the door code: the first landing scene must still play. Everything else is a cutscene, as
 in [Cutscenes and camera](../overworld/cutscenes.md#how-the-cutscene-queue-works).
 Line by line:
 
@@ -181,7 +194,7 @@ Line by line:
   after it is black.
 - **`room_goto` is last**, for the reason in *How the fall works*.
 
-You can compile now to catch naming mistakes, but do not walk through the door yet: Step 3 makes the empty destination playable.
+You can compile now to catch naming mistakes, but do not walk through the door yet: Step 3 makes the empty destination playable. The short return branch will become useful when Chapter 24 reconnects the caves to the house. [Complete front-door Instance Creation Code](../examples/front-door-ch9.gml) is also available if you need to replace an older version.
 
 ---
 

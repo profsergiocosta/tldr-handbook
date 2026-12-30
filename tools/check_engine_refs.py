@@ -7,7 +7,7 @@ Two checks:
    point to an existing file and a line inside it. The matching line is
    printed with --show so a human can confirm it still says what the text
    claims.
-2. Every engine-looking identifier used in code (assets such as `spr_`,
+2. Every engine-looking identifier used in Markdown or downloadable GML (assets such as `spr_`,
    `snd_`, `o_`, and engine functions such as `party_`, `item_`, `cutscene_`)
    must exist in the engine, unless the handbook itself creates it (a
    `function name(` in a code block, or a name listed in
@@ -71,14 +71,16 @@ def main():
     allowed = reader_names()
     pages = sorted(glob.glob(os.path.join(DOCS, "**", "*.md"), recursive=True))
 
+    sources = sorted(glob.glob(os.path.join(DOCS, "examples", "**", "*.gml"), recursive=True))
     defined = set(allowed)
-    for page in pages:
+    for page in pages + sources:
         with open(page) as fh:
-            for block in CODE_BLOCK.findall(fh.read()):
+            data = fh.read()
+            for block in ([data] if page.endswith(".gml") else CODE_BLOCK.findall(data)):
                 defined.update(re.findall(r"function\s+([A-Za-z_][A-Za-z0-9_]*)\s*\(", block))
 
     problems = 0
-    for page in pages:
+    for page in pages + sources:
         rel = os.path.relpath(page, DOCS)
         with open(page) as fh:
             text = fh.read()
@@ -103,7 +105,7 @@ def main():
                 elif args.show:
                     print(f"{rel}:{n}: {path}:{num}: {src[num - 1].strip()[:100]}")
 
-        code = "\n".join(CODE_BLOCK.findall(text)) + "\n" + "\n".join(INLINE.findall(text))
+        code = text if page.endswith(".gml") else "\n".join(CODE_BLOCK.findall(text)) + "\n" + "\n".join(INLINE.findall(text))
         code = re.sub(r'"(?:[^"\\]|\\.)*"', "", code)
         for m in sorted({x.group(0) for x in IDENT.finditer(code)}):
             if m.endswith("_") or m in symbols or m in defined:

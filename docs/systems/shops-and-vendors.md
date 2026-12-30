@@ -254,9 +254,13 @@ The full shop always opens the engine's `room_shop`. The exit option uses the st
 
 ---
 
-### Overworld Vending Machines (`shop_ow_start`)
+### Overworld Vending Machines (`shop_ow_start`) — optional experiment { #overworld-vending-machines-shop_ow_start }
 
-For quick purchases (like soda machines or bake sale stands) where the player shouldn't leave the current overworld room:
+For quick purchases (like soda machines or bake sale stands) where the player shouldn't leave the current overworld room, use this optional experiment in a **test copy** of the existing game. It is not needed for the full cafe.
+
+1. Open **`room_dark_rest`**. Select the **Instances** layer, find the existing engine object **`o_ex_ow_vending_machine`** and drag one instance to **(90, 130)**, scale **1 × 1**. Turn off grid snap or enter the coordinates directly. The machine's sprite is 30 × 44, with its origin at (15, 44); its base occupies x = 75–104, above the pool at (40, 160). Keep the save crystal, Mira, lighting, both normal warps, shortcut and their markers untouched.
+2. Double-click the placed machine and open **Creation Code**. Replace only this instance's code, not the engine object's Create event.
+3. Paste this code to reuse the cafe's Buy option but show a plain Exit with no portrait or Talk options. No new room or landing marker is needed.
 
 ```gml
 // Instance Creation Code of a vending machine (o_ex_ow_vending_machine)
@@ -265,13 +269,20 @@ interaction_code = function() {
     quick_shop.bgm = undefined;        // Don't interrupt room music
     quick_shop.shopkeeper = undefined; // No shopkeeper portrait
     quick_shop.flavor_prefix = "";    // No linked portrait on the overlay
+    quick_shop.flavor = "* Choose a snack.";
+    quick_shop.options = [
+        quick_shop.options[0],        // reuse the cafe's BUY option
+        new shop_option_exit("* Come back soon.")
+    ];
     
     // Open the shop menu without changing rooms
     shop_ow_start(quick_shop);
 };
 ```
 
-This example deliberately uses the same catalog and stock as the cafe, but removes the presentation assets. To make a vending-only menu, write a separate shop constructor with just `shop_option_buy` and `shop_option_exit`; that also gives it its own stock record. On EXIT the overlay destroys `o_shop`, restoring the leader's movement without a room warp.
+This example deliberately uses the same catalog and stock as the cafe and removes the portrait-linked Talk and Exit dialogue. For independent stock, use your own shop constructor instead of `shop_starlight_cafe()`.
+
+**Test:** on a disposable save, approach the machine from below and interact. The BUY and EXIT options appear over the cave, with no new room, no portrait and no music change. Buy a snack, check your money, then exit. The leader should be standing at the same position, able to move, with the original save point and paths unchanged. On EXIT the overlay destroys `o_shop`, rather than using a room warp. Delete only the temporary vending-machine instance (and discard its test save) after the exercise. Keep Mira's full shop in the game.
 
 ---
 
@@ -332,9 +343,32 @@ The `flavor_prefix` link is used for the greeting and small-talk sidebar. For ot
 
 
 !!! success "Checkpoint — Chapter 31"
-    Buy and sell a test item, check the balance and stock, Talk and Exit; verify the vendor returns the party to its designated marker. Test the overlay separately. Replay the complete game, save and export a new build.
+    Buy and sell a test item, check the balance and stock, Talk and Exit; verify the vendor returns the party to its designated marker. If you tried the optional overlay, test it separately and remove the temporary instance. Before continuing to the optional final workshop, use the complete play-through checklist below.
 
     Once this passes, [save a progress checkpoint](../getting-started/installation.md#saving-your-progress).
+
+## Final play-through — test the entire project
+
+This checklist tests the full game through Chapter 31; you do not need to build the optional sanctuary. Use a genuinely unused test slot (neither a regular save nor a completion record), not Room Select, for this final acceptance test. A successful build is only the start of validation. Follow the normal route and record the actual GameMaker IDE/runtime version, whether each test passed, and the commit of your project. Do not mark a test passed merely because the corresponding chapter exists.
+
+| Checkpoint | Action | Expected result |
+|---|---|---|
+| House (4–9, 22) | Start a new file, refuse then accept Grandma's errand, leave | Door is locked until accepted; fall scene plays once |
+| Meeting (10–14, 23) | Enter Meeting Cave, watch the scene | Berto joins once; no duplicate NPC; four walking directions |
+| First battle (15, 25) | Use Check, Wave, Hum, SPARE; test FIGHT on a separate slot | Mood text, target hint, MERCY and Berto's own battle poses |
+| Save (16–17) | Save at Glowing Caves; reload, lose a practice battle and CONTINUE | Correct cave and party; no demo select room |
+| Cliff and corridor (18–19) | Climb both ways, pass patrol, enter and exit dodge lane | Legal climb markers, independent enemy flag, hazards stop |
+| Gate (20) | Try locked shortcut, open switch, take both shortcut directions | Gate remains open; shortcut targets the matching landing-marker IDs |
+| Atmosphere (21) | Walk around the pool then leave its area | Static and moving light, reflection and restored ambience |
+| Bakery (24) | Cross the portal, talk to baker, go home, speak to Grandma | Light World sprites, errand confirmed once, separate completion record; short return to the caves |
+| Sonso (26–29) | Re-enter Mushroom Cave after resolving Lumo; test all moods | Single cat, all three arena sizes, stones, curved claws, clean consecutive rounds; two Ignores give 100% MERCY |
+| Rewards (30) | Open the three chests; test full inventory separately | Items obtained once; full chest remains closed |
+| Cafe (31) | Buy, sell, talk, exit; test full armor separately | Portrait, accurate stock/balance and marker 3 |
+| Sanctuary (32, optional) | Visit via Glowing Caves; test mural/camera/return | No misplaced foreground or player; camera restores; normal route still works |
+
+Finishing Grandma’s errand does not remove any cave access: after returning home, use the front door to revisit Sonso, collect outstanding rewards and visit the shop or sanctuary. If you need money for the cafe, fight Lumo, its patrol and Sonso before buying, or sell spare items. Do not rely on the debug encounter picker to fund the real story.
+
+Finally save at a crystal, quit, reload, revisit Grandma to confirm the shorter reply, then [export from the selected platform](../your-game/game-over-and-export.md#step-8-making-the-executable) and verify the executable with a clean test save. The source checker and MkDocs build cannot replace these runtime tests.
 
 ## Next
 

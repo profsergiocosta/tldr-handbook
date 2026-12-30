@@ -13,15 +13,15 @@ You need Sonso working: `rpg_enemy_sonso()`, `rpg_enc_set_sonso()` and the `o_tu
 
 ## The idea
 
-In the previous chapters, Sonso's mood changed the **bullet pattern**. Here it will also change **the size, tilt and contents of the arena**.
+In the previous chapters, Sonso's mood changed the **bullet pattern**. Here it will also change **the size, contents and background colour of the arena**. Tilt and rotation are separate optional experiments, not part of the story encounter.
 
-This matters because the box is the player's personal space. Shrinking it is not "raising the difficulty" — it is the cat cornering you against the cave wall. Rotating it is not a pretty effect — it is you losing your footing. The player feels it before understanding it.
+This matters because the box is the player's personal space. Shrinking it is not "raising the difficulty" — it is the cat cornering you against the cave wall. In the optional tilt experiment, rotation can convey the feeling of losing your footing. The player feels it before understanding it.
 
 | Mood | What the arena does | What it says |
 |---|---|---|
 | `calm` | plain square, 75×75 | he is relaxed |
-| `annoyed` | shrinks to 55×55; shakes or drops loose stones | he has cornered you against the cave wall |
-| `curious` | grows to 90×90 and turns slowly | he is circling you among the glowing mushrooms |
+| `annoyed` | shrinks to 55×55; two loose stones, warm red grid | he has cornered you against the cave wall |
+| `curious` | grows to 90×90; cool blue grid | he is circling you among the glowing mushrooms |
 
 ---
 
@@ -95,7 +95,7 @@ switch pattern {                    // remember: pattern IS the cat's mood
 
 `pattern` was set in User Event 0 (`pattern = enemy_struct.mood`), and User Event 2 runs after it, so it already holds the right mood.
 
-**Test:** enter the fight, use `Call`, and notice the next round's arena is visibly smaller. Use `Ignore` and it opens up. If you built the `DEBUG` ACT from [The enemy's attack](the-enemys-attack.md#103-how-to-test-what-you-just-did), it is faster still.
+**Test:** enter the fight, use `Call`, and notice the next round's arena is visibly smaller. Use `Ignore` and it opens up. Use Check for the initial calm round. You do not need the temporary DEBUG ACT removed in Chapter 27.
 
 !!! tip "Shrinking beats speeding up"
     A 55×55 arena with the same bullets is tenser than a 75×75 arena with bullets 30% faster — and it is more legible, because the player **sees** the change before feeling it. Prefer changing space before changing speed.
@@ -182,7 +182,7 @@ The ready-made example in the engine is **`o_ex_turn_complex_box`**, the Killer 
 
 ## Step 5 — Obstacles inside the arena
 
-Remove the three sprite assignments and the `with` block from Step 4. Keep the rectangular arena and the mood-dependent sizes in Step 2. Do not combine the tilt experiment with these stationary stones.
+If you tried the optional Step 4, remove its three sprite assignments and the `with` block. If you skipped it, there is nothing to remove. Keep the rectangular arena and the mood-dependent sizes in Step 2. Do not combine the tilt experiment with these stationary stones.
 
 Here is a detail that opens a lot up: **`o_enc_box` is a child of `o_enc_box_solid`**, and the soul tests collision against the **parent**:
 
@@ -578,12 +578,12 @@ That is the default — a column on the left, vertically centred according to pa
 | What you changed | Fastest way to confirm |
 |---|---|
 | arena size | enter the fight and compare against a sample encounter (++tab++ + ++e++) |
-| size **per mood** | use the `DEBUG` ACT from The enemy's attack to force each mood |
+| size **per mood** | Check (initial calm), Call (annoyed), Ignore (curious) |
 | rotation / shake | exaggerate first: `sine(2, 25)`. If nothing moves, the code is in the wrong event |
 | shape (sprites) | walk into the wall in all four directions. If the soul escapes, the mask is wrong |
 | obstacles | they must be **visible**; an invisible wall is a bug, not a challenge |
 | your own background | `bg_type = ENC_BG.NONE` first; if the grid persists, you edited the wrong `enc_set()` |
-| two enemies | check the attack got denser — if it is identical, `buff` is not being used |
+| two enemies (optional buff experiment) | with the temporary `buff` change active, compare the calm attack frequency against one cat; restore the standard turn afterward |
 | `win_condition` | use the separate trial encounter; survive three rounds, then confirm the original still requires a normal victory |
 
 !!! tip "The test worth more than all the others"
@@ -658,7 +658,31 @@ animate(from, to, frames, curve, inst, "field")     // animate any variable
 
 ## Keep this version of Sonso
 
-Return to `rpg_enc_set_sonso` with the default GRID background, normal victory condition and party positions. Keep the five events in `o_turn_sonso`: Create (side and stone array); User Event 0 (mood and duration); User Event 2 (rectangle and stones); Step (timer guard, mood colours and the three attacks); Destroy (bullets and stones). Restore any experimental rotation, masks, custom backgrounds or altered victory conditions. Keep Lumo unchanged. The optional two-cat encounter is a separate constructor, never a replacement for the single cat.
+Return to `rpg_enc_set_sonso` with the default GRID background, normal victory condition and party positions. Keep the five events in `o_turn_sonso`: Create (side and stone array); User Event 0 (mood and duration); User Event 2 (rectangle and stones); Step (timer guard, mood colours and the three attacks); Destroy (bullets and stones). Restore any experimental rotation, masks, custom backgrounds or altered victory conditions. Keep Lumo unchanged. The optional two-cat encounter is a separate constructor, never a replacement for the single cat. If you retain the pair on the map, it uses the standard merged turn by default; the temporary density and independent-controller experiments are not needed. Retest the pair separately with the restored turn.
+
+## Complete code — Chapter 28
+
+This is the permanent route: rectangular arena sizes, two stones in the annoyed turn, mood colours, original patterns and world flags. No optional tilt, custom backgrounds, buff changes or double encounter. Retain a separately tested optional pair constructor if you built it.
+
+[Download the Chapter 28 code (.zip)](../downloads/sonso-code-ch28.zip){ .md-button .md-button--primary }
+
+<!-- code-zip: sonso-code-ch28 -->
+
+| Destination | Complete GML |
+|---|---|
+| `o_actor_sonso` → Create | [sonso-actor-create.gml](../examples/sonso-actor-create.gml) |
+| `rpg_enc_enemies` → `rpg_enemy_sonso()` | [sonso-enemy.gml](../examples/sonso-enemy.gml) |
+| `rpg_enc_sets` → `rpg_enc_set_sonso()` | [sonso-encounter-world.gml](../examples/sonso-encounter-world.gml) |
+| `room_dark_glowcave` → Sonso instance Creation Code | [sonso-world-instance.gml](../examples/sonso-world-instance.gml) |
+| `o_turn_sonso` → Create | [sonso-create-ch28.gml](../examples/sonso-create-ch28.gml) |
+| `o_turn_sonso` → User Event 0 | [sonso-user-event-0.gml](../examples/sonso-user-event-0.gml) |
+| `o_turn_sonso` → User Event 2 | [sonso-user-event-2-ch28.gml](../examples/sonso-user-event-2-ch28.gml) |
+| `o_turn_sonso` → Step | [sonso-step-ch28.gml](../examples/sonso-step-ch28.gml) |
+| `o_turn_sonso` → Destroy | [sonso-destroy-ch28.gml](../examples/sonso-destroy-ch28.gml) |
+
+<!-- end-code-zip -->
+
+These are plain-text source snippets, not GameMaker asset packages. Open the files and paste into the named event, instance Creation Code or constructor. Replace only the named constructors inside shared scripts; never overwrite Lumo, Berto or other game content. Keep the artwork, parent, mask, room placement and console picker settings from the chapter. The snapshots are checked against the written instructions, not compiled or play-tested in GameMaker.
 
 !!! success "Checkpoint — Chapter 28"
     Test the three rectangular arena sizes, mood colours, fixed obstacles and cleanup through two rounds. Restore optional experiments before continuing. Leave the permanent version above playable and keep Lumo unaffected.

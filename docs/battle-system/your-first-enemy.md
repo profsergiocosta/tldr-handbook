@@ -612,6 +612,24 @@ the **SPARE** button lights up. Spare him — the cat should switch to
 ---
 
 
+## Complete code — Chapter 26
+
+This is the end of Chapter 26: the original cat artwork, three ACTs and the default turn. No map actor, custom turn object or world-progress flag yet. Use this earlier snapshot only if you have not started Chapter 27.
+
+[Download the Chapter 26 code (.zip)](../downloads/sonso-code-ch26.zip){ .md-button .md-button--primary }
+
+<!-- code-zip: sonso-code-ch26 -->
+
+| Destination | Complete GML |
+|---|---|
+| `o_actor_sonso` → Create | [sonso-actor-create.gml](../examples/sonso-actor-create.gml) |
+| `rpg_enc_enemies` → `rpg_enemy_sonso()` | [sonso-enemy-ch26.gml](../examples/sonso-enemy-ch26.gml) |
+| `rpg_enc_sets` → `rpg_enc_set_sonso()` | [sonso-encounter.gml](../examples/sonso-encounter.gml) |
+
+<!-- end-code-zip -->
+
+These are plain-text source snippets, not GameMaker asset packages. Open the files and paste into the named event, instance Creation Code or constructor. Replace only the named constructors inside shared scripts; never overwrite Lumo, Berto or other game content. Keep the artwork, parent, mask, room placement and console picker settings from the chapter. The snapshots are checked against the written instructions, not compiled or play-tested in GameMaker.
+
 !!! success "Checkpoint — Chapter 26"
     Start Sonso through Encounter Select in a DARK room. Test Call, Ignore, both mood sprites, the hurt pose, and MERCY; verify a Lumo encounter can still be started on a fresh test file. The next chapter adds Sonso's attack and places him on the map.
 
