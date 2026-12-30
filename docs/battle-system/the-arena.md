@@ -671,6 +671,7 @@ This is the permanent route: rectangular arena sizes, two stones in the annoyed 
 | Destination | Complete GML |
 |---|---|
 | `o_actor_sonso` → Create | [sonso-actor-create.gml](../examples/sonso-actor-create.gml) |
+| `rpg_enc_recruits` → `enemy_recruit_sonso()` | [sonso-recruit.gml](../examples/sonso-recruit.gml) |
 | `rpg_enc_enemies` → `rpg_enemy_sonso()` | [sonso-enemy.gml](../examples/sonso-enemy.gml) |
 | `rpg_enc_sets` → `rpg_enc_set_sonso()` | [sonso-encounter-world.gml](../examples/sonso-encounter-world.gml) |
 | `room_dark_glowcave` → Sonso instance Creation Code | [sonso-world-instance.gml](../examples/sonso-world-instance.gml) |
@@ -682,7 +683,7 @@ This is the permanent route: rectangular arena sizes, two stones in the annoyed 
 
 <!-- end-code-zip -->
 
-These are plain-text source snippets, not GameMaker asset packages. Open the files and paste into the named event, instance Creation Code or constructor. Replace only the named constructors inside shared scripts; never overwrite Lumo, Berto or other game content. Keep the artwork, parent, mask, room placement and console picker settings from the chapter. The snapshots are checked against the written instructions, not compiled or play-tested in GameMaker.
+These are plain-text source snippets, not GameMaker asset packages. Open the files and paste into the named event, instance Creation Code or constructor. Add or replace only the named constructors inside shared scripts (one definition of each); never overwrite Lumo, Berto or other game content. The recruit file uses the main-route requirement of one Sonso; if you later choose the optional three-cat recruitment exercise, keep that intentional change. Keep the artwork, parent, mask, room placement and console picker settings from the chapter. The snapshots are checked against the written instructions, not compiled or play-tested in GameMaker.
 
 !!! success "Checkpoint — Chapter 28"
     Test the three rectangular arena sizes, mood colours, fixed obstacles and cleanup through two rounds. Restore optional experiments before continuing. Leave the permanent version above playable and keep Lumo unaffected.

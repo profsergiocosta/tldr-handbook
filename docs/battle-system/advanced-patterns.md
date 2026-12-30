@@ -401,16 +401,24 @@ In DELTARUNE Chapter 2, sparing the same kind of enemy enough times recruits it 
 
 ### How recruits work
 
-An enemy is recruitable when its `recruit` field holds a recruit struct. The base `enemy()` sets `recruit = new enemy_recruit()`; the virovirokun overrides it with its own (`scripts/enc_enemies/enc_enemies.gml:261`). Recruit structs live in `scripts/enc_enemies_recruits/enc_enemies_recruits.gml` and inherit from `enemy_recruit()`, whose `need` field is how many spares it takes (default `2`):
+An enemy is recruitable when its `recruit` field holds a recruit struct. The base `enemy()` sets `recruit = new enemy_recruit()`; the engine's own enemies can override it (`scripts/enc_enemies/enc_enemies.gml:261`). Recruit structs inherit from `enemy_recruit()`, whose `need` field is how many individuals of that species must be spared (default `2`). The engine matches records by **constructor type**, not the display name (`recruit_is_same` and `recruit_lose` in `scripts/recruits/recruits.gml`). That is why we created separate constructors in Chapters 15 and 26.
+
+Open `rpg_enc_recruits` and inspect the existing Sonso constructor. Do not create a second copy:
 
 ```gml
 // scripts/rpg_enc_recruits/rpg_enc_recruits.gml
 function enemy_recruit_sonso(data = {progress: 0}) : enemy_recruit(data) constructor {
-    need    = 3                 // spare three cats of this type
+    need    = 1                 // one cat on the main route
     name    = "Sonso"
     desc    = "A cave cat that likes being ignored."
     sprite  = spr_sonso_idle
     bgcolor = c_orange
+    chapter = 1
+    attack  = 4
+    defense = 1
+    element = "NONE"
+    like    = "Being ignored"
+    dislike = "Being called"
 }
 
 // inside rpg_enemy_sonso()
@@ -419,7 +427,9 @@ recruit = new enemy_recruit_sonso()
 
 Sparing advances progress with `recruit_advance(enemy)` (`scripts/recruits/recruits.gml:3`), called from the spare cutscene in `scripts/cutscene_shortcuts/cutscene_shortcuts.gml`. Defeating a recruitable enemy calls `recruit_lose`, after which it can no longer be recruited (`recruit_islost`).
 
-**Test through the game:** if you added the optional two-cat encounter in [Chapter 28](the-arena.md#optional-put-the-two-cat-encounter-on-the-map), a fresh test playthrough with the recruit constructor already installed has three Sonso individuals to spare: one in the mushroom cave and two in the meeting cave (one map actor starts the latter encounter). Spare all three, not just defeat them. Old victories do not retroactively grant recruit progress. Keep this an optional practice exercise; there is no new recruitment town required.
+**Test through the game:** use a fresh file with both recruit constructors installed before any fights. Spare the original Lumo and the patrol Lumo to reach 2/2; spare Sonso in Mushroom Cave to reach 1/1. At a Dark World save crystal open **Recruits** and check that the two species have independent records (the menu displays RECRUITED instead of the completed fraction). In a separate test file, defeat Lumo and spare Sonso: Lumo's LOST status must not prevent Sonso's recruitment. The Recruits list only shows records that have been added, so a species defeated before it was ever spared may simply be absent; use the script check below if you need to verify LOST explicitly. The individual encounter flags still control whether each actor returns to its room. Save and reload a disposable file to verify that the records persist. Old victories do not retroactively grant progress to a new recruit constructor.
+
+**Optional extension:** if you retained the two-cat encounter in [Chapter 28](the-arena.md#optional-put-the-two-cat-encounter-on-the-map), change Sonso's `need` from 1 to 3 **before starting a fresh test file**. Spare all three Sonso individuals (one in Mushroom Cave and two in the meeting cave). The 3/3 target applies only to that variant; otherwise keep 1. No recruitment town or additional room is required.
 
 ### Checking recruit status in scripts
 
@@ -433,6 +443,7 @@ if recruit_isrecruited(_sonso) {
 }
 var _progress = recruit_get_progress(_sonso);   // how many spares so far
 var _need     = recruit_getneed(_sonso);        // how many it takes
+var _lost     = recruit_islost(_sonso);         // whether recruitment was lost
 ```
 
 ---
@@ -461,6 +472,7 @@ The final main-route version of Sonso: Chapter 28 arena plus curved claws in cal
 | Destination | Complete GML |
 |---|---|
 | `o_actor_sonso` → Create | [sonso-actor-create.gml](../examples/sonso-actor-create.gml) |
+| `rpg_enc_recruits` → `enemy_recruit_sonso()` | [sonso-recruit.gml](../examples/sonso-recruit.gml) |
 | `rpg_enc_enemies` → `rpg_enemy_sonso()` | [sonso-enemy.gml](../examples/sonso-enemy.gml) |
 | `rpg_enc_sets` → `rpg_enc_set_sonso()` | [sonso-encounter-world.gml](../examples/sonso-encounter-world.gml) |
 | `room_dark_glowcave` → Sonso instance Creation Code | [sonso-world-instance.gml](../examples/sonso-world-instance.gml) |
@@ -474,7 +486,7 @@ The final main-route version of Sonso: Chapter 28 arena plus curved claws in cal
 
 <!-- end-code-zip -->
 
-These are plain-text source snippets, not GameMaker asset packages. Open the files and paste into the named event, instance Creation Code or constructor. Replace only the named constructors inside shared scripts; never overwrite Lumo, Berto or other game content. Keep the artwork, parent, mask, room placement and console picker settings from the chapter. The snapshots are checked against the written instructions, not compiled or play-tested in GameMaker.
+These are plain-text source snippets, not GameMaker asset packages. Open the files and paste into the named event, instance Creation Code or constructor. Add or replace only the named constructors inside shared scripts (one definition of each); never overwrite Lumo, Berto or other game content. The recruit file uses the main-route requirement of one Sonso; if you later choose the optional three-cat recruitment exercise, keep that intentional change. Keep the artwork, parent, mask, room placement and console picker settings from the chapter. The snapshots are checked against the written instructions, not compiled or play-tested in GameMaker.
 
 !!! success "Checkpoint — Chapter 29"
     Keep Sonso’s curved claws, Chapter 28 arena, three mood attacks and cleanup. Test two consecutive rounds and both FIGHT and peaceful victory in fresh test sessions. Test optional recipes only in isolated practice; remove unfinished variants.

@@ -425,9 +425,9 @@ yet, so this gives you a consumable for the test without modifying the story.
 Add another only if you need to repeat the ITEM animation. Do not save these
 debug items into your story file.
 
-Start a battle. Select MAGIC and confirm that the ready pose belongs to Berto. When you have created Zap in the next chapter, cast it and verify
-the casting pose and return to idle. Test ITEM, DEFEND, SPARE, any ACT involving him,
-taking damage and winning a battle. The character should stay Berto for every action.
+Start a battle. Test idle, FIGHT, ITEM, DEFEND, SPARE, taking damage and winning a battle. Berto should keep his own appearance for every action. Finish the test without saving its rewards.
+
+**Leave two action tests for later.** In Chapter 14 you will replace the inherited test spell with Zap. Opening MAGIC only opens the spell list; Berto's ready pose appears after you confirm a usable spell and its target. Follow the [Zap test](berto-stats.md#step-4-a-spell) there to verify both the ready and casting sprites. In Chapter 15, [Hum](the-first-fight.md#step-7-the-acts-and-one-with-berto) uses Berto in a cooperative ACT, so you can check those sprites then. For now, verify that their sprite fields in this chapter point to Berto's assets.
 
 ---
 
@@ -527,7 +527,7 @@ treat it as a bug in this chapter.
 
 
 !!! success "Checkpoint — Chapter 13"
-    Add Berto, enter a DARK room, give yourself a test consumable with Item Select, then start a console test encounter and inspect idle, hurt, attack, defend, ACT, item, spell and victory poses where applicable. The speaker/party icons must match Berto. Finish or cancel the test fight; the spell is tested next.
+    Add Berto, enter a DARK room, give yourself a test consumable with Item Select, then start a console test encounter and inspect idle, hurt, attack, defend, item, spare and victory poses where applicable. The speaker/party icons must match Berto. Finish the test fight without saving its rewards. Test MAGIC with Zap in Chapter 14 and the cooperative ACT in Chapter 15.
 
     Once this passes, [save a progress checkpoint](../getting-started/installation.md#saving-your-progress).
 

@@ -104,7 +104,7 @@ Sonso is a stocky cave cat: purple fur, amber eyes and a small turquoise bead. H
 The irritated and curious images are used in Step 6–7 when we connect the graphics to Sonso's mood. For now, just import all five.
 
 !!! tip "Already built Sonso with placeholder artwork?"
-    Import these five assets, update the Sprite and Collision Mask of `o_actor_sonso`, and its `s_intro` in Step 1 below. If you have already completed Chapter 27, replace only the existing Sonso enemy constructor with the [complete updated enemy source](../examples/sonso-enemy.gml); keep the encounter constructor, its victory flag, the turn object and Lumo's code. If you are still working through this chapter, follow Steps 2–7 in order.
+    Import these five assets, update the Sprite and Collision Mask of `o_actor_sonso`, and its `s_intro` in Step 1 below. If you have already completed Chapter 27, first install [Sonso's recruit constructor](../examples/sonso-recruit.gml) in `rpg_enc_recruits` (do not duplicate it), then replace only the existing Sonso enemy constructor with the [complete updated enemy source](../examples/sonso-enemy.gml); keep the encounter constructor, its victory flag, the turn object and Lumo's code. If you are still working through this chapter, follow Steps 2–7 in order.
 
 ### Create the actor object: `o_actor_sonso`
 
@@ -150,6 +150,26 @@ that name and clear only the default template of the newly created script.
 
 ## Step 2 — The minimum enemy that compiles
 
+Open the existing `rpg_enc_recruits` from Chapter 15 (create a script with that name if you are in a separate practice project). Append this function outside Lumo's constructor. Leave Lumo's record intact.
+
+```gml
+function enemy_recruit_sonso(data = {progress: 0}) : enemy_recruit(data) constructor {
+    need    = 1
+    name    = "Sonso"
+    desc    = "A cave cat that likes being ignored."
+    sprite  = spr_sonso_idle
+    bgcolor = c_orange
+    chapter = 1
+    attack  = 4
+    defense = 1
+    element = "NONE"
+    like    = "Being ignored"
+    dislike = "Being called"
+}
+```
+
+Sonso has a different recruit constructor from Lumo, so their progress and LOST status are independent. One Sonso is enough on the main route.
+
 Append this to the end of your existing `rpg_enc_enemies` script, outside the braces of Lumo’s constructor (or into the blank script in a separate practice project), then save with ++ctrl+s++:
 
 ```gml
@@ -163,6 +183,7 @@ function rpg_enemy_sonso() : enemy() constructor {
     attack  = 4
     defense = 1
     carrying_money = 12
+    recruit = new enemy_recruit_sonso()
 
     // original sprites imported in Step 1
     s_idle  = spr_sonso_idle
@@ -425,7 +446,7 @@ already reads differently from the rest.
 
 ### Checkpoint: what the enemy file should look like now
 
-If your braces have drifted, compare against this. Everything is one function:
+If your braces have drifted, compare against this. The enemy sheet is one function; keep the separate recruit constructor from Step 2 in `rpg_enc_recruits`:
 
 ```gml
 function rpg_enemy_sonso() : enemy() constructor {
@@ -438,6 +459,7 @@ function rpg_enemy_sonso() : enemy() constructor {
     attack  = 4
     defense = 1
     carrying_money = 12
+    recruit = new enemy_recruit_sonso()
 
     // original sprites imported in Step 1
     s_idle  = spr_sonso_idle
@@ -623,15 +645,16 @@ This is the end of Chapter 26: the original cat artwork, three ACTs and the defa
 | Destination | Complete GML |
 |---|---|
 | `o_actor_sonso` → Create | [sonso-actor-create.gml](../examples/sonso-actor-create.gml) |
+| `rpg_enc_recruits` → `enemy_recruit_sonso()` | [sonso-recruit.gml](../examples/sonso-recruit.gml) |
 | `rpg_enc_enemies` → `rpg_enemy_sonso()` | [sonso-enemy-ch26.gml](../examples/sonso-enemy-ch26.gml) |
 | `rpg_enc_sets` → `rpg_enc_set_sonso()` | [sonso-encounter.gml](../examples/sonso-encounter.gml) |
 
 <!-- end-code-zip -->
 
-These are plain-text source snippets, not GameMaker asset packages. Open the files and paste into the named event, instance Creation Code or constructor. Replace only the named constructors inside shared scripts; never overwrite Lumo, Berto or other game content. Keep the artwork, parent, mask, room placement and console picker settings from the chapter. The snapshots are checked against the written instructions, not compiled or play-tested in GameMaker.
+These are plain-text source snippets, not GameMaker asset packages. Open the files and paste into the named event, instance Creation Code or constructor. Add or replace only the named constructors inside shared scripts (one definition of each); never overwrite Lumo, Berto or other game content. The recruit file uses the main-route requirement of one Sonso; if you later choose the optional three-cat recruitment exercise, keep that intentional change. Keep the artwork, parent, mask, room placement and console picker settings from the chapter. The snapshots are checked against the written instructions, not compiled or play-tested in GameMaker.
 
 !!! success "Checkpoint — Chapter 26"
-    Start Sonso through Encounter Select in a DARK room. Test Call, Ignore, both mood sprites, the hurt pose, and MERCY; verify a Lumo encounter can still be started on a fresh test file. The next chapter adds Sonso's attack and places him on the map.
+    Start Sonso through Encounter Select in a DARK room. Test Call, Ignore, both mood sprites, the hurt pose, and MERCY; verify a Lumo encounter can still be started on a fresh test file. Sparing Sonso should complete Sonso's own 1/1 recruit record (RECRUITED at a Dark World save crystal) without advancing Lumo's. The Chapter 29 test checks both records together. The next chapter adds Sonso's attack and places him on the map.
 
     Once this passes, [save a progress checkpoint](../getting-started/installation.md#saving-your-progress).
 

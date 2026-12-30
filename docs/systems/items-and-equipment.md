@@ -245,14 +245,14 @@ The candy is accessible before facing Sonso. The cake is beyond the falling-mote
 
 If you already placed the candy chest in the previous version of this chapter, reuse that instance: change its object to `o_starlight_chest` and verify its contents. Do not add a second one on top of it. For testing rewards already opened in an earlier save, use a fresh test save rather than resetting the whole game’s memory.
 
-Keep the optional original Light Candy chest in `room_dark_meeting` from Chapter 15. Each chest is a separate instance; do not duplicate a room or change the existing warps.
+If you placed the optional Light Candy chest in `room_dark_meeting` in Chapter 15, upgrade that **existing instance** to `o_starlight_chest` as well. Keep its original position, scale, instance ID and `item_inside = new item_lightcandy()`; verify the expression after changing the object. Do not delete and recreate it, or add a new chest on top of it: the saved opened flag is tied to the original instance ID. If your GameMaker editor cannot change its object while preserving the ID, use the alternative below. Do not add this fourth chest if you skipped it. Each chest is a separate instance; do not duplicate a room or change the existing warps.
 
 `o_ow_chest` automatically plays a sound, changes to frame 1, calls `item_add()`, displays the pickup text and records the opened state in memory. The parent uses the instance ID to distinguish chests. Saving persists that state across sessions.
 
 ![Default chest reward routing: bag, storage, or no space](../images/systems/preview/chest-inventory-flow.svg)
 
 !!! warning "A full bag and storage"
-    If neither the bag nor storage has capacity, the default chest still opens and records its opened state. The course uses a protected chest so a full inventory never permanently consumes a reward. **Add** **Other → User Event 0** to `o_starlight_chest` and paste the guard below. The inherited event still handles normal opening and memory.
+    If neither the bag nor storage has capacity, the default chest still opens and records its opened state. The course uses a protected chest so a full inventory does not permanently consume any of these rewards (including the optional earlier chest once protected). **Add** **Other → User Event 0** to `o_starlight_chest` and paste the guard below. The inherited event still handles normal opening and memory.
 
 ```gml
 if image_index == 0 && is_struct(item_inside) {
@@ -268,6 +268,28 @@ if image_index == 0 && is_struct(item_inside) {
 }
 event_inherited();
 ```
+
+??? tip "Alternative: protect the original chest without replacing its instance"
+    If your editor cannot change its object while preserving its ID, leave the Chapter 15 chest as `o_ow_chest`. Open that instance's **Instance Creation Code** and add the following. Keep its `item_inside` variable and any unrelated setup unchanged.
+
+    ```gml
+    open_override = function() {
+        var kind = item_get_type(item_inside);
+        var full = item_get_count(kind) >= item_get_maxcount(kind);
+        if kind == ITEM_TYPE.CONSUMABLE && full {
+            full = item_get_count(ITEM_TYPE.STORAGE) >= item_get_maxcount(ITEM_TYPE.STORAGE);
+        }
+        if full {
+            dialogue_start("* No room for this treasure.");
+            return;
+        }
+        // Let the normal chest event open it and record its existing ID.
+        open_override = undefined;
+        event_user(0);
+    };
+    ```
+
+    This assumes the original `item_inside = new item_lightcandy()` expression is set. The parent calls this optional function instead of its opening logic; when there is room we clear the override **before** calling User Event 0 again, so there is no recursive override. When full, we leave it installed for the next attempt. The unchanged parent handles the sprite, sound, item and memory. Test in Step 4C with a fresh file; an already opened chest in an old save should remain open and give no second reward.
 
 ### 4C — Prepare and test a full inventory
 
@@ -302,8 +324,8 @@ to give yourself items:
     exporting or committing your working game.
 4. With both bag and storage full, interact with the unopened candy chest.
    It must display the no-room message and remain closed. Use or toss one
-   candy from ITEMS, interact again and confirm that the chest opens and
-   supplies exactly one reward. For the weapon chest, repeat in a separate test
+   candy from ITEMS (TOSS also works if everyone is at full HP), interact again and confirm that the chest opens and
+   supplies exactly one reward. Repeat for the cake chest and, if present, the optional Light Candy chest (either protected variant). For the weapon chest, repeat in a separate test
    session with 48 unequipped weapons. It must stay closed; repeat with a fresh
    test session containing 47 or fewer weapons to verify it opens. Swapping two
    weapons does not free an inventory slot.
@@ -316,11 +338,12 @@ in a separate test session in Chapter 31.
 
 ### Step 5 — Test along the route
 
-Run the game (F5), preferably from a save made **before opening any of the new chests**. Revisit the rooms through their normal doors. Keep the full-inventory test separate from this play-through.
+Run the game (F5), preferably from a save made **before opening any of the new chests**. Revisit the rooms through their normal doors. Keep the full-inventory test and console battles separate from this play-through.
 
-- [ ] Open the mushroom chest and confirm exactly one Star Candy is added. Consume it in the overworld with a character below maximum HP, and verify that it heals up to 40 HP.
-- [ ] For the separate battle test, reload the test checkpoint from before consuming the candy, or grant a second Star Candy via Item Select in a disposable test session. Start a battle with Encounter Select, use ITEM and choose an injured ally. Verify the healing and removal of that one copy. Do not expect the original consumed candy to reappear.
-- [ ] Cross the Corridor of Lights, open the cake chest, and test healing both allies with one cake.
+- [ ] In Mushroom Cave, open the candy chest and confirm exactly one Star Candy is added. Save at its nearby crystal **after** collecting it, if you want a repeatable test checkpoint. This saves the candy and the opened chest, but also restores HP.
+- [ ] To test overworld healing, take controlled damage (for example, touch a falling mote in the Corridor of Lights and step off the lane; it damages both allies). Do not touch another save crystal before using the candy. Open ITEMS, choose an injured character and check that HP rises by up to 40, capped at maximum HP, and that one candy is removed.
+- [ ] For the separate battle test, reload the checkpoint made **after** collecting the candy but before using it. If your checkpoint was made before opening the chest, reopen it first. Alternatively, grant one test Star Candy via Item Select. In a disposable session, start a Lumo battle using Encounter Select in Glowing Caves (see [Chapter 25](../battle-system/overview.md)); defend and deliberately take a hit without letting the party fall. On the next command round choose ITEM, select Star Candy and an injured ally, finish selecting the party's actions and verify healing and removal of one copy. Quit without saving practice rewards or debug inventory. Resume the real story checkpoint; the consumed candy does not reappear in the same game state.
+- [ ] Cross the Corridor of Lights and if either ally is at full HP, let a mote hit the SOUL once. Step off the lane, open the cake chest and use Star Cake from ITEMS. Check that both injured allies heal by up to 50 HP, capped at their maximum, and one cake is removed.
 - [ ] Open the partition in Forgotten Gate and find the sword. Equip it on Kris (Berto cannot use it); verify the stats after swapping.
 - [ ] Leave and re-enter each room in the story play-through. Open chests remain open and cannot give a second reward.
 - [ ] Save and reload. The inventory, equipment and opened chests are preserved.

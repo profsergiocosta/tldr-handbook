@@ -116,10 +116,10 @@ memories, who is in the party and their HP. The party appears at the room's
 
 **And if the player never saved?** Then that slot has no file, and `save_load` loads
 the **default** value of every save entry instead
-(`scripts/save/save.gml:143-146`). Our chapter changed two of those defaults when the
+(`scripts/save/save.gml:143-146`). Our chapter changed three of those defaults when the
 player chose it: the room is `room_bedroom`
-([How the game starts, Step 2](how-the-game-starts.md#step-2-register-your-chapter))
-and the party is Kris alone
+([How the game starts, Step 2](how-the-game-starts.md#step-2-register-your-chapter)),
+the party is Kris alone, and the Dark Dollars balance is 0
 ([How the game starts, Step 2](how-the-game-starts.md#step-2-register-your-chapter)). So a player who loses
 before saving starts the game again, in the bedroom, with every memory gone. (The name
 typed at the start goes back to the engine's default, `"PLAYER"`,
@@ -211,10 +211,10 @@ so now about 150 HP: one or two spores put a party member down.
 
 **Test 3, losing before any save.** Start a new file in an unused slot, jump to the
 mushroom cave and lose **without touching the crystal**. CONTINUE puts Kris alone in the
-bedroom, as at the start of a new game.
+bedroom, as at the start of a new game. After falling into the Dark World again, check the pause menu before fighting: the balance should be 0 D$ (the Light World uses a separate money balance).
 
 !!! warning "Choose the chapter before jumping with ++tab++ + ++r++"
-    The new-file defaults (the bedroom, Kris alone) are set when the chapter is chosen in
+    The new-file defaults (the bedroom, Kris alone, 0 D$) are set when the chapter is chosen in
     the chapter select. If you jump to a room with the console **before** choosing it,
     the defaults are still the engine's, and CONTINUE with no save sends you to the
     engine's test room, with Kris, Susie and Ralsei

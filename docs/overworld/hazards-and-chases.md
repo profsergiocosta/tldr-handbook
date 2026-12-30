@@ -128,7 +128,7 @@ This constructor inherits the enemies, battle rules and music from `rpg_enc_set_
 | `rpg_enc_set_lumo()` | `room_dark_glowcave` | `dark_world / lumo_met` |
 | `rpg_enc_set_lumo_patrol()` | `room_dark_crossing` | `dark_world / patrol_met` |
 
-Winning against the first Lumo does not defeat this one. This chapter creates a second **instance** of the same actor object, with a different encounter and different flag.
+Winning against the first Lumo does not defeat this one. This chapter creates a second **instance** of the same actor object, with a different encounter and different flag. Both encounters intentionally share `enemy_recruit_lumo()` from Chapter 15: sparing both individuals on a fresh playthrough completes Lumo's 2/2 recruit record. Defeating either may mark Lumo LOST, but does not affect other species. The room flags above track individual encounters, not recruit progress.
 
 ### 3B — Draw its patrol path
 
@@ -188,7 +188,7 @@ This code belongs to this placed instance only, not the Create event of `o_actor
 - Save from a disposable test file if you want to check persistence across restarts.
 
 !!! note "A patrol path is not a chase boundary"
-    The path controls idle movement. When the actor detects the player, it ends the path and moves directly toward the leader, respecting normal blocking objects. The engine does not automatically check line of sight or restrict the actor to the western side. The example intentionally tests this patrol first, before the dodge challenge. A dedicated `o_trigger_enemy_chase` area can restrict a later design, but is not needed for this exercise.
+    The path controls idle movement. When the actor detects the player, it ends the path and moves directly toward the leader, respecting normal blocking objects. The engine does not automatically check line of sight or restrict the actor to the western side. Test the patrol first, before the dodge challenge. The patrol can follow you into the lane once both systems are installed; Step 4D tests this combination. A dedicated `o_trigger_enemy_chase` area can restrict a later design, but is not needed for the basic room layout.
 
 ## Step 4 — Turn the glowing lane into a dodge zone
 
@@ -243,8 +243,9 @@ The inherited event sets up the base projectile. We then override the default da
 **Event 2 — Step** (Add Event → Step → Step):
 
 ```gml
-// Do not leave damaging projectiles behind after the challenge ends.
-if !(instance_exists(o_dodge_controller) && o_dodge_controller.dodge_mode) {
+// Clear motes outside dodge mode or when a battle begins.
+if (!(instance_exists(o_dodge_controller) && o_dodge_controller.dodge_mode)
+    || instance_exists(o_enc) || instance_exists(o_enc_anim)) {
     instance_destroy();
     exit;
 }
@@ -257,13 +258,16 @@ if y >= 228 {
 }
 ```
 
-The room's Y axis increases downward. This moves the mote straight down; no path asset is needed. Once it is fully past the lane, it destroys itself. The first check also clears existing motes when the mode ends.
+The room's Y axis increases downward. This moves the mote straight down; no path asset is needed. Once it is fully past the lane, it destroys itself. The first check also clears existing motes when the mode ends or a battle starts. The spawner in Step 4C uses the same battle exclusion.
 
 **Event 3 — Other → User Events → User Event 1:**
 
 ```gml
-// The SOUL can remain visible briefly while dodge mode is fading out.
-if (instance_exists(o_dodge_controller) && o_dodge_controller.dodge_mode) {
+// The SOUL can remain visible briefly during a transition.
+if (instance_exists(o_dodge_controller)
+    && o_dodge_controller.dodge_mode
+    && !instance_exists(o_enc)
+    && !instance_exists(o_enc_anim)) {
     event_inherited();
 }
 else {
@@ -271,7 +275,7 @@ else {
 }
 ```
 
-The engine's `o_dodge_soul` checks collisions against children of `o_dodge_bullet` and calls User Event 1. The parent event damages the party and destroys the bullet; our check preserves that behavior only while dodge mode is active. This is **not** a separate Collision event with the player. Without the inherited call, the mote would look correct but do no damage.
+The engine's `o_dodge_soul` checks collisions against children of `o_dodge_bullet` and calls User Event 1. The parent event damages the party and destroys the bullet; our check preserves that behavior only while dodge mode is active and no battle is starting or running. This is **not** a separate Collision event with the player. Without the inherited call, the mote would look correct but do no damage.
 
 You have now defined a projectile asset, but there is still nothing new to drag into the room. The next step creates and places its spawner.
 
@@ -318,6 +322,10 @@ Use an expendable test save and defeat the patrol first to isolate the dodge sys
 4. Leave the lane. Check that spawning stops, remaining motes disappear and the SOUL fades out. Re-enter and confirm the challenge starts again.
 5. Return to Glowing Caves and heal at the existing save crystal. The usual battle TP graze mechanic is not part of this overworld system.
 
+**Integration test — keep the patrol alive this time.** Reload a disposable checkpoint from before resolving the patrol (do not use the saved result of the isolated test). Let it notice you, lead it into the glowing lane and deliberately allow contact while a mote is falling. Expect the overworld projectiles to disappear as the encounter begins, and only the battle's own hazards to deal damage. Win or spare the patrol, then leave the lane and enter it again: the SOUL and motes should turn off and on correctly. Check that the original Lumo's individual encounter flag is unchanged. In a peaceful story test in which the original Lumo was also spared, verify Lumo is marked RECRUITED in Recruits at the save crystal (2/2). Do not save debug battles into your story file.
+
+If the transition behaves differently in your installed engine, test the individual systems again and check the Step/User Event 1 guards and spawner condition before continuing. This combined test needs a real GameMaker run.
+
 The lane itself is walkable. You do not need to defeat every mote or create a separate encounter. Vary `spd`, `dmg` and the alarm interval only after the basic version works.
 
 ### 4E — Overworld Game Over (`dodge_gameover`) { #overworld-game-over-dodge_gameover }
@@ -351,7 +359,7 @@ An overworld hazard attacks the party, not just its leader. The defeat condition
 For a custom prop that should darken during dodge mode, use `draw_self()` followed by `dodge_darken_self()` in its Draw event. The floor artwork does not need a Draw event.
 
 !!! success "Checkpoint — Chapter 19"
-    Cross the corridor in both directions. Trigger the patrol's encounter, win/spare it, verify that original Lumo still has independent memory, and confirm the red SOUL/damage only functions in the dodge zone.
+    Cross the corridor in both directions. Trigger the patrol's encounter, win/spare it, verify that original Lumo still has independent memory, and confirm the red SOUL/damage only functions in the dodge zone. Repeat from before the patrol battle and check the transition into and out of an encounter inside the lane.
 
     Once this passes, [save a progress checkpoint](../getting-started/installation.md#saving-your-progress).
 

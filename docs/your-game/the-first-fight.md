@@ -199,6 +199,8 @@ second cave, below the cave mouth, not below the arch.
 
 Place an instance of **`o_ow_chest`** on the `Instances` layer in `room_dark_meeting` at a free spot, for example `(120, 160)`. Open the instance's **Variables** and set `item_inside` to the expression `new item_lightcandy()`. The engine already provides this item; use it for now. [Chapter 30 — Items and equipment](../systems/items-and-equipment.md) adds separate custom rewards in later caves; you do not need those constructors yet.
 
+The reward is optional: Light Candy also sells for 100 D$, so skip this chest if you want to test the intended shop economy using only battle rewards. If you keep it, leave space in your bag or storage before opening it; Chapter 30 upgrades this chest to prevent losing the reward when both are full.
+
 Face the chest and press ++z++ to open it; ++c++ (or ++ctrl++) opens the overworld menu where you can check the inventory. During combat, choose **ITEM**, then the item and the character to heal. The chest opens only once per saved game state. For a quick test without a chest, hold ++tab++ + ++i++ and select an item in the console's Item Select.
 
 ---
@@ -228,10 +230,30 @@ way the asset names in the code already exist, and you can compile after this st
     ```
 
     Do not place the actor in a room or set its `encounter` yet (Step 5).
-3. In the Asset Browser, **Create → Script**, name it **`rpg_enc_enemies`** and clear the
+3. In the Asset Browser, **Create → Script**, name it **`rpg_enc_recruits`** (or open it if it already exists). Clear the generated template if it is a new script, and append this constructor outside any other function:
+
+    ```gml
+    function enemy_recruit_lumo(data = {progress: 0}) : enemy_recruit(data) constructor {
+        need    = 2
+        name    = "Lumo"
+        desc    = "A shy mushroom that glows when it feels safe."
+        sprite  = spr_lumo_idle
+        bgcolor = c_aqua
+        chapter = 1
+        attack  = 2
+        defense = 0
+        element = "NATURE"
+        like    = "Quiet songs"
+        dislike = "Sudden noises"
+    }
+    ```
+
+    This is Lumo's own recruitment record: sparing two individuals of this species completes it. The second Lumo arrives in Chapter 19. The default engine recruit is a sample called "Test"; using our own constructor prevents different enemy species from sharing that record. The `data` argument restores saved progress.
+
+4. In the Asset Browser, **Create → Script**, name it **`rpg_enc_enemies`** and clear the
    default template. If the script already exists (for example, from the older edition),
    open it instead and keep its other constructors.
-4. At the bottom of `rpg_enc_enemies`, write:
+5. At the bottom of `rpg_enc_enemies`, write:
 
 ```gml
 // scripts/rpg_enc_enemies: at the bottom of the script
@@ -244,6 +266,7 @@ function rpg_enemy_lumo() : enemy() constructor {
     attack  = 2
     defense = 0
     carrying_money = 5
+    recruit = new enemy_recruit_lumo()
 
     s_idle  = spr_lumo_idle
     s_hurt  = spr_lumo_hurt
@@ -393,6 +416,7 @@ instance_destroy(o_enc_bullet)  // no spores left over for the next turn
         attack  = 2
         defense = 0
         carrying_money = 5
+        recruit = new enemy_recruit_lumo()
 
         s_idle  = spr_lumo_idle
         s_hurt  = spr_lumo_hurt
@@ -550,6 +574,7 @@ the code.
         attack  = 2
         defense = 0
         carrying_money = 5
+        recruit = new enemy_recruit_lumo()
 
         s_idle  = spr_lumo_idle
         s_hurt  = spr_lumo_hurt
@@ -644,9 +669,10 @@ To test the other branch, choose **ACT → Wave** instead of Hum on the first tu
 !!! tip "Sparing without the right ACT"
     Pressing SPARE before MERCY is full still adds 20% each time
     (`mercy_add_pity_percent` on `enemy()`, used at
-    `scripts/enc_actions/enc_actions.gml:369-370`). A patient player can spare Lumo
-    in five turns without finding the hum. That is the engine being kind, and it suits
-    a first fight.
+    `scripts/enc_actions/enc_actions.gml:369-370`). From 0% MERCY, five unsuccessful
+    SPARE attempts fill the bar to 100%; the **sixth attempt** successfully spares
+    Lumo. Attempts are actions, not necessarily battle rounds: more than one party
+    member can choose SPARE in a round.
 
 ---
 
@@ -694,10 +720,12 @@ please tell me.
 - **Losing.** If the spores take everyone's HP, the game goes to the game over screen.
   [Game over, and exporting the game](game-over-and-export.md) explains it and makes it
   the game's own.
-- **The recruit counter.** When Lumo is spared, a small "1/2" may appear over it: every
-  `enemy()` can be recruited by default, and Lumo shares the engine's sample recruit.
-  [Advanced patterns](../battle-system/advanced-patterns.md#how-recruits-work) shows
-  how to give an enemy its own.
+- **The recruit counter.** Sparing Lumo advances its own record to 1/2. Sparing the
+  second Lumo in Chapter 19 completes it; defeating either can mark this species as
+  LOST. Other species have separate records. Old test saves made before adding
+  `enemy_recruit_lumo()` do not retroactively credit victories to Lumo: start a fresh
+  test file to verify it. [Advanced patterns](../battle-system/advanced-patterns.md#how-recruits-work)
+  explains the system and tests it with Sonso.
 - **Spores that look like spores.** They are the engine's test bullet. A bullet with
   its own picture is in
   [Advanced patterns](../battle-system/advanced-patterns.md).
@@ -708,7 +736,7 @@ please tell me.
 
 
 !!! success "Checkpoint — Chapter 15"
-    Play the route from arrival to meeting to glowcave and back. In one fresh playthrough defeat Lumo, in another spare Lumo with ACTs; test Berto's cooperative ACT. Return to the cave to confirm the defeated actor stays gone. No persistence across a restart is expected until saving.
+    Play the route from arrival to meeting to glowcave and back. In one fresh playthrough defeat Lumo, in another spare Lumo with ACTs; test Berto's cooperative ACT. In the peaceful test, check the recruit counter advances to 1/2. Return to the cave to confirm the resolved actor stays gone. No persistence across a restart is expected until saving.
 
     Once this passes, [save a progress checkpoint](../getting-started/installation.md#saving-your-progress).
 
