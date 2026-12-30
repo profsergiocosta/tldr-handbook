@@ -63,13 +63,13 @@ function shop_starlight_cafe() : shop() constructor {
                 "* This cafe was built from fallen stardust long ago.",
                 "* Travelers from all over the Dark World rest here."
             ]),
-            new __shop_talk_option("The Dark Fountain", [
-                "* The towering fountain to the east?",
-                "* It gives our world form... but beware the shadows near it."
+            new __shop_talk_option("The way home", [
+                "* The portal beyond Forgotten Gate?",
+                "* It leads back to your world. The shortcut makes the return simpler."
             ]),
             new __shop_talk_option("Your friends", [
                 "* That adventurer Berto looks determined!",
-                "* Make sure she gets plenty of snacks."
+                "* Make sure he gets plenty of snacks."
             ])
         ], function(context) {
             return "* What would you like to chat about?";
