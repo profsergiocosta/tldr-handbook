@@ -3210,12 +3210,13 @@ like any other:</p>
 <a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>    // ... name, hp, sprites, mood, dialogue, acts ...
 <a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>
 <a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>    ev_hurt = method(self, function() {      // ←— HERE, inside the constructor
-<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>        if hp &lt;= max_hp * 0.4 &amp;&amp; mood != "annoyed" {
-<a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>            set_mood("annoyed")
-<a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a>            enc_enemy_set_tired(slot, true)
-<a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a>        }
-<a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a>    })
-<a id="__codelineno-8-10" name="__codelineno-8-10" href="#__codelineno-8-10"></a>}
+<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>        if hp &lt;= max_hp * 0.4 {
+<a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>            if mood != "annoyed"
+<a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a>                set_mood("annoyed")
+<a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a>            enc_enemy_set_tired(slot, true)
+<a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a>        }
+<a id="__codelineno-8-10" name="__codelineno-8-10" href="#__codelineno-8-10"></a>    })
+<a id="__codelineno-8-11" name="__codelineno-8-11" href="#__codelineno-8-11"></a>}
 </code></pre></div>
 <p><code>ev_hurt</code> is one of the <code>enemy()</code> <strong>hooks</strong>: fields the engine calls at specific
 moments. They all ship disabled (<code>-1</code>) and come alive the moment you assign a
@@ -3223,7 +3224,8 @@ function. The others are <code>ev_init</code>, <code>ev_pre_dialogue</code>, <co
 <code>ev_turn_start</code>, <code>ev_post_turn</code>, <code>ev_party_exec</code> and <code>ev_win</code>
 (<code>scripts/enc_enemies/enc_enemies.gml:67</code>).</p>
 <p><code>enc_enemy_set_tired</code> marks the enemy <strong>TIRED</strong> — a state mercy spells look for
-(<code>scripts/enc_scripts/enc_scripts.gml:129</code>).</p>
+(<code>scripts/enc_scripts/enc_scripts.gml:129</code>). Mood and TIRED are different states:
+even if Call already made Sonso annoyed, low HP must still mark him TIRED.</p>
 <div class="admonition warning">
 <p class="admonition-title"><code>ev_hurt</code> runs BEFORE damage is applied</p>
 <p>Look at the order in <code>scripts/enc_scripts/enc_scripts.gml:31</code> — the hook is
@@ -3295,7 +3297,7 @@ that turns him.</p>
 <a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>    max_hp = 400
 </code></pre></div>
 <p>120 is below 40% of 400, so the very first FIGHT runs the hook with a low HP, and no
-single hit from Kris takes 120. Put <code>hp = 400</code> back after the test. Let <strong>only Kris</strong> use FIGHT that round (the others
+single hit from Kris takes 120. Repeat with another temporary encounter at 120 HP: use <strong>Call</strong> first (so Sonso is already annoyed), then FIGHT with Kris. The TIRED mark must appear in both tests. Put <code>hp = 400</code> back after the tests. Let <strong>only Kris</strong> use FIGHT that round (the others
 DEFEND, or take them out of the party with <span class="keys"><kbd class="key-tab">Tab</kbd></span> + <span class="keys"><kbd class="key-p">P</kbd></span>), because two hits can.
 What to watch for <strong>after that hit</strong>:</p>
 <table>

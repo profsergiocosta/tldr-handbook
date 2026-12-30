@@ -99,8 +99,9 @@ function rpg_enemy_sonso() : enemy() constructor {
     ]
 
     ev_hurt = method(self, function() {      // ←— HERE, inside the constructor
-        if hp <= max_hp * 0.4 && mood != "annoyed" {
-            set_mood("annoyed")
+        if hp <= max_hp * 0.4 {
+            if mood != "annoyed"
+                set_mood("annoyed")
             enc_enemy_set_tired(slot, true)
         }
     })

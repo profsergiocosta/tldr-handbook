@@ -2508,8 +2508,8 @@ with the console.</p>
 </tr>
 <tr>
 <td>The <strong>registration</strong></td>
-<td>Tells the engine the struct exists, under a name</td>
-<td>one line in <code>o_world</code></td>
+<td>Tells the engine the struct exists, under a name, with starting equipment applied</td>
+<td>helper in <code>rpg_party</code>, called from <code>o_world</code></td>
 </tr>
 </tbody>
 </table>
@@ -2630,29 +2630,61 @@ battle sprites and icons is <a href="../berto-battle-sprites/">Berto's battle sp
 <li>In the <strong>Events</strong> panel, double-click the <strong>Game Start</strong> event (under <em>Other</em>).</li>
 <li>Find the call to <code>party_init()</code>, about two thirds of the way down.</li>
 </ol>
-<p>Two places need a line. First, right after <code>party_init()</code>:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>party_init()
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>party_m_initialize("berto", party_m_berto)   // &lt;-- yours
-<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>global.party_names = [   // &lt;-- if you wish to change the default team members, change them here
-<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>    "kris", "susie", "ralsei"
-<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>]
-<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>party_apply_equipment()
+<p>First, return to your <strong><code>rpg_party</code></strong> script and append this helper <strong>after</strong> the
+closing brace of <code>party_m_berto</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>function berto_register_if_missing() {
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>    if struct_exists(global.party, "berto") return
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>    party_m_initialize("berto", party_m_berto)
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>    // Apply his starting equipment once, even before he joins the party.
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>    item_apply(party_getdata("berto", "weapon"), "berto")
+<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>    item_apply(party_getdata("berto", "armor1"), "berto")
+<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>    item_apply(party_getdata("berto", "armor2"), "berto")
+<a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a>}
 </code></pre></div>
-<p>Second, a little further down, right after <code>save_load(global.save_slot)</code>:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>save_load(global.save_slot)
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>if !struct_exists(global.party, "berto")      // &lt;-- yours
-<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>    party_m_initialize("berto", party_m_berto)
+<p>The constructor defines <strong>base stats</strong> and the equipped items. The helper applies
+each item's bonuses to those stats. An empty armour slot is safe: <code>item_apply</code>
+ignores <code>undefined</code> (<code>scripts/item/item.gml:568-577</code>).</p>
+<p>Back in <strong><code>o_world</code> → Game Start</strong>, add the helper call immediately after
+<code>party_init()</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>party_init()
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>berto_register_if_missing()   // &lt;-- yours
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>global.party_names = [   // &lt;-- keep the engine's default list here
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>    "kris", "susie", "ralsei"
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>]
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>party_apply_equipment()
 </code></pre></div>
-<div class="admonition warning">
-<p class="admonition-title">Why the second block is needed</p>
-<p><code>save_load</code> runs at the end of Game Start and <strong>replaces <code>global.party</code> with
-whatever the save file contains</strong>. A save made before you registered Berto does
-not contain him, so without the second block he silently disappears from the
-game even though the first line ran. The <code>if</code> re-registers him only when he is
-missing; with a fresh game he is already there and nothing happens. Once the game
-is saved again, the save includes him.</p>
-<p>Save files are named <code>save_ch{chapter}_{slot}</code> (for example <code>save_ch1_0</code>), if you
-would rather delete an old test save.</p>
+<p>Keep the Chapter 7 default override (<code>save_entry_set_default("PARTY_NAMES", ["kris"])</code>)
+in the chapter configuration; do not put Berto in the active party at startup.</p>
+<p>Next, find the existing <code>save_entry("PARTY_DATA", ...)</code> further down <strong>in the same
+Game Start event</strong>, and replace <strong>only this entry</strong> with:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>save_entry("PARTY_DATA", global.party,
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>    function(_conv_data) {
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>        global.party = _conv_data
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>        berto_register_if_missing()
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>    },
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>    function(_conv_data) { return global.party },
+<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>)
+</code></pre></div>
+<p>Keep the following <code>PARTY_NAMES</code> entry, <code>save_reload()</code> and <code>save_load(global.save_slot)</code>
+unchanged. If you followed an earlier version of this chapter, remove the old direct
+<code>party_m_initialize("berto", party_m_berto)</code> call and the old re-registration block
+after <code>save_load</code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Why initialize here, and why check on every load?</p>
+<p><code>party_apply_equipment()</code> iterates over the <strong>active</strong> party names, so it would
+not apply Berto's equipment. The helper runs before the default <code>PARTY_DATA</code>
+snapshot is taken, without adding him to the active group. The save import
+callback then runs on <strong>every</strong> load, including the file-selection screen and
+Continue, not simply at startup. It creates Berto if an older save predates
+his registration. If Berto already exists in the save, the helper does nothing:
+saved HP, equipment and effective stats are preserved, and item bonuses are
+not applied twice.</p>
+<p>Existing saves which already contain Berto still keep their saved stats.
+After changing his constructor or correcting his equipment initialization,
+test with a new, unused slot (back up any save you wish to keep). This is
+not a migration of saved character stats.</p>
 </div>
 <p>Registering is not the same as being <em>in the party</em>. <code>global.party_names</code> is the
 list of who is in the party right now, and Berto is not in it yet.</p>
@@ -2660,7 +2692,8 @@ list of who is in the party right now, and Berto is not in it yet.</p>
 <p class="admonition-title">Keep your edits to <code>@Engine</code> small</p>
 <p><code>o_world</code> is part of the engine, so every line you change there can conflict
 when you <a href="../../getting-started/installation/#updating-the-engine">update the engine</a>.
-Two short registration blocks are easy to carry over; keep the rest in your own scripts.</p>
+Keep the two helper calls in the Game Start event and the initialization
+logic in your own script.</p>
 </div>
 <hr />
 <h2 id="step-4-test-add-berto-to-the-party">Step 4 — Test: add Berto to the party<a class="headerlink" href="#step-4-test-add-berto-to-the-party" title="Permanent link">&para;</a></h2>
@@ -2690,13 +2723,13 @@ had no portrait: her own sprite moved its mouth instead. Berto gets a portrait, 
 <code>{char(berto, 1)}</code> shows his face in the box. He needs three things: a face sprite, a
 typer character, and its registration.</p>
 <p>This is how the engine's own look:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>// scripts/typer_chars/typer_chars.gml
-<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>function typer_char_noelle() : typer_char() constructor {
-<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>    name = "noelle"
-<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>
-<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>    face_sprite = spr_face_noelle
-<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>    voice = snd_text_noelle
-<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>}
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>// scripts/typer_chars/typer_chars.gml
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>function typer_char_noelle() : typer_char() constructor {
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>    name = "noelle"
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>    face_sprite = spr_face_noelle
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>    voice = snd_text_noelle
+<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>}
 </code></pre></div>
 <p><code>typer_char</code> (the base) has more fields you can set: <code>font</code>, <code>voice_pitch_calc</code>,
 <code>voice_interrupt</code> and <code>voice_skip</code>. The engine's example <code>ex_typer_gerson</code>
@@ -2720,13 +2753,13 @@ the origin to <strong>Middle Centre</strong> (27, 31).</p>
 <p><a class="md-button" href="../../downloads/berto-face.zip">Download the example face (.zip)</a></p>
 <h3 id="the-typer-character">The typer character<a class="headerlink" href="#the-typer-character" title="Permanent link">&para;</a></h3>
 <p>In <strong>your own script</strong> <code>rpg_party</code>, under <code>party_m_berto</code>, add:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>// scripts/rpg_party/rpg_party.gml
-<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>function typer_char_berto() : typer_char() constructor {
-<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>    name = "berto"                // the name used in {char(berto, 0)}
-<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>
-<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>    face_sprite = spr_face_berto
-<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>    voice = snd_text              // the engine's default blip; change it later
-<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>}
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>// scripts/rpg_party/rpg_party.gml
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>function typer_char_berto() : typer_char() constructor {
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>    name = "berto"                // the name used in {char(berto, 0)}
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>
+<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>    face_sprite = spr_face_berto
+<a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a>    voice = snd_text              // the engine's default blip; change it later
+<a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a>}
 </code></pre></div>
 <p><code>name</code> is what you type in the dialogue tag, and it does not have to match the party
 registration name, although it is simpler if it does.</p>
@@ -2736,21 +2769,21 @@ instead of <code>snd_text</code>. The engine's voices are <code>snd_text_susie</
 <h3 id="register-it">Register it<a class="headerlink" href="#register-it" title="Permanent link">&para;</a></h3>
 <p>Open <strong><code>o_world</code></strong>'s <strong>Game Start</strong> event again, as in Step 3. Near the end it
 initialises the typer characters; add yours under the engine's example:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>// objects/o_world/Other_2.gml (o_world, Game Start)
-<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>typer_chars_init()
-<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>
-<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>new ex_typer_gerson().__initialize()
-<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>new typer_char_berto().__initialize()      // &lt;-- yours
-<a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a>// &lt;&lt; initialize your typer chars here
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>// objects/o_world/Other_2.gml (o_world, Game Start)
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>typer_chars_init()
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>new ex_typer_gerson().__initialize()
+<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>new typer_char_berto().__initialize()      // &lt;-- yours
+<a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>// &lt;&lt; initialize your typer chars here
 </code></pre></div>
 <p><code>__initialize</code> adds the character to the registry (<code>global.typer_chars</code>).</p>
 <p><strong>Test:</strong> the real test is the next chapter, where Berto talks. To see the face now,
 place a temporary <strong><code>o_ow_sign</code></strong> in <code>room_dark_arrival</code>, with this Instance Creation Code:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>// room_dark_arrival, the temporary o_ow_sign: Instance Creation Code
-<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>text = [
-<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>    "{char(berto, 0)}* Hi! I'm Berto.",
-<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>    "{char(berto, 1)}* Nice to meet you!"
-<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>]
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>// room_dark_arrival, the temporary o_ow_sign: Instance Creation Code
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>text = [
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>    "{char(berto, 0)}* Hi! I'm Berto.",
+<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>    "{char(berto, 1)}* Nice to meet you!"
+<a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>]
 </code></pre></div>
 <p>Run, walk up to the sign and press <span class="keys"><kbd class="key-z">Z</kbd></span>. You should see Berto's face, expression 0 and
 then expression 1, with the default blip. Delete the sign afterwards.</p>
@@ -2766,7 +2799,7 @@ then expression 1, with the default blip. Delete the sign afterwards.</p>
 <tbody>
 <tr>
 <td>Berto is not in Party Select</td>
-<td>He is the fifth entry, so press the right arrow four times. Otherwise: a registration line (Step 3) is missing or its name does not match, or an old save is overriding <code>global.party</code> (the second block in Step 3)</td>
+<td>He is the fifth entry, so press the right arrow four times. Otherwise: check both calls to <code>berto_register_if_missing()</code> (Step 3), including the one in the <code>PARTY_DATA</code> import callback</td>
 </tr>
 <tr>
 <td>Berto is a grey square</td>

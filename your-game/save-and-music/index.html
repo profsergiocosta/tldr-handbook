@@ -3140,16 +3140,18 @@ the first one again.</p>
    caves: <strong><code>room_dark_arrival</code></strong>, <strong><code>room_dark_meeting</code></strong>, <strong><code>room_dark_glowcave</code></strong>
    and <strong><code>room_dark_rest</code></strong>.</li>
 </ol>
-<p><strong>Fading the house out as the character falls.</strong> Without this, the house song plays
-until the Dark World opens and then cuts to the caves. In
+<p><strong>Fade the house music as the character enters the Dark World.</strong> In
 <a href="../the-fall/#step-2-the-door-opens-onto-nothing">The fall, Step 2</a>, the front door's
-cutscene already fades the screen to black. Add one line next to that fade, so the song
-goes with it.</p>
+cutscene already fades the screen to black. The first visit includes the discovery
+and fall; the shorter branch handles later visits. Fade the music in <strong>both</strong> branches,
+using the same duration as the screen fade.</p>
 <p>Open <strong><code>room_living_room</code></strong>, select the front door (<code>o_living_front_door</code>) and open its
-<strong>Instance Creation Code</strong>, the one you wrote in The fall. Add the line marked <code>new</code>,
-under the <code>fader_fade</code> line, and leave everything else as it is. The whole code then
-reads:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>// room_living_room, o_living_front_door: Instance Creation Code (from The fall, Step 2)
+<strong>Instance Creation Code</strong>. Add <code>cutscene_func(music_fade, [0, 0, 15])</code> immediately
+after the short branch's <code>fader_fade</code> line, and <code>cutscene_func(music_fade, [0, 0, 30])</code>
+immediately after the first visit's fade. Keep the <code>landed</code> check and the rest of
+the code. Compare or replace the entire Instance Creation Code with this
+<a href="../../examples/front-door-ch16.gml">complete Chapter 16 version</a>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>// room_living_room, o_living_front_door: Instance Creation Code
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>interaction_code = function() {
 <a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>    if !memory_get("house", "got_key") {
 <a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>        dialogue_start("* (Locked. Grandma keeps the key.)")
@@ -3159,28 +3161,42 @@ reads:</p>
 <a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>    cutscene_create()
 <a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>    cutscene_player_canmove(false)
 <a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>
-<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>    cutscene_dialogue("* (You unlock the front door with Grandma's key.)")
-<a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a>    cutscene_audio_play(snd_dooropen)
-<a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a>    cutscene_set_variable(o_living_front_door, "sprite_index", spr_living_front_door_open)
-<a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a>    cutscene_sleep(30)
-<a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a>
-<a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a>    cutscene_dialogue([
-<a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a>        "* (There is no street outside.)",
-<a id="__codelineno-1-18" name="__codelineno-1-18" href="#__codelineno-1-18"></a>        "* (There is nothing outside at all.)"
-<a id="__codelineno-1-19" name="__codelineno-1-19" href="#__codelineno-1-19"></a>    ])
-<a id="__codelineno-1-20" name="__codelineno-1-20" href="#__codelineno-1-20"></a>
-<a id="__codelineno-1-21" name="__codelineno-1-21" href="#__codelineno-1-21"></a>    // step into the doorway
-<a id="__codelineno-1-22" name="__codelineno-1-22" href="#__codelineno-1-22"></a>    cutscene_actor_move(get_leader(), new actor_movement(280, 62, 20,,, DIR.UP))
+<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>    // Later visits: this is now a familiar passage.
+<a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a>    if memory_get("dark_world", "landed") {
+<a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a>        cutscene_audio_play(snd_dooropen)
+<a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a>        cutscene_set_variable(o_living_front_door, "sprite_index", spr_living_front_door_open)
+<a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a>        cutscene_actor_move(get_leader(), new actor_movement(280, 62, 12,,, DIR.UP))
+<a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a>        cutscene_func(fader_fade, [0, 1, 15])
+<a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a>        cutscene_func(music_fade, [0, 0, 15])
+<a id="__codelineno-1-18" name="__codelineno-1-18" href="#__codelineno-1-18"></a>        cutscene_sleep(15)
+<a id="__codelineno-1-19" name="__codelineno-1-19" href="#__codelineno-1-19"></a>        cutscene_func(room_goto, room_dark_arrival)
+<a id="__codelineno-1-20" name="__codelineno-1-20" href="#__codelineno-1-20"></a>        cutscene_play()
+<a id="__codelineno-1-21" name="__codelineno-1-21" href="#__codelineno-1-21"></a>        return
+<a id="__codelineno-1-22" name="__codelineno-1-22" href="#__codelineno-1-22"></a>    }
 <a id="__codelineno-1-23" name="__codelineno-1-23" href="#__codelineno-1-23"></a>
-<a id="__codelineno-1-24" name="__codelineno-1-24" href="#__codelineno-1-24"></a>    // fall
-<a id="__codelineno-1-25" name="__codelineno-1-25" href="#__codelineno-1-25"></a>    cutscene_audio_play(snd_dtrans_lw)
-<a id="__codelineno-1-26" name="__codelineno-1-26" href="#__codelineno-1-26"></a>    cutscene_func(fader_fade, [0, 1, 30])
-<a id="__codelineno-1-27" name="__codelineno-1-27" href="#__codelineno-1-27"></a>    cutscene_func(music_fade, [0, 0, 30])     // &lt;-- new: slot 0 to silence in 30 frames
-<a id="__codelineno-1-28" name="__codelineno-1-28" href="#__codelineno-1-28"></a>    cutscene_sleep(50)
-<a id="__codelineno-1-29" name="__codelineno-1-29" href="#__codelineno-1-29"></a>    cutscene_func(room_goto, room_dark_arrival)
-<a id="__codelineno-1-30" name="__codelineno-1-30" href="#__codelineno-1-30"></a>
-<a id="__codelineno-1-31" name="__codelineno-1-31" href="#__codelineno-1-31"></a>    cutscene_play()
-<a id="__codelineno-1-32" name="__codelineno-1-32" href="#__codelineno-1-32"></a>}
+<a id="__codelineno-1-24" name="__codelineno-1-24" href="#__codelineno-1-24"></a>    // First visit: discover the doorway and fall.
+<a id="__codelineno-1-25" name="__codelineno-1-25" href="#__codelineno-1-25"></a>    cutscene_dialogue("* (You unlock the front door with Grandma's key.)")
+<a id="__codelineno-1-26" name="__codelineno-1-26" href="#__codelineno-1-26"></a>    cutscene_audio_play(snd_dooropen)
+<a id="__codelineno-1-27" name="__codelineno-1-27" href="#__codelineno-1-27"></a>    cutscene_set_variable(o_living_front_door, "sprite_index", spr_living_front_door_open)
+<a id="__codelineno-1-28" name="__codelineno-1-28" href="#__codelineno-1-28"></a>    cutscene_sleep(30)
+<a id="__codelineno-1-29" name="__codelineno-1-29" href="#__codelineno-1-29"></a>
+<a id="__codelineno-1-30" name="__codelineno-1-30" href="#__codelineno-1-30"></a>    cutscene_dialogue([
+<a id="__codelineno-1-31" name="__codelineno-1-31" href="#__codelineno-1-31"></a>        "* (There is no street outside.)",
+<a id="__codelineno-1-32" name="__codelineno-1-32" href="#__codelineno-1-32"></a>        "* (There is nothing outside at all.)"
+<a id="__codelineno-1-33" name="__codelineno-1-33" href="#__codelineno-1-33"></a>    ])
+<a id="__codelineno-1-34" name="__codelineno-1-34" href="#__codelineno-1-34"></a>
+<a id="__codelineno-1-35" name="__codelineno-1-35" href="#__codelineno-1-35"></a>    // step into the doorway
+<a id="__codelineno-1-36" name="__codelineno-1-36" href="#__codelineno-1-36"></a>    cutscene_actor_move(get_leader(), new actor_movement(280, 62, 20,,, DIR.UP))
+<a id="__codelineno-1-37" name="__codelineno-1-37" href="#__codelineno-1-37"></a>
+<a id="__codelineno-1-38" name="__codelineno-1-38" href="#__codelineno-1-38"></a>    // fall
+<a id="__codelineno-1-39" name="__codelineno-1-39" href="#__codelineno-1-39"></a>    cutscene_audio_play(snd_dtrans_lw)
+<a id="__codelineno-1-40" name="__codelineno-1-40" href="#__codelineno-1-40"></a>    cutscene_func(fader_fade, [0, 1, 30])
+<a id="__codelineno-1-41" name="__codelineno-1-41" href="#__codelineno-1-41"></a>    cutscene_func(music_fade, [0, 0, 30])
+<a id="__codelineno-1-42" name="__codelineno-1-42" href="#__codelineno-1-42"></a>    cutscene_sleep(50)
+<a id="__codelineno-1-43" name="__codelineno-1-43" href="#__codelineno-1-43"></a>    cutscene_func(room_goto, room_dark_arrival)
+<a id="__codelineno-1-44" name="__codelineno-1-44" href="#__codelineno-1-44"></a>
+<a id="__codelineno-1-45" name="__codelineno-1-45" href="#__codelineno-1-45"></a>    cutscene_play()
+<a id="__codelineno-1-46" name="__codelineno-1-46" href="#__codelineno-1-46"></a>}
 </code></pre></div>
 <p><code>music_fade(slot, target_gain, time)</code> turns a slot's volume to <code>target_gain</code> over
 <code>time</code> frames (<code>scripts/music/music.gml:107-113</code>). It does not stop the song; the cave

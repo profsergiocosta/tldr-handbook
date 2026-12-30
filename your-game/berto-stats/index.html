@@ -2569,10 +2569,15 @@ The whole constructor then reads:</p>
 <a id="__codelineno-2-40" name="__codelineno-2-40" href="#__codelineno-2-40"></a>    s_icon_ow = spr_ui_berto_head
 <a id="__codelineno-2-41" name="__codelineno-2-41" href="#__codelineno-2-41"></a>}
 </code></pre></div>
-<p><strong>Test:</strong> start in a fresh save slot, add Berto, open the menu and look at his stats: <strong>Attack</strong> and
-<strong>Magic</strong> should be higher than the base values. In the EQUIP page, the weapon is shown.
-The engine applies equipment when the game starts (<code>party_apply_equipment</code> in
-<code>o_world</code>'s Game Start event), so restart the game after changing it.</p>
+<p><strong>Test:</strong> restart the game, select a fresh save slot, add Berto and open the menu.
+His Attack should be <strong>13</strong> (10 + 3) and Magic <strong>3</strong> (1 + 2). In the EQUIP page,
+the staff is shown. These are the effective stats, not just the base values.</p>
+<p>The <a href="../berto-party-member/#step-3-register-him">registration helper from Chapter 11</a>
+applies Berto's starting equipment before the default save snapshot is created.
+<code>party_apply_equipment()</code> alone does not include him, because he is not yet in
+the active party. If you are updating an older project, install that helper and
+the save import callback first. Never apply his starting bonuses again when he joins
+or when you load a save that already contains him.</p>
 <hr />
 <h2 id="step-3-armour">Step 3 — Armour<a class="headerlink" href="#step-3-armour" title="Permanent link">&para;</a></h2>
 <p>Armour is the same shape, inheriting <code>item_armor()</code>. The engine's simplest is
@@ -2638,7 +2643,40 @@ whole constructor then reads:</p>
 <a id="__codelineno-4-42" name="__codelineno-4-42" href="#__codelineno-4-42"></a>    s_icon_ow = spr_ui_berto_head
 <a id="__codelineno-4-43" name="__codelineno-4-43" href="#__codelineno-4-43"></a>}
 </code></pre></div>
-<p><strong>Test:</strong> restart into a fresh slot, add Berto. His Defense reflects both pieces.</p>
+<p><strong>Test:</strong> restart into a fresh slot, add Berto and check his effective stats:</p>
+<table>
+<thead>
+<tr>
+<th>Stat</th>
+<th style="text-align: right;">Base</th>
+<th style="text-align: right;">Equipment bonus</th>
+<th style="text-align: right;">Expected</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Attack</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">+3</td>
+<td style="text-align: right;">13</td>
+</tr>
+<tr>
+<td>Defense</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">+2 +1</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td>Magic</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">+2</td>
+<td style="text-align: right;">3</td>
+</tr>
+</tbody>
+</table>
+<p>Save and load the same slot once Berto is in the party. His stats should remain
+unchanged, not increase again. If you remove an armour piece, its bonus should
+disappear; equipping it again should restore only that bonus.</p>
 <hr />
 <h2 id="step-4-a-spell">Step 4 — A spell<a class="headerlink" href="#step-4-a-spell" title="Permanent link">&para;</a></h2>
 <p><img alt="Berto’s base and equipment stats feed effective magic, which affects Zap. Selecting an enemy and paying TP runs the spell cutscene and then resumes the battle." src="../../images/berto/preview/equipment-spell-flow.svg" /></p>
@@ -2855,7 +2893,7 @@ and test with fresh party data.</p>
 </tr>
 <tr>
 <td>The stats do not change after editing</td>
-<td>An old save is loading the old data; start in a fresh slot (the warning at the top)</td>
+<td>An old save is loading the old data; start in a fresh slot (the warning at the top). If a fresh slot still shows base stats, check the Chapter 11 registration helper and its three <code>item_apply</code> calls</td>
 </tr>
 <tr>
 <td>The game fails at startup with an unknown constructor</td>
