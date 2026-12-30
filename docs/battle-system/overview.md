@@ -1,9 +1,43 @@
 # How a fight works
 
 !!! info "Before you begin"
-    You have already fought Lumo. This chapter is a guided source-code tour; no changes are required.
+    Keep the same *Beyond the Door* project. You need Lumo's complete fight from [Chapter 15](../your-game/the-first-fight.md), including the **Check**, **Wave** and **Hum** ACTs, and Kris and Berto in the party. The sanctuary is not needed. If you finished Chapter 25 in the Light World, return to the caves before testing combat.
 
-[What kind of game is this](../getting-started/what-kind-of-game.md) explains the design of a fight: FIGHT and ACT, MERCY, the dodging phase and the bullet colours. This chapter connects those ideas to the implementation, without assuming you have played the original games: which object owns each part of a battle, and in what order things happen. You do not need to memorise it before [Building Sonso](your-first-enemy.md); come back when something in a fight surprises you.
+You have already made a fight. Now we will use that same fight to understand its implementation, and make two small improvements that remain in the game:
+
+- The battle text will respond to Lumo's mood and MERCY, instead of repeating the introduction every round.
+- The engine will show which party member Lumo is about to target.
+
+We will also trace a round using GameMaker's Output panel. No new room, enemy, sprite or attack object is needed.
+
+## Step 1 — Revisit Lumo without starting over
+
+If you saved after winning the fight, Lumo is gone and the `lumo_met` flag is recorded in your save. Do not delete that flag, remove the Instance Creation Code or start the whole adventure again just to study this chapter.
+
+Instead, use the engine's **Encounter Select** while running from the editor. This starts a new instance of the existing encounter and does not depend on the defeated actor being present in the room.
+
+1. In the Asset Browser, open **Objects → `o_dev_encselect` → Create**. Find the existing `item_list` array.
+2. If `rpg_enc_set_lumo` is already in the list (Chapter 15's optional test), leave it alone. Otherwise, append it to that list before the closing bracket. Here is the stock list with Lumo added:
+
+    ```gml
+    item_list = [
+        enc_set_ex,
+        enc_set_virovirokun,
+        ex_enc_set_shadowguys,
+        ex_enc_set_spawn,
+        rpg_enc_set_lumo,
+    ]
+    ```
+
+    Keep all other entries you have added. The entry is a **constructor reference**, not a string, not a call with parentheses, and not `new`. Leave the rest of the Create event unchanged. The picker creates a fresh encounter when you select it (`objects/o_dev_encselect/Create_0.gml:11-14`).
+
+3. Back up your save and use a disposable test slot or an unsaved practice session. Run the game from the editor, load a save with Kris and Berto, and go to the existing **Glowing Caves** (`room_dark_rest`). Use the crystal to heal if needed, or use ++tab++ + ++r++ to select that room with the party already assembled. Do not start there on a new slot without first setting up the party.
+4. Hold ++tab++ and press ++e++. Find **`rpg_enc_set_lumo`** in Encounter Select and confirm with ++z++. If Berto is not in the party, use ++tab++ + ++p++ before starting the fight.
+
+!!! warning "The picker is a developer tool, not a rematch feature"
+    It creates a real battle, including rewards, HP changes, item consumption, recruitment and the original win hook. It can therefore change your saved progress if you save afterward. Practice in Glowing Caves, where there is no Lumo actor to reuse, **do not save the test results**, and restart/reload your real checkpoint when done. If you choose to test from the map instead, use a save made before Lumo's first fight. The console is not part of a normal exported playthrough.
+
+**First test:** choose **ACT → Check** for Kris, **DEFEND** for Berto, and dodge. On the next menu, notice that the same introduction still appears. Choose **Wave** this time; the spores become more frequent, but the menu text still does not change. We will improve that feedback.
 
 !!! info "The game runs at 30 FPS"
     `options/main/options_main.yy` sets `option_game_speed: 30`, and nothing calls `game_set_speed` anywhere. Every frame count in this book assumes 30. `timer_end = 60` is **two** seconds, not one.
@@ -19,7 +53,79 @@ A **party** is the team of characters you control. An **enemy** is an opponent; 
 
 ![Three player-facing phases of a round and six available action types; ACT and MAGIC share a slot](../images/battle-system/preview/player-round.svg)
 
-For example, against a shy enemy, try a friendly ACT, survive the counterattack, and try SPARE when its MERCY reaches 100 (and it is sparable). It may take several rounds. You do not have to know the original game's characters or story to follow this example.
+In Lumo's fight, **Wave** sets `scared = true`, so the spores come every 8 frames instead of every 16. **Hum** uses both Kris and Berto, sets `scared = false` and fills MERCY to 100. It does not immediately end the encounter: the party must survive the remaining attack and choose **SPARE** in the next round. The fight can also end through FIGHT. These are the same rules you wrote in Chapter 15.
+
+## Step 2 — Give the player useful feedback
+
+Open the existing **Script → `rpg_enc_sets`**, find **`rpg_enc_set_lumo`** and replace only its original line:
+
+```gml
+flavor = "* A shy mushroom is in the way."
+```
+
+with the following two fields:
+
+```gml
+display_target = true
+
+flavor = method(self, function() {
+    var lumo = enemies[0];
+
+    if lumo.mercy >= 100 && lumo.can_spare
+        return "* Lumo feels safe. Try sparing it.";
+    if lumo.scared
+        return "* Lumo trembles beneath its cap.";
+
+    return "* A shy mushroom is in the way.";
+});
+```
+
+Keep the enemy array, positions, music and existing `ev_win` flag exactly as they were. Do not paste another constructor of the same name. Open the complete version below if you want to compare your code (before any temporary diagnostic code).
+
+??? example "Complete encounter constructor after the upgrade"
+    ```gml
+    function rpg_enc_set_lumo() : enc_set() constructor {
+        enemies     = [new rpg_enemy_lumo()]
+        enemies_pos = [[0, 0, true]]
+        bgm         = mus_battle
+        display_target = true
+
+        flavor = method(self, function() {
+            var lumo = enemies[0];
+
+            if lumo.mercy >= 100 && lumo.can_spare
+                return "* Lumo feels safe. Try sparing it.";
+            if lumo.scared
+                return "* Lumo trembles beneath its cap.";
+
+            return "* A shy mushroom is in the way.";
+        });
+
+        ev_win = function() {
+            memory_set("dark_world", "lumo_met", true)
+        }
+    }
+    ```
+
+![The Lumo encounter as a three-round exercise: Wave changes the fear state; Hum calms Lumo and fills MERCY; Spare wins without another attack.](../images/battle-system/preview/lumo-round-trace.svg)
+
+**Why this works:**
+
+- `flavor` is the text in the action menu; `dialogue` is Lumo's speech before the attack. They are distinct. `enc_get_flavor()` accepts a string or function (`scripts/enc_scripts/enc_scripts.gml:227-228`). The battle caches the result for the current menu and clears it when the round is reset (`objects/o_enc/Step_0.gml:59-65`, `objects/o_enc/Other_11.gml:1-4`). This lets the *next* menu reflect the player's previous ACT, without changing the original ACTs.
+- `method(self, ...)` binds the function to the encounter, so `enemies[0]` refers to its first enemy struct: Lumo. The enemy's `scared` and `mercy` fields are the same data the ACTs modify. The function is read-only: do not award items, add MERCY or change flags from inside it.
+- `display_target = true` tells the engine to draw an indicator on the chosen character during the enemy dialogue, before the dodge phase (`objects/o_enc/Step_0.gml:288-320`). The default `target_calculation` is `ENC_TARGET.RANDOM`, so one conscious party member is selected. The change is presentation only: it does not increase damage or target both members.
+
+**Test:** restart, load the test session and open Encounter Select again. Play this exact sequence:
+
+| Round (player-facing) | Kris | Berto | What to check |
+|---|---|---|---|
+| 1 | ACT → Wave | DEFEND | Fear changes; the indicator shows the target, spores are faster. Berto's DEFEND provides TP and reduces damage if he is targeted. |
+| 2 | ACT → Hum | Taken by Hum | The menu describes Lumo trembling. Hum fills MERCY and slows the spores. |
+| 3 | SPARE → Lumo | DEFEND if asked | The menu hints that Lumo can be spared. The fight ends without another spore phase. |
+
+Keep both characters above 0 HP so Hum can be used. If you get hit too often, reload the test checkpoint. The exact target may change between rounds; if a target is knocked out, the engine can recalculate it. The two improvements also work in the ordinary story fight when Lumo has not yet been defeated.
+
+---
 
 !!! note "GameMaker mechanics versus engine conventions"
     GameMaker supplies objects, Create/Step/Destroy, User Events, collision masks and functions such as `instance_create_depth()`. The tlDR Engine supplies the battle state machine, custom constructors, `o_enc`, `o_turn`, and the meaning of User Events 0, 1 and 2 in a turn. Those numbers are **not** special battle events built into GameMaker.
@@ -30,17 +136,19 @@ For example, against a shy enemy, try a friendly ACT, survive the counterattack,
 
 | Phase | Object |
 |---|---|
-| The menu | `o_enc` |
+| Encounter controller and menu | `o_enc` |
 | The arena (visual + surface) | `o_enc_box` |
 | The arena walls | `o_enc_box_solid` — `o_enc_box`'s parent |
 | The heart | `o_enc_soul` |
 | The graze ring around it | `o_enc_soul_grazer` |
 | The bullets | `o_enc_bullet`, one instance each |
-| One enemy's attack | `turn_object` (`o_turn_*`) |
+| Lumo’s attack | `o_turn_lumo` (child of `o_turn`) |
 
 ## `o_enc` — the conductor
 
-`enc_start(set)` creates an `o_enc_anim`, which leads to `o_enc`. It lives from the first frame of the fight to the last and holds the state:
+When the party touches Lumo on the map, `o_actor_lumo` inherits the trigger logic from `o_actor_e` ([Chapter 15](../your-game/the-first-fight.md#how-a-fight-on-the-map-works)). Encounter Select skips this collision and starts the same kind of encounter directly.
+
+`enc_start(set)` creates an `o_enc_anim`, which leads to `o_enc` after the battle intro. The controller holds the battle state until the encounter ends:
 
 ```gml
 o_enc.turn_count      // which round (0, 1, 2…)
@@ -53,31 +161,20 @@ o_enc.mysoul          // the soul instance for this turn
 
 ## The real order of events
 
-This is the exact sequence from `objects/o_enc/Step_0.gml`, and it is worth memorising because the intuitive version is wrong in two places:
-
-```text
-MENU        → you pick actions
-EXEC        → ev_party_exec
-              → actions run (fixed order: act, item, power, spare, fight, defend)
-DIALOGUE    → ev_pre_dialogue
-              → turn_objects are CREATED     ← the instances already exist here
-              → User Event 0 on each turn_object   ("init")
-              → ev_dialogue
-              → attack targets are chosen
-TURN        → ev_turn
-              → o_enc_box and o_enc_soul are created
-              → User Event 2 on each turn_object   ("box is created")
-              → wait for box opening
-              → User Event 1 on each turn_object   ("turn starts")
-              → ev_turn_start
-              → … the turn runs …
-              → ends when no fighting enemy has a live turn object
-              → the box closes
-POST_TURN   → turn_count ++                ← already incremented
-              → ev_post_turn
-```
+Follow the sequence from `objects/o_enc/Step_0.gml` while replaying Lumo. The numbers of the User Events are conventions of the engine, not their execution order:
 
 ![Battle state sequence with early win and game-over exits, highlighting when turn objects and the arena are created](../images/battle-system/preview/battle-states.svg)
+
+| Engine state | What happens, in order |
+|---|---|
+| **MENU** | Choose actions. DEFEND sets the party state and adds TP immediately. |
+| **EXEC** | `ev_party_exec` → ACT, ITEM, MAGIC (power), SPARE, FIGHT actions in order. A win may skip the rest of the round. |
+| **DIALOGUE** | `ev_pre_dialogue` → create turn objects → User Event 0 → `ev_dialogue` → choose targets → wait for dialogue to finish. |
+| **TURN** | `ev_turn` → create box and soul → User Event 2 → wait for opening → User Event 1 → `ev_turn_start` → run attack → close box. |
+| **POST_TURN** | Increment `turn_count` → `ev_post_turn` → reset selection and return to MENU. |
+
+
+DEFEND is handled when you choose it in the menu; the queued DEFEND action is filtered out before execution (`scripts/enc_buttons/enc_buttons.gml:395-407`, `objects/o_enc/Create_0.gml:266-283`).
 
 Two traps:
 
@@ -86,9 +183,53 @@ Two traps:
 
 And note what ends a turn: not a timer on `o_enc`, but **no fighting enemy having a surviving turn object**. While such a turn is active, the box stays open. Identical turn objects may merge during initialization (see [Two Sonsos](the-arena.md#step-7-two-sonsos)).
 
+## Step 3 — Watch the round events in GameMaker
+
+The diagram above is a model of the engine, not another block of GML to paste. To verify it, temporarily insert the following **inside the same** `rpg_enc_set_lumo` constructor, just before its existing `ev_win` hook. These four hooks are called by the encounter controller; they are not GameMaker events you add through the Object Editor.
+
+```gml
+ev_party_exec = function() {
+    show_debug_message("Lumo | EXEC: " + string(o_enc.turn_count));
+};
+
+ev_dialogue = function() {
+    show_debug_message("Lumo | DIALOGUE: turn="
+        + (instance_exists(o_turn_lumo) ? "yes" : "no")
+        + ", box=" + (instance_exists(o_enc_box) ? "yes" : "no"));
+};
+
+ev_turn_start = function() {
+    show_debug_message("Lumo | TURN: box="
+        + (instance_exists(o_enc_box) ? "yes" : "no"));
+};
+
+ev_post_turn = function() {
+    show_debug_message("Lumo | POST_TURN: next index="
+        + string(o_enc.turn_count)
+        + ", TP=" + string(o_enc.tp));
+};
+```
+
+Save, run the game from the editor and use Encounter Select again. In GameMaker, open the **Output** panel below the workspace (not the in-game console). Search for lines starting with `Lumo |`. Choose Wave and DEFEND, survive the attack, and look for this sequence (the TP value is only an example):
+
+```text
+Lumo | EXEC: 0
+Lumo | DIALOGUE: turn=yes, box=no
+Lumo | TURN: box=yes
+Lumo | POST_TURN: next index=1, TP=16
+```
+
+The first round is index **0**. DEFEND has already given TP during menu selection. The turn object exists during DIALOGUE, **before** the box opens. At POST_TURN the counter is already 1: the index of the next round, not the completed one. Graze can change the TP value.
+
+Now use Hum and then SPARE. When SPARE ends the battle in EXEC, there is no subsequent DIALOGUE/TURN/POST_TURN for that round. This is what an early victory looks like in the trace.
+
+**Remove the four diagnostic hooks after testing**; retain `display_target`, the new `flavor` function and the original `ev_win`. The printed messages were only for learning, not part of the game. Restart/reload your real save instead of saving the practice encounter's rewards.
+
+---
+
 ## The box
 
-`o_enc_box` is created centred, 75 × 75 by default:
+During Lumo's spore phase, the engine places the box at the centre of the battle area. It is 75 × 75 by default. The four fields below are instance values to inspect, not code to paste or a new sprite/object definition:
 
 ```gml
 o_enc_box.x        // centre X
@@ -104,13 +245,16 @@ The walls are **`o_enc_box_solid`**, which is `o_enc_box`'s *parent* — the sou
 ## The soul
 
 ```gml
-o_enc_soul.x / .y     // position — aim at this
+o_enc_soul.x          // horizontal position
+o_enc_soul.y          // vertical position
 o_enc_soul.moving     // true only if input was given AND the soul actually moved
 o_enc_soul.i_frames   // invincibility frames remaining
-o_enc_soul.spd        // base speed (8); holding cancel halves it
+o_enc_soul.spd        // internal speed setting (8); holding cancel halves it
 ```
 
-Collision is detected by the **soul**, not the bullet — there is no Collision event:
+The default red soul moves in quarter-pixel steps, so `spd = 8` gives two pixels per frame on one axis when unobstructed. Holding cancel halves the speed. Blue and orange **bullets** test whether it actually moved; pressing into a wall alone is not movement.
+
+Collision is detected by the **soul**, not the bullet — the engine checks it in Step, rather than using a GameMaker Collision event:
 
 ```gml
 // objects/o_enc_soul/Step_0.gml
@@ -121,13 +265,13 @@ if place_meeting(x, y, o_enc_bullet) {
 }
 ```
 
-So **User Event 0 on `o_enc_bullet` is the hit event**. That is where the colour rule is checked, i-frames applied and damage dealt.
+So **User Event 0 on `o_enc_bullet` is the hit event**. That is where the engine checks the colour rule, applies invincibility frames and deals damage. The single red soul represents the whole party: check the HP of the character whose target indicator you saw. While invincible, a contact does not cause another hit. Chapter 28 will introduce the coloured patterns; Lumo's existing spores are SOLID.
 
 ## Graze
 
 ![Three schematic contact situations: miss, graze, and collision with the soul](../images/battle-system/preview/graze-hit.svg)
 
-A second object, **`o_enc_soul_grazer`**, follows the soul with a larger area. A **`SOLID`** bullet touching the ring but not the heart counts as a graze, and pays twice:
+A second object, **`o_enc_soul_grazer`**, follows the soul with a larger area. Passing a **`SOLID`** bullet close enough to overlap the grazer without being hit is the way to earn two rewards:
 
 1. **TP** — the bullet's `graze` value (default 2) is added to `o_enc.tp`, capped at 100. TP pays for spells.
 2. **A shorter turn** — the bullet's `time_points` (default 5) is subtracted from `timer_end` on eligible live turn objects with `shorten_by_tension = true`, a numeric timer limit and more than 10 frames remaining.
@@ -136,15 +280,15 @@ Rules the engine enforces:
 
 - Only `SOLID` bullets. Blue and orange are worth nothing.
 - Repeated grazing of the currently tracked bullet pays `graze/12` and `time_points/30`, encouraging the player to approach new bullets.
-- No grazing while invincible (`i_frames > 0`), and none in the first 10 frames of a turn.
+- No grazing while invincible (`i_frames > 0`), and none in the first 10 frames tracked by the encounter’s `turn_timer`.
 - The ring's **size** comes from the grazer sprite's scale, and grows with equipped items (`item_a_pink_ribbon` +20%, `item_a_twin_ribbon` +25%, capped at 2.5×).
 
 !!! info "Why graze exists"
-    Without it, the optimal play in a bullet hell is to run to the emptiest corner and wait. That is boring — the player becomes a spectator. Graze inverts the incentive: getting close pays. The dodging phase becomes a decision instead of a wait.
+    Graze rewards getting close rather than just hiding in a corner. After adding the feedback, use another Lumo rehearsal to choose **Check** and **DEFEND**, then let one slow spore pass close beside the soul without hitting you. Watch TP increase and listen for the graze sound. DEFEND alone gives TP before the box opens (16 in the default mode); do not confuse this with the extra TP from your graze. Repeat with Wave if you want a denser pattern. No code modification is needed to observe this.
 
 ## The bullet
 
-The `Step` event of `o_enc_bullet` is **empty**: movement is GameMaker's native `speed`/`direction`. The defaults (`objects/o_enc_bullet/Create_0.gml`):
+Lumo creates instances of this base object in its own Step. The `Step` event of `o_enc_bullet` is **empty**: movement is GameMaker's native `speed`/`direction`. The defaults (`objects/o_enc_bullet/Create_0.gml`):
 
 ```gml
 enum BULLET_COLOR { SOLID, BLUE, ORANGE }   // defined in the bullet's own Create
@@ -161,7 +305,21 @@ inside      = false                 // draw clipped inside the box?
 ```
 
 !!! warning "`att` is not damage"
-    Damage starts at `5 * att`, subtracts 1–3 per defense point depending on the target’s HP thresholds, is multiplied by 2/3 if defending, then applies elemental resistance and rounds with a minimum of 1 (`scripts/party_hp/party_hp.gml:225`). So `att: 4` costs about 20 HP, not 4. Think of it on the same scale as an enemy's `attack` stat.
+    Damage starts at `5 * att`, subtracts 1–3 per defense point depending on the target’s HP thresholds, is multiplied by 2/3 if defending, then applies elemental resistance and rounds with a minimum of 1 (`scripts/party_hp/party_hp.gml:225`). Lumo uses `att: 2`, so a hit starts at **10 HP** before reductions, not 2. Think of it on the same scale as an enemy's `attack` stat.
+
+Compare the defaults with the creation code you already wrote in `o_turn_lumo` (Step event). The final struct overrides the values on **that individual spore** after its Create event:
+
+```gml
+// Existing Lumo code — read it; do not add another spawn.
+instance_create(o_enc_bullet,
+    o_enc_box.x + irandom_range(-32, 32),
+    o_enc_box.y - 60,
+    DEPTH_ENCOUNTER.BULLETS_OUTSIDE, {
+        speed: 2, direction: 270, att: 2
+    })
+```
+
+`speed: 2` moves it two pixels each step and `direction: 270` points down; `att: 2` replaces the default 6. The other bullet fields (including `graze` and `time_points`) remain inherited defaults. The engine helper `instance_create()` applies this struct after Create (`scripts/custom/custom.gml:315-325`); this is not GameMaker's built-in `instance_create_depth()`.
 
 `inside` does **not** control where a bullet spawns. It controls whether it is drawn onto the box's surface — that is, **clipped by the walls** (`objects/o_enc_bullet/Draw_0.gml`). Draw order comes from depth:
 
@@ -176,14 +334,14 @@ The bullet's **drawing** lives in User Event 1 (`Other_11.gml`), not `Draw`. In 
 
 ## The turn object
 
-This is the object **you** write. It inherits from `o_turn`, is created during `DIALOGUE`, and **destroying it is how a turn ends**.
+You already wrote one: **`o_turn_lumo`**. It inherits from `o_turn`, is created during DIALOGUE, and destroying it is how Lumo's attack finishes. Open it from the Asset Browser and compare your three events (User Event 0, Step and Destroy) with the complete lifecycle below. The other events are inherited; do not create duplicates just because they appear in this table.
 
 | Event | File | When | For |
 |---|---|---|---|
 | Create | `Create_0.gml` | once, on birth | your variables |
 | User Event 0 | `Other_10.gml` | once, right after Create | **init** — `timer_end`, `pattern_pool` |
 | User Event 2 | `Other_12.gml` | once, when box and soul exist | the arena; the base picks `pattern` here |
-| User Event 1 | `Other_11.gml` | once, when the turn actually starts | **spawn bullets** |
+| User Event 1 | `Other_11.gml` | once, when the turn actually starts | starts the timer; can spawn bullets |
 | Step | `Step_0.gml` | every frame | continuous logic |
 | Destroy | `Destroy_0.gml` | on destruction | clean up |
 
@@ -201,10 +359,12 @@ if !is_undefined(timer_end) && timer > timer_end
 
 `timer` counts **up**, and only after User Event 1. With `timer_end = undefined` the turn never ends on its own.
 
+**Connect this to your code.** Lumo sets `timer_end = 90` in User Event 0 (roughly three seconds before graze). Its Step calls `event_inherited()` and exits while `timer == 0`. Once User Event 1 sets `turn_started = true`, the timer advances: the Step spawns spores every 16 frames when calm or 8 when scared, and stops spawning in the last 20 frames. User Event 2 is inherited and selects a pattern, although Lumo does not use that pattern yet. Remember to distinguish the duration of the dodge phase from the time spent opening and closing the arena.
+
 **`__support_destroy_check()`** does **not** look at `timer_end`. It exists for support enemies (`am_support = true`): it destroys this turn when no *main* turn is left (`objects/o_turn/Create_0.gml:31`). On a normal turn it does nothing.
 
-!!! danger "Nothing collects orphaned bullets"
-    Bullets that leave the box keep existing. Every turn object is responsible for cleaning up what it spawned, in its Destroy event — the engine does this in `o_ex_turn_complex_box/Destroy_0.gml`. Skip it and the next round starts with last round's litter flying across the screen.
+!!! danger "Clean up the bullets you create"
+    Leaving the box does not automatically destroy a bullet. Lumo's Destroy event calls `instance_destroy(o_enc_bullet)`, which is sufficient in this one-enemy exercise. It destroys **all** instances of the bullet class, including other enemies' bullets if there are several. Do not blindly copy that cleanup into multi-enemy attacks; later chapters show how to track and destroy only the bullets belonging to each attack. Keep the original cleanup for Lumo's solo fight for now.
 
 ## Where to go next
 
@@ -213,4 +373,6 @@ if !is_undefined(timer_end) && timer > timer_end
 - [Reference](../reference/enemy-struct.md) — the field tables.
 
 !!! success "Checkpoint — Chapter 26"
-    In a test encounter, identify the actor contact, encounter controller, menu selection, dialogue, soul/box, turn object and result. Explain which is GameMaker infrastructure and which is engine logic. Leave the project unchanged.
+    Complete the three-round Wave → Hum → SPARE exercise in a test session. Check that the menu text changes, the target indicator appears, and the round trace confirms the event order. Try one graze. Remove the temporary diagnostic hooks, keep the two encounter improvements, and return to your real save without recording the practice rewards.
+
+    No new room or sprite was needed. These edits were checked against the engine source, but the new encounter feedback and trace still need a GameMaker play-through. [Save a progress checkpoint](../getting-started/installation.md#saving-your-progress) for the project files.

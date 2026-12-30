@@ -138,9 +138,9 @@ Now that you have a working game, deepen its overworld mechanics. The examples i
 
 ### 📗 Part 5 — Mastering the Battle System
 
-Study the implementation of the fight you already built. Add Sonso, a second enemy with distinct behaviours, learn how to design his attacks and arena, and explore advanced patterns. Keep Lumo working as before.
+Study the implementation of the fight you already built by improving Lumo’s battle feedback. Then add Sonso, a second enemy with distinct behaviours, learn how to design his attacks and arena, and explore advanced patterns.
 
-* **[How a fight works](battle-system/overview.md)** — the objects behind a battle and the real order of events
+* **[How a fight works](battle-system/overview.md)** — revisit Lumo, improve his battle feedback and trace the real order of events
 * **[Building a second enemy: Sonso](battle-system/your-first-enemy.md)** — seven steps from a new constructor to a cat with moods and ACTs
 * **[The enemy's attack](battle-system/the-enemys-attack.md)** — his own turn object, a bullet pattern per mood, polish, and putting him in a room
 * **[The arena](battle-system/the-arena.md)** — making the box, the background and the enemy count part of the performance
