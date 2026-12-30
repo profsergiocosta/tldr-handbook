@@ -317,7 +317,7 @@ function rpg_enemy_sonso() : enemy() constructor {
 
     ev_hurt = method(self, function() {      // ←— HERE, inside the constructor
         if hp <= max_hp * 0.4 && mood != "annoyed" {
-            mood = "annoyed"
+            set_mood("annoyed")
             enc_enemy_set_tired(slot, true)
         }
     })
@@ -389,7 +389,7 @@ Add a fourth, temporary ACT:
             party: [],
             exec: function(slot, user) {
                 var me = o_enc.encounter_data.enemies[slot]
-                me.mood = "annoyed"            // swap: "calm" | "annoyed" | "curious"
+                me.set_mood("annoyed")        // swap: "calm" | "annoyed" | "curious"
                 enc_enemy_set_tired(slot, true)
             }
         },
@@ -429,6 +429,7 @@ What to watch for **after that hit**:
 | The enemy's name turns **cyan-blue** | the enemy list in the menu |
 | A TIRED icon (`spr_ui_enc_tiredmark`) appears next to the name | same |
 | The status now reads `(Tired)` | same |
+| Sonso returns from the hurt pose to the annoyed pose | the enemy sprite |
 | The line becomes "Sonso hisses. His ears are flat." | the speech bubble |
 | The flavor becomes "The cave air is tense. And furry." | above the menu |
 | The attack becomes the **Hiss** | the dodging phase |
@@ -495,7 +496,7 @@ Open the files as plain text and copy into the corresponding GameMaker editors; 
 
 ## Step 11 — Putting the cat in the world
 
-Return to **`room_dark_glowcave`**, the existing mushroom cave from [Chapter 15](../your-game/the-first-fight.md). Keep its two warps, both landing markers, and Lumo's original instance. Sonso appears on a **later visit**, only after Lumo's fight has been resolved. No new room is required.
+Return to **`room_dark_glowcave`**, the existing mushroom cave from [Chapter 15](../your-game/the-first-fight.md). Keep its two warps, both landing markers, the save crystal at (110, 150), and Lumo's original instance. Sonso appears on a **later visit**, only after Lumo's fight has been resolved. No new room is required.
 
 ![Actor contact, room trigger and direct script or debug picker each start the same encounter definition](../images/battle-system/preview/encounter-entry.svg)
 
@@ -526,7 +527,7 @@ if !memory_get("dark_world", "lumo_met") ||
 
 ![Mushroom cave placement: the existing Lumo instance and the new Sonso are in separate locations; only one is present according to the flags. The future chest location is reserved.](../images/battle-system/preview/sonso-cave-plan.svg)
 
-Touching Sonso starts the fight. The actor on the map is reused as the battle enemy (`objects/o_enc_anim/Alarm_4.gml` tries `actor_find` before creating a new one). His `s_intro` from Step 1 supplies the startled pose.
+Touching Sonso starts the fight. On the Room Editor canvas, the visible sprite is the idle cat imported in Chapter 26. The actor on the map is reused as the battle enemy (`objects/o_enc_anim/Alarm_4.gml` tries `actor_find` before creating a new one). His `s_intro` from Step 1 supplies the startled pose.
 
 **Test the story route:** start a fresh test file, resolve Lumo, leave the mushroom cave and return. Sonso should now be waiting. Defeat or spare him, return to the room and confirm he is absent. The original warp to Glowing Caves still works. Save and reload to check that the two memory flags persist.
 

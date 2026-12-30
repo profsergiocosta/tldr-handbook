@@ -128,6 +128,12 @@ spr_lumo_idle
 spr_lumo_idle_strip2
 spr_lumo_hurt
 spr_lumo_spare
+spr_sonso_idle
+spr_sonso_idle_strip4
+spr_sonso_hurt
+spr_sonso_annoyed
+spr_sonso_curious
+spr_sonso_spare
 
 # Part 6, Ch 28: a save point and music of your own
 room_dark_rest

@@ -76,9 +76,7 @@ original drawings for this book, not taken from DELTARUNE.
 
 !!! tip "No drawings yet? Borrow"
     The wall from [The fall](the-fall.md#example-drawings) works, with its arch in the
-    middle (move the warps to match). For Lumo, the engine's spare cat works as in
-    Part 5: `spr_ex_e_tasque`, `spr_ex_e_tasque_hurt` and `spr_ex_e_tasque_spared`
-    ([Building Sonso, Step 1](../battle-system/your-first-enemy.md#for-sprites-we-borrow-the-cat-that-already-exists)).
+    middle (move the warps to match). Use Lumo's original supplied sprites here. In Part 5, [Building Sonso](../battle-system/your-first-enemy.md) adds a different creature with its own set of artwork.
 
 ---
 

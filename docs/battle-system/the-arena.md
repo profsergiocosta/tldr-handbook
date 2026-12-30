@@ -475,7 +475,44 @@ That is the same trick `o_turn_default_dark` uses.
 
     If you genuinely want **two independent turns**, set `allow_same_turns = true` in `o_turn_sonso`'s Create. Both patterns now share the same box. Coordinate arena changes to avoid conflicting writes, and store the bullet IDs created by each controller so one Destroy event cannot remove the other controller’s bullets.
 
-**Test:** ++tab++ + ++e++ → `rpg_enc_set_sonso_double`. Check that two names appear in the list, that you can choose which to attack, and that the attack got denser than with one cat.
+**Test:** in Glowing Caves, use ++tab++ + ++e++ → `rpg_enc_set_sonso_double` in an expendable session. Check that two names appear in the list, that you can target them separately, that their poses reflect their own moods, and that the attack got denser than with one cat. Do not save the test results.
+
+### Optional — Put the two-cat encounter on the map { #optional-put-the-two-cat-encounter-on-the-map }
+
+Instead of making another room, return to **the meeting cave** (`room_dark_meeting`), where Berto originally joined. After the single Sonso fight, two cats can be found there on the return journey. Only add this challenge once the double encounter works. It is separate from the single Sonso encounter and is optional for the story.
+
+In the `rpg_enc_set_sonso_double()` constructor you just created in `rpg_enc_sets`, add these fields inside its braces (keep its own enemy array, positions, and BGM):
+
+```gml
+    flavor = "* Two cats are watching you."
+    ev_win = function() {
+        memory_set("dark_world", "sonso_pair_met", true)
+    }
+```
+
+In the **Room Editor**, open **`room_dark_meeting`**. Add **one** existing `o_actor_sonso` to **Instances** at **(220, 170)**. Set `encounter` to `new rpg_enc_set_sonso_double()`, leave `enable_chasing = true` and `chase_dist = undefined`. The actor uses the same original idle sprite as the first Sonso. You need only one actor on the map: the encounter's two enemy structs tell the engine to reuse that actor and create a second cat in battle.
+
+![The meeting cave after Berto's recruitment: keep both warps and landing markers, the optional chest, and the original recruitment instances. One new Sonso actor at (220,170) starts the optional two-cat encounter.](../images/battle-system/preview/sonso-pair-plan.svg)
+
+Open the **new cat's Instance Creation Code**, not the object Create event, and paste:
+
+```gml
+if !party_contains("berto", true) ||
+   !memory_get("dark_world", "sonso_met") ||
+   memory_get("dark_world", "sonso_pair_met") {
+    instance_destroy()
+    exit
+}
+```
+
+| Encounter | Story flag | What the flag remembers |
+|---|---|---|
+| Single Sonso in the mushroom cave | `sonso_met` | First cat resolved |
+| Double encounter in the meeting cave | `sonso_pair_met` | Both cats resolved |
+
+The flags are independent and use the same `"dark_world"` category. Do not change the original Berto NPC or recruitment trigger: those disappear on later visits according to the Chapter 23 guard. Keep both exit triggers, both landing markers, and the optional chest at (120, 160).
+
+**Test the route:** load a save after the first Sonso fight in the mushroom cave. Leave through its left arch to the meeting cave. A cat should be waiting in the lower-right part of the floor. Touch it to start the two-cat fight. Resolve both enemies, leave and re-enter; the cat must stay gone without changing Lumo's or Sonso's previous flags. Save in a test slot and verify a reload. If you choose not to install this optional encounter, the single Sonso fight remains the only cat encounter in the game.
 
 !!! info "How many fit?"
     There is no limit in the code, but the enemy name list is drawn at `375 + 30*i` in a 480px-tall interface (`o_enc/Draw_64.gml:190`). In practice: **3 comfortably, 4 tight**. The engine's examples use 2.

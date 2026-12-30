@@ -140,9 +140,9 @@ Now that you have a working game, deepen its overworld mechanics. Chapters 22 an
 Study the implementation of the fight you already built by improving Lumo’s battle feedback. Then bring Sonso, a second enemy with distinct behaviours, into the existing mushroom cave, design his attacks and arena, and explore advanced patterns.
 
 * **[How a fight works](battle-system/overview.md)** — revisit Lumo, improve his battle feedback and trace the real order of events
-* **[Building a second enemy: Sonso](battle-system/your-first-enemy.md)** — seven steps from a new constructor to a cat with moods and ACTs
+* **[Building a second enemy: Sonso](battle-system/your-first-enemy.md)** — seven steps from original downloadable cat sprites to moods and ACTs
 * **[The enemy's attack](battle-system/the-enemys-attack.md)** — his own turn object, a bullet pattern per mood, polish, and putting him in a room
-* **[The arena](battle-system/the-arena.md)** — making the box, the background and the enemy count part of the performance
+* **[The arena](battle-system/the-arena.md)** — making the box, the background and the enemy count part of the performance, with an optional two-cat encounter in the existing meeting cave
 * **[Advanced patterns](battle-system/advanced-patterns.md)** — custom bullets, animated paths, support enemies, scaling difficulty, and recruits
 
 <span id="part-4-items-and-shops"></span>

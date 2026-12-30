@@ -370,8 +370,10 @@ An enemy is recruitable when its `recruit` field holds a recruit struct. The bas
 ```gml
 // scripts/rpg_enc_recruits/rpg_enc_recruits.gml
 function enemy_recruit_sonso(data = {progress: 0}) : enemy_recruit(data) constructor {
-    need    = 3                 // spare him 3 times to recruit him
-    sprite  = spr_ex_e_tasque
+    need    = 3                 // spare three cats of this type
+    name    = "Sonso"
+    desc    = "A cave cat that likes being ignored."
+    sprite  = spr_sonso_idle
     bgcolor = c_orange
 }
 
@@ -381,18 +383,20 @@ recruit = new enemy_recruit_sonso()
 
 Sparing advances progress with `recruit_advance(enemy)` (`scripts/recruits/recruits.gml:3`), called from the spare cutscene in `scripts/cutscene_shortcuts/cutscene_shortcuts.gml`. Defeating a recruitable enemy calls `recruit_lose`, after which it can no longer be recruited (`recruit_islost`).
 
+**Test through the game:** if you added the optional two-cat encounter in [Chapter 28](the-arena.md#optional-put-the-two-cat-encounter-on-the-map), a fresh test playthrough with the recruit constructor already installed has three Sonso individuals to spare: one in the mushroom cave and two in the meeting cave (one map actor starts the latter encounter). Spare all three, not just defeat them. Old victories do not retroactively grant recruit progress. Keep this an optional practice exercise; there is no new recruitment town required.
+
 ### Checking recruit status in scripts
 
 All the recruit functions take an **enemy struct**:
 
 ```gml
-var _virovirokun = new enemy_virovirokun();
+var _sonso = new rpg_enemy_sonso();
 
-if recruit_isrecruited(_virovirokun) {
+if recruit_isrecruited(_sonso) {
     // Spawn the NPC in your town room!
 }
-var _progress = recruit_get_progress(_virovirokun);   // how many spares so far
-var _need     = recruit_getneed(_virovirokun);        // how many it takes
+var _progress = recruit_get_progress(_sonso);   // how many spares so far
+var _need     = recruit_getneed(_sonso);        // how many it takes
 ```
 
 ---

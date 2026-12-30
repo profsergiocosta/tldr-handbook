@@ -320,7 +320,7 @@ many times:
 Every line inside the braces sets one field on that struct.
 
 !!! warning "The rule that avoids 90% of the pain"
-    A bare name such as `spr_ex_e_tasque` is intended to refer to an **asset name**. Create the asset first and check its exact name. A missing name may fail during compilation or be treated as an undefined variable at runtime.
+    A bare name such as `spr_lumo_idle` is intended to refer to an **asset name**. Create the asset first and check its exact name. A missing name may fail during compilation or be treated as an undefined variable at runtime.
 
     A **struct field** with a wrong name never errors. Writing `maxhp` when the engine
     reads `max_hp` simply creates a new field that nothing reads. So when something
