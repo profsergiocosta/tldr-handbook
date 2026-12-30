@@ -2838,7 +2838,7 @@
 <p><img alt="Default chest reward routing: bag, storage, or no space" src="../../images/systems/preview/chest-inventory-flow.svg" /></p>
 <div class="admonition warning">
 <p class="admonition-title">A full bag and storage</p>
-<p>If neither the bag nor storage has capacity, the default chest still opens and records its opened state. Give yourself space before testing. To make your custom chest safer without changing the engine, add <strong>Other → User Event 0</strong> to <code>o_starlight_chest</code> and paste the guard below. The inherited event still handles normal opening and memory.</p>
+<p>If neither the bag nor storage has capacity, the default chest still opens and records its opened state. The course uses a protected chest so a full inventory never permanently consumes a reward. <strong>Add</strong> <strong>Other → User Event 0</strong> to <code>o_starlight_chest</code> and paste the guard below. The inherited event still handles normal opening and memory.</p>
 </div>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>if image_index == 0 &amp;&amp; is_struct(item_inside) {
 <a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>    var kind = item_get_type(item_inside);
@@ -2853,6 +2853,7 @@
 <a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a>}
 <a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a>event_inherited();
 </code></pre></div>
+<p><strong>Test the guard before continuing:</strong> in a disposable save, fill the relevant inventory (and storage for consumables), interact with the chest, and confirm that it remains closed. Make room and interact again; the item should be delivered once. The guard leaves inherited memory and reward logic intact.</p>
 <h3 id="step-5-test-along-the-route">Step 5 — Test along the route<a class="headerlink" href="#step-5-test-along-the-route" title="Permanent link">&para;</a></h3>
 <p>Run the game (F5), preferably from a save before the mushroom cave. Revisit the rooms through their normal doors.</p>
 <ul>

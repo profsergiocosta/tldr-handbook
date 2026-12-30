@@ -1948,6 +1948,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#beyond-the-door-transition-checklist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Beyond the Door transition checklist
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#triggers" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2487,6 +2498,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#beyond-the-door-transition-checklist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Beyond the Door transition checklist
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#triggers" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2736,6 +2758,231 @@
 </ol>
 <p>Give landing markers distinct IDs within each destination room. For two doors into the same room, use two separate landing markers, for example <code>m_id = 0</code> and <code>m_id = 1</code>, and set the incoming warps to those IDs. The reverse route needs its own warp and destination marker. See the <a href="../../your-game/the-first-fight/#step-1-the-third-cave-and-the-way-in">two-door diagram</a>.</p>
 <p><code>MARKER_LAND</code> is just the string <code>"land"</code> (<code>scripts/macro_markers/macro_markers.gml:4</code>) — markers are grouped by kind, and landing spots are one kind.</p>
+<h2 id="beyond-the-door-transition-checklist">Beyond the Door transition checklist<a class="headerlink" href="#beyond-the-door-transition-checklist" title="Permanent link">&para;</a></h2>
+<p><img alt="Complete route through all story rooms and the optional sanctuary" src="../../images/overworld/preview/beyond-the-door-world.svg" /></p>
+<p>This table describes the finished game, including Chapters 18–24 and the optional Chapter 32. During earlier chapters, later doors do not exist yet. For custom artwork, measure the actual door position and keep the marker outside its trigger. All entries use <code>o_trigger_warp</code> on Instances unless explicitly stated.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Ch.</th>
+<th>Source room</th>
+<th>Warp position / scale</th>
+<th>Destination room</th>
+<th style="text-align: right;"><code>target_marker</code></th>
+<th>Landing position</th>
+<th>Direction</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">8</td>
+<td>bedroom</td>
+<td>(140, 60), 2×1</td>
+<td>living_room</td>
+<td style="text-align: right;">0</td>
+<td>(60, 100)</td>
+<td>DOWN</td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td>living_room</td>
+<td>(40, 60), 2×1</td>
+<td>bedroom</td>
+<td style="text-align: right;">0</td>
+<td>(160, 100)</td>
+<td>DOWN</td>
+</tr>
+<tr>
+<td style="text-align: right;">12</td>
+<td>dark_arrival</td>
+<td>(140, 60), 2×1</td>
+<td>dark_meeting</td>
+<td style="text-align: right;">0</td>
+<td>(60, 100)</td>
+<td>DOWN</td>
+</tr>
+<tr>
+<td style="text-align: right;">12</td>
+<td>dark_meeting</td>
+<td>(40, 60), 2×1</td>
+<td>dark_arrival</td>
+<td style="text-align: right;">0</td>
+<td>(160, 100)</td>
+<td>DOWN</td>
+</tr>
+<tr>
+<td style="text-align: right;">15</td>
+<td>dark_meeting</td>
+<td>(250, 60), 2×1</td>
+<td>dark_glowcave</td>
+<td style="text-align: right;">0</td>
+<td>(50, 100)</td>
+<td>DOWN</td>
+</tr>
+<tr>
+<td style="text-align: right;">15</td>
+<td>dark_glowcave</td>
+<td>(30, 60), 2×1</td>
+<td>dark_meeting</td>
+<td style="text-align: right;">1</td>
+<td>(270, 100)</td>
+<td>DOWN</td>
+</tr>
+<tr>
+<td style="text-align: right;">16</td>
+<td>dark_glowcave</td>
+<td>(250, 60), 2×1</td>
+<td>dark_rest</td>
+<td style="text-align: right;">0</td>
+<td>(50, 100)</td>
+<td>DOWN</td>
+</tr>
+<tr>
+<td style="text-align: right;">16</td>
+<td>dark_rest</td>
+<td>(30, 60), 2×1</td>
+<td>dark_glowcave</td>
+<td style="text-align: right;">1</td>
+<td>(280, 100)</td>
+<td>DOWN</td>
+</tr>
+<tr>
+<td style="text-align: right;">18</td>
+<td>dark_rest</td>
+<td>(250, 60), 2×1</td>
+<td>dark_climb</td>
+<td style="text-align: right;">0</td>
+<td>(160, 260)</td>
+<td>UP</td>
+</tr>
+<tr>
+<td style="text-align: right;">18</td>
+<td>dark_climb</td>
+<td>(140, 280), 2×1</td>
+<td>dark_rest</td>
+<td style="text-align: right;">1</td>
+<td>(270, 100)</td>
+<td>DOWN</td>
+</tr>
+<tr>
+<td style="text-align: right;">19</td>
+<td>dark_climb</td>
+<td>(140, 60), 2×1</td>
+<td>dark_crossing</td>
+<td style="text-align: right;">0</td>
+<td>(60, 100)</td>
+<td>DOWN</td>
+</tr>
+<tr>
+<td style="text-align: right;">19</td>
+<td>dark_crossing</td>
+<td>(40, 60), 2×1</td>
+<td>dark_climb</td>
+<td style="text-align: right;">1</td>
+<td>(160, 100)</td>
+<td>DOWN</td>
+</tr>
+<tr>
+<td style="text-align: right;">20</td>
+<td>dark_crossing</td>
+<td>(250, 60), 2×1</td>
+<td>dark_gate</td>
+<td style="text-align: right;">0</td>
+<td>(60, 100)</td>
+<td>DOWN</td>
+</tr>
+<tr>
+<td style="text-align: right;">20</td>
+<td>dark_gate</td>
+<td>(40, 60), 2×1</td>
+<td>dark_crossing</td>
+<td style="text-align: right;">1</td>
+<td>(270, 100)</td>
+<td>DOWN</td>
+</tr>
+<tr>
+<td style="text-align: right;">24</td>
+<td>dark_gate</td>
+<td>(250, 190), 2×1</td>
+<td>light_bakery</td>
+<td style="text-align: right;">0</td>
+<td>(276, 100)</td>
+<td>DOWN</td>
+</tr>
+<tr>
+<td style="text-align: right;">24</td>
+<td>light_bakery</td>
+<td>(256, 60), 2×1</td>
+<td>living_room</td>
+<td style="text-align: right;">1</td>
+<td>(280, 100)</td>
+<td>DOWN</td>
+</tr>
+<tr>
+<td style="text-align: right;">32</td>
+<td>dark_rest</td>
+<td>(140, 200), 2×1</td>
+<td>sanctuary</td>
+<td style="text-align: right;">0</td>
+<td>(560, 270)</td>
+<td>LEFT</td>
+</tr>
+<tr>
+<td style="text-align: right;">32</td>
+<td>sanctuary</td>
+<td>(580, 240), 1×3</td>
+<td>dark_rest</td>
+<td style="text-align: right;">2</td>
+<td>(160, 180)</td>
+<td>UP</td>
+</tr>
+</tbody>
+</table>
+<p>Room names in the table omit the shared <code>room_</code> prefix only to fit the screen. Enter the complete asset names in GameMaker. Directions are values of <code>DIR</code>, e.g. <code>DIR.DOWN</code>. Each destination needs one distinct <code>o_dev_marker_land</code> with <code>m_id</code> equal to the target number. Do not confuse it with the player or climb marker.</p>
+<p>Other transitions use different mechanisms:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Ch.</th>
+<th>Entrance</th>
+<th>Destination</th>
+<th>How the landing works</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">9</td>
+<td>Living Room front door interaction</td>
+<td>Arrival</td>
+<td>Cutscene changes room; player marker (160, 150); fall scene plays once.</td>
+</tr>
+<tr>
+<td style="text-align: right;">20</td>
+<td>Glowing Caves shortcut at (240, 190)</td>
+<td>Forgotten Gate</td>
+<td>Shortcut menu after gate unlocked; player marker (60, 100), not a numbered warp.</td>
+</tr>
+<tr>
+<td style="text-align: right;">20</td>
+<td>Forgotten Gate shortcut at (270, 80)</td>
+<td>Glowing Caves</td>
+<td>Shortcut menu; player marker (50, 100).</td>
+</tr>
+<tr>
+<td style="text-align: right;">31</td>
+<td>Mira at (200, 120) in Glowing Caves</td>
+<td>engine shop room</td>
+<td><code>shop_start()</code> opens <code>room_shop</code>, not a new exploration room.</td>
+</tr>
+<tr>
+<td style="text-align: right;">31</td>
+<td>EXIT from the cafe</td>
+<td>Glowing Caves</td>
+<td><code>return_marker_id = 3</code>, landing (200, 150).</td>
+</tr>
+</tbody>
+</table>
+<p>For room-by-room placement plans, follow the chapter that introduces the room. Keep a separate player marker for Room Select and normal room initialization.</p>
 <h2 id="triggers">Triggers<a class="headerlink" href="#triggers" title="Permanent link">&para;</a></h2>
 <p><code>o_trigger</code> runs your code when the player walks into it. It is the general-purpose "something happens here" object. Put the code in the instance's <strong>Instance Creation Code</strong>:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>trigger_code = function() {

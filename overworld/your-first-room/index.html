@@ -1970,6 +1970,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#final-play-through-test-the-entire-project" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Final play-through — test the entire project
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#what-next" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2893,6 +2904,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#final-play-through-test-the-entire-project" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Final play-through — test the entire project
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#what-next" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3651,6 +3673,81 @@ own room's marker. The party should arrive clear of the return warp.</p>
 <p>Reach the 640 × 480 sanctuary from the save cave and return, then test foreground layers, collision, signs, guide and altar. Test the camera scene with Berto in the party, save and reload, and verify that the main cave network, shop, Sonso and bakery still work.</p>
 <p>Once this passes, <a href="../../getting-started/installation/#saving-your-progress">save a progress checkpoint</a>.</p>
 </div>
+<h2 id="final-play-through-test-the-entire-project">Final play-through — test the entire project<a class="headerlink" href="#final-play-through-test-the-entire-project" title="Permanent link">&para;</a></h2>
+<p>Use an unused slot, not Room Select, for this final acceptance test. A successful build is only the start of validation. Follow the normal route and record the actual GameMaker IDE/runtime version, whether each test passed, and the commit of your project. Do not mark a test passed merely because the corresponding chapter exists.</p>
+<table>
+<thead>
+<tr>
+<th>Checkpoint</th>
+<th>Action</th>
+<th>Expected result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>House (4–9, 22)</td>
+<td>Start a new file, refuse then accept Grandma's errand, leave</td>
+<td>Door is locked until accepted; fall scene plays once</td>
+</tr>
+<tr>
+<td>Meeting (10–14, 23)</td>
+<td>Enter Meeting Cave, watch the scene</td>
+<td>Berto joins once; no duplicate NPC; four walking directions</td>
+</tr>
+<tr>
+<td>First battle (15, 25)</td>
+<td>Use Check, Wave, Hum, SPARE; test FIGHT on a separate slot</td>
+<td>Mood text, target hint, MERCY and Berto's own battle poses</td>
+</tr>
+<tr>
+<td>Save (16–17)</td>
+<td>Save at Glowing Caves; reload, lose a practice battle and CONTINUE</td>
+<td>Correct cave and party; no demo select room</td>
+</tr>
+<tr>
+<td>Cliff and corridor (18–19)</td>
+<td>Climb both ways, pass patrol, enter and exit dodge lane</td>
+<td>Legal climb markers, independent enemy flag, hazards stop</td>
+</tr>
+<tr>
+<td>Gate (20)</td>
+<td>Try locked shortcut, open switch, take both shortcut directions</td>
+<td>Gate remains open; shortcut uses player markers</td>
+</tr>
+<tr>
+<td>Atmosphere (21)</td>
+<td>Walk around the pool then leave its area</td>
+<td>Static and moving light, reflection and restored ambience</td>
+</tr>
+<tr>
+<td>Bakery (24)</td>
+<td>Cross the portal, talk to baker, go home, speak to Grandma</td>
+<td>Light World sprites, ending once, completion record, cave route still open</td>
+</tr>
+<tr>
+<td>Sonso (26–29)</td>
+<td>Re-enter Mushroom Cave after resolving Lumo; test all moods</td>
+<td>Single cat, rectangular size changes, stones, curved claws, and clean round two</td>
+</tr>
+<tr>
+<td>Rewards (30)</td>
+<td>Open the three chests; test full inventory separately</td>
+<td>Items obtained once; full chest remains closed</td>
+</tr>
+<tr>
+<td>Cafe (31)</td>
+<td>Buy, sell, talk, exit; test full armor separately</td>
+<td>Portrait, accurate stock/balance and marker 3</td>
+</tr>
+<tr>
+<td>Sanctuary (32, optional)</td>
+<td>Visit via Glowing Caves; test mural/camera/return</td>
+<td>No misplaced foreground or player; camera restores; normal route still works</td>
+</tr>
+</tbody>
+</table>
+<p>The bakery ending does not remove any cave access: after returning home, use the front door to revisit Sonso, collect outstanding rewards and visit the shop or sanctuary. If you need money for the cafe, fight Lumo, its patrol and Sonso before buying, or sell spare items. Do not rely on the debug encounter picker to fund the real story.</p>
+<p>Finally save at a crystal, quit, reload, then export from the selected platform and verify the executable with a clean test save. The source checker and MkDocs build cannot replace these runtime tests.</p>
 <h2 id="what-next">What next?<a class="headerlink" href="#what-next" title="Permanent link">&para;</a></h2>
 <p>You have completed <em>Beyond the Door</em>, from its first bedroom to a connected world with battles, shops, quests and an optional large sanctuary. Replay from a fresh test file, then <a href="../../your-game/game-over-and-export/#step-8-making-the-executable">export the completed project</a>. Use the appendices and Reference as you design your own original game.</p>
 

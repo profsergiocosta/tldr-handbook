@@ -1,7 +1,11 @@
 function shop_starlight_cafe() : shop() constructor {
     // 1. Soundtrack and presentation
-    bgm = mus_ex_hip_shop;
-    bgm_gain = 0.95;
+    bgm = mus_caves;
+    bgm_gain = 0.55;
+    shopkeeper = o_starlight_shopkeep;
+    shopkeeper_x = 160;
+    shopkeeper_y = 120;
+    flavor_prefix = "{link(0, true, `o_shop_shopkeep`)}";
     
     // 2. Greeting flavor text when entering the shop
     flavor = "* Welcome to the Starlight Cafe! How can I help you today?";
@@ -60,15 +64,15 @@ function shop_starlight_cafe() : shop() constructor {
         // --- TALK MENU ---
         new shop_option_talk([
             new __shop_talk_option("About this cafe", [
-                "* This cafe was built from fallen stardust long ago.",
+                "{link(0, true, `o_shop_shopkeep`)}* This cafe was built from fallen stardust long ago.",
                 "* Travelers from all over the Dark World rest here."
             ]),
             new __shop_talk_option("The way home", [
-                "* The portal beyond Forgotten Gate?",
+                "{link(0, true, `o_shop_shopkeep`)}* The portal beyond Forgotten Gate?",
                 "* It leads back to your world. The shortcut makes the return simpler."
             ]),
             new __shop_talk_option("Your friends", [
-                "* That adventurer Berto looks determined!",
+                "{link(0, true, `o_shop_shopkeep`)}* That adventurer Berto looks determined!",
                 "* Make sure he gets plenty of snacks."
             ])
         ], function(context) {
@@ -76,6 +80,6 @@ function shop_starlight_cafe() : shop() constructor {
         }),
         
         // --- EXIT ---
-        new shop_option_exit("* Safe travels, Lightners! Come back soon.")
+        new shop_option_exit("{link(0, true, `o_shop_shopkeep`)}* Safe travels, Lightners! Come back soon.")
     ];
 }

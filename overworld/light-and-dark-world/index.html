@@ -1318,6 +1318,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#step-4b-finish-grandmas-errand" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 4B — Finish Grandma's errand
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#what-makes-a-room-a-light-world-room" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2475,6 +2486,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#step-4b-finish-grandmas-errand" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 4B — Finish Grandma's errand
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#what-makes-a-room-a-light-world-room" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2778,14 +2800,24 @@
 <p>Create <strong>Object → <code>o_bakery_vendor</code></strong>, Sprite = <code>spr_bakery_vendor</code>, Parent = <code>o_ow_npc</code>. Keep the sprite's feet mask. Add no Create or Step event of its own. Place <strong>one</strong> instance on <strong>Instances</strong> at <strong>(210, 130)</strong>. She stands beside the display case, so the player can reach her from the open floor.</p>
 <p>Double-click her instance and paste this <strong>Instance Creation Code</strong>:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>interaction_code = function() {
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    dialogue_start([
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>        "* Welcome to the Starlight Bakery!",
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>        "* You two look like you've had quite a day.",
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>        "* The fresh bread will be ready soon."
-<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    ]);
-<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>};
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    if memory_get("house", "got_bread") {
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>        dialogue_start("* I hope Grandma enjoys the bread!");
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>        return;
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    }
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    cutscene_create();
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>    cutscene_player_canmove(false);
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>    cutscene_dialogue([
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>        "* Welcome to the Starlight Bakery!",
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>        "* You two look like you've had quite a day.",
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>        "* Here is the bread for Grandma."
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>    ]);
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>    cutscene_func(memory_set, ["house", "got_bread", true]);
+<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>    cutscene_player_canmove(true);
+<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>    cutscene_play();
+<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>};
 </code></pre></div>
-<p>For now the baker only talks. Later, <a href="../../systems/shops-and-vendors/">Shops and vendors</a> builds a Dark World counterpart of this character in Glowing Caves, using the engine’s Dark Dollar transaction system. In the Light World she remains a friendly NPC; Light World transactions are a separate extension.</p>
+<p>The baker gives the bread once through a story flag, not a new inventory item. This lets the story end without requiring Light World transactions. Later, <a href="../../systems/shops-and-vendors/">Shops and vendors</a> builds a Dark World counterpart of this character in Glowing Caves, using the engine’s Dark Dollar transaction system. In the Light World she remains a friendly NPC; Light World transactions are a separate extension.</p>
 <p><strong>Test:</strong> face the baker and press <span class="keys"><kbd class="key-z">Z</kbd></span>. The Light World dialogue box appears. The sprite is one frame, so she is stationary; no new portrait or talking animation is required.</p>
 <h2 id="step-3-add-a-return-portal-in-forgotten-gate">Step 3 — Add a return portal in Forgotten Gate<a class="headerlink" href="#step-3-add-a-return-portal-in-forgotten-gate" title="Permanent link">&para;</a></h2>
 <p>Open <strong><code>room_dark_gate</code></strong>, not the save room. Keep its two existing northern arches, left warp, markers, switch, partition, optional slide and right-arch shortcut to Glowing Caves. The new portal needs a different position.</p>
@@ -2879,6 +2911,32 @@
 <p>No separate doorway sprite is needed: it is already part of the new bakery wall. The existing front door in the living room stays interactive and still leads to the Dark World; do not replace its Chapter 9 code.</p>
 <p><strong>Test:</strong> walk into the bakery door. Arrive in the living room beside its original front door, with Berto still following, in ordinary clothes. Grandma remembers giving the key. If you go into the front door again, the existing cave arrival scene knows you already landed. You can revisit the caves and the portal. The bakery is a Light World epilogue. Chapter 31 adds a separate Starlight Cafe in the Dark World, using Dark Dollars and battle equipment; the baker here remains a dialogue NPC.</p>
 <hr />
+<h2 id="step-4b-finish-grandmas-errand">Step 4B — Finish Grandma's errand<a class="headerlink" href="#step-4b-finish-grandmas-errand" title="Permanent link">&para;</a></h2>
+<p>The door to the house already works. Now the story should recognise why the player travelled. Open the <strong>existing</strong> <code>o_living_grandma</code> instance in <code>room_living_room</code> and its Instance Creation Code from <a href="../npcs-and-dialogue/#step-2-let-the-player-decide">Chapter 22</a>. Keep its <code>link_id</code>, choice dialogue and key logic. Inside <code>interaction_code</code>, immediately <strong>after</strong> <code>cutscene_player_canmove(false);</code> and <strong>before</strong> the <code>if memory_get("house", "got_key")</code> branch, insert:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>if memory_get("house", "got_bread") {
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>    if memory_get("house", "errand_complete") {
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>        cutscene_dialogue("{link(1)}* Have another slice, both of you.");
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>    }
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>    else {
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>        cutscene_dialogue([
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>            "{link(1)}* There you are! And you brought a friend.",
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>            "* Thank you for the bread, dear.",
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>            "* Sit down. You can tell me about your adventure."
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>        ]);
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>        cutscene_dialogue("* (Beyond the Door - The End.)");
+<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>        cutscene_func(memory_set, ["house", "errand_complete", true]);
+<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>        cutscene_func(function() {
+<a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a>            save_complete();
+<a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a>        });
+<a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a>    }
+<a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a>    cutscene_player_canmove(true);
+<a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a>    cutscene_play();
+<a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a>    return;
+<a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a>}
+</code></pre></div>
+<p>This branch runs first because a player who has bread also normally has the key. Grandma displays the ending once per active story state. Talking to her again gives the shorter reply. Players who return without speaking to the baker still receive the original reminder and may go back.</p>
+<p><code>save_complete()</code> writes the current slot's separate completion record (see <code>scripts/save/save.gml:244-246</code>). It does <strong>not</strong> replace the ordinary crystal save or change the startup room. The game intentionally remains explorable after the ending. Save again at the crystal on a later visit to persist the ordinary memory flags. If you reload an earlier crystal save, you can repeat the ending; the completion record remains separate. This also keeps Chapters 25–32 available for continued development.</p>
+<p><strong>Test:</strong> return home without collecting bread, then return after talking to the baker. The first case gives a reminder, the second gives the ending. Speak again, check control returns, and confirm the front door still leads to the caves. On a test slot, check <code>save_is_slot_completed()</code> using a temporary Output message; remove it after testing.</p>
 <h2 id="what-makes-a-room-a-light-world-room">What makes a room a Light World room<a class="headerlink" href="#what-makes-a-room-a-light-world-room" title="Permanent link">&para;</a></h2>
 <p>Compare the three room instances you have built.</p>
 <table>
@@ -2960,17 +3018,17 @@
 <h3 id="optional-experiment-bertos-staff-becomes-his-sketching-pencil">Optional experiment — Berto's staff becomes his sketching pencil<a class="headerlink" href="#optional-experiment-bertos-staff-becomes-his-sketching-pencil" title="Permanent link">&para;</a></h3>
 <p>If you use Berto as leader in your own game, give his custom staff a counterpart. This is an extra exercise, <strong>not required for Berto as a follower</strong>.</p>
 <p>In the existing <code>item_w_berto_staff</code> constructor in <code>rpg_items</code>, add only the following line (do not redefine the constructor or its stats):</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>lw_counterpart = item_w_berto_pencil;
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>lw_counterpart = item_w_berto_pencil;
 </code></pre></div>
 <p>After that constructor and its existing registration, add a new constructor:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>function item_w_berto_pencil() : item_weapon() constructor {
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>    name = ["Sketching Pencil"];
-<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>    desc = ["* Berto's favourite pencil.", "--"];
-<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>    stats = { attack: 1 };
-<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>    weapon_whitelist = ["berto"];
-<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>    dw_counterpart = item_w_berto_staff;
-<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>}
-<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>item_register(item_w_berto_pencil);
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>function item_w_berto_pencil() : item_weapon() constructor {
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>    name = ["Sketching Pencil"];
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>    desc = ["* Berto's favourite pencil.", "--"];
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>    stats = { attack: 1 };
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>    weapon_whitelist = ["berto"];
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>    dw_counterpart = item_w_berto_staff;
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>}
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>item_register(item_w_berto_pencil);
 </code></pre></div>
 <p>These fields take <strong>constructor references</strong>, not strings. Check both new and old names. This example only displays the counterpart in the Light World equipment slot; it does not implement a new pencil-use menu action. On the return to the Dark World, the engine converts entries of <code>global.lw_items</code> that have a <code>dw_counterpart</code>. The equipped Dark World weapon is already retained in the party data, so do not manually replace it on returning. Use a separate test save with Berto actually leading if you try the experiment.</p>
 <h2 id="common-problems">Common problems<a class="headerlink" href="#common-problems" title="Permanent link">&para;</a></h2>
@@ -3022,7 +3080,7 @@
 </table>
 <div class="admonition success">
 <p class="admonition-title">Checkpoint — Chapter 24</p>
-<p>In a test save, travel from the house through the complete Dark World route to Forgotten Gate. Unlock the switch, test the original shortcut and then enter the new portal. Compare the menu, equipment and all four walking directions in the bakery; talk to the baker and return home via the blue door. Verify that Berto remains in the party and that the existing door, flags and cave route still work.</p>
+<p>In a test save, travel from the house through the complete Dark World route to Forgotten Gate. Unlock the switch, test the original shortcut and then enter the new portal. Compare the menu, equipment and all four walking directions in the bakery; talk to the baker and return home via the blue door. Verify that Berto remains in the party, Grandma recognises the bread, the completion record is created, and the existing door, flags and cave route still work.</p>
 <p>Save at the existing cave crystal when you revisit the Dark World and <a href="../../getting-started/installation/#saving-your-progress">save a progress checkpoint</a>. The steps have been checked against the engine source; the new room and transition still need a real GameMaker play-through.</p>
 </div>
 <h2 id="next">Next<a class="headerlink" href="#next" title="Permanent link">&para;</a></h2>

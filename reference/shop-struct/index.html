@@ -2137,7 +2137,7 @@
   <a href="#1-new-shop_option_buyitems_array-dialogue_callback" class="md-nav__link">
     <span class="md-ellipsis">
       
-        1. new shop_option_buy(items_array, [dialogue_callback])
+        1. new shop_option_buy(items_array, dialogue_callback)
       
     </span>
   </a>
@@ -2145,10 +2145,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#2-new-shop_option_selldialogue_callback" class="md-nav__link">
+  <a href="#2-new-shop_option_sellsell_options-dialogue_callback-refuse_items" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2. new shop_option_sell([dialogue_callback])
+        2. new shop_option_sell([sell_options], [dialogue_callback], [refuse_items])
       
     </span>
   </a>
@@ -2159,7 +2159,7 @@
   <a href="#3-new-shop_option_talktopics_array-dialogue_callback" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3. new shop_option_talk(topics_array, [dialogue_callback])
+        3. new shop_option_talk(topics_array, dialogue_callback)
       
     </span>
   </a>
@@ -2346,7 +2346,7 @@
   <a href="#1-new-shop_option_buyitems_array-dialogue_callback" class="md-nav__link">
     <span class="md-ellipsis">
       
-        1. new shop_option_buy(items_array, [dialogue_callback])
+        1. new shop_option_buy(items_array, dialogue_callback)
       
     </span>
   </a>
@@ -2354,10 +2354,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#2-new-shop_option_selldialogue_callback" class="md-nav__link">
+  <a href="#2-new-shop_option_sellsell_options-dialogue_callback-refuse_items" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2. new shop_option_sell([dialogue_callback])
+        2. new shop_option_sell([sell_options], [dialogue_callback], [refuse_items])
       
     </span>
   </a>
@@ -2368,7 +2368,7 @@
   <a href="#3-new-shop_option_talktopics_array-dialogue_callback" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3. new shop_option_talk(topics_array, [dialogue_callback])
+        3. new shop_option_talk(topics_array, dialogue_callback)
       
     </span>
   </a>
@@ -2500,7 +2500,7 @@
 <hr />
 <h2 id="shop-options-array-options">Shop Options Array (<code>options</code>)<a class="headerlink" href="#shop-options-array-options" title="Permanent link">&para;</a></h2>
 <p>An array of 4 shop option constructors:</p>
-<h3 id="1-new-shop_option_buyitems_array-dialogue_callback">1. <code>new shop_option_buy(items_array, [dialogue_callback])</code><a class="headerlink" href="#1-new-shop_option_buyitems_array-dialogue_callback" title="Permanent link">&para;</a></h3>
+<h3 id="1-new-shop_option_buyitems_array-dialogue_callback">1. <code>new shop_option_buy(items_array, dialogue_callback)</code><a class="headerlink" href="#1-new-shop_option_buyitems_array-dialogue_callback" title="Permanent link">&para;</a></h3>
 <ul>
 <li><code>items_array</code>: Array of item struct instances (e.g. <code>[new item_lightcandy(), new item_w_spookysword()]</code>).</li>
 <li><code>dialogue_callback</code>: Function receiving a <code>context</code> parameter from <code>SHOP_TALK_CONTEXT</code>:</li>
@@ -2511,16 +2511,18 @@
 <li><code>SHOP_TALK_CONTEXT.NO_SPACE</code></li>
 <li><code>SHOP_TALK_CONTEXT.CANCELED</code></li>
 </ul>
-<h3 id="2-new-shop_option_selldialogue_callback">2. <code>new shop_option_sell([dialogue_callback])</code><a class="headerlink" href="#2-new-shop_option_selldialogue_callback" title="Permanent link">&para;</a></h3>
-<ul>
-<li><code>dialogue_callback</code>: Function receiving <code>SHOP_TALK_CONTEXT</code>:</li>
-<li><code>SHOP_TALK_CONTEXT.IDLE</code></li>
-<li><code>SHOP_TALK_CONTEXT.SOLD</code></li>
-<li><code>SHOP_TALK_CONTEXT.NO_ITEMS</code></li>
-<li><code>SHOP_TALK_CONTEXT.REFUSE</code></li>
-<li><code>SHOP_TALK_CONTEXT.CANCELED</code></li>
-</ul>
-<h3 id="3-new-shop_option_talktopics_array-dialogue_callback">3. <code>new shop_option_talk(topics_array, [dialogue_callback])</code><a class="headerlink" href="#3-new-shop_option_talktopics_array-dialogue_callback" title="Permanent link">&para;</a></h3>
+<h3 id="2-new-shop_option_sellsell_options-dialogue_callback-refuse_items">2. <code>new shop_option_sell([sell_options], [dialogue_callback], [refuse_items])</code><a class="headerlink" href="#2-new-shop_option_sellsell_options-dialogue_callback-refuse_items" title="Permanent link">&para;</a></h3>
+<p>The first argument is an array of category structs, not a callback; the second is the callback and the third is an optional array of refused item constructors. To use default categories with custom dialogue, call <code>new shop_option_sell(, dialogue_callback)</code>. For a full example, see <a href="../../systems/shops-and-vendors/#step-2-configure-contextual-buy-and-sell-dialogue">Chapter 31</a>.
+- <code>dialogue_callback</code>: Function receiving <code>SHOP_TALK_CONTEXT</code>:
+  - <code>SHOP_TALK_CONTEXT.IDLE</code>
+  - <code>SHOP_TALK_CONTEXT.SOLD</code>
+  - <code>SHOP_TALK_CONTEXT.NO_ITEMS</code>
+  - <code>SHOP_TALK_CONTEXT.SELL_CONSUMABLE</code>
+  - <code>SHOP_TALK_CONTEXT.SELL_WEAPON</code>
+  - <code>SHOP_TALK_CONTEXT.SELL_ARMOR</code>
+  - <code>SHOP_TALK_CONTEXT.REFUSE</code>
+  - <code>SHOP_TALK_CONTEXT.CANCELED</code></p>
+<h3 id="3-new-shop_option_talktopics_array-dialogue_callback">3. <code>new shop_option_talk(topics_array, dialogue_callback)</code><a class="headerlink" href="#3-new-shop_option_talktopics_array-dialogue_callback" title="Permanent link">&para;</a></h3>
 <ul>
 <li><code>topics_array</code>: Array of <code>new __shop_talk_option(title, dialogue)</code> instances.</li>
 </ul>

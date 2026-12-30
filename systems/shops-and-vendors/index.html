@@ -1596,7 +1596,7 @@
   <a href="#step-0-create-your-shop-script" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Step 0 — Create your shop script
+        Step 0 — Import Mira and create your shop script
       
     </span>
   </a>
@@ -1619,6 +1619,17 @@
     <span class="md-ellipsis">
       
         Step 2 — Configure contextual buy and sell dialogue
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-2b-make-equipment-purchases-safe" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 2B — Make equipment purchases safe
       
     </span>
   </a>
@@ -2424,7 +2435,7 @@
   <a href="#step-0-create-your-shop-script" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Step 0 — Create your shop script
+        Step 0 — Import Mira and create your shop script
       
     </span>
   </a>
@@ -2447,6 +2458,17 @@
     <span class="md-ellipsis">
       
         Step 2 — Configure contextual buy and sell dialogue
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-2b-make-equipment-purchases-safe" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 2B — Make equipment purchases safe
       
     </span>
   </a>
@@ -2597,9 +2619,51 @@
 </table>
 <hr />
 <h2 id="tutorial-your-first-shop-in-5-steps">Tutorial: Your first shop in 5 steps<a class="headerlink" href="#tutorial-your-first-shop-in-5-steps" title="Permanent link">&para;</a></h2>
-<p>Let's build a custom vendor — the <strong>Starlight Cafe</strong> — in Glowing Caves, as a Dark World counterpart to the friendly baker from Chapter 24. The engine's built-in shops work with Dark Dollars and the Dark World inventories; the bakery remains a dialogue NPC in the Light World. Reuse the baker artwork for this first shop. Sell the two snacks for 8 and 16 D$, and stock one Lumen Charm for 20 D$. The Starlight Sword remains an exploration reward, not an item sold here. These prices fit the small early battle rewards (Lumo, the patrol and Sonso carry 5, 5 and 12 D$ respectively before battle bonuses). Players who skip fights may need to earn more or sell spare items.</p>
+<p>Let's build a custom vendor — the <strong>Starlight Cafe</strong> — in Glowing Caves, as a Dark World counterpart to the friendly baker from Chapter 24. The engine's built-in shops work with Dark Dollars and the Dark World inventories; the bakery remains a dialogue NPC in the Light World. Meet <strong>Mira</strong>, a lantern moth who runs the cave cafe. Her teal apron, gold antennae and warm shelves use the established cave palette. The Light World baker remains a different NPC. Sell the two snacks for 8 and 16 D$, and stock one Lumen Charm for 20 D$. The Starlight Sword remains an exploration reward, not an item sold here. These prices fit the small early battle rewards (Lumo, the patrol and Sonso carry 5, 5 and 12 D$ respectively before battle bonuses). Players who skip fights may need to earn more or sell spare items.</p>
 <hr />
-<h3 id="step-0-create-your-shop-script">Step 0 — Create your shop script<a class="headerlink" href="#step-0-create-your-shop-script" title="Permanent link">&para;</a></h3>
+<h3 id="step-0-create-your-shop-script">Step 0 — Import Mira and create your shop script<a class="headerlink" href="#step-0-create-your-shop-script" title="Permanent link">&para;</a></h3>
+<p><img alt="Mira's original full shop scene and small overworld sprite" src="../../images/systems/preview/starlight-cafe-art.png" /></p>
+<p><a class="md-button md-button--primary" href="../../downloads/starlight-cafe.zip">Download Mira and the Starlight Cafe sprites (.zip)</a></p>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Sprite asset</th>
+<th>Frame size</th>
+<th style="text-align: right;">Frames</th>
+<th>Origin</th>
+<th style="text-align: right;">FPS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../../images/systems/spr_starlight_vendor.png">spr_starlight_vendor.png</a></td>
+<td><code>spr_starlight_vendor</code></td>
+<td>24 × 40</td>
+<td style="text-align: right;">1</td>
+<td>(12, 39)</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td><a href="../../images/systems/spr_starlight_shop_strip2.png">spr_starlight_shop_strip2.png</a></td>
+<td><code>spr_starlight_shop</code></td>
+<td>320 × 120</td>
+<td style="text-align: right;">2</td>
+<td>(160, 120)</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+<p>Import the shop scene as two horizontal frames (640 × 120 total). Only Mira's mouth changes; the counter and backdrop remain fixed. Give the overworld sprite a manual rectangle mask left 6, right 17, top 31, bottom 38. The shop scene has no gameplay collision.</p>
+<p>Create <strong>Object → <code>o_starlight_shopkeep</code></strong>, Sprite <code>spr_starlight_shop</code>, Parent <code>o_shop_shopkeep</code>. Do not override Create: the parent sets <code>link_id = 0</code> and <code>talking = false</code>. Add only <strong>Step</strong>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>image_speed = 0;
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>if talking
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>    image_index = (image_index + 0.25) mod image_number;
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>else
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    image_index = 0;
+</code></pre></div>
+<p>The upper half of the full shop screen is 320 × 120 game pixels; the GUI menus begin below it. The sprite's bottom-centre origin and shop position (160, 120) anchor its scene at (0, 0). This object is created by the engine when opening the store; never place it in the cave.</p>
+<p><strong>Create the script:</strong></p>
 <ol>
 <li>In the GameMaker <strong>Asset Browser</strong>, right-click <code>scripts</code> → <strong>Create</strong> → <strong>Script</strong>.</li>
 <li>Name it <strong><code>rpg_shops</code></strong>. It uses the items from <a href="../items-and-equipment/">Items and equipment</a>, so make those first. Delete only the new script’s default template. Steps 1–3 are consecutive fragments of <strong>one constructor</strong>: paste them in order without closing the constructor early, then compile after Step 3.</li>
@@ -2607,69 +2671,73 @@
 <hr />
 <h3 id="step-1-define-the-shop-struct-shop">Step 1 — Define the shop struct (<code>shop()</code>)<a class="headerlink" href="#step-1-define-the-shop-struct-shop" title="Permanent link">&para;</a></h3>
 <p>In <code>rpg_shops</code>, define your shop struct:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>function shop_starlight_cafe() : shop() constructor {
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    // 1. Soundtrack and presentation
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>    bgm = mus_ex_hip_shop;
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    bgm_gain = 0.95;
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>
-<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    // 2. Greeting flavor text when entering the shop
-<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    flavor = "* Welcome to the Starlight Cafe! How can I help you today?";
-<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>
-<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>    // 3. Items available for purchase
-<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>    var item1 = new item_star_candy();
-<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>    var item2 = new item_star_cake();
-<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>    var item3 = new item_a_lumen_charm();
-<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>
-<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>    // Set stock limits (infinity by default)
-<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>    item3.shop_in_stock = 1; // One Lumen Charm available!
-<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>
-<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>    var shop_catalog = [item1, item2, item3];
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>function shop_starlight_cafe() : shop() constructor {
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>    // 1. Soundtrack and presentation
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>    bgm = mus_caves;
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>    bgm_gain = 0.55;
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>    shopkeeper = o_starlight_shopkeep;
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>    shopkeeper_x = 160;
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>    shopkeeper_y = 120;
+<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>    flavor_prefix = "{link(0, true, `o_shop_shopkeep`)}";
+<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>
+<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>    // 2. Greeting flavor text when entering the shop
+<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>    flavor = "* Welcome to the Starlight Cafe! How can I help you today?";
+<a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a>
+<a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a>    // 3. Items available for purchase
+<a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a>    var item1 = new item_star_candy();
+<a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a>    var item2 = new item_star_cake();
+<a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a>    var item3 = new item_a_lumen_charm();
+<a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a>
+<a id="__codelineno-1-18" name="__codelineno-1-18" href="#__codelineno-1-18"></a>    // Set stock limits (infinity by default)
+<a id="__codelineno-1-19" name="__codelineno-1-19" href="#__codelineno-1-19"></a>    item3.shop_in_stock = 1; // One Lumen Charm available!
+<a id="__codelineno-1-20" name="__codelineno-1-20" href="#__codelineno-1-20"></a>
+<a id="__codelineno-1-21" name="__codelineno-1-21" href="#__codelineno-1-21"></a>    var shop_catalog = [item1, item2, item3];
 </code></pre></div>
 <hr />
 <p><code>shop_catalog</code> contains example structs describing the available items, not items the party already owns. Buying reconstructs a fresh item from its constructor.</p>
 <p>Stock for a limited item is read from <code>shop_in_stock</code> the first time and then tracked in the active save's <code>SHOP_DATA</code> by <strong>shop constructor name and item constructor name</strong> (<code>shop_get_in_stock</code>, <code>shop_data_item_eval</code>). Leaving and returning does not reset it; save the game to persist stock between sessions. Two vendors using the same shop constructor share that stock, even if each calls <code>new shop_starlight_cafe()</code>.</p>
 <h3 id="step-2-configure-contextual-buy-and-sell-dialogue">Step 2 — Configure contextual buy and sell dialogue<a class="headerlink" href="#step-2-configure-contextual-buy-and-sell-dialogue" title="Permanent link">&para;</a></h3>
 <p>Shopkeepers react dynamically to the player's actions via <code>SHOP_TALK_CONTEXT</code> enum values:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>    options = [
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>        // --- BUY MENU ---
-<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>        new shop_option_buy(shop_catalog, function(context) {
-<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>            switch context {
-<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>                case SHOP_TALK_CONTEXT.IDLE:
-<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>                    return "* What catches your eye?";
-<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>                case SHOP_TALK_CONTEXT.BOUGHT:
-<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>                    return "* Thank you! A wonderful choice.";
-<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>                case SHOP_TALK_CONTEXT.BOUGHT_STORAGE:
-<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>                    return "* Your pockets were full, so I sent it to your STORAGE.";
-<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>                case SHOP_TALK_CONTEXT.NOT_ENOUGH:
-<a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a>                    return "* Oh dear... you don't have enough Dark Dollars for that.";
-<a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a>                case SHOP_TALK_CONTEXT.NO_SPACE:
-<a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a>                    return "* You can't carry any more of that item!";
-<a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a>                case SHOP_TALK_CONTEXT.CANCELED:
-<a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a>                    return "* Changed your mind?";
-<a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a>            }
-<a id="__codelineno-1-18" name="__codelineno-1-18" href="#__codelineno-1-18"></a>        }),
-<a id="__codelineno-1-19" name="__codelineno-1-19" href="#__codelineno-1-19"></a>
-<a id="__codelineno-1-20" name="__codelineno-1-20" href="#__codelineno-1-20"></a>        // --- SELL MENU ---
-<a id="__codelineno-1-21" name="__codelineno-1-21" href="#__codelineno-1-21"></a>        new shop_option_sell(, function(context) {
-<a id="__codelineno-1-22" name="__codelineno-1-22" href="#__codelineno-1-22"></a>            switch context {
-<a id="__codelineno-1-23" name="__codelineno-1-23" href="#__codelineno-1-23"></a>                case SHOP_TALK_CONTEXT.IDLE:
-<a id="__codelineno-1-24" name="__codelineno-1-24" href="#__codelineno-1-24"></a>                    return "* Got something rare to trade in?";
-<a id="__codelineno-1-25" name="__codelineno-1-25" href="#__codelineno-1-25"></a>                case SHOP_TALK_CONTEXT.SOLD:
-<a id="__codelineno-1-26" name="__codelineno-1-26" href="#__codelineno-1-26"></a>                    return "* Pleasure doing business with you!";
-<a id="__codelineno-1-27" name="__codelineno-1-27" href="#__codelineno-1-27"></a>                case SHOP_TALK_CONTEXT.NO_ITEMS:
-<a id="__codelineno-1-28" name="__codelineno-1-28" href="#__codelineno-1-28"></a>                    return "* You don't have anything to sell.";
-<a id="__codelineno-1-29" name="__codelineno-1-29" href="#__codelineno-1-29"></a>                case SHOP_TALK_CONTEXT.SELL_CONSUMABLE:
-<a id="__codelineno-1-30" name="__codelineno-1-30" href="#__codelineno-1-30"></a>                    return "* Which snack would you like to sell?";
-<a id="__codelineno-1-31" name="__codelineno-1-31" href="#__codelineno-1-31"></a>                case SHOP_TALK_CONTEXT.SELL_WEAPON:
-<a id="__codelineno-1-32" name="__codelineno-1-32" href="#__codelineno-1-32"></a>                    return "* Which weapon would you like to sell?";
-<a id="__codelineno-1-33" name="__codelineno-1-33" href="#__codelineno-1-33"></a>                case SHOP_TALK_CONTEXT.SELL_ARMOR:
-<a id="__codelineno-1-34" name="__codelineno-1-34" href="#__codelineno-1-34"></a>                    return "* Which armor would you like to sell?";
-<a id="__codelineno-1-35" name="__codelineno-1-35" href="#__codelineno-1-35"></a>                case SHOP_TALK_CONTEXT.REFUSE:
-<a id="__codelineno-1-36" name="__codelineno-1-36" href="#__codelineno-1-36"></a>                    return "* I cannot buy that item.";
-<a id="__codelineno-1-37" name="__codelineno-1-37" href="#__codelineno-1-37"></a>                case SHOP_TALK_CONTEXT.CANCELED:
-<a id="__codelineno-1-38" name="__codelineno-1-38" href="#__codelineno-1-38"></a>                    return "* Keeping your gear? Smart.";
-<a id="__codelineno-1-39" name="__codelineno-1-39" href="#__codelineno-1-39"></a>            }
-<a id="__codelineno-1-40" name="__codelineno-1-40" href="#__codelineno-1-40"></a>        }),
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>    options = [
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>        // --- BUY MENU ---
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>        new shop_option_buy(shop_catalog, function(context) {
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>            switch context {
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>                case SHOP_TALK_CONTEXT.IDLE:
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>                    return "* What catches your eye?";
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>                case SHOP_TALK_CONTEXT.BOUGHT:
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>                    return "* Thank you! A wonderful choice.";
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>                case SHOP_TALK_CONTEXT.BOUGHT_STORAGE:
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>                    return "* Your pockets were full, so I sent it to your STORAGE.";
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>                case SHOP_TALK_CONTEXT.NOT_ENOUGH:
+<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>                    return "* Oh dear... you don't have enough Dark Dollars for that.";
+<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>                case SHOP_TALK_CONTEXT.NO_SPACE:
+<a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a>                    return "* You can't carry any more of that item!";
+<a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a>                case SHOP_TALK_CONTEXT.CANCELED:
+<a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a>                    return "* Changed your mind?";
+<a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a>            }
+<a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a>        }),
+<a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a>
+<a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a>        // --- SELL MENU ---
+<a id="__codelineno-2-21" name="__codelineno-2-21" href="#__codelineno-2-21"></a>        new shop_option_sell(, function(context) {
+<a id="__codelineno-2-22" name="__codelineno-2-22" href="#__codelineno-2-22"></a>            switch context {
+<a id="__codelineno-2-23" name="__codelineno-2-23" href="#__codelineno-2-23"></a>                case SHOP_TALK_CONTEXT.IDLE:
+<a id="__codelineno-2-24" name="__codelineno-2-24" href="#__codelineno-2-24"></a>                    return "* Got something rare to trade in?";
+<a id="__codelineno-2-25" name="__codelineno-2-25" href="#__codelineno-2-25"></a>                case SHOP_TALK_CONTEXT.SOLD:
+<a id="__codelineno-2-26" name="__codelineno-2-26" href="#__codelineno-2-26"></a>                    return "* Pleasure doing business with you!";
+<a id="__codelineno-2-27" name="__codelineno-2-27" href="#__codelineno-2-27"></a>                case SHOP_TALK_CONTEXT.NO_ITEMS:
+<a id="__codelineno-2-28" name="__codelineno-2-28" href="#__codelineno-2-28"></a>                    return "* You don't have anything to sell.";
+<a id="__codelineno-2-29" name="__codelineno-2-29" href="#__codelineno-2-29"></a>                case SHOP_TALK_CONTEXT.SELL_CONSUMABLE:
+<a id="__codelineno-2-30" name="__codelineno-2-30" href="#__codelineno-2-30"></a>                    return "* Which snack would you like to sell?";
+<a id="__codelineno-2-31" name="__codelineno-2-31" href="#__codelineno-2-31"></a>                case SHOP_TALK_CONTEXT.SELL_WEAPON:
+<a id="__codelineno-2-32" name="__codelineno-2-32" href="#__codelineno-2-32"></a>                    return "* Which weapon would you like to sell?";
+<a id="__codelineno-2-33" name="__codelineno-2-33" href="#__codelineno-2-33"></a>                case SHOP_TALK_CONTEXT.SELL_ARMOR:
+<a id="__codelineno-2-34" name="__codelineno-2-34" href="#__codelineno-2-34"></a>                    return "* Which armor would you like to sell?";
+<a id="__codelineno-2-35" name="__codelineno-2-35" href="#__codelineno-2-35"></a>                case SHOP_TALK_CONTEXT.REFUSE:
+<a id="__codelineno-2-36" name="__codelineno-2-36" href="#__codelineno-2-36"></a>                    return "* I cannot buy that item.";
+<a id="__codelineno-2-37" name="__codelineno-2-37" href="#__codelineno-2-37"></a>                case SHOP_TALK_CONTEXT.CANCELED:
+<a id="__codelineno-2-38" name="__codelineno-2-38" href="#__codelineno-2-38"></a>                    return "* Keeping your gear? Smart.";
+<a id="__codelineno-2-39" name="__codelineno-2-39" href="#__codelineno-2-39"></a>            }
+<a id="__codelineno-2-40" name="__codelineno-2-40" href="#__codelineno-2-40"></a>        }),
 </code></pre></div>
 <hr />
 <p>The comma immediately after <code>shop_option_sell(</code> is intentional: it leaves the first parameter (the array of sell categories) at its default, so the function you supply occupies the second parameter, <code>_talk_gen</code>. Passing the callback as the first argument would replace the categories with a function. You can pass an explicit array instead if you need custom sale categories.</p>
@@ -2679,32 +2747,50 @@
 <p><img alt="Illustrative balance, equipment inventory and shop stock before buying the charm, after buying, and after selling it" src="../../images/systems/preview/shop-transaction.svg" /></p>
 <div class="admonition warning">
 <p class="admonition-title">Check equipment capacity before testing purchases</p>
-<p>The diagram describes the consumable branch. In the engine revision used by this book, the separate non-consumable branch in <code>scripts/shop_options/shop_options.gml</code> can report <code>NO_SPACE</code> but still attempt <code>item_add()</code>, decrement stock and subtract money when its count check fails. Test weapon and armor purchases with free inventory slots. Before releasing a custom game, correct or guard that branch so an unsuccessful equipment purchase cannot charge the player. The book does not modify the engine itself.</p>
+<p>The diagram describes the consumable branch. In the engine revision used by this book, the separate non-consumable branch in <code>scripts/shop_options/shop_options.gml</code> can report <code>NO_SPACE</code> but still attempt <code>item_add()</code>, decrement stock and subtract money when its count check fails. Step 2B below shows the minimal correction to apply in your local game before testing.</p>
 </div>
+<h3 id="step-2b-make-equipment-purchases-safe">Step 2B — Make equipment purchases safe<a class="headerlink" href="#step-2b-make-equipment-purchases-safe" title="Permanent link">&para;</a></h3>
+<p>The pinned engine revision has a missing block in its non-consumable purchase branch. Make this one local engine fix before proceeding, and commit it separately in your game project if possible. It affects every store using that shared purchase option, so test the original consumable path too.</p>
+<p>Open <strong>Scripts → <code>shop_options</code></strong> and locate <code>shop_option_buy</code>. Find the non-consumable branch immediately after the consumable bag/storage handling. Replace only that final <code>else</code> block (the one containing <code>item_add(_item)</code>, not <code>item_add(_item, ITEM_TYPE.CONSUMABLE)</code>) with:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>else {
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>    if item_get_count(item_type) + 1 &gt; item_get_maxcount(item_type) {
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>        talk_context = SHOP_TALK_CONTEXT.NO_SPACE;
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>    }
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>    else {
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>        var _item = {};
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>        with (_item) script_execute(__sc);
+<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>        item_add(_item);
+<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>        shop_data_item_eval(o_shop.shop_data, items[selection]);
+<a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a>        global.save.MONEY -= item_get_buy_price(items[selection]);
+<a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a>        audio_play(snd_locker);
+<a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a>    }
+<a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a>}
+</code></pre></div>
+<p>No-space now leaves the money and stock unchanged. Do not move or replace the surrounding confirmation, price check, or consumable branches. If an updated engine already guards all three transaction operations inside its success block, do not patch it twice. This is a correction in the student's engine copy, not a change to the upstream repository. Full behavior still needs a runtime test in GameMaker.</p>
 <h3 id="step-3-add-conversational-talk-topics">Step 3 — Add conversational talk topics<a class="headerlink" href="#step-3-add-conversational-talk-topics" title="Permanent link">&para;</a></h3>
 <p>The <code>shop_option_talk</code> constructor takes an array of <code>__shop_talk_option(title, dialogue_text)</code> structs:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>        // --- TALK MENU ---
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>        new shop_option_talk([
-<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>            new __shop_talk_option("About this cafe", [
-<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>                "* This cafe was built from fallen stardust long ago.",
-<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>                "* Travelers from all over the Dark World rest here."
-<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>            ]),
-<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>            new __shop_talk_option("The way home", [
-<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>                "* The portal beyond Forgotten Gate?",
-<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>                "* It leads back to your world. The shortcut makes the return simpler."
-<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>            ]),
-<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>            new __shop_talk_option("Your friends", [
-<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>                "* That adventurer Berto looks determined!",
-<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>                "* Make sure he gets plenty of snacks."
-<a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a>            ])
-<a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a>        ], function(context) {
-<a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a>            return "* What would you like to chat about?";
-<a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a>        }),
-<a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a>
-<a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a>        // --- EXIT ---
-<a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a>        new shop_option_exit("* Safe travels, Lightners! Come back soon.")
-<a id="__codelineno-2-21" name="__codelineno-2-21" href="#__codelineno-2-21"></a>    ];
-<a id="__codelineno-2-22" name="__codelineno-2-22" href="#__codelineno-2-22"></a>}
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>        // --- TALK MENU ---
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>        new shop_option_talk([
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>            new __shop_talk_option("About this cafe", [
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>                "{link(0, true, `o_shop_shopkeep`)}* This cafe was built from fallen stardust long ago.",
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>                "* Travelers from all over the Dark World rest here."
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>            ]),
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>            new __shop_talk_option("The way home", [
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>                "{link(0, true, `o_shop_shopkeep`)}* The portal beyond Forgotten Gate?",
+<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>                "* It leads back to your world. The shortcut makes the return simpler."
+<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a>            ]),
+<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a>            new __shop_talk_option("Your friends", [
+<a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a>                "{link(0, true, `o_shop_shopkeep`)}* That adventurer Berto looks determined!",
+<a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a>                "* Make sure he gets plenty of snacks."
+<a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a>            ])
+<a id="__codelineno-4-15" name="__codelineno-4-15" href="#__codelineno-4-15"></a>        ], function(context) {
+<a id="__codelineno-4-16" name="__codelineno-4-16" href="#__codelineno-4-16"></a>            return "* What would you like to chat about?";
+<a id="__codelineno-4-17" name="__codelineno-4-17" href="#__codelineno-4-17"></a>        }),
+<a id="__codelineno-4-18" name="__codelineno-4-18" href="#__codelineno-4-18"></a>
+<a id="__codelineno-4-19" name="__codelineno-4-19" href="#__codelineno-4-19"></a>        // --- EXIT ---
+<a id="__codelineno-4-20" name="__codelineno-4-20" href="#__codelineno-4-20"></a>        new shop_option_exit("{link(0, true, `o_shop_shopkeep`)}* Safe travels, Lightners! Come back soon.")
+<a id="__codelineno-4-21" name="__codelineno-4-21" href="#__codelineno-4-21"></a>    ];
+<a id="__codelineno-4-22" name="__codelineno-4-22" href="#__codelineno-4-22"></a>}
 </code></pre></div>
 <hr />
 <div class="admonition tip">
@@ -2714,17 +2800,17 @@
 <h3 id="step-4-build-the-overworld-storefront-shop_start">Step 4 — Build the overworld storefront (<code>shop_start</code>)<a class="headerlink" href="#step-4-build-the-overworld-storefront-shop_start" title="Permanent link">&para;</a></h3>
 <p>Now let's place a shopkeeper NPC or stall in your overworld room that opens the shop:</p>
 <ol>
-<li>Create a new Object named <code>o_starlight_vendor</code>, with Parent <code>o_ow_npc</code> and Sprite <code>spr_bakery_vendor</code> (already imported in Chapter 24; or your own NPC sprite). Do not modify the parent.</li>
+<li>Create a new Object named <code>o_starlight_vendor</code>, with Parent <code>o_ow_npc</code> and Sprite <code>spr_starlight_vendor</code> (from Step 0). Do not modify the parent.</li>
 <li>In <strong><code>room_dark_rest</code></strong>, place the vendor on <strong>Instances</strong> at <strong>(200, 120)</strong>. Turn off grid snapping or enter the coordinates directly. Do not move the save crystal at (160, 120), the pool or the shortcut door.</li>
 <li>In its <strong>Instance Creation Code</strong>, write:</li>
 </ol>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>// Instance Creation Code of the shop NPC
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>return_marker = 3; // ID of the o_dev_marker_land where Kris spawns upon exiting
-<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>
-<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>interaction_code = function() {
-<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>    // Launch full shop room
-<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>    shop_start(new shop_starlight_cafe(), room, return_marker);
-<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>};
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>// Instance Creation Code of the shop NPC
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>return_marker = 3; // ID of the o_dev_marker_land where Kris spawns upon exiting
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>interaction_code = function() {
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>    // Launch full shop room
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>    shop_start(new shop_starlight_cafe(), room, return_marker);
+<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>};
 </code></pre></div>
 <p>Place an <strong><code>o_dev_marker_land</code></strong> in <code>room_dark_rest</code> on <strong>Instances</strong> at <strong>(200, 150)</strong>, below the vendor. Set its <strong><code>m_id = 3</code></strong> (match <code>return_marker</code> in the code). Keep markers 0 and 1 for cave travel; reserve marker 2 and the central bottom passage for the final sanctuary workshop. It is a landing location, not an NPC or an exit trigger.</p>
 <p><img alt="Glowing Caves shop plan with the existing room objects and the new vendor and marker 3." src="../../images/systems/preview/rest-shop-plan.svg" /></p>
@@ -2733,46 +2819,49 @@
 <hr />
 <h3 id="overworld-vending-machines-shop_ow_start">Overworld Vending Machines (<code>shop_ow_start</code>)<a class="headerlink" href="#overworld-vending-machines-shop_ow_start" title="Permanent link">&para;</a></h3>
 <p>For quick purchases (like soda machines or bake sale stands) where the player shouldn't leave the current overworld room:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>// Instance Creation Code of a vending machine (o_ex_ow_vending_machine)
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>interaction_code = function() {
-<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>    var quick_shop = new shop_starlight_cafe();
-<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>    quick_shop.bgm = undefined;        // Don't interrupt room music
-<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>    quick_shop.shopkeeper = undefined; // No shopkeeper portrait
-<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>
-<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>    // Open the shop menu without changing rooms
-<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>    shop_ow_start(quick_shop);
-<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>};
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>// Instance Creation Code of a vending machine (o_ex_ow_vending_machine)
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>interaction_code = function() {
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>    var quick_shop = new shop_starlight_cafe();
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>    quick_shop.bgm = undefined;        // Don't interrupt room music
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>    quick_shop.shopkeeper = undefined; // No shopkeeper portrait
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>    quick_shop.flavor_prefix = "";    // No linked portrait on the overlay
+<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>
+<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>    // Open the shop menu without changing rooms
+<a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a>    shop_ow_start(quick_shop);
+<a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a>};
 </code></pre></div>
 <p>This example deliberately uses the same catalog and stock as the cafe, but removes the presentation assets. To make a vending-only menu, write a separate shop constructor with just <code>shop_option_buy</code> and <code>shop_option_exit</code>; that also gives it its own stock record. On EXIT the overlay destroys <code>o_shop</code>, restoring the leader's movement without a room warp.</p>
 <hr />
 <h3 id="step-5-test-and-verify-checklist">Step 5 — Test and verify checklist<a class="headerlink" href="#step-5-test-and-verify-checklist" title="Permanent link">&para;</a></h3>
 <p>Run your game (<code>F5</code>) and test your new shop:</p>
 <ul>
-<li>[ ] Interacting with the shopkeeper transitions cleanly to the shop screen with <code>mus_ex_hip_shop</code>.</li>
+<li>[ ] Interacting with the shopkeeper transitions cleanly to the shop screen with the existing original <code>mus_caves</code> at a softer gain.</li>
+<li>[ ] Mira’s mouth moves only while the linked greeting, small-talk or conversation is typing. The backdrop fills the upper pane and the menu stays unobstructed.</li>
 <li>[ ] The <strong>BUY</strong> menu displays Star Candy (8 D$), Star Cake (16 D$) and Lumen Charm (20 D$). The sword does not appear in the catalog.</li>
 <li>[ ] With 20 D$ or more and a free slot in the shared armor inventory, buying the charm adds one accessory, deducts 20 D$ and shows SOLD OUT. Closing and reopening this store does not reset its stock. Equip the charm on either ally to check its bonuses; unequip it before selling.</li>
 <li>[ ] Attempting to buy an in-stock item without enough money displays the custom <code>NOT_ENOUGH</code> message without removing money. Test full consumable bag with room in storage, then full bag and storage.</li>
+<li>[ ] With full armor inventory, enough money and the charm still in stock, BUY returns NO_SPACE and leaves the balance and stock unchanged; free one slot and try again.</li>
 <li>[ ] The <strong>SELL</strong> menu lists the categories and selling a candy credits 3 D$ and removes it. The TALK menu displays your 3 topics and renders the formatted dialogue.</li>
 <li>[ ] Selecting <strong>EXIT</strong> returns the party to marker 3 at (200, 150) in Glowing Caves, not the cave entrance or the player marker.</li>
 </ul>
 <hr />
 <h2 id="animated-shopkeeper-portraits-o_shop_shopkeep">Animated shopkeeper portraits (<code>o_shop_shopkeep</code>)<a class="headerlink" href="#animated-shopkeeper-portraits-o_shop_shopkeep" title="Permanent link">&para;</a></h2>
-<p>The base object <code>o_shop_shopkeep</code> is deliberately small: its Create event only sets <code>link_id = 0</code> and <code>talking = false</code>. The text typer turns <code>talking</code> on while linked text is typing, and <strong>your</strong> object decides what to draw with it. The engine's example is <code>o_ex_shop_shopkeep_swatch</code> (used by <code>scripts/ex_shop/ex_shop.gml</code>).</p>
+<p>The base object <code>o_shop_shopkeep</code> is deliberately small: its Create event only sets <code>link_id = 0</code> and <code>talking = false</code>. The text typer turns <code>talking</code> on while linked text is typing, and <strong>your</strong> object decides what to draw with it. You already created Mira in Step 0. The following is the general recipe for replacing the artwork or making another original shopkeeper. The engine’s example uses the same parent.</p>
 <ol>
 <li>Draw a shopkeeper sprite whose frames are the <strong>mouth animation</strong> (frame 0 = mouth closed).</li>
 <li>Create an object, set its <strong>Sprite</strong> to it and its <strong>Parent</strong> to <strong><code>o_shop_shopkeep</code></strong>.</li>
 <li>Add a <strong>Step</strong> event that animates only while talking:
-   <div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>image_speed = 0; // Step drives the animation, not automatic sprite playback
-<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>if talking
-<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>    image_index = (image_index + 0.25) mod image_number;
-<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>else
-<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>    image_index = 0;
+   <div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>image_speed = 0; // Step drives the animation, not automatic sprite playback
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>if talking
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>    image_index = (image_index + 0.25) mod image_number;
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>else
+<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>    image_index = 0;
 </code></pre></div></li>
 <li>In your shop struct, assign the object and <strong>link the text to it</strong>, as the example shop does:
-   <div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>shopkeeper    = o_my_custom_shopkeep;
-<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>shopkeeper_x  = 160;
-<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>shopkeeper_y  = 120;
-<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>flavor_prefix = "{link(0, true, `o_shop_shopkeep`)}";
+   <div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>shopkeeper    = o_my_custom_shopkeep;
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>shopkeeper_x  = 160;
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>shopkeeper_y  = 120;
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>flavor_prefix = "{link(0, true, `o_shop_shopkeep`)}";
 </code></pre></div></li>
 </ol>
 <p><img alt="The text link activates the shopkeeper’s talking flag; the child Step chooses animated frames or the closed-mouth frame" src="../../images/systems/preview/shopkeeper-animation.svg" /></p>

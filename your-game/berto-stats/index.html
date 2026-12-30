@@ -877,6 +877,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#bertos-sprite-checklist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Berto's sprite checklist
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#common-problems" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2336,6 +2347,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#bertos-sprite-checklist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Berto's sprite checklist
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#common-problems" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2725,6 +2747,99 @@ damage. Berto should prepare and cast the spell using his own sprites, then retu
 idle. If he becomes Susie, check the two spell entries in the battle-sprite helper
 and test with fresh party data.</p>
 <hr />
+<h2 id="bertos-sprite-checklist">Berto's sprite checklist<a class="headerlink" href="#bertos-sprite-checklist" title="Permanent link">&para;</a></h2>
+<p>Use this as a compact import checklist after Chapters 10–14. The example's dimensions are frame sizes, not strip sizes. Keep exact asset names; strip suffixes belong to filenames. For individual sprite links, use <a href="../berto-sprites/">Chapter 10</a>, <a href="../berto-party-member/">Chapter 11</a> and <a href="../berto-battle-sprites/#an-example-set-to-start-from">Chapter 13</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Sprite asset(s)</th>
+<th>Frame size</th>
+<th>Frames / FPS</th>
+<th>Origin</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>spr_berto_down</code>, <code>spr_berto_up</code>, <code>spr_berto_right</code></td>
+<td>20 × 40</td>
+<td>4 / 4</td>
+<td>(10, 39)</td>
+</tr>
+<tr>
+<td><code>spr_berto_left</code></td>
+<td>20 × 40</td>
+<td>4 / 4</td>
+<td>(9, 39)</td>
+</tr>
+<tr>
+<td><code>spr_face_berto</code></td>
+<td>54 × 62</td>
+<td>2 / 0</td>
+<td>(27, 31)</td>
+</tr>
+<tr>
+<td><code>spr_bberto_idle</code></td>
+<td>24 × 40</td>
+<td>2 / 6</td>
+<td>(10, 39)</td>
+</tr>
+<tr>
+<td><code>spr_bberto_hurt</code>, <code>spr_bberto_defeat</code></td>
+<td>24 × 40</td>
+<td>1 / 0</td>
+<td>(10, 39)</td>
+</tr>
+<tr>
+<td><code>spr_bberto_attackready</code></td>
+<td>28 × 40</td>
+<td>1 / 0</td>
+<td>(10, 39)</td>
+</tr>
+<tr>
+<td><code>spr_bberto_attack</code></td>
+<td>36 × 40</td>
+<td>3 / 10</td>
+<td>(10, 39)</td>
+</tr>
+<tr>
+<td><code>spr_bberto_attackeff</code></td>
+<td>32 × 32</td>
+<td>3 / 15</td>
+<td>(16, 16)</td>
+</tr>
+<tr>
+<td><code>spr_bberto_spellready</code>, <code>spr_bberto_actready</code>, <code>spr_bberto_itemready</code>, <code>spr_bberto_defend</code></td>
+<td>36 × 40</td>
+<td>1 / 0</td>
+<td>(10, 39)</td>
+</tr>
+<tr>
+<td><code>spr_bberto_spell</code></td>
+<td>36 × 40</td>
+<td>3 / 8</td>
+<td>(10, 39)</td>
+</tr>
+<tr>
+<td><code>spr_bberto_act</code>, <code>spr_bberto_actend</code>, <code>spr_bberto_item</code>, <code>spr_bberto_spare</code>, <code>spr_bberto_victory</code></td>
+<td>36 × 40</td>
+<td>2 / 6</td>
+<td>(10, 39)</td>
+</tr>
+<tr>
+<td><code>spr_ui_berto_icon</code>, <code>spr_ui_berto_icon_hurt</code></td>
+<td>35 × 24</td>
+<td>1 / 0</td>
+<td>(0, 0)</td>
+</tr>
+<tr>
+<td><code>spr_ui_berto_head</code></td>
+<td>25 × 20</td>
+<td>1 / 0</td>
+<td>(0, 0)</td>
+</tr>
+</tbody>
+</table>
+<p>The four walking sprites are found by name; the actor uses <code>spr_berto_down</code> as its collision mask (manual rectangle, left 3, right 17, top 31, bottom 38). Battle poses come from <code>berto_battle_sprites()</code>, not automatic asset-name lookup. Their feet origin is deliberately not the middle of the wide canvas: there is room for the staff. Portrait and menu sprites are presentation only, not actor collision masks. Later chapters supply <a href="../../overworld/climbing/">climbing poses</a>, <a href="../../overworld/cutscenes/">a surprise pose</a>, and <a href="../../overworld/light-and-dark-world/#step-1-import-the-new-artwork">Light World walking strips</a>.</p>
 <h2 id="common-problems">Common problems<a class="headerlink" href="#common-problems" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
