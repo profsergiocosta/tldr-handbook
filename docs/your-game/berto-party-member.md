@@ -17,7 +17,7 @@ A party member is three things that must agree with each other:
 |---|---|---|
 | The **actor object** | The thing that appears in the room and walks | `o_actor_berto` |
 | The **data struct** | Name, colours, stats, sprite names | `party_m_berto`, a constructor |
-| The **registration** | Tells the engine the struct exists, under a name | one line in `o_world` |
+| The **registration** | Tells the engine the struct exists, under a name, with starting equipment applied | helper in `rpg_party`, called from `o_world` |
 
 The name `"berto"` ties them together, so keep it exactly the same everywhere.
 
@@ -148,35 +148,73 @@ Do not edit that function. Instead, add your registration in **`o_world`**, in t
 3. In the **Events** panel, double-click the **Game Start** event (under *Other*).
 4. Find the call to `party_init()`, about two thirds of the way down.
 
-Two places need a line. First, right after `party_init()`:
+First, return to your **`rpg_party`** script and append this helper **after** the
+closing brace of `party_m_berto`:
+
+```gml
+function berto_register_if_missing() {
+    if struct_exists(global.party, "berto") return
+
+    party_m_initialize("berto", party_m_berto)
+
+    // Apply his starting equipment once, even before he joins the party.
+    item_apply(party_getdata("berto", "weapon"), "berto")
+    item_apply(party_getdata("berto", "armor1"), "berto")
+    item_apply(party_getdata("berto", "armor2"), "berto")
+}
+```
+
+The constructor defines **base stats** and the equipped items. The helper applies
+each item's bonuses to those stats. An empty armour slot is safe: `item_apply`
+ignores `undefined` (`scripts/item/item.gml:568-577`).
+
+Back in **`o_world` → Game Start**, add the helper call immediately after
+`party_init()`:
 
 ```gml
 party_init()
-party_m_initialize("berto", party_m_berto)   // <-- yours
-global.party_names = [   // <-- if you wish to change the default team members, change them here
+berto_register_if_missing()   // <-- yours
+global.party_names = [   // <-- keep the engine's default list here
     "kris", "susie", "ralsei"
 ]
 party_apply_equipment()
 ```
 
-Second, a little further down, right after `save_load(global.save_slot)`:
+Keep the Chapter 7 default override (`save_entry_set_default("PARTY_NAMES", ["kris"])`)
+in the chapter configuration; do not put Berto in the active party at startup.
+
+Next, find the existing `save_entry("PARTY_DATA", ...)` further down **in the same
+Game Start event**, and replace **only this entry** with:
 
 ```gml
-save_load(global.save_slot)
-if !struct_exists(global.party, "berto")      // <-- yours
-    party_m_initialize("berto", party_m_berto)
+save_entry("PARTY_DATA", global.party,
+    function(_conv_data) {
+        global.party = _conv_data
+        berto_register_if_missing()
+    },
+    function(_conv_data) { return global.party },
+)
 ```
 
-!!! warning "Why the second block is needed"
-    `save_load` runs at the end of Game Start and **replaces `global.party` with
-    whatever the save file contains**. A save made before you registered Berto does
-    not contain him, so without the second block he silently disappears from the
-    game even though the first line ran. The `if` re-registers him only when he is
-    missing; with a fresh game he is already there and nothing happens. Once the game
-    is saved again, the save includes him.
+Keep the following `PARTY_NAMES` entry, `save_reload()` and `save_load(global.save_slot)`
+unchanged. If you followed an earlier version of this chapter, remove the old direct
+`party_m_initialize("berto", party_m_berto)` call and the old re-registration block
+after `save_load`.
 
-    Save files are named `save_ch{chapter}_{slot}` (for example `save_ch1_0`), if you
-    would rather delete an old test save.
+!!! note "Why initialize here, and why check on every load?"
+    `party_apply_equipment()` iterates over the **active** party names, so it would
+    not apply Berto's equipment. The helper runs before the default `PARTY_DATA`
+    snapshot is taken, without adding him to the active group. The save import
+    callback then runs on **every** load, including the file-selection screen and
+    Continue, not simply at startup. It creates Berto if an older save predates
+    his registration. If Berto already exists in the save, the helper does nothing:
+    saved HP, equipment and effective stats are preserved, and item bonuses are
+    not applied twice.
+
+    Existing saves which already contain Berto still keep their saved stats.
+    After changing his constructor or correcting his equipment initialization,
+    test with a new, unused slot (back up any save you wish to keep). This is
+    not a migration of saved character stats.
 
 Registering is not the same as being *in the party*. `global.party_names` is the
 list of who is in the party right now, and Berto is not in it yet.
@@ -184,7 +222,8 @@ list of who is in the party right now, and Berto is not in it yet.
 !!! tip "Keep your edits to `@Engine` small"
     `o_world` is part of the engine, so every line you change there can conflict
     when you [update the engine](../getting-started/installation.md#updating-the-engine).
-    Two short registration blocks are easy to carry over; keep the rest in your own scripts.
+    Keep the two helper calls in the Game Start event and the initialization
+    logic in your own script.
 
 ---
 
@@ -317,7 +356,7 @@ then expression 1, with the default blip. Delete the sign afterwards.
 
 | Symptom | Likely cause |
 |---|---|
-| Berto is not in Party Select | He is the fifth entry, so press the right arrow four times. Otherwise: a registration line (Step 3) is missing or its name does not match, or an old save is overriding `global.party` (the second block in Step 3) |
+| Berto is not in Party Select | He is the fifth entry, so press the right arrow four times. Otherwise: check both calls to `berto_register_if_missing()` (Step 3), including the one in the `PARTY_DATA` import callback |
 | Berto is a grey square | The sprite names do not match `s_name`; see [Step 2 of the last chapter](berto-sprites.md#step-2-the-other-directions-and-the-naming-scheme) |
 | He walks, but the animation is too fast or too slow | Change the sprite's **Fps** in the sprite editor (the engine's own use 4) |
 | He floats above, or sinks into, the ground | The sprite origin is not at the feet |

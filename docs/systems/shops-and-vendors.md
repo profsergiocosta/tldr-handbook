@@ -358,7 +358,7 @@ This checklist tests the full game through Chapter 31; you do not need to build 
 | First battle (15, 25) | Use Check, Wave, Hum, SPARE; test FIGHT on a separate slot | Mood text, target hint, MERCY and Berto's own battle poses |
 | Save (16–17) | Save at Glowing Caves; reload, lose a practice battle and CONTINUE | Correct cave and party; no demo select room |
 | Cliff and corridor (18–19) | Climb both ways, pass patrol, enter and exit dodge lane | Legal climb markers, independent enemy flag, hazards stop |
-| Gate (20) | Try locked shortcut, open switch, take both shortcut directions | Gate remains open; shortcut targets the matching landing-marker IDs |
+| Gate (20) | Try locked shortcut, open switch, take both shortcut directions | Gate remains open; shortcut arrives at the destination's player marker: Glowing Caves (50, 100), Forgotten Gate (60, 100). Numbered warps still use landing-marker IDs |
 | Atmosphere (21) | Walk around the pool then leave its area | Static and moving light, reflection and restored ambience |
 | Bakery (24) | Cross the portal, talk to baker, go home, speak to Grandma | Light World sprites, errand confirmed once, separate completion record; short return to the caves |
 | Sonso (26–29) | Re-enter Mushroom Cave after resolving Lumo; test all moods | Single cat, all three arena sizes, stones, curved claws, clean consecutive rounds; two Ignores give 100% MERCY |

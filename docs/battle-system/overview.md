@@ -87,7 +87,7 @@ Keep the enemy array, positions, music and existing `ev_win` flag exactly as the
     function rpg_enc_set_lumo() : enc_set() constructor {
         enemies     = [new rpg_enemy_lumo()]
         enemies_pos = [[0, 0, true]]
-        bgm         = mus_battle
+        bgm         = mus_lumo
         display_target = true
 
         flavor = method(self, function() {

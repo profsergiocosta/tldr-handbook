@@ -316,8 +316,9 @@ function rpg_enemy_sonso() : enemy() constructor {
     // ... name, hp, sprites, mood, dialogue, acts ...
 
     ev_hurt = method(self, function() {      // ←— HERE, inside the constructor
-        if hp <= max_hp * 0.4 && mood != "annoyed" {
-            set_mood("annoyed")
+        if hp <= max_hp * 0.4 {
+            if mood != "annoyed"
+                set_mood("annoyed")
             enc_enemy_set_tired(slot, true)
         }
     })
@@ -331,7 +332,8 @@ function. The others are `ev_init`, `ev_pre_dialogue`, `ev_dialogue`, `ev_turn`,
 (`scripts/enc_enemies/enc_enemies.gml:67`).
 
 `enc_enemy_set_tired` marks the enemy **TIRED** — a state mercy spells look for
-(`scripts/enc_scripts/enc_scripts.gml:129`).
+(`scripts/enc_scripts/enc_scripts.gml:129`). Mood and TIRED are different states:
+even if Call already made Sonso annoyed, low HP must still mark him TIRED.
 
 !!! warning "`ev_hurt` runs BEFORE damage is applied"
     Look at the order in `scripts/enc_scripts/enc_scripts.gml:31` — the hook is
@@ -420,7 +422,7 @@ Five rounds is slow for a test, so start him **already below the line**, and kee
 ```
 
 120 is below 40% of 400, so the very first FIGHT runs the hook with a low HP, and no
-single hit from Kris takes 120. Put `hp = 400` back after the test. Let **only Kris** use FIGHT that round (the others
+single hit from Kris takes 120. Repeat with another temporary encounter at 120 HP: use **Call** first (so Sonso is already annoyed), then FIGHT with Kris. The TIRED mark must appear in both tests. Put `hp = 400` back after the tests. Let **only Kris** use FIGHT that round (the others
 DEFEND, or take them out of the party with ++tab++ + ++p++), because two hits can.
 What to watch for **after that hit**:
 

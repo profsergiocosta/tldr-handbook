@@ -402,7 +402,7 @@ please tell me.
 
 
 !!! success "Checkpoint — Chapter 12"
-    From a fresh file, traverse arrival → meeting → arrival, then speak to Berto. He joins once, follows through both doors and does not leave a duplicate NPC behind. Check the numbered landing markers.
+    From a fresh file, traverse arrival → meeting → arrival → meeting, then speak to Berto. He joins once, follows through both doors and does not leave a duplicate NPC behind. Check the numbered landing markers.
 
     Once this passes, [save a progress checkpoint](../getting-started/installation.md#saving-your-progress).
 

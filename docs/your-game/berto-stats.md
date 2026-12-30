@@ -185,10 +185,16 @@ function party_m_berto(_initialized_name) : party_m(_initialized_name) construct
 }
 ```
 
-**Test:** start in a fresh save slot, add Berto, open the menu and look at his stats: **Attack** and
-**Magic** should be higher than the base values. In the EQUIP page, the weapon is shown.
-The engine applies equipment when the game starts (`party_apply_equipment` in
-`o_world`'s Game Start event), so restart the game after changing it.
+**Test:** restart the game, select a fresh save slot, add Berto and open the menu.
+His Attack should be **13** (10 + 3) and Magic **3** (1 + 2). In the EQUIP page,
+the staff is shown. These are the effective stats, not just the base values.
+
+The [registration helper from Chapter 11](berto-party-member.md#step-3-register-him)
+applies Berto's starting equipment before the default save snapshot is created.
+`party_apply_equipment()` alone does not include him, because he is not yet in
+the active party. If you are updating an older project, install that helper and
+the save import callback first. Never apply his starting bonuses again when he joins
+or when you load a save that already contains him.
 
 ---
 
@@ -264,7 +270,17 @@ function party_m_berto(_initialized_name) : party_m(_initialized_name) construct
 }
 ```
 
-**Test:** restart into a fresh slot, add Berto. His Defense reflects both pieces.
+**Test:** restart into a fresh slot, add Berto and check his effective stats:
+
+| Stat | Base | Equipment bonus | Expected |
+|---|---:|---:|---:|
+| Attack | 10 | +3 | 13 |
+| Defense | 2 | +2 +1 | 5 |
+| Magic | 1 | +2 | 3 |
+
+Save and load the same slot once Berto is in the party. His stats should remain
+unchanged, not increase again. If you remove an armour piece, its bonus should
+disappear; equipping it again should restore only that bonus.
 
 ---
 
@@ -412,7 +428,7 @@ The four walking sprites are found by name; the actor uses `spr_berto_down` as i
 | Symptom | Likely cause |
 |---|---|
 | Berto looks like Susie when using MAGIC | Keep `battle_sprites = berto_battle_sprites()` in the constructor and test with fresh party data |
-| The stats do not change after editing | An old save is loading the old data; start in a fresh slot (the warning at the top) |
+| The stats do not change after editing | An old save is loading the old data; start in a fresh slot (the warning at the top). If a fresh slot still shows base stats, check the Chapter 11 registration helper and its three `item_apply` calls |
 | The game fails at startup with an unknown constructor | The script holding `item_w_berto_staff`, `item_a_berto_charm` or `item_s_berto_zap` is missing or misspelled in `party_m_berto` |
 | He cannot equip his own weapon | `weapon_whitelist` does not contain the exact registration name `"berto"` |
 | Zap is greyed out | Not enough TP; fill it with ++tab++ + ++t++ |

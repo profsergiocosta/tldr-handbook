@@ -426,19 +426,21 @@ effects, which start with `snd_`.
    caves: **`room_dark_arrival`**, **`room_dark_meeting`**, **`room_dark_glowcave`**
    and **`room_dark_rest`**.
 
-**Fading the house out as the character falls.** Without this, the house song plays
-until the Dark World opens and then cuts to the caves. In
+**Fade the house music as the character enters the Dark World.** In
 [The fall, Step 2](the-fall.md#step-2-the-door-opens-onto-nothing), the front door's
-cutscene already fades the screen to black. Add one line next to that fade, so the song
-goes with it.
+cutscene already fades the screen to black. The first visit includes the discovery
+and fall; the shorter branch handles later visits. Fade the music in **both** branches,
+using the same duration as the screen fade.
 
 Open **`room_living_room`**, select the front door (`o_living_front_door`) and open its
-**Instance Creation Code**, the one you wrote in The fall. Add the line marked `new`,
-under the `fader_fade` line, and leave everything else as it is. The whole code then
-reads:
+**Instance Creation Code**. Add `cutscene_func(music_fade, [0, 0, 15])` immediately
+after the short branch's `fader_fade` line, and `cutscene_func(music_fade, [0, 0, 30])`
+immediately after the first visit's fade. Keep the `landed` check and the rest of
+the code. Compare or replace the entire Instance Creation Code with this
+[complete Chapter 16 version](../examples/front-door-ch16.gml):
 
 ```gml
-// room_living_room, o_living_front_door: Instance Creation Code (from The fall, Step 2)
+// room_living_room, o_living_front_door: Instance Creation Code
 interaction_code = function() {
     if !memory_get("house", "got_key") {
         dialogue_start("* (Locked. Grandma keeps the key.)")
@@ -448,6 +450,20 @@ interaction_code = function() {
     cutscene_create()
     cutscene_player_canmove(false)
 
+    // Later visits: this is now a familiar passage.
+    if memory_get("dark_world", "landed") {
+        cutscene_audio_play(snd_dooropen)
+        cutscene_set_variable(o_living_front_door, "sprite_index", spr_living_front_door_open)
+        cutscene_actor_move(get_leader(), new actor_movement(280, 62, 12,,, DIR.UP))
+        cutscene_func(fader_fade, [0, 1, 15])
+        cutscene_func(music_fade, [0, 0, 15])
+        cutscene_sleep(15)
+        cutscene_func(room_goto, room_dark_arrival)
+        cutscene_play()
+        return
+    }
+
+    // First visit: discover the doorway and fall.
     cutscene_dialogue("* (You unlock the front door with Grandma's key.)")
     cutscene_audio_play(snd_dooropen)
     cutscene_set_variable(o_living_front_door, "sprite_index", spr_living_front_door_open)
@@ -464,7 +480,7 @@ interaction_code = function() {
     // fall
     cutscene_audio_play(snd_dtrans_lw)
     cutscene_func(fader_fade, [0, 1, 30])
-    cutscene_func(music_fade, [0, 0, 30])     // <-- new: slot 0 to silence in 30 frames
+    cutscene_func(music_fade, [0, 0, 30])
     cutscene_sleep(50)
     cutscene_func(room_goto, room_dark_arrival)
 
