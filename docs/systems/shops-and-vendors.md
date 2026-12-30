@@ -5,7 +5,7 @@
 
 A shop is a place where players exchange their in-game money (Dark Dollars, D$) for items. Selling exchanges owned items back for money; talking does not normally change money or inventory. A shopkeeper can also be a character who reveals information about the world.
 
-Before programming a store, distinguish **catalog** (what the store offers), **stock** (how many are left), **inventory** (what the party owns) and **money** (the balance in the active save). Buying a weapon puts it in the weapon inventory; the player still needs to equip it, as in [Items and equipment](items-and-equipment.md).
+Before programming a store, distinguish **catalog** (what the store offers), **stock** (how many are left), **inventory** (what the party owns) and **money** (the balance in the active save). Buying an accessory puts it in the armor inventory; the player still needs to equip it, as in [Items and equipment](items-and-equipment.md).
 
 tlDR Engine implements two distinct shopping systems:
 1. **Full Dedicated Shop Rooms** (`shop_start()`) — transitions to the dedicated shop screen (`o_shop`) with an animated shopkeeper, buy/sell menus, conversation topics, and contextual dialogue reactions.
@@ -36,7 +36,7 @@ GameMaker provides the room transitions, instances and structs. The catalog, sto
 
 ## Tutorial: Your first shop in 5 steps
 
-Let's build a custom vendor — the **Starlight Cafe** — in Glowing Caves, as a Dark World counterpart to the friendly baker from Chapter 24. The engine's built-in shops work with Dark Dollars and the Dark World inventories; the bakery remains a dialogue NPC in the Light World. Reuse the baker artwork for this first shop.
+Let's build a custom vendor — the **Starlight Cafe** — in Glowing Caves, as a Dark World counterpart to the friendly baker from Chapter 24. The engine's built-in shops work with Dark Dollars and the Dark World inventories; the bakery remains a dialogue NPC in the Light World. Reuse the baker artwork for this first shop. Sell the two snacks for 8 and 16 D$, and stock one Lumen Charm for 20 D$. The Starlight Sword remains an exploration reward, not an item sold here. These prices fit the small early battle rewards (Lumo, the patrol and Sonso carry 5, 5 and 12 D$ respectively before battle bonuses). Players who skip fights may need to earn more or sell spare items.
 
 ---
 
@@ -63,10 +63,10 @@ function shop_starlight_cafe() : shop() constructor {
     // 3. Items available for purchase
     var item1 = new item_star_candy();
     var item2 = new item_star_cake();
-    var item3 = new item_w_starlight_sword();
+    var item3 = new item_a_lumen_charm();
     
     // Set stock limits (infinity by default)
-    item3.shop_in_stock = 1; // Only 1 sword available in stock!
+    item3.shop_in_stock = 1; // One Lumen Charm available!
     
     var shop_catalog = [item1, item2, item3];
 ```
@@ -132,9 +132,9 @@ For a consumable, the engine checks the price and routes a successful purchase t
 
 ![The purchase decision branches on money and available consumable bag or storage space, then updates money and stock on success](../images/systems/preview/shop-buy-flow.svg)
 
-For example, with 500 D$ and room in the weapon inventory, buying the 450 D$ sword leaves 50 D$, adds one sword to the weapon inventory and reduces the available stock to zero. Selling it for 150 D$ leaves 200 D$; the sale removes the item but does not replenish the store's catalog.
+For example, with 25 D$ and room in the armor inventory, buying the 20 D$ charm leaves 5 D$, adds one charm to the armor inventory and reduces the available stock to zero. Selling it unequipped for 7 D$ leaves 12 D$; the sale removes the item but does not replenish the store's catalog.
 
-![Illustrative balance, equipment inventory and shop stock before buying the sword, after buying, and after selling it](../images/systems/preview/shop-transaction.svg)
+![Illustrative balance, equipment inventory and shop stock before buying the charm, after buying, and after selling it](../images/systems/preview/shop-transaction.svg)
 
 !!! warning "Check equipment capacity before testing purchases"
     The diagram describes the consumable branch. In the engine revision used by this book, the separate non-consumable branch in `scripts/shop_options/shop_options.gml` can report `NO_SPACE` but still attempt `item_add()`, decrement stock and subtract money when its count check fails. Test weapon and armor purchases with free inventory slots. Before releasing a custom game, correct or guard that branch so an unsuccessful equipment purchase cannot charge the player. The book does not modify the engine itself.
@@ -226,10 +226,10 @@ This example deliberately uses the same catalog and stock as the cafe, but remov
 Run your game (`F5`) and test your new shop:
 
 - [ ] Interacting with the shopkeeper transitions cleanly to the shop screen with `mus_ex_hip_shop`.
-- [ ] The **BUY** menu displays the 3 items with their respective prices.
-- [ ] With 450 D$ or more and a free slot in the shared weapon inventory, buying the sword adds one weapon, deducts 450 D$ and shows SOLD OUT. Closing and reopening this store does not reset its stock.
+- [ ] The **BUY** menu displays Star Candy (8 D$), Star Cake (16 D$) and Lumen Charm (20 D$). The sword does not appear in the catalog.
+- [ ] With 20 D$ or more and a free slot in the shared armor inventory, buying the charm adds one accessory, deducts 20 D$ and shows SOLD OUT. Closing and reopening this store does not reset its stock. Equip the charm on either ally to check its bonuses; unequip it before selling.
 - [ ] Attempting to buy an in-stock item without enough money displays the custom `NOT_ENOUGH` message without removing money. Test full consumable bag with room in storage, then full bag and storage.
-- [ ] The **SELL** menu lists the categories and selling a candy credits 40 D$ and removes it. The TALK menu displays your 3 topics and renders the formatted dialogue.
+- [ ] The **SELL** menu lists the categories and selling a candy credits 3 D$ and removes it. The TALK menu displays your 3 topics and renders the formatted dialogue.
 - [ ] Selecting **EXIT** returns the party to marker 3 at (200, 150) in Glowing Caves, not the cave entrance or the player marker.
 
 ---

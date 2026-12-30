@@ -197,7 +197,7 @@ second cave, below the cave mouth, not below the arch.
 
 ### Optional — Give the player a healing item before the fight
 
-Place an instance of **`o_ow_chest`** on the `Instances` layer in `room_dark_meeting` at a free spot, for example `(120, 160)`. Open the instance's **Variables** and set `item_inside` to the expression `new item_lightcandy()`. The engine already provides this item; if you followed [Items and equipment](../systems/items-and-equipment.md), you can substitute `new item_star_candy()`.
+Place an instance of **`o_ow_chest`** on the `Instances` layer in `room_dark_meeting` at a free spot, for example `(120, 160)`. Open the instance's **Variables** and set `item_inside` to the expression `new item_lightcandy()`. The engine already provides this item; use it for now. [Chapter 30 — Items and equipment](../systems/items-and-equipment.md) adds separate custom rewards in later caves; you do not need those constructors yet.
 
 Face the chest and press ++z++ to open it; ++c++ (or ++ctrl++) opens the overworld menu where you can check the inventory. During combat, choose **ITEM**, then the item and the character to heal. The chest opens only once per saved game state. For a quick test without a chest, hold ++tab++ + ++i++ and select an item in the console's Item Select.
 

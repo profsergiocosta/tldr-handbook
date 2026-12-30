@@ -9,10 +9,10 @@ function shop_starlight_cafe() : shop() constructor {
     // 3. Items available for purchase
     var item1 = new item_star_candy();
     var item2 = new item_star_cake();
-    var item3 = new item_w_starlight_sword();
+    var item3 = new item_a_lumen_charm();
     
     // Set stock limits (infinity by default)
-    item3.shop_in_stock = 1; // Only 1 sword available in stock!
+    item3.shop_in_stock = 1; // One Lumen Charm available!
     
     var shop_catalog = [item1, item2, item3];
 

@@ -208,3 +208,8 @@ spr_berto_down_light_strip4
 spr_berto_up_light_strip4
 spr_berto_left_light_strip4
 spr_berto_right_light_strip4
+
+# Chapter 30 — Starlight treasures
+o_starlight_chest
+spr_starlight_chest
+spr_starlight_chest_strip2
