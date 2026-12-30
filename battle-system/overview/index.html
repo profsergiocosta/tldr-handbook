@@ -1352,10 +1352,32 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#step-1-revisit-lumo-without-starting-over" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 1 — Revisit Lumo without starting over
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#what-the-player-actually-does" class="md-nav__link">
     <span class="md-ellipsis">
       
         What the player actually does
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-2-give-the-player-useful-feedback" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 2 — Give the player useful feedback
       
     </span>
   </a>
@@ -1389,6 +1411,17 @@
     <span class="md-ellipsis">
       
         The real order of events
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-3-watch-the-round-events-in-gamemaker" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 3 — Watch the round events in GameMaker
       
     </span>
   </a>
@@ -2275,10 +2308,32 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#step-1-revisit-lumo-without-starting-over" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 1 — Revisit Lumo without starting over
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#what-the-player-actually-does" class="md-nav__link">
     <span class="md-ellipsis">
       
         What the player actually does
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-2-give-the-player-useful-feedback" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 2 — Give the player useful feedback
       
     </span>
   </a>
@@ -2312,6 +2367,17 @@
     <span class="md-ellipsis">
       
         The real order of events
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-3-watch-the-round-events-in-gamemaker" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 3 — Watch the round events in GameMaker
       
     </span>
   </a>
@@ -2404,9 +2470,41 @@
 <h1 id="how-a-fight-works">How a fight works<a class="headerlink" href="#how-a-fight-works" title="Permanent link">&para;</a></h1>
 <div class="admonition info">
 <p class="admonition-title">Before you begin</p>
-<p>You have already fought Lumo. This chapter is a guided source-code tour; no changes are required.</p>
+<p>Keep the same <em>Beyond the Door</em> project. You need Lumo's complete fight from <a href="../../your-game/the-first-fight/">Chapter 15</a>, including the <strong>Check</strong>, <strong>Wave</strong> and <strong>Hum</strong> ACTs, and Kris and Berto in the party. The sanctuary is not needed. If you finished Chapter 25 in the Light World, return to the caves before testing combat.</p>
 </div>
-<p><a href="../../getting-started/what-kind-of-game/">What kind of game is this</a> explains the design of a fight: FIGHT and ACT, MERCY, the dodging phase and the bullet colours. This chapter connects those ideas to the implementation, without assuming you have played the original games: which object owns each part of a battle, and in what order things happen. You do not need to memorise it before <a href="../your-first-enemy/">Building Sonso</a>; come back when something in a fight surprises you.</p>
+<p>You have already made a fight. Now we will use that same fight to understand its implementation, and make two small improvements that remain in the game:</p>
+<ul>
+<li>The battle text will respond to Lumo's mood and MERCY, instead of repeating the introduction every round.</li>
+<li>The engine will show which party member Lumo is about to target.</li>
+</ul>
+<p>We will also trace a round using GameMaker's Output panel. No new room, enemy, sprite or attack object is needed.</p>
+<h2 id="step-1-revisit-lumo-without-starting-over">Step 1 — Revisit Lumo without starting over<a class="headerlink" href="#step-1-revisit-lumo-without-starting-over" title="Permanent link">&para;</a></h2>
+<p>If you saved after winning the fight, Lumo is gone and the <code>lumo_met</code> flag is recorded in your save. Do not delete that flag, remove the Instance Creation Code or start the whole adventure again just to study this chapter.</p>
+<p>Instead, use the engine's <strong>Encounter Select</strong> while running from the editor. This starts a new instance of the existing encounter and does not depend on the defeated actor being present in the room.</p>
+<ol>
+<li>In the Asset Browser, open <strong>Objects → <code>o_dev_encselect</code> → Create</strong>. Find the existing <code>item_list</code> array.</li>
+<li>
+<p>If <code>rpg_enc_set_lumo</code> is already in the list (Chapter 15's optional test), leave it alone. Otherwise, append it to that list before the closing bracket. Here is the stock list with Lumo added:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>item_list = [
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    enc_set_ex,
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>    enc_set_virovirokun,
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    ex_enc_set_shadowguys,
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    ex_enc_set_spawn,
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    rpg_enc_set_lumo,
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>]
+</code></pre></div>
+<p>Keep all other entries you have added. The entry is a <strong>constructor reference</strong>, not a string, not a call with parentheses, and not <code>new</code>. Leave the rest of the Create event unchanged. The picker creates a fresh encounter when you select it (<code>objects/o_dev_encselect/Create_0.gml:11-14</code>).</p>
+</li>
+<li>
+<p>Back up your save and use a disposable test slot or an unsaved practice session. Run the game from the editor, load a save with Kris and Berto, and go to the existing <strong>Glowing Caves</strong> (<code>room_dark_rest</code>). Use the crystal to heal if needed, or use <span class="keys"><kbd class="key-tab">Tab</kbd></span> + <span class="keys"><kbd class="key-r">R</kbd></span> to select that room with the party already assembled. Do not start there on a new slot without first setting up the party.</p>
+</li>
+<li>Hold <span class="keys"><kbd class="key-tab">Tab</kbd></span> and press <span class="keys"><kbd class="key-e">E</kbd></span>. Find <strong><code>rpg_enc_set_lumo</code></strong> in Encounter Select and confirm with <span class="keys"><kbd class="key-z">Z</kbd></span>. If Berto is not in the party, use <span class="keys"><kbd class="key-tab">Tab</kbd></span> + <span class="keys"><kbd class="key-p">P</kbd></span> before starting the fight.</li>
+</ol>
+<div class="admonition warning">
+<p class="admonition-title">The picker is a developer tool, not a rematch feature</p>
+<p>It creates a real battle, including rewards, HP changes, item consumption, recruitment and the original win hook. It can therefore change your saved progress if you save afterward. Practice in Glowing Caves, where there is no Lumo actor to reuse, <strong>do not save the test results</strong>, and restart/reload your real checkpoint when done. If you choose to test from the map instead, use a save made before Lumo's first fight. The console is not part of a normal exported playthrough.</p>
+</div>
+<p><strong>First test:</strong> choose <strong>ACT → Check</strong> for Kris, <strong>DEFEND</strong> for Berto, and dodge. On the next menu, notice that the same introduction still appears. Choose <strong>Wave</strong> this time; the spores become more frequent, but the menu text still does not change. We will improve that feedback.</p>
 <div class="admonition info">
 <p class="admonition-title">The game runs at 30 FPS</p>
 <p><code>options/main/options_main.yy</code> sets <code>option_game_speed: 30</code>, and nothing calls <code>game_set_speed</code> anywhere. Every frame count in this book assumes 30. <code>timer_end = 60</code> is <strong>two</strong> seconds, not one.</p>
@@ -2420,7 +2518,91 @@
 <li>When the attack ends, choose actions again. A fight can end early when its victory condition is met; if the entire party is down, the game-over sequence starts.</li>
 </ol>
 <p><img alt="Three player-facing phases of a round and six available action types; ACT and MAGIC share a slot" src="../../images/battle-system/preview/player-round.svg" /></p>
-<p>For example, against a shy enemy, try a friendly ACT, survive the counterattack, and try SPARE when its MERCY reaches 100 (and it is sparable). It may take several rounds. You do not have to know the original game's characters or story to follow this example.</p>
+<p>In Lumo's fight, <strong>Wave</strong> sets <code>scared = true</code>, so the spores come every 8 frames instead of every 16. <strong>Hum</strong> uses both Kris and Berto, sets <code>scared = false</code> and fills MERCY to 100. It does not immediately end the encounter: the party must survive the remaining attack and choose <strong>SPARE</strong> in the next round. The fight can also end through FIGHT. These are the same rules you wrote in Chapter 15.</p>
+<h2 id="step-2-give-the-player-useful-feedback">Step 2 — Give the player useful feedback<a class="headerlink" href="#step-2-give-the-player-useful-feedback" title="Permanent link">&para;</a></h2>
+<p>Open the existing <strong>Script → <code>rpg_enc_sets</code></strong>, find <strong><code>rpg_enc_set_lumo</code></strong> and replace only its original line:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>flavor = "* A shy mushroom is in the way."
+</code></pre></div>
+<p>with the following two fields:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>display_target = true
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>flavor = method(self, function() {
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>    var lumo = enemies[0];
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>    if lumo.mercy &gt;= 100 &amp;&amp; lumo.can_spare
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>        return "* Lumo feels safe. Try sparing it.";
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>    if lumo.scared
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>        return "* Lumo trembles beneath its cap.";
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>    return "* A shy mushroom is in the way.";
+<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>});
+</code></pre></div>
+<p>Keep the enemy array, positions, music and existing <code>ev_win</code> flag exactly as they were. Do not paste another constructor of the same name. Open the complete version below if you want to compare your code (before any temporary diagnostic code).</p>
+<details class="example">
+<summary>Complete encounter constructor after the upgrade</summary>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>function rpg_enc_set_lumo() : enc_set() constructor {
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>    enemies     = [new rpg_enemy_lumo()]
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>    enemies_pos = [[0, 0, true]]
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>    bgm         = mus_battle
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>    display_target = true
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>    flavor = method(self, function() {
+<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>        var lumo = enemies[0];
+<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>
+<a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a>        if lumo.mercy &gt;= 100 &amp;&amp; lumo.can_spare
+<a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a>            return "* Lumo feels safe. Try sparing it.";
+<a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a>        if lumo.scared
+<a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a>            return "* Lumo trembles beneath its cap.";
+<a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a>
+<a id="__codelineno-3-15" name="__codelineno-3-15" href="#__codelineno-3-15"></a>        return "* A shy mushroom is in the way.";
+<a id="__codelineno-3-16" name="__codelineno-3-16" href="#__codelineno-3-16"></a>    });
+<a id="__codelineno-3-17" name="__codelineno-3-17" href="#__codelineno-3-17"></a>
+<a id="__codelineno-3-18" name="__codelineno-3-18" href="#__codelineno-3-18"></a>    ev_win = function() {
+<a id="__codelineno-3-19" name="__codelineno-3-19" href="#__codelineno-3-19"></a>        memory_set("dark_world", "lumo_met", true)
+<a id="__codelineno-3-20" name="__codelineno-3-20" href="#__codelineno-3-20"></a>    }
+<a id="__codelineno-3-21" name="__codelineno-3-21" href="#__codelineno-3-21"></a>}
+</code></pre></div>
+</details>
+<p><img alt="The Lumo encounter as a three-round exercise: Wave changes the fear state; Hum calms Lumo and fills MERCY; Spare wins without another attack." src="../../images/battle-system/preview/lumo-round-trace.svg" /></p>
+<p><strong>Why this works:</strong></p>
+<ul>
+<li><code>flavor</code> is the text in the action menu; <code>dialogue</code> is Lumo's speech before the attack. They are distinct. <code>enc_get_flavor()</code> accepts a string or function (<code>scripts/enc_scripts/enc_scripts.gml:227-228</code>). The battle caches the result for the current menu and clears it when the round is reset (<code>objects/o_enc/Step_0.gml:59-65</code>, <code>objects/o_enc/Other_11.gml:1-4</code>). This lets the <em>next</em> menu reflect the player's previous ACT, without changing the original ACTs.</li>
+<li><code>method(self, ...)</code> binds the function to the encounter, so <code>enemies[0]</code> refers to its first enemy struct: Lumo. The enemy's <code>scared</code> and <code>mercy</code> fields are the same data the ACTs modify. The function is read-only: do not award items, add MERCY or change flags from inside it.</li>
+<li><code>display_target = true</code> tells the engine to draw an indicator on the chosen character during the enemy dialogue, before the dodge phase (<code>objects/o_enc/Step_0.gml:288-320</code>). The default <code>target_calculation</code> is <code>ENC_TARGET.RANDOM</code>, so one conscious party member is selected. The change is presentation only: it does not increase damage or target both members.</li>
+</ul>
+<p><strong>Test:</strong> restart, load the test session and open Encounter Select again. Play this exact sequence:</p>
+<table>
+<thead>
+<tr>
+<th>Round (player-facing)</th>
+<th>Kris</th>
+<th>Berto</th>
+<th>What to check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>ACT → Wave</td>
+<td>DEFEND</td>
+<td>Fear changes; the indicator shows the target, spores are faster. Berto's DEFEND provides TP and reduces damage if he is targeted.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>ACT → Hum</td>
+<td>Taken by Hum</td>
+<td>The menu describes Lumo trembling. Hum fills MERCY and slows the spores.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>SPARE → Lumo</td>
+<td>DEFEND if asked</td>
+<td>The menu hints that Lumo can be spared. The fight ends without another spore phase.</td>
+</tr>
+</tbody>
+</table>
+<p>Keep both characters above 0 HP so Hum can be used. If you get hit too often, reload the test checkpoint. The exact target may change between rounds; if a target is knocked out, the engine can recalculate it. The two improvements also work in the ordinary story fight when Lumo has not yet been defeated.</p>
+<hr />
 <div class="admonition note">
 <p class="admonition-title">GameMaker mechanics versus engine conventions</p>
 <p>GameMaker supplies objects, Create/Step/Destroy, User Events, collision masks and functions such as <code>instance_create_depth()</code>. The tlDR Engine supplies the battle state machine, custom constructors, <code>o_enc</code>, <code>o_turn</code>, and the meaning of User Events 0, 1 and 2 in a turn. Those numbers are <strong>not</strong> special battle events built into GameMaker.</p>
@@ -2436,7 +2618,7 @@
 </thead>
 <tbody>
 <tr>
-<td>The menu</td>
+<td>Encounter controller and menu</td>
 <td><code>o_enc</code></td>
 </tr>
 <tr>
@@ -2460,76 +2642,123 @@
 <td><code>o_enc_bullet</code>, one instance each</td>
 </tr>
 <tr>
-<td>One enemy's attack</td>
-<td><code>turn_object</code> (<code>o_turn_*</code>)</td>
+<td>Lumo’s attack</td>
+<td><code>o_turn_lumo</code> (child of <code>o_turn</code>)</td>
 </tr>
 </tbody>
 </table>
 <h2 id="o_enc-the-conductor"><code>o_enc</code> — the conductor<a class="headerlink" href="#o_enc-the-conductor" title="Permanent link">&para;</a></h2>
-<p><code>enc_start(set)</code> creates an <code>o_enc_anim</code>, which leads to <code>o_enc</code>. It lives from the first frame of the fight to the last and holds the state:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>o_enc.turn_count      // which round (0, 1, 2…)
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>o_enc.encounter_data  // the enc_set() in use, with its enemies[] array
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>o_enc.tp              // the magic bar, 0–100, fed by grazing
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>o_enc.turn_objects    // turn object slots per enemy (identical turns may merge)
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>o_enc.mybox           // the arena instance for this turn
-<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>o_enc.mysoul          // the soul instance for this turn
+<p>When the party touches Lumo on the map, <code>o_actor_lumo</code> inherits the trigger logic from <code>o_actor_e</code> (<a href="../../your-game/the-first-fight/#how-a-fight-on-the-map-works">Chapter 15</a>). Encounter Select skips this collision and starts the same kind of encounter directly.</p>
+<p><code>enc_start(set)</code> creates an <code>o_enc_anim</code>, which leads to <code>o_enc</code> after the battle intro. The controller holds the battle state until the encounter ends:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>o_enc.turn_count      // which round (0, 1, 2…)
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>o_enc.encounter_data  // the enc_set() in use, with its enemies[] array
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>o_enc.tp              // the magic bar, 0–100, fed by grazing
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>o_enc.turn_objects    // turn object slots per enemy (identical turns may merge)
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>o_enc.mybox           // the arena instance for this turn
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>o_enc.mysoul          // the soul instance for this turn
 </code></pre></div>
 <h2 id="the-real-order-of-events">The real order of events<a class="headerlink" href="#the-real-order-of-events" title="Permanent link">&para;</a></h2>
-<p>This is the exact sequence from <code>objects/o_enc/Step_0.gml</code>, and it is worth memorising because the intuitive version is wrong in two places:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>MENU        → you pick actions
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>EXEC        → ev_party_exec
-<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>              → actions run (fixed order: act, item, power, spare, fight, defend)
-<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>DIALOGUE    → ev_pre_dialogue
-<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>              → turn_objects are CREATED     ← the instances already exist here
-<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>              → User Event 0 on each turn_object   ("init")
-<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>              → ev_dialogue
-<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>              → attack targets are chosen
-<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>TURN        → ev_turn
-<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>              → o_enc_box and o_enc_soul are created
-<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>              → User Event 2 on each turn_object   ("box is created")
-<a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a>              → wait for box opening
-<a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a>              → User Event 1 on each turn_object   ("turn starts")
-<a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a>              → ev_turn_start
-<a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a>              → … the turn runs …
-<a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a>              → ends when no fighting enemy has a live turn object
-<a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a>              → the box closes
-<a id="__codelineno-1-18" name="__codelineno-1-18" href="#__codelineno-1-18"></a>POST_TURN   → turn_count ++                ← already incremented
-<a id="__codelineno-1-19" name="__codelineno-1-19" href="#__codelineno-1-19"></a>              → ev_post_turn
-</code></pre></div>
+<p>Follow the sequence from <code>objects/o_enc/Step_0.gml</code> while replaying Lumo. The numbers of the User Events are conventions of the engine, not their execution order:</p>
 <p><img alt="Battle state sequence with early win and game-over exits, highlighting when turn objects and the arena are created" src="../../images/battle-system/preview/battle-states.svg" /></p>
+<table>
+<thead>
+<tr>
+<th>Engine state</th>
+<th>What happens, in order</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>MENU</strong></td>
+<td>Choose actions. DEFEND sets the party state and adds TP immediately.</td>
+</tr>
+<tr>
+<td><strong>EXEC</strong></td>
+<td><code>ev_party_exec</code> → ACT, ITEM, MAGIC (power), SPARE, FIGHT actions in order. A win may skip the rest of the round.</td>
+</tr>
+<tr>
+<td><strong>DIALOGUE</strong></td>
+<td><code>ev_pre_dialogue</code> → create turn objects → User Event 0 → <code>ev_dialogue</code> → choose targets → wait for dialogue to finish.</td>
+</tr>
+<tr>
+<td><strong>TURN</strong></td>
+<td><code>ev_turn</code> → create box and soul → User Event 2 → wait for opening → User Event 1 → <code>ev_turn_start</code> → run attack → close box.</td>
+</tr>
+<tr>
+<td><strong>POST_TURN</strong></td>
+<td>Increment <code>turn_count</code> → <code>ev_post_turn</code> → reset selection and return to MENU.</td>
+</tr>
+</tbody>
+</table>
+<p>DEFEND is handled when you choose it in the menu; the queued DEFEND action is filtered out before execution (<code>scripts/enc_buttons/enc_buttons.gml:395-407</code>, <code>objects/o_enc/Create_0.gml:266-283</code>).</p>
 <p>Two traps:</p>
 <ul>
 <li><strong>The turn object is created before <code>ev_turn_start</code></strong>, not after. If you need to configure it from an enemy hook, the right place is <code>ev_dialogue</code> — or the turn object's own User Events.</li>
 <li><strong><code>turn_count</code> has already been incremented when <code>ev_post_turn</code> runs.</strong> Inside that hook it holds the <em>next</em> round's number.</li>
 </ul>
 <p>And note what ends a turn: not a timer on <code>o_enc</code>, but <strong>no fighting enemy having a surviving turn object</strong>. While such a turn is active, the box stays open. Identical turn objects may merge during initialization (see <a href="../the-arena/#step-7-two-sonsos">Two Sonsos</a>).</p>
+<h2 id="step-3-watch-the-round-events-in-gamemaker">Step 3 — Watch the round events in GameMaker<a class="headerlink" href="#step-3-watch-the-round-events-in-gamemaker" title="Permanent link">&para;</a></h2>
+<p>The diagram above is a model of the engine, not another block of GML to paste. To verify it, temporarily insert the following <strong>inside the same</strong> <code>rpg_enc_set_lumo</code> constructor, just before its existing <code>ev_win</code> hook. These four hooks are called by the encounter controller; they are not GameMaker events you add through the Object Editor.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>ev_party_exec = function() {
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>    show_debug_message("Lumo | EXEC: " + string(o_enc.turn_count));
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>};
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>ev_dialogue = function() {
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>    show_debug_message("Lumo | DIALOGUE: turn="
+<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>        + (instance_exists(o_turn_lumo) ? "yes" : "no")
+<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a>        + ", box=" + (instance_exists(o_enc_box) ? "yes" : "no"));
+<a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a>};
+<a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a>
+<a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a>ev_turn_start = function() {
+<a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a>    show_debug_message("Lumo | TURN: box="
+<a id="__codelineno-5-13" name="__codelineno-5-13" href="#__codelineno-5-13"></a>        + (instance_exists(o_enc_box) ? "yes" : "no"));
+<a id="__codelineno-5-14" name="__codelineno-5-14" href="#__codelineno-5-14"></a>};
+<a id="__codelineno-5-15" name="__codelineno-5-15" href="#__codelineno-5-15"></a>
+<a id="__codelineno-5-16" name="__codelineno-5-16" href="#__codelineno-5-16"></a>ev_post_turn = function() {
+<a id="__codelineno-5-17" name="__codelineno-5-17" href="#__codelineno-5-17"></a>    show_debug_message("Lumo | POST_TURN: next index="
+<a id="__codelineno-5-18" name="__codelineno-5-18" href="#__codelineno-5-18"></a>        + string(o_enc.turn_count)
+<a id="__codelineno-5-19" name="__codelineno-5-19" href="#__codelineno-5-19"></a>        + ", TP=" + string(o_enc.tp));
+<a id="__codelineno-5-20" name="__codelineno-5-20" href="#__codelineno-5-20"></a>};
+</code></pre></div>
+<p>Save, run the game from the editor and use Encounter Select again. In GameMaker, open the <strong>Output</strong> panel below the workspace (not the in-game console). Search for lines starting with <code>Lumo |</code>. Choose Wave and DEFEND, survive the attack, and look for this sequence (the TP value is only an example):</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>Lumo | EXEC: 0
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>Lumo | DIALOGUE: turn=yes, box=no
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>Lumo | TURN: box=yes
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>Lumo | POST_TURN: next index=1, TP=16
+</code></pre></div>
+<p>The first round is index <strong>0</strong>. DEFEND has already given TP during menu selection. The turn object exists during DIALOGUE, <strong>before</strong> the box opens. At POST_TURN the counter is already 1: the index of the next round, not the completed one. Graze can change the TP value.</p>
+<p>Now use Hum and then SPARE. When SPARE ends the battle in EXEC, there is no subsequent DIALOGUE/TURN/POST_TURN for that round. This is what an early victory looks like in the trace.</p>
+<p><strong>Remove the four diagnostic hooks after testing</strong>; retain <code>display_target</code>, the new <code>flavor</code> function and the original <code>ev_win</code>. The printed messages were only for learning, not part of the game. Restart/reload your real save instead of saving the practice encounter's rewards.</p>
+<hr />
 <h2 id="the-box">The box<a class="headerlink" href="#the-box" title="Permanent link">&para;</a></h2>
-<p><code>o_enc_box</code> is created centred, 75 × 75 by default:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>o_enc_box.x        // centre X
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>o_enc_box.y        // centre Y
-<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>o_enc_box.width    // 75
-<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>o_enc_box.height   // 75
+<p>During Lumo's spore phase, the engine places the box at the centre of the battle area. It is 75 × 75 by default. The four fields below are instance values to inspect, not code to paste or a new sprite/object definition:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>o_enc_box.x        // centre X
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>o_enc_box.y        // centre Y
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>o_enc_box.width    // 75
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>o_enc_box.height   // 75
 </code></pre></div>
 <p>The walls are <strong><code>o_enc_box_solid</code></strong>, which is <code>o_enc_box</code>'s <em>parent</em> — the soul collides against the parent object, so any extra <code>o_enc_box_solid</code> instance becomes a wall inside the arena. The box's mask is a <strong>hollow</strong> outline (<code>spr_enc_box_mask</code>); a filled mask would leave nowhere to stand.</p>
 <p><strong>Bullets ignore the walls entirely.</strong> Nothing keeps a bullet inside the box. What decides whether it is <em>drawn</em> clipped is the <code>inside</code> field, not its position.</p>
 <h2 id="the-soul">The soul<a class="headerlink" href="#the-soul" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>o_enc_soul.x / .y     // position — aim at this
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>o_enc_soul.moving     // true only if input was given AND the soul actually moved
-<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>o_enc_soul.i_frames   // invincibility frames remaining
-<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>o_enc_soul.spd        // base speed (8); holding cancel halves it
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>o_enc_soul.x          // horizontal position
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>o_enc_soul.y          // vertical position
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>o_enc_soul.moving     // true only if input was given AND the soul actually moved
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>o_enc_soul.i_frames   // invincibility frames remaining
+<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>o_enc_soul.spd        // internal speed setting (8); holding cancel halves it
 </code></pre></div>
-<p>Collision is detected by the <strong>soul</strong>, not the bullet — there is no Collision event:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>// objects/o_enc_soul/Step_0.gml
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>if place_meeting(x, y, o_enc_bullet) {
-<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>    with instance_place(x, y, o_enc_bullet) {
-<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>        event_user(0);     // the bullet's "I hit something" event
-<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>    }
-<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>}
+<p>The default red soul moves in quarter-pixel steps, so <code>spd = 8</code> gives two pixels per frame on one axis when unobstructed. Holding cancel halves the speed. Blue and orange <strong>bullets</strong> test whether it actually moved; pressing into a wall alone is not movement.</p>
+<p>Collision is detected by the <strong>soul</strong>, not the bullet — the engine checks it in Step, rather than using a GameMaker Collision event:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>// objects/o_enc_soul/Step_0.gml
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>if place_meeting(x, y, o_enc_bullet) {
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>    with instance_place(x, y, o_enc_bullet) {
+<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>        event_user(0);     // the bullet's "I hit something" event
+<a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>    }
+<a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a>}
 </code></pre></div>
-<p>So <strong>User Event 0 on <code>o_enc_bullet</code> is the hit event</strong>. That is where the colour rule is checked, i-frames applied and damage dealt.</p>
+<p>So <strong>User Event 0 on <code>o_enc_bullet</code> is the hit event</strong>. That is where the engine checks the colour rule, applies invincibility frames and deals damage. The single red soul represents the whole party: check the HP of the character whose target indicator you saw. While invincible, a contact does not cause another hit. Chapter 28 will introduce the coloured patterns; Lumo's existing spores are SOLID.</p>
 <h2 id="graze">Graze<a class="headerlink" href="#graze" title="Permanent link">&para;</a></h2>
 <p><img alt="Three schematic contact situations: miss, graze, and collision with the soul" src="../../images/battle-system/preview/graze-hit.svg" /></p>
-<p>A second object, <strong><code>o_enc_soul_grazer</code></strong>, follows the soul with a larger area. A <strong><code>SOLID</code></strong> bullet touching the ring but not the heart counts as a graze, and pays twice:</p>
+<p>A second object, <strong><code>o_enc_soul_grazer</code></strong>, follows the soul with a larger area. Passing a <strong><code>SOLID</code></strong> bullet close enough to overlap the grazer without being hit is the way to earn two rewards:</p>
 <ol>
 <li><strong>TP</strong> — the bullet's <code>graze</code> value (default 2) is added to <code>o_enc.tp</code>, capped at 100. TP pays for spells.</li>
 <li><strong>A shorter turn</strong> — the bullet's <code>time_points</code> (default 5) is subtracted from <code>timer_end</code> on eligible live turn objects with <code>shorten_by_tension = true</code>, a numeric timer limit and more than 10 frames remaining.</li>
@@ -2538,40 +2767,50 @@
 <ul>
 <li>Only <code>SOLID</code> bullets. Blue and orange are worth nothing.</li>
 <li>Repeated grazing of the currently tracked bullet pays <code>graze/12</code> and <code>time_points/30</code>, encouraging the player to approach new bullets.</li>
-<li>No grazing while invincible (<code>i_frames &gt; 0</code>), and none in the first 10 frames of a turn.</li>
+<li>No grazing while invincible (<code>i_frames &gt; 0</code>), and none in the first 10 frames tracked by the encounter’s <code>turn_timer</code>.</li>
 <li>The ring's <strong>size</strong> comes from the grazer sprite's scale, and grows with equipped items (<code>item_a_pink_ribbon</code> +20%, <code>item_a_twin_ribbon</code> +25%, capped at 2.5×).</li>
 </ul>
 <div class="admonition info">
 <p class="admonition-title">Why graze exists</p>
-<p>Without it, the optimal play in a bullet hell is to run to the emptiest corner and wait. That is boring — the player becomes a spectator. Graze inverts the incentive: getting close pays. The dodging phase becomes a decision instead of a wait.</p>
+<p>Graze rewards getting close rather than just hiding in a corner. After adding the feedback, use another Lumo rehearsal to choose <strong>Check</strong> and <strong>DEFEND</strong>, then let one slow spore pass close beside the soul without hitting you. Watch TP increase and listen for the graze sound. DEFEND alone gives TP before the box opens (16 in the default mode); do not confuse this with the extra TP from your graze. Repeat with Wave if you want a denser pattern. No code modification is needed to observe this.</p>
 </div>
 <h2 id="the-bullet">The bullet<a class="headerlink" href="#the-bullet" title="Permanent link">&para;</a></h2>
-<p>The <code>Step</code> event of <code>o_enc_bullet</code> is <strong>empty</strong>: movement is GameMaker's native <code>speed</code>/<code>direction</code>. The defaults (<code>objects/o_enc_bullet/Create_0.gml</code>):</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>enum BULLET_COLOR { SOLID, BLUE, ORANGE }   // defined in the bullet's own Create
-<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>
-<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>graze       = 2                     // TP granted when grazed
-<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>att         = 6                     // attack STAT, not damage
-<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>inv         = global.enc_soul_inv   // i-frames granted on hit (40)
-<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>time_points = 5                     // frames a graze cuts from the turn
-<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>
-<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a>color       = BULLET_COLOR.SOLID
-<a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a>destroy     = true                  // vanish on hit — SOLID only
-<a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a>element     = ""
-<a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a>inside      = false                 // draw clipped inside the box?
+<p>Lumo creates instances of this base object in its own Step. The <code>Step</code> event of <code>o_enc_bullet</code> is <strong>empty</strong>: movement is GameMaker's native <code>speed</code>/<code>direction</code>. The defaults (<code>objects/o_enc_bullet/Create_0.gml</code>):</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>enum BULLET_COLOR { SOLID, BLUE, ORANGE }   // defined in the bullet's own Create
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>graze       = 2                     // TP granted when grazed
+<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>att         = 6                     // attack STAT, not damage
+<a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a>inv         = global.enc_soul_inv   // i-frames granted on hit (40)
+<a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a>time_points = 5                     // frames a graze cuts from the turn
+<a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a>
+<a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a>color       = BULLET_COLOR.SOLID
+<a id="__codelineno-10-9" name="__codelineno-10-9" href="#__codelineno-10-9"></a>destroy     = true                  // vanish on hit — SOLID only
+<a id="__codelineno-10-10" name="__codelineno-10-10" href="#__codelineno-10-10"></a>element     = ""
+<a id="__codelineno-10-11" name="__codelineno-10-11" href="#__codelineno-10-11"></a>inside      = false                 // draw clipped inside the box?
 </code></pre></div>
 <div class="admonition warning">
 <p class="admonition-title"><code>att</code> is not damage</p>
-<p>Damage starts at <code>5 * att</code>, subtracts 1–3 per defense point depending on the target’s HP thresholds, is multiplied by 2/3 if defending, then applies elemental resistance and rounds with a minimum of 1 (<code>scripts/party_hp/party_hp.gml:225</code>). So <code>att: 4</code> costs about 20 HP, not 4. Think of it on the same scale as an enemy's <code>attack</code> stat.</p>
+<p>Damage starts at <code>5 * att</code>, subtracts 1–3 per defense point depending on the target’s HP thresholds, is multiplied by 2/3 if defending, then applies elemental resistance and rounds with a minimum of 1 (<code>scripts/party_hp/party_hp.gml:225</code>). Lumo uses <code>att: 2</code>, so a hit starts at <strong>10 HP</strong> before reductions, not 2. Think of it on the same scale as an enemy's <code>attack</code> stat.</p>
 </div>
+<p>Compare the defaults with the creation code you already wrote in <code>o_turn_lumo</code> (Step event). The final struct overrides the values on <strong>that individual spore</strong> after its Create event:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>// Existing Lumo code — read it; do not add another spawn.
+<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>instance_create(o_enc_bullet,
+<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>    o_enc_box.x + irandom_range(-32, 32),
+<a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>    o_enc_box.y - 60,
+<a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a>    DEPTH_ENCOUNTER.BULLETS_OUTSIDE, {
+<a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a>        speed: 2, direction: 270, att: 2
+<a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a>    })
+</code></pre></div>
+<p><code>speed: 2</code> moves it two pixels each step and <code>direction: 270</code> points down; <code>att: 2</code> replaces the default 6. The other bullet fields (including <code>graze</code> and <code>time_points</code>) remain inherited defaults. The engine helper <code>instance_create()</code> applies this struct after Create (<code>scripts/custom/custom.gml:315-325</code>); this is not GameMaker's built-in <code>instance_create_depth()</code>.</p>
 <p><code>inside</code> does <strong>not</strong> control where a bullet spawns. It controls whether it is drawn onto the box's surface — that is, <strong>clipped by the walls</strong> (<code>objects/o_enc_bullet/Draw_0.gml</code>). Draw order comes from depth:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>DEPTH_ENCOUNTER.BULLETS_OUTSIDE  // -6500 — in front of everything, soul included
-<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>DEPTH_ENCOUNTER.SOUL             // -6400
-<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>DEPTH_ENCOUNTER.BOX              // -6300
-<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>DEPTH_ENCOUNTER.BULLETS_INSIDE   // -6200 — behind the box frame
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>DEPTH_ENCOUNTER.BULLETS_OUTSIDE  // -6500 — in front of everything, soul included
+<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>DEPTH_ENCOUNTER.SOUL             // -6400
+<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>DEPTH_ENCOUNTER.BOX              // -6300
+<a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a>DEPTH_ENCOUNTER.BULLETS_INSIDE   // -6200 — behind the box frame
 </code></pre></div>
 <p>The bullet's <strong>drawing</strong> lives in User Event 1 (<code>Other_11.gml</code>), not <code>Draw</code>. In a child bullet object: override <code>Other_11</code> for looks, <code>Other_10</code> for the hit, <code>Step_0</code> for movement.</p>
 <h2 id="the-turn-object">The turn object<a class="headerlink" href="#the-turn-object" title="Permanent link">&para;</a></h2>
-<p>This is the object <strong>you</strong> write. It inherits from <code>o_turn</code>, is created during <code>DIALOGUE</code>, and <strong>destroying it is how a turn ends</strong>.</p>
+<p>You already wrote one: <strong><code>o_turn_lumo</code></strong>. It inherits from <code>o_turn</code>, is created during DIALOGUE, and destroying it is how Lumo's attack finishes. Open it from the Asset Browser and compare your three events (User Event 0, Step and Destroy) with the complete lifecycle below. The other events are inherited; do not create duplicates just because they appear in this table.</p>
 <table>
 <thead>
 <tr>
@@ -2604,7 +2843,7 @@
 <td>User Event 1</td>
 <td><code>Other_11.gml</code></td>
 <td>once, when the turn actually starts</td>
-<td><strong>spawn bullets</strong></td>
+<td>starts the timer; can spawn bullets</td>
 </tr>
 <tr>
 <td>Step</td>
@@ -2622,17 +2861,18 @@
 </table>
 <p>Two separate mechanisms end a turn, and they are easy to confuse:</p>
 <p><strong><code>timer_end</code></strong> lives in the <em>parent's</em> Step, inherited via <code>event_inherited()</code>:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>// objects/o_turn/Step_0.gml
-<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>if turn_started
-<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>    timer ++
-<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>if !is_undefined(timer_end) &amp;&amp; timer &gt; timer_end
-<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>    instance_destroy()
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>// objects/o_turn/Step_0.gml
+<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>if turn_started
+<a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a>    timer ++
+<a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a>if !is_undefined(timer_end) &amp;&amp; timer &gt; timer_end
+<a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a>    instance_destroy()
 </code></pre></div>
 <p><code>timer</code> counts <strong>up</strong>, and only after User Event 1. With <code>timer_end = undefined</code> the turn never ends on its own.</p>
+<p><strong>Connect this to your code.</strong> Lumo sets <code>timer_end = 90</code> in User Event 0 (roughly three seconds before graze). Its Step calls <code>event_inherited()</code> and exits while <code>timer == 0</code>. Once User Event 1 sets <code>turn_started = true</code>, the timer advances: the Step spawns spores every 16 frames when calm or 8 when scared, and stops spawning in the last 20 frames. User Event 2 is inherited and selects a pattern, although Lumo does not use that pattern yet. Remember to distinguish the duration of the dodge phase from the time spent opening and closing the arena.</p>
 <p><strong><code>__support_destroy_check()</code></strong> does <strong>not</strong> look at <code>timer_end</code>. It exists for support enemies (<code>am_support = true</code>): it destroys this turn when no <em>main</em> turn is left (<code>objects/o_turn/Create_0.gml:31</code>). On a normal turn it does nothing.</p>
 <div class="admonition danger">
-<p class="admonition-title">Nothing collects orphaned bullets</p>
-<p>Bullets that leave the box keep existing. Every turn object is responsible for cleaning up what it spawned, in its Destroy event — the engine does this in <code>o_ex_turn_complex_box/Destroy_0.gml</code>. Skip it and the next round starts with last round's litter flying across the screen.</p>
+<p class="admonition-title">Clean up the bullets you create</p>
+<p>Leaving the box does not automatically destroy a bullet. Lumo's Destroy event calls <code>instance_destroy(o_enc_bullet)</code>, which is sufficient in this one-enemy exercise. It destroys <strong>all</strong> instances of the bullet class, including other enemies' bullets if there are several. Do not blindly copy that cleanup into multi-enemy attacks; later chapters show how to track and destroy only the bullets belonging to each attack. Keep the original cleanup for Lumo's solo fight for now.</p>
 </div>
 <h2 id="where-to-go-next">Where to go next<a class="headerlink" href="#where-to-go-next" title="Permanent link">&para;</a></h2>
 <ul>
@@ -2642,7 +2882,8 @@
 </ul>
 <div class="admonition success">
 <p class="admonition-title">Checkpoint — Chapter 26</p>
-<p>In a test encounter, identify the actor contact, encounter controller, menu selection, dialogue, soul/box, turn object and result. Explain which is GameMaker infrastructure and which is engine logic. Leave the project unchanged.</p>
+<p>Complete the three-round Wave → Hum → SPARE exercise in a test session. Check that the menu text changes, the target indicator appears, and the round trace confirms the event order. Try one graze. Remove the temporary diagnostic hooks, keep the two encounter improvements, and return to your real save without recording the practice rewards.</p>
+<p>No new room or sprite was needed. These edits were checked against the engine source, but the new encounter feedback and trace still need a GameMaker play-through. <a href="../../getting-started/installation/#saving-your-progress">Save a progress checkpoint</a> for the project files.</p>
 </div>
 
 
