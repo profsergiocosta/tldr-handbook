@@ -415,13 +415,43 @@ How the pieces fit:
 types and stops while it waits for you. Talk again: one short line. Walk behind her:
 Kris passes behind her head and stops at the armchair.
 
-!!! tip "Two people talking"
-    Each speaker needs a different `link_id`. In one text, `{link(1)}` makes the first
-    one talk; `{unlink(1)}{link(2)}` stops the first and starts the second
-    (`objects/o_text_typer/Other_10.gml:199-213`). Without the `unlink`, both move their
-    mouths together. The `{char(...)}` tag that
-    shows a face in the box is a different thing, for characters with a portrait; see
-    [Making Berto a party member](berto-party-member.md#step-5-a-face-and-a-voice), later in this part.
+!!! tip "Two people talking — choosing a link ID"
+    `link_id` is a number you choose for a placed NPC. It is **not** the GameMaker
+    instance ID, nor does it have to be unique throughout the game. By default,
+    the text typer searches the active instances of `o_ow_npc` (including its
+    children) for a matching `link_id`. Give each linked NPC in the same room
+    a different number; you can reuse those numbers in other rooms. If you
+    ever use persistent NPCs, make sure their IDs do not conflict with other
+    active NPCs.
+
+    For example, in the living room Grandma could have `link_id = 1` and
+    a second NPC could have `link_id = 2`. In another room, a merchant and
+    a guard could use 1 and 2 again. The numbers also do not need to be
+    consecutive. A stationary NPC that needs no linked talking animation
+    can leave `link_id` undefined.
+
+    Suppose you had two NPCs in one room, with IDs 1 and 2. Here is a dialogue
+    that alternates between their animations (illustration only; no new NPC
+    is needed for Grandma's current exercise):
+
+    ```gml
+    cutscene_dialogue([
+        "{link(1)}* Good morning!",
+        "{unlink(1)}{link(2)}* Hello!",
+        "{unlink(2)}{link(1)}* How are you?"
+    ])
+    ```
+
+    The first box links NPC 1. When the player advances, the second box
+    unlinks NPC 1 and links NPC 2; the third switches back. Without the
+    `unlink`, both NPCs can animate together. The link persists between boxes
+    in this dialogue, but the typer stops the animation while waiting for the
+    player (`objects/o_text_typer/Other_10.gml:182-213`).
+
+    The `{char(...)}` tag is different: it selects the portrait and voice of a
+    party character, not the NPC on the map. See
+    [Making Berto a party member](berto-party-member.md#step-5-a-face-and-a-voice),
+    later in this part.
 
 ---
 

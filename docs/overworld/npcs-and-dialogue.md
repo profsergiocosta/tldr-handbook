@@ -206,11 +206,15 @@ Text is not plain: it is a small language that the text typer reads as it types.
 | `{br}{resetx}` | start a new line at the left margin |
 | `{col(y)}` … `{reset_col}` | yellow text, then restore the previous colour |
 | `{char(name, n)}` | the speaking character's face, expression `n` |
-| `{link(1)}` / `{unlink(1)}` | connect or disconnect Grandma's talking animation |
+| `{link(1)}` / `{unlink(1)}` | connect or disconnect Grandma's talking animation (her `link_id` is 1) |
 | `{choice(a, b)}` | show a two-option menu |
 | `{s(10)}` | pause the typing for 10 frames |
 | `{speed(2)}` | type one character every two frames (larger numbers are slower) |
 | `{eff(wave,1,4)}` / `{eff_reset}` | apply a wave effect to subsequent characters, then stop applying it |
+
+Remember that `link_id` only needs to distinguish the active NPCs in this room.
+You can use 1 again in another room with non-persistent NPCs. See the
+[two-speaker example in Chapter 8](../your-game/leaving-home.md#her-object).
 
 The acceptance branch already highlights the house key with `{col(y)}` and restores the previous colour with `{reset_col}`. The refusal contains a timed pause, `{s(10)}`. Both are presentation choices, not new game states.
 

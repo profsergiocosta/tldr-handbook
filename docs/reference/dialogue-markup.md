@@ -53,7 +53,17 @@ Dialogue text is read by `o_text_typer` as it types. Tags are written in braces;
 | `{choice(a, b, …)}` | present a choice box (up to four options); the selected zero-based index is written to `global.temp_choice` when the chooser closes |
 | `{preset(name)}` | apply a whole style preset: `enemy_text`, `god_text`, `light_world` |
 | `{box_pos(bool)}` | move the box to the top or bottom of the screen |
-| `{link(id)}` / `{unlink(id)}` | animate an NPC while this text types |
+| `{link(id)}` | link an NPC with matching `link_id` to the talking animation while the text types |
+| `{unlink(id)}` | remove that NPC from the text's list of talkers |
+
+The ID is a number assigned to the NPC (for example, `link_id = 1` in its
+Instance Creation Code). It must be unique among active linked NPCs in the
+same room, not across the game: non-persistent NPCs in different rooms may
+reuse it. To change speakers between dialogue boxes, use
+`{unlink(1)}{link(2)}` before the second speaker's text. See
+[Leaving home — Grandma's object](../your-game/leaving-home.md#her-object)
+for the complete example. This is an animation link, not a portrait selector
+or a GameMaker instance ID.
 
 ## Text colours
 
