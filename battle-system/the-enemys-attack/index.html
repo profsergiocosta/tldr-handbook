@@ -1723,6 +1723,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#complete-code-chapter-27" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Complete code — Chapter 27
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -2913,6 +2924,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#complete-code-chapter-27" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Complete code — Chapter 27
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -3592,6 +3614,56 @@ jump straight into the fight to test a change, without walking through the cave.
 then never leave the edit → <span class="keys"><kbd class="key-f5">F5</kbd></span> → <span class="keys"><kbd class="key-tab">Tab</kbd></span> + <span class="keys"><kbd class="key-e">E</kbd></span> loop until the fight is
 finished.</strong> Rooms come last.</p>
 <p>Next: <a href="../the-arena/">The arena</a>, where the box itself joins the performance.</p>
+<h2 id="complete-code-chapter-27">Complete code — Chapter 27<a class="headerlink" href="#complete-code-chapter-27" title="Permanent link">&para;</a></h2>
+<p>This is the end of Step 11, including the world-progress flag and the cave instance guard. Unlike the earlier Step 10 checkpoint, it is ready for the story encounter. Create the turn object described in Step 8; User Event 2 is added in Chapter 28.</p>
+<p><a class="md-button md-button--primary" href="../../downloads/sonso-code-ch27.zip">Download the Chapter 27 code (.zip)</a></p>
+<!-- code-zip: sonso-code-ch27 -->
+
+<table>
+<thead>
+<tr>
+<th>Destination</th>
+<th>Complete GML</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>o_actor_sonso</code> → Create</td>
+<td><a href="../../examples/sonso-actor-create.gml">sonso-actor-create.gml</a></td>
+</tr>
+<tr>
+<td><code>rpg_enc_enemies</code> → <code>rpg_enemy_sonso()</code></td>
+<td><a href="../../examples/sonso-enemy.gml">sonso-enemy.gml</a></td>
+</tr>
+<tr>
+<td><code>rpg_enc_sets</code> → <code>rpg_enc_set_sonso()</code></td>
+<td><a href="../../examples/sonso-encounter-world.gml">sonso-encounter-world.gml</a></td>
+</tr>
+<tr>
+<td><code>room_dark_glowcave</code> → Sonso instance Creation Code</td>
+<td><a href="../../examples/sonso-world-instance.gml">sonso-world-instance.gml</a></td>
+</tr>
+<tr>
+<td><code>o_turn_sonso</code> → Create</td>
+<td><a href="../../examples/sonso-create.gml">sonso-create.gml</a></td>
+</tr>
+<tr>
+<td><code>o_turn_sonso</code> → User Event 0</td>
+<td><a href="../../examples/sonso-user-event-0.gml">sonso-user-event-0.gml</a></td>
+</tr>
+<tr>
+<td><code>o_turn_sonso</code> → Step</td>
+<td><a href="../../examples/sonso-step.gml">sonso-step.gml</a></td>
+</tr>
+<tr>
+<td><code>o_turn_sonso</code> → Destroy</td>
+<td><a href="../../examples/sonso-destroy.gml">sonso-destroy.gml</a></td>
+</tr>
+</tbody>
+</table>
+<!-- end-code-zip -->
+
+<p>These are plain-text source snippets, not GameMaker asset packages. Open the files and paste into the named event, instance Creation Code or constructor. Replace only the named constructors inside shared scripts; never overwrite Lumo, Berto or other game content. Keep the artwork, parent, mask, room placement and console picker settings from the chapter. The snapshots are checked against the written instructions, not compiled or play-tested in GameMaker.</p>
 <div class="admonition success">
 <p class="admonition-title">Checkpoint — Chapter 27</p>
 <p>Test each mood's attack in separate rounds. Confirm the blue/orange rules, clean-up between rounds and the map encounter. Remove temporary debug ACTs/test exaggerations before moving on. Lumo must still behave normally.</p>

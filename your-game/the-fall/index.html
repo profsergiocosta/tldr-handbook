@@ -2703,29 +2703,42 @@ with this:</p>
 <a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>    cutscene_create()
 <a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>    cutscene_player_canmove(false)
 <a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>
-<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>    cutscene_dialogue("* (You unlock the front door with Grandma's key.)")
-<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>    cutscene_audio_play(snd_dooropen)
-<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>    cutscene_set_variable(o_living_front_door, "sprite_index", spr_living_front_door_open)
-<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>    cutscene_sleep(30)
-<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>
-<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>    cutscene_dialogue([
-<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>        "* (There is no street outside.)",
-<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>        "* (There is nothing outside at all.)"
-<a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>    ])
-<a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>
-<a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a>    // step into the doorway
-<a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a>    cutscene_actor_move(get_leader(), new actor_movement(280, 62, 20,,, DIR.UP))
-<a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a>
-<a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a>    // fall
-<a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a>    cutscene_audio_play(snd_dtrans_lw)
-<a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a>    cutscene_func(fader_fade, [0, 1, 30])
-<a id="__codelineno-0-27" name="__codelineno-0-27" href="#__codelineno-0-27"></a>    cutscene_sleep(50)
-<a id="__codelineno-0-28" name="__codelineno-0-28" href="#__codelineno-0-28"></a>    cutscene_func(room_goto, room_dark_arrival)
-<a id="__codelineno-0-29" name="__codelineno-0-29" href="#__codelineno-0-29"></a>
-<a id="__codelineno-0-30" name="__codelineno-0-30" href="#__codelineno-0-30"></a>    cutscene_play()
-<a id="__codelineno-0-31" name="__codelineno-0-31" href="#__codelineno-0-31"></a>}
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>    // Later visits: this is now a familiar passage.
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>    if memory_get("dark_world", "landed") {
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>        cutscene_audio_play(snd_dooropen)
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>        cutscene_set_variable(o_living_front_door, "sprite_index", spr_living_front_door_open)
+<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>        cutscene_actor_move(get_leader(), new actor_movement(280, 62, 12,,, DIR.UP))
+<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>        cutscene_func(fader_fade, [0, 1, 15])
+<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>        cutscene_sleep(15)
+<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>        cutscene_func(room_goto, room_dark_arrival)
+<a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>        cutscene_play()
+<a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>        return
+<a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a>    }
+<a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a>
+<a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a>    // First visit: discover the doorway and fall.
+<a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a>    cutscene_dialogue("* (You unlock the front door with Grandma's key.)")
+<a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a>    cutscene_audio_play(snd_dooropen)
+<a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a>    cutscene_set_variable(o_living_front_door, "sprite_index", spr_living_front_door_open)
+<a id="__codelineno-0-27" name="__codelineno-0-27" href="#__codelineno-0-27"></a>    cutscene_sleep(30)
+<a id="__codelineno-0-28" name="__codelineno-0-28" href="#__codelineno-0-28"></a>
+<a id="__codelineno-0-29" name="__codelineno-0-29" href="#__codelineno-0-29"></a>    cutscene_dialogue([
+<a id="__codelineno-0-30" name="__codelineno-0-30" href="#__codelineno-0-30"></a>        "* (There is no street outside.)",
+<a id="__codelineno-0-31" name="__codelineno-0-31" href="#__codelineno-0-31"></a>        "* (There is nothing outside at all.)"
+<a id="__codelineno-0-32" name="__codelineno-0-32" href="#__codelineno-0-32"></a>    ])
+<a id="__codelineno-0-33" name="__codelineno-0-33" href="#__codelineno-0-33"></a>
+<a id="__codelineno-0-34" name="__codelineno-0-34" href="#__codelineno-0-34"></a>    // step into the doorway
+<a id="__codelineno-0-35" name="__codelineno-0-35" href="#__codelineno-0-35"></a>    cutscene_actor_move(get_leader(), new actor_movement(280, 62, 20,,, DIR.UP))
+<a id="__codelineno-0-36" name="__codelineno-0-36" href="#__codelineno-0-36"></a>
+<a id="__codelineno-0-37" name="__codelineno-0-37" href="#__codelineno-0-37"></a>    // fall
+<a id="__codelineno-0-38" name="__codelineno-0-38" href="#__codelineno-0-38"></a>    cutscene_audio_play(snd_dtrans_lw)
+<a id="__codelineno-0-39" name="__codelineno-0-39" href="#__codelineno-0-39"></a>    cutscene_func(fader_fade, [0, 1, 30])
+<a id="__codelineno-0-40" name="__codelineno-0-40" href="#__codelineno-0-40"></a>    cutscene_sleep(50)
+<a id="__codelineno-0-41" name="__codelineno-0-41" href="#__codelineno-0-41"></a>    cutscene_func(room_goto, room_dark_arrival)
+<a id="__codelineno-0-42" name="__codelineno-0-42" href="#__codelineno-0-42"></a>
+<a id="__codelineno-0-43" name="__codelineno-0-43" href="#__codelineno-0-43"></a>    cutscene_play()
+<a id="__codelineno-0-44" name="__codelineno-0-44" href="#__codelineno-0-44"></a>}
 </code></pre></div>
-<p>The locked branch is the one from the last chapter. Everything else is a cutscene, as
+<p>The locked branch is the one from the last chapter. The second branch checks the same <code>dark_world/landed</code> flag that Step 4 sets when the first landing begins. It opens the familiar passage without replaying the discovery dialogue or the long falling sound. It sends the party to the same room and the existing landing trigger fades the screen back in. Do not set the flag in the door code: the first landing scene must still play. Everything else is a cutscene, as
 in <a href="../../overworld/cutscenes/#how-the-cutscene-queue-works">Cutscenes and camera</a>.
 Line by line:</p>
 <ul>
@@ -2755,7 +2768,7 @@ Line by line:</p>
   after it is black.</li>
 <li><strong><code>room_goto</code> is last</strong>, for the reason in <em>How the fall works</em>.</li>
 </ul>
-<p>You can compile now to catch naming mistakes, but do not walk through the door yet: Step 3 makes the empty destination playable.</p>
+<p>You can compile now to catch naming mistakes, but do not walk through the door yet: Step 3 makes the empty destination playable. The short return branch will become useful when Chapter 24 reconnects the caves to the house. <a href="../../examples/front-door-ch9.gml">Complete front-door Instance Creation Code</a> is also available if you need to replace an older version.</p>
 <hr />
 <h2 id="step-3-the-first-dark-world-room">Step 3 — The first Dark World room<a class="headerlink" href="#step-3-the-first-dark-world-room" title="Permanent link">&para;</a></h2>
 <p>This is <a href="../the-bedroom/#step-1-an-empty-light-world-room">The bedroom, Steps 1 and 2</a>

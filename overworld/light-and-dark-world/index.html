@@ -2599,7 +2599,7 @@
 <h1 id="light-world-and-dark-world">Light World and Dark World<a class="headerlink" href="#light-world-and-dark-world" title="Permanent link">&para;</a></h1>
 <div class="admonition info">
 <p class="admonition-title">Before you begin</p>
-<p>Complete the game through Chapter 21, including the open partition and the shortcut in Forgotten Gate. Keep your working bedroom, living room and caves, together with Berto's party data. Chapters 22 and 23 improve those existing scenes; the sanctuary workshop in Chapter 32 is not needed. Back up your project and use a test save.</p>
+<p>Complete the game through Chapter 21, including the open partition and the shortcut in Forgotten Gate. Keep your working bedroom, living room and caves, together with Berto's party data. Complete Chapter 22's choice-based Grandma and Chapter 23's recruitment upgrade before continuing; the sanctuary workshop in Chapter 32 is not needed. Back up your project and use a test save.</p>
 </div>
 <p>When Grandma asked Kris to buy bread in <a href="../../your-game/leaving-home/">Chapter 8</a>, nobody expected a journey underground. The party has now crossed the caves, opened the Forgotten Gate and found the way back. In this chapter we finish that first adventure: <strong>open a passage to the Starlight Bakery in the Light World</strong>.</p>
 <p>The same game supports both worlds. We will observe the change during a real story transition, not by temporarily changing the world of an existing cave.</p>
@@ -2908,8 +2908,8 @@
 </table>
 </li>
 </ol>
-<p>No separate doorway sprite is needed: it is already part of the new bakery wall. The existing front door in the living room stays interactive and still leads to the Dark World; do not replace its Chapter 9 code.</p>
-<p><strong>Test:</strong> walk into the bakery door. Arrive in the living room beside its original front door, with Berto still following, in ordinary clothes. Grandma remembers giving the key. If you go into the front door again, the existing cave arrival scene knows you already landed. You can revisit the caves and the portal. The bakery is a Light World epilogue. Chapter 31 adds a separate Starlight Cafe in the Dark World, using Dark Dollars and battle equipment; the baker here remains a dialogue NPC.</p>
+<p>No separate doorway sprite is needed: it is already part of the new bakery wall. The existing front door in the living room stays interactive and still leads to the Dark World; keep the updated <a href="../../examples/front-door-ch9.gml">Chapter 9 front-door code</a>. If you built the door before its return branch was added, replace its Instance Creation Code with that file now. The first visit still runs the discovery and fall; subsequent visits use a short fade and the same arrival room.</p>
+<p><strong>Test:</strong> walk into the bakery door. Arrive in the living room beside its original front door, with Berto still following, in ordinary clothes. Grandma remembers giving the key. Interact with the front door again: the short return branch opens it without the discovery dialogue or falling sound; the existing landing trigger fades in without replaying the fall. You can revisit the caves and the portal. The bakery is a Light World epilogue. Chapter 31 adds a separate Starlight Cafe in the Dark World, using Dark Dollars and battle equipment; the baker here remains a dialogue NPC.</p>
 <hr />
 <h2 id="step-4b-finish-grandmas-errand">Step 4B — Finish Grandma's errand<a class="headerlink" href="#step-4b-finish-grandmas-errand" title="Permanent link">&para;</a></h2>
 <p>The door to the house already works. Now the story should recognise why the player travelled. Open the <strong>existing</strong> <code>o_living_grandma</code> instance in <code>room_living_room</code> and its Instance Creation Code from <a href="../npcs-and-dialogue/#step-2-let-the-player-decide">Chapter 22</a>. Keep its <code>link_id</code>, choice dialogue and key logic. Inside <code>interaction_code</code>, immediately <strong>after</strong> <code>cutscene_player_canmove(false);</code> and <strong>before</strong> the <code>if memory_get("house", "got_key")</code> branch, insert:</p>
@@ -2923,7 +2923,7 @@
 <a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>            "* Thank you for the bread, dear.",
 <a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>            "* Sit down. You can tell me about your adventure."
 <a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>        ]);
-<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>        cutscene_dialogue("* (Beyond the Door - The End.)");
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>        cutscene_dialogue("* (Grandma's errand is complete. You can still explore the caves.)");
 <a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>        cutscene_func(memory_set, ["house", "errand_complete", true]);
 <a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>        cutscene_func(function() {
 <a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a>            save_complete();
@@ -2934,9 +2934,14 @@
 <a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a>    return;
 <a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a>}
 </code></pre></div>
-<p>This branch runs first because a player who has bread also normally has the key. Grandma displays the ending once per active story state. Talking to her again gives the shorter reply. Players who return without speaking to the baker still receive the original reminder and may go back.</p>
-<p><code>save_complete()</code> writes the current slot's separate completion record (see <code>scripts/save/save.gml:244-246</code>). It does <strong>not</strong> replace the ordinary crystal save or change the startup room. The game intentionally remains explorable after the ending. Save again at the crystal on a later visit to persist the ordinary memory flags. If you reload an earlier crystal save, you can repeat the ending; the completion record remains separate. This also keeps Chapters 25–32 available for continued development.</p>
-<p><strong>Test:</strong> return home without collecting bread, then return after talking to the baker. The first case gives a reminder, the second gives the ending. Speak again, check control returns, and confirm the front door still leads to the caves. On a test slot, check <code>save_is_slot_completed()</code> using a temporary Output message; remove it after testing.</p>
+<p><strong>Complete code:</strong> if you followed an earlier version of the book or are unsure where to insert the branch, replace the entire Grandma Instance Creation Code with <a href="../../examples/grandma-ch24.gml">grandma-ch24.gml</a>. It includes the key check, the refusal/acceptance choice, both movement locks and the new bread-completion branch. Do not paste both versions.</p>
+<p>This branch runs first because a player who has bread also normally has the key. Grandma confirms the main errand once per active story state. Talking to her again gives the shorter reply. Players who return without speaking to the baker still receive the original reminder and may go back.</p>
+<p><code>save_complete()</code> writes the current slot's separate completion record (see <code>scripts/save/save.gml:244-246</code>). It does <strong>not</strong> replace the ordinary crystal save or change the startup room. The game intentionally remains explorable after completing the main errand; the cat, treasures, cafe and optional sanctuary are subsequent discoveries, not a second ending. Save again at the crystal on a later visit to persist the ordinary memory flags. If you reload an earlier crystal save, you can repeat the errand-completion dialogue; the completion record remains separate. This also keeps Chapters 25–32 available for continued development.</p>
+<div class="admonition note">
+<p class="admonition-title">An empty save slot is not always a fresh test</p>
+<p>The regular crystal save restores the room, party and memory flags. The separate completion record is used by the chapter/save selection screens. The save menu's Erase operation calls <code>save_delete()</code>, which removes the normal save but not the completion record (<code>scripts/save/save.gml:202-208</code>). Choose a genuinely unused test slot or disposable system profile. For a test slot only, the engine provides <code>save_erase_completion(slot, chapter)</code> (<code>scripts/save/save.gml:248-254</code>); it removes that slot's completion record, not its normal save. Do not erase your real progress. You can inspect <code>save_is_slot_completed()</code> in a temporary <code>show_debug_message</code> at the end of the completion callback, then remove the message.</p>
+</div>
+<p><strong>Test:</strong> return home without collecting bread, then return after talking to the baker. The first case gives a reminder, the second confirms the errand. Speak again, check control returns, and confirm the front door uses the short return branch. Save at Glowing Caves, quit and reload. Return to Grandma and verify the shorter reply persists. Also check the separate completion record in your test slot.</p>
 <h2 id="what-makes-a-room-a-light-world-room">What makes a room a Light World room<a class="headerlink" href="#what-makes-a-room-a-light-world-room" title="Permanent link">&para;</a></h2>
 <p>Compare the three room instances you have built.</p>
 <table>
@@ -3080,7 +3085,7 @@
 </table>
 <div class="admonition success">
 <p class="admonition-title">Checkpoint — Chapter 24</p>
-<p>In a test save, travel from the house through the complete Dark World route to Forgotten Gate. Unlock the switch, test the original shortcut and then enter the new portal. Compare the menu, equipment and all four walking directions in the bakery; talk to the baker and return home via the blue door. Verify that Berto remains in the party, Grandma recognises the bread, the completion record is created, and the existing door, flags and cave route still work.</p>
+<p>In a test save, travel from the house through the complete Dark World route to Forgotten Gate. Unlock the switch, test the original shortcut and then enter the new portal. Compare the menu, equipment and all four walking directions in the bakery; talk to the baker and return home via the blue door. Verify that Berto remains in the party, Grandma recognises the bread and creates the completion record; the short return to the caves preserves the party and flags. Save and reload to check that the completed errand persists.</p>
 <p>Save at the existing cave crystal when you revisit the Dark World and <a href="../../getting-started/installation/#saving-your-progress">save a progress checkpoint</a>. The steps have been checked against the engine source; the new room and transition still need a real GameMaker play-through.</p>
 </div>
 <h2 id="next">Next<a class="headerlink" href="#next" title="Permanent link">&para;</a></h2>

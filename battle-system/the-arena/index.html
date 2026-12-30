@@ -1690,6 +1690,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#complete-code-chapter-28" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Complete code — Chapter 28
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#next" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2801,6 +2812,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#complete-code-chapter-28" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Complete code — Chapter 28
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#next" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2838,8 +2860,8 @@
 <h2 id="before-you-start">Before you start<a class="headerlink" href="#before-you-start" title="Permanent link">&para;</a></h2>
 <p>You need Sonso working: <code>rpg_enemy_sonso()</code>, <code>rpg_enc_set_sonso()</code> and the <code>o_turn_sonso</code> object with its four events. If <span class="keys"><kbd class="key-tab">Tab</kbd></span> + <span class="keys"><kbd class="key-e">E</kbd></span> → <code>rpg_enc_set_sonso</code> opens the fight and the cat attacks, you are ready.</p>
 <h2 id="the-idea">The idea<a class="headerlink" href="#the-idea" title="Permanent link">&para;</a></h2>
-<p>In the previous chapters, Sonso's mood changed the <strong>bullet pattern</strong>. Here it will also change <strong>the size, tilt and contents of the arena</strong>.</p>
-<p>This matters because the box is the player's personal space. Shrinking it is not "raising the difficulty" — it is the cat cornering you against the cave wall. Rotating it is not a pretty effect — it is you losing your footing. The player feels it before understanding it.</p>
+<p>In the previous chapters, Sonso's mood changed the <strong>bullet pattern</strong>. Here it will also change <strong>the size, contents and background colour of the arena</strong>. Tilt and rotation are separate optional experiments, not part of the story encounter.</p>
+<p>This matters because the box is the player's personal space. Shrinking it is not "raising the difficulty" — it is the cat cornering you against the cave wall. In the optional tilt experiment, rotation can convey the feeling of losing your footing. The player feels it before understanding it.</p>
 <table>
 <thead>
 <tr>
@@ -2856,12 +2878,12 @@
 </tr>
 <tr>
 <td><code>annoyed</code></td>
-<td>shrinks to 55×55; shakes or drops loose stones</td>
+<td>shrinks to 55×55; two loose stones, warm red grid</td>
 <td>he has cornered you against the cave wall</td>
 </tr>
 <tr>
 <td><code>curious</code></td>
-<td>grows to 90×90 and turns slowly</td>
+<td>grows to 90×90; cool blue grid</td>
 <td>he is circling you among the glowing mushrooms</td>
 </tr>
 </tbody>
@@ -2944,7 +2966,7 @@
 <a id="__codelineno-1-19" name="__codelineno-1-19" href="#__codelineno-1-19"></a>}
 </code></pre></div>
 <p><code>pattern</code> was set in User Event 0 (<code>pattern = enemy_struct.mood</code>), and User Event 2 runs after it, so it already holds the right mood.</p>
-<p><strong>Test:</strong> enter the fight, use <code>Call</code>, and notice the next round's arena is visibly smaller. Use <code>Ignore</code> and it opens up. If you built the <code>DEBUG</code> ACT from <a href="../the-enemys-attack/#103-how-to-test-what-you-just-did">The enemy's attack</a>, it is faster still.</p>
+<p><strong>Test:</strong> enter the fight, use <code>Call</code>, and notice the next round's arena is visibly smaller. Use <code>Ignore</code> and it opens up. Use Check for the initial calm round. You do not need the temporary DEBUG ACT removed in Chapter 27.</p>
 <div class="admonition tip">
 <p class="admonition-title">Shrinking beats speeding up</p>
 <p>A 55×55 arena with the same bullets is tenser than a 75×75 arena with bullets 30% faster — and it is more legible, because the player <strong>sees</strong> the change before feeling it. Prefer changing space before changing speed.</p>
@@ -3031,7 +3053,7 @@
 <p>The ready-made example in the engine is <strong><code>o_ex_turn_complex_box</code></strong>, the Killer Car's attack in <code>enc_set_ex</code> — worth opening and running (<span class="keys"><kbd class="key-tab">Tab</kbd></span> + <span class="keys"><kbd class="key-e">E</kbd></span> → <code>enc_set_ex</code>) before you draw your own.</p>
 <hr />
 <h2 id="step-5-obstacles-inside-the-arena">Step 5 — Obstacles inside the arena<a class="headerlink" href="#step-5-obstacles-inside-the-arena" title="Permanent link">&para;</a></h2>
-<p>Remove the three sprite assignments and the <code>with</code> block from Step 4. Keep the rectangular arena and the mood-dependent sizes in Step 2. Do not combine the tilt experiment with these stationary stones.</p>
+<p>If you tried the optional Step 4, remove its three sprite assignments and the <code>with</code> block. If you skipped it, there is nothing to remove. Keep the rectangular arena and the mood-dependent sizes in Step 2. Do not combine the tilt experiment with these stationary stones.</p>
 <p>Here is a detail that opens a lot up: <strong><code>o_enc_box</code> is a child of <code>o_enc_box_solid</code></strong>, and the soul tests collision against the <strong>parent</strong>:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>if !place_meeting(x + xstep + sign(xstep)*1.5, y, o_enc_box_solid)
 </code></pre></div>
@@ -3423,7 +3445,7 @@
 </tr>
 <tr>
 <td>size <strong>per mood</strong></td>
-<td>use the <code>DEBUG</code> ACT from The enemy's attack to force each mood</td>
+<td>Check (initial calm), Call (annoyed), Ignore (curious)</td>
 </tr>
 <tr>
 <td>rotation / shake</td>
@@ -3442,8 +3464,8 @@
 <td><code>bg_type = ENC_BG.NONE</code> first; if the grid persists, you edited the wrong <code>enc_set()</code></td>
 </tr>
 <tr>
-<td>two enemies</td>
-<td>check the attack got denser — if it is identical, <code>buff</code> is not being used</td>
+<td>two enemies (optional buff experiment)</td>
+<td>with the temporary <code>buff</code> change active, compare the calm attack frequency against one cat; restore the standard turn afterward</td>
 </tr>
 <tr>
 <td><code>win_condition</code></td>
@@ -3570,7 +3592,61 @@
 <a id="__codelineno-24-31" name="__codelineno-24-31" href="#__codelineno-24-31"></a>animate(from, to, frames, curve, inst, "field")     // animate any variable
 </code></pre></div>
 <h2 id="keep-this-version-of-sonso">Keep this version of Sonso<a class="headerlink" href="#keep-this-version-of-sonso" title="Permanent link">&para;</a></h2>
-<p>Return to <code>rpg_enc_set_sonso</code> with the default GRID background, normal victory condition and party positions. Keep the five events in <code>o_turn_sonso</code>: Create (side and stone array); User Event 0 (mood and duration); User Event 2 (rectangle and stones); Step (timer guard, mood colours and the three attacks); Destroy (bullets and stones). Restore any experimental rotation, masks, custom backgrounds or altered victory conditions. Keep Lumo unchanged. The optional two-cat encounter is a separate constructor, never a replacement for the single cat.</p>
+<p>Return to <code>rpg_enc_set_sonso</code> with the default GRID background, normal victory condition and party positions. Keep the five events in <code>o_turn_sonso</code>: Create (side and stone array); User Event 0 (mood and duration); User Event 2 (rectangle and stones); Step (timer guard, mood colours and the three attacks); Destroy (bullets and stones). Restore any experimental rotation, masks, custom backgrounds or altered victory conditions. Keep Lumo unchanged. The optional two-cat encounter is a separate constructor, never a replacement for the single cat. If you retain the pair on the map, it uses the standard merged turn by default; the temporary density and independent-controller experiments are not needed. Retest the pair separately with the restored turn.</p>
+<h2 id="complete-code-chapter-28">Complete code — Chapter 28<a class="headerlink" href="#complete-code-chapter-28" title="Permanent link">&para;</a></h2>
+<p>This is the permanent route: rectangular arena sizes, two stones in the annoyed turn, mood colours, original patterns and world flags. No optional tilt, custom backgrounds, buff changes or double encounter. Retain a separately tested optional pair constructor if you built it.</p>
+<p><a class="md-button md-button--primary" href="../../downloads/sonso-code-ch28.zip">Download the Chapter 28 code (.zip)</a></p>
+<!-- code-zip: sonso-code-ch28 -->
+
+<table>
+<thead>
+<tr>
+<th>Destination</th>
+<th>Complete GML</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>o_actor_sonso</code> → Create</td>
+<td><a href="../../examples/sonso-actor-create.gml">sonso-actor-create.gml</a></td>
+</tr>
+<tr>
+<td><code>rpg_enc_enemies</code> → <code>rpg_enemy_sonso()</code></td>
+<td><a href="../../examples/sonso-enemy.gml">sonso-enemy.gml</a></td>
+</tr>
+<tr>
+<td><code>rpg_enc_sets</code> → <code>rpg_enc_set_sonso()</code></td>
+<td><a href="../../examples/sonso-encounter-world.gml">sonso-encounter-world.gml</a></td>
+</tr>
+<tr>
+<td><code>room_dark_glowcave</code> → Sonso instance Creation Code</td>
+<td><a href="../../examples/sonso-world-instance.gml">sonso-world-instance.gml</a></td>
+</tr>
+<tr>
+<td><code>o_turn_sonso</code> → Create</td>
+<td><a href="../../examples/sonso-create-ch28.gml">sonso-create-ch28.gml</a></td>
+</tr>
+<tr>
+<td><code>o_turn_sonso</code> → User Event 0</td>
+<td><a href="../../examples/sonso-user-event-0.gml">sonso-user-event-0.gml</a></td>
+</tr>
+<tr>
+<td><code>o_turn_sonso</code> → User Event 2</td>
+<td><a href="../../examples/sonso-user-event-2-ch28.gml">sonso-user-event-2-ch28.gml</a></td>
+</tr>
+<tr>
+<td><code>o_turn_sonso</code> → Step</td>
+<td><a href="../../examples/sonso-step-ch28.gml">sonso-step-ch28.gml</a></td>
+</tr>
+<tr>
+<td><code>o_turn_sonso</code> → Destroy</td>
+<td><a href="../../examples/sonso-destroy-ch28.gml">sonso-destroy-ch28.gml</a></td>
+</tr>
+</tbody>
+</table>
+<!-- end-code-zip -->
+
+<p>These are plain-text source snippets, not GameMaker asset packages. Open the files and paste into the named event, instance Creation Code or constructor. Replace only the named constructors inside shared scripts; never overwrite Lumo, Berto or other game content. Keep the artwork, parent, mask, room placement and console picker settings from the chapter. The snapshots are checked against the written instructions, not compiled or play-tested in GameMaker.</p>
 <div class="admonition success">
 <p class="admonition-title">Checkpoint — Chapter 28</p>
 <p>Test the three rectangular arena sizes, mood colours, fixed obstacles and cleanup through two rounds. Restore optional experiments before continuing. Leave the permanent version above playable and keep Lumo unaffected.</p>

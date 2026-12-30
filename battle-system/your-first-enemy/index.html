@@ -1614,6 +1614,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#complete-code-chapter-26" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Complete code — Chapter 26
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#next" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2761,6 +2772,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#complete-code-chapter-26" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Complete code — Chapter 26
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#next" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3461,6 +3483,36 @@ not in the party simply hides it, with no error.</p>
 the <strong>SPARE</strong> button lights up. Spare him — the cat should switch to
 <code>spr_sonso_spare</code> and the fight ends.</p>
 <hr />
+<h2 id="complete-code-chapter-26">Complete code — Chapter 26<a class="headerlink" href="#complete-code-chapter-26" title="Permanent link">&para;</a></h2>
+<p>This is the end of Chapter 26: the original cat artwork, three ACTs and the default turn. No map actor, custom turn object or world-progress flag yet. Use this earlier snapshot only if you have not started Chapter 27.</p>
+<p><a class="md-button md-button--primary" href="../../downloads/sonso-code-ch26.zip">Download the Chapter 26 code (.zip)</a></p>
+<!-- code-zip: sonso-code-ch26 -->
+
+<table>
+<thead>
+<tr>
+<th>Destination</th>
+<th>Complete GML</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>o_actor_sonso</code> → Create</td>
+<td><a href="../../examples/sonso-actor-create.gml">sonso-actor-create.gml</a></td>
+</tr>
+<tr>
+<td><code>rpg_enc_enemies</code> → <code>rpg_enemy_sonso()</code></td>
+<td><a href="../../examples/sonso-enemy-ch26.gml">sonso-enemy-ch26.gml</a></td>
+</tr>
+<tr>
+<td><code>rpg_enc_sets</code> → <code>rpg_enc_set_sonso()</code></td>
+<td><a href="../../examples/sonso-encounter.gml">sonso-encounter.gml</a></td>
+</tr>
+</tbody>
+</table>
+<!-- end-code-zip -->
+
+<p>These are plain-text source snippets, not GameMaker asset packages. Open the files and paste into the named event, instance Creation Code or constructor. Replace only the named constructors inside shared scripts; never overwrite Lumo, Berto or other game content. Keep the artwork, parent, mask, room placement and console picker settings from the chapter. The snapshots are checked against the written instructions, not compiled or play-tested in GameMaker.</p>
 <div class="admonition success">
 <p class="admonition-title">Checkpoint — Chapter 26</p>
 <p>Start Sonso through Encounter Select in a DARK room. Test Call, Ignore, both mood sprites, the hurt pose, and MERCY; verify a Lumo encounter can still be started on a fresh test file. The next chapter adds Sonso's attack and places him on the map.</p>

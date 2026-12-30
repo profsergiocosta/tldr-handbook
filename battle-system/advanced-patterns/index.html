@@ -1635,6 +1635,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#complete-code-chapter-29" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Complete code — Chapter 29
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#next" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2635,6 +2646,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#complete-code-chapter-29" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Complete code — Chapter 29
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#next" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2696,7 +2718,7 @@
 <p>Open <strong><code>o_turn_sonso</code> → Step</strong>. Inside the <code>pattern == "calm"</code> branch only, change the existing projectile creation from <code>instance_create(o_enc_bullet, ...)</code> to <code>instance_create(o_bullet_sonso_claw, ...)</code>. Keep the existing coordinates, speed, damage, graze and alternating direction. Do not paste the ellipsis into GML. Do not change the other two patterns or the Destroy event from Chapter 28: its existing <code>instance_destroy(o_enc_bullet)</code> also removes instances of child objects. This is appropriate for the solo encounter and the default merged attack; independent turn controllers need owner-specific cleanup, as explained below.</p>
 </li>
 <li>
-<p>Test a calm round, then Call and Ignore. The custom claws appear only in calm; the original blue and orange rules still apply. Complete a second round and spare the cat. Leave and revisit the cave with a fresh test save to verify the story encounter uses the upgraded attack.</p>
+<p>Start a fresh test encounter. Choose <strong>Check</strong> (calm), <strong>Call</strong> (annoyed), then <strong>Ignore</strong> (curious, 50% MERCY); survive each attack. Choose <strong>Ignore</strong> again (100% MERCY), then <strong>SPARE</strong>. If an ally selects SPARE in the same round as the second Ignore, the ACT executes first. The custom claws appear only in calm; the original blue and orange rules still apply. On a separate fresh story test file, resolve Lumo, leave and revisit the mushroom cave, then meet Sonso to verify the upgraded attack and flag.</p>
 </li>
 </ol>
 <p><strong>Keep this object and the single replacement in the final game.</strong> The following techniques are optional recipes. Practice on a disposable variant or restore your saved revision before moving on; do not replace Sonso's finished attack with unrelated demonstration code.</p>
@@ -3037,6 +3059,68 @@
 <li>[ ] Does the turn object clean up everything it spawned?</li>
 <li>[ ] Does the turn actually end — every path, including the ones you did not plan?</li>
 </ul>
+<h2 id="complete-code-chapter-29">Complete code — Chapter 29<a class="headerlink" href="#complete-code-chapter-29" title="Permanent link">&para;</a></h2>
+<p>The final main-route version of Sonso: Chapter 28 arena plus curved claws in calm. Create and configure <code>o_bullet_sonso_claw</code> and import its sprite before replacing the turn Step. Keep the original blue and orange projectiles in the other patterns. No other optional patterns are included.</p>
+<p><a class="md-button md-button--primary" href="../../downloads/sonso-code-ch29.zip">Download the Chapter 29 code (.zip)</a></p>
+<!-- code-zip: sonso-code-ch29 -->
+
+<table>
+<thead>
+<tr>
+<th>Destination</th>
+<th>Complete GML</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>o_actor_sonso</code> → Create</td>
+<td><a href="../../examples/sonso-actor-create.gml">sonso-actor-create.gml</a></td>
+</tr>
+<tr>
+<td><code>rpg_enc_enemies</code> → <code>rpg_enemy_sonso()</code></td>
+<td><a href="../../examples/sonso-enemy.gml">sonso-enemy.gml</a></td>
+</tr>
+<tr>
+<td><code>rpg_enc_sets</code> → <code>rpg_enc_set_sonso()</code></td>
+<td><a href="../../examples/sonso-encounter-world.gml">sonso-encounter-world.gml</a></td>
+</tr>
+<tr>
+<td><code>room_dark_glowcave</code> → Sonso instance Creation Code</td>
+<td><a href="../../examples/sonso-world-instance.gml">sonso-world-instance.gml</a></td>
+</tr>
+<tr>
+<td><code>o_turn_sonso</code> → Create</td>
+<td><a href="../../examples/sonso-create-ch28.gml">sonso-create-ch28.gml</a></td>
+</tr>
+<tr>
+<td><code>o_turn_sonso</code> → User Event 0</td>
+<td><a href="../../examples/sonso-user-event-0.gml">sonso-user-event-0.gml</a></td>
+</tr>
+<tr>
+<td><code>o_turn_sonso</code> → User Event 2</td>
+<td><a href="../../examples/sonso-user-event-2-ch28.gml">sonso-user-event-2-ch28.gml</a></td>
+</tr>
+<tr>
+<td><code>o_turn_sonso</code> → Step</td>
+<td><a href="../../examples/sonso-step-ch29.gml">sonso-step-ch29.gml</a></td>
+</tr>
+<tr>
+<td><code>o_turn_sonso</code> → Destroy</td>
+<td><a href="../../examples/sonso-destroy-ch28.gml">sonso-destroy-ch28.gml</a></td>
+</tr>
+<tr>
+<td><code>o_bullet_sonso_claw</code> → Create</td>
+<td><a href="../../examples/sonso-claw-create.gml">sonso-claw-create.gml</a></td>
+</tr>
+<tr>
+<td><code>o_bullet_sonso_claw</code> → Step</td>
+<td><a href="../../examples/sonso-claw-step.gml">sonso-claw-step.gml</a></td>
+</tr>
+</tbody>
+</table>
+<!-- end-code-zip -->
+
+<p>These are plain-text source snippets, not GameMaker asset packages. Open the files and paste into the named event, instance Creation Code or constructor. Replace only the named constructors inside shared scripts; never overwrite Lumo, Berto or other game content. Keep the artwork, parent, mask, room placement and console picker settings from the chapter. The snapshots are checked against the written instructions, not compiled or play-tested in GameMaker.</p>
 <div class="admonition success">
 <p class="admonition-title">Checkpoint — Chapter 29</p>
 <p>Keep Sonso’s curved claws, Chapter 28 arena, three mood attacks and cleanup. Test two consecutive rounds and both FIGHT and peaceful victory in fresh test sessions. Test optional recipes only in isolated practice; remove unfinished variants.</p>

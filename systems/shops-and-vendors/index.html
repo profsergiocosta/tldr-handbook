@@ -1662,7 +1662,7 @@
   <a href="#overworld-vending-machines-shop_ow_start" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Overworld Vending Machines (shop_ow_start)
+        Overworld Vending Machines (shop_ow_start) — optional experiment
       
     </span>
   </a>
@@ -1701,6 +1701,17 @@
     <span class="md-ellipsis">
       
         Common problems
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#final-play-through-test-the-entire-project" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Final play-through — test the entire project
       
     </span>
   </a>
@@ -2501,7 +2512,7 @@
   <a href="#overworld-vending-machines-shop_ow_start" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Overworld Vending Machines (shop_ow_start)
+        Overworld Vending Machines (shop_ow_start) — optional experiment
       
     </span>
   </a>
@@ -2540,6 +2551,17 @@
     <span class="md-ellipsis">
       
         Common problems
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#final-play-through-test-the-entire-project" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Final play-through — test the entire project
       
     </span>
   </a>
@@ -2817,20 +2839,31 @@
 <p><img alt="The full store moves to room_shop and uses the original room and marker ID to return; the overlay never changes rooms" src="../../images/systems/preview/shop-return-marker.svg" /></p>
 <p>The full shop always opens the engine's <code>room_shop</code>. The exit option uses the stored return room and marker ID; it faces the leader down by default unless you pass a different <code>return_direction</code> to <code>shop_start()</code>.</p>
 <hr />
-<h3 id="overworld-vending-machines-shop_ow_start">Overworld Vending Machines (<code>shop_ow_start</code>)<a class="headerlink" href="#overworld-vending-machines-shop_ow_start" title="Permanent link">&para;</a></h3>
-<p>For quick purchases (like soda machines or bake sale stands) where the player shouldn't leave the current overworld room:</p>
+<h3 id="overworld-vending-machines-shop_ow_start">Overworld Vending Machines (<code>shop_ow_start</code>) — optional experiment<a class="headerlink" href="#overworld-vending-machines-shop_ow_start" title="Permanent link">&para;</a></h3>
+<p>For quick purchases (like soda machines or bake sale stands) where the player shouldn't leave the current overworld room, use this optional experiment in a <strong>test copy</strong> of the existing game. It is not needed for the full cafe.</p>
+<ol>
+<li>Open <strong><code>room_dark_rest</code></strong>. Select the <strong>Instances</strong> layer, find the existing engine object <strong><code>o_ex_ow_vending_machine</code></strong> and drag one instance to <strong>(90, 130)</strong>, scale <strong>1 × 1</strong>. Turn off grid snap or enter the coordinates directly. The machine's sprite is 30 × 44, with its origin at (15, 44); its base occupies x = 75–104, above the pool at (40, 160). Keep the save crystal, Mira, lighting, both normal warps, shortcut and their markers untouched.</li>
+<li>Double-click the placed machine and open <strong>Creation Code</strong>. Replace only this instance's code, not the engine object's Create event.</li>
+<li>Paste this code to reuse the cafe's Buy option but show a plain Exit with no portrait or Talk options. No new room or landing marker is needed.</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>// Instance Creation Code of a vending machine (o_ex_ow_vending_machine)
 <a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>interaction_code = function() {
 <a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>    var quick_shop = new shop_starlight_cafe();
 <a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>    quick_shop.bgm = undefined;        // Don't interrupt room music
 <a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>    quick_shop.shopkeeper = undefined; // No shopkeeper portrait
 <a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>    quick_shop.flavor_prefix = "";    // No linked portrait on the overlay
-<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>
-<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>    // Open the shop menu without changing rooms
-<a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a>    shop_ow_start(quick_shop);
-<a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a>};
+<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>    quick_shop.flavor = "* Choose a snack.";
+<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>    quick_shop.options = [
+<a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a>        quick_shop.options[0],        // reuse the cafe's BUY option
+<a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a>        new shop_option_exit("* Come back soon.")
+<a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a>    ];
+<a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a>
+<a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a>    // Open the shop menu without changing rooms
+<a id="__codelineno-6-14" name="__codelineno-6-14" href="#__codelineno-6-14"></a>    shop_ow_start(quick_shop);
+<a id="__codelineno-6-15" name="__codelineno-6-15" href="#__codelineno-6-15"></a>};
 </code></pre></div>
-<p>This example deliberately uses the same catalog and stock as the cafe, but removes the presentation assets. To make a vending-only menu, write a separate shop constructor with just <code>shop_option_buy</code> and <code>shop_option_exit</code>; that also gives it its own stock record. On EXIT the overlay destroys <code>o_shop</code>, restoring the leader's movement without a room warp.</p>
+<p>This example deliberately uses the same catalog and stock as the cafe and removes the portrait-linked Talk and Exit dialogue. For independent stock, use your own shop constructor instead of <code>shop_starlight_cafe()</code>.</p>
+<p><strong>Test:</strong> on a disposable save, approach the machine from below and interact. The BUY and EXIT options appear over the cave, with no new room, no portrait and no music change. Buy a snack, check your money, then exit. The leader should be standing at the same position, able to move, with the original save point and paths unchanged. On EXIT the overlay destroys <code>o_shop</code>, rather than using a room warp. Delete only the temporary vending-machine instance (and discard its test save) after the exercise. Keep Mira's full shop in the game.</p>
 <hr />
 <h3 id="step-5-test-and-verify-checklist">Step 5 — Test and verify checklist<a class="headerlink" href="#step-5-test-and-verify-checklist" title="Permanent link">&para;</a></h3>
 <p>Run your game (<code>F5</code>) and test your new shop:</p>
@@ -2908,9 +2941,84 @@
 </table>
 <div class="admonition success">
 <p class="admonition-title">Checkpoint — Chapter 31</p>
-<p>Buy and sell a test item, check the balance and stock, Talk and Exit; verify the vendor returns the party to its designated marker. Test the overlay separately. Replay the complete game, save and export a new build.</p>
+<p>Buy and sell a test item, check the balance and stock, Talk and Exit; verify the vendor returns the party to its designated marker. If you tried the optional overlay, test it separately and remove the temporary instance. Before continuing to the optional final workshop, use the complete play-through checklist below.</p>
 <p>Once this passes, <a href="../../getting-started/installation/#saving-your-progress">save a progress checkpoint</a>.</p>
 </div>
+<h2 id="final-play-through-test-the-entire-project">Final play-through — test the entire project<a class="headerlink" href="#final-play-through-test-the-entire-project" title="Permanent link">&para;</a></h2>
+<p>This checklist tests the full game through Chapter 31; you do not need to build the optional sanctuary. Use a genuinely unused test slot (neither a regular save nor a completion record), not Room Select, for this final acceptance test. A successful build is only the start of validation. Follow the normal route and record the actual GameMaker IDE/runtime version, whether each test passed, and the commit of your project. Do not mark a test passed merely because the corresponding chapter exists.</p>
+<table>
+<thead>
+<tr>
+<th>Checkpoint</th>
+<th>Action</th>
+<th>Expected result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>House (4–9, 22)</td>
+<td>Start a new file, refuse then accept Grandma's errand, leave</td>
+<td>Door is locked until accepted; fall scene plays once</td>
+</tr>
+<tr>
+<td>Meeting (10–14, 23)</td>
+<td>Enter Meeting Cave, watch the scene</td>
+<td>Berto joins once; no duplicate NPC; four walking directions</td>
+</tr>
+<tr>
+<td>First battle (15, 25)</td>
+<td>Use Check, Wave, Hum, SPARE; test FIGHT on a separate slot</td>
+<td>Mood text, target hint, MERCY and Berto's own battle poses</td>
+</tr>
+<tr>
+<td>Save (16–17)</td>
+<td>Save at Glowing Caves; reload, lose a practice battle and CONTINUE</td>
+<td>Correct cave and party; no demo select room</td>
+</tr>
+<tr>
+<td>Cliff and corridor (18–19)</td>
+<td>Climb both ways, pass patrol, enter and exit dodge lane</td>
+<td>Legal climb markers, independent enemy flag, hazards stop</td>
+</tr>
+<tr>
+<td>Gate (20)</td>
+<td>Try locked shortcut, open switch, take both shortcut directions</td>
+<td>Gate remains open; shortcut targets the matching landing-marker IDs</td>
+</tr>
+<tr>
+<td>Atmosphere (21)</td>
+<td>Walk around the pool then leave its area</td>
+<td>Static and moving light, reflection and restored ambience</td>
+</tr>
+<tr>
+<td>Bakery (24)</td>
+<td>Cross the portal, talk to baker, go home, speak to Grandma</td>
+<td>Light World sprites, errand confirmed once, separate completion record; short return to the caves</td>
+</tr>
+<tr>
+<td>Sonso (26–29)</td>
+<td>Re-enter Mushroom Cave after resolving Lumo; test all moods</td>
+<td>Single cat, all three arena sizes, stones, curved claws, clean consecutive rounds; two Ignores give 100% MERCY</td>
+</tr>
+<tr>
+<td>Rewards (30)</td>
+<td>Open the three chests; test full inventory separately</td>
+<td>Items obtained once; full chest remains closed</td>
+</tr>
+<tr>
+<td>Cafe (31)</td>
+<td>Buy, sell, talk, exit; test full armor separately</td>
+<td>Portrait, accurate stock/balance and marker 3</td>
+</tr>
+<tr>
+<td>Sanctuary (32, optional)</td>
+<td>Visit via Glowing Caves; test mural/camera/return</td>
+<td>No misplaced foreground or player; camera restores; normal route still works</td>
+</tr>
+</tbody>
+</table>
+<p>Finishing Grandma’s errand does not remove any cave access: after returning home, use the front door to revisit Sonso, collect outstanding rewards and visit the shop or sanctuary. If you need money for the cafe, fight Lumo, its patrol and Sonso before buying, or sell spare items. Do not rely on the debug encounter picker to fund the real story.</p>
+<p>Finally save at a crystal, quit, reload, revisit Grandma to confirm the shorter reply, then <a href="../../your-game/game-over-and-export/#step-8-making-the-executable">export from the selected platform</a> and verify the executable with a clean test save. The source checker and MkDocs build cannot replace these runtime tests.</p>
 <h2 id="next">Next<a class="headerlink" href="#next" title="Permanent link">&para;</a></h2>
 <p>Play the complete game from an unused save slot and export an updated build using <a href="../../your-game/game-over-and-export/#step-8-making-the-executable">Game over and exporting</a>. Then, if you want to combine the skills from the whole book in a larger location, continue to the <a href="../../overworld/your-first-room/">final workshop: The sanctuary</a>.</p>
 
