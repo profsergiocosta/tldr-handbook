@@ -1553,15 +1553,15 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#tutorial-your-first-item-chest-in-5-steps" class="md-nav__link">
+  <a href="#tutorial-treasures-along-the-existing-route" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Tutorial: Your first item &amp; chest in 5 steps
+        Tutorial: Treasures along the existing route
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Tutorial: Your first item &amp; chest in 5 steps">
+    <nav class="md-nav" aria-label="Tutorial: Treasures along the existing route">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -1598,10 +1598,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#step-3-write-a-custom-weapon-item_weapon" class="md-nav__link">
+  <a href="#step-3-write-a-custom-weapon-and-armor" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Step 3 — Write a custom weapon (item_weapon)
+        Step 3 — Write a custom weapon and armor
       
     </span>
   </a>
@@ -1609,10 +1609,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#step-4-place-a-treasure-chest-in-your-room-o_ow_chest" class="md-nav__link">
+  <a href="#step-4-import-the-chest-and-place-three-rewards" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Step 4 — Place a treasure chest in your room (o_ow_chest)
+        Step 4 — Import the chest and place three rewards
       
     </span>
   </a>
@@ -1620,10 +1620,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#step-5-test-and-verify-checklist" class="md-nav__link">
+  <a href="#step-5-test-along-the-route" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Step 5 — Test and verify checklist
+        Step 5 — Test along the route
       
     </span>
   </a>
@@ -2409,15 +2409,15 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#tutorial-your-first-item-chest-in-5-steps" class="md-nav__link">
+  <a href="#tutorial-treasures-along-the-existing-route" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Tutorial: Your first item &amp; chest in 5 steps
+        Tutorial: Treasures along the existing route
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Tutorial: Your first item &amp; chest in 5 steps">
+    <nav class="md-nav" aria-label="Tutorial: Treasures along the existing route">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -2454,10 +2454,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#step-3-write-a-custom-weapon-item_weapon" class="md-nav__link">
+  <a href="#step-3-write-a-custom-weapon-and-armor" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Step 3 — Write a custom weapon (item_weapon)
+        Step 3 — Write a custom weapon and armor
       
     </span>
   </a>
@@ -2465,10 +2465,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#step-4-place-a-treasure-chest-in-your-room-o_ow_chest" class="md-nav__link">
+  <a href="#step-4-import-the-chest-and-place-three-rewards" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Step 4 — Place a treasure chest in your room (o_ow_chest)
+        Step 4 — Import the chest and place three rewards
       
     </span>
   </a>
@@ -2476,10 +2476,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#step-5-test-and-verify-checklist" class="md-nav__link">
+  <a href="#step-5-test-along-the-route" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Step 5 — Test and verify checklist
+        Step 5 — Test along the route
       
     </span>
   </a>
@@ -2555,12 +2555,12 @@
 <h1 id="items-and-equipment">Items and equipment<a class="headerlink" href="#items-and-equipment" title="Permanent link">&para;</a></h1>
 <div class="admonition info">
 <p class="admonition-title">Before you begin</p>
-<p>Keep Berto's <code>rpg_items</code> and current inventory. The mushroom cave is accessible; append items rather than replacing the existing weapon, armour and spell.</p>
+<p>Keep Berto's <code>rpg_items</code> and current inventory. The complete cave route from Chapters 15–20 and the return portal from Chapter 24 are already built. Append items rather than replacing Berto’s existing weapon, armour and spell.</p>
 </div>
 <p>In tlDR Engine, all items (snacks, key items, swords, defensive ribbons and magic spells) inherit from a single structure: the <strong><code>item()</code> constructor</strong> (<code>scripts/item/item.gml</code>). Each kind has its own child to start from: <code>item_consumable()</code> for snacks, <code>item_weapon()</code> and <code>item_armor()</code> for equipment, <code>item_spell()</code> for spells. Items can be used from the overworld pause menu, selected during turn-based combat, equipped by specific party members, bought/sold in shops, or discovered inside chests.</p>
 <p>If you are new to RPGs, distinguish three things: <strong>inventory</strong> is the bag shared by the party, <strong>equipment</strong> is what a particular character is currently wearing or wielding, and <strong>spells</strong> are abilities assigned to a party member. Picking up a weapon does not equip it; using a healing snack consumes it, whereas a spell is normally reusable subject to its rules.</p>
 <p>In the Dark World, open the pause menu with <span class="keys"><kbd class="key-c">C</kbd></span> / <span class="keys"><kbd class="key-control">Ctrl</kbd></span>. Choose ITEMS to use a consumable, EQUIP to change a character's equipment, or POWER to inspect available abilities; use ITEM or MAGIC in battle. The Light World uses a separate item list and menu (see <a href="../../overworld/light-and-dark-world/">Light World and Dark World</a>).</p>
-<p>This chapter covers the item architecture, then a step-by-step tutorial to create consumables, a weapon and a treasure chest. Spells are written differently; they are in <a href="../../your-game/berto-stats/#step-4-a-spell">Berto's stats, equipment and spell</a>.</p>
+<p>This chapter covers the item architecture, then a step-by-step tutorial to create consumables, equipment and treasure chests along the existing route. Spells are written differently; they are in <a href="../../your-game/berto-stats/#step-4-a-spell">Berto's stats, equipment and spell</a>.</p>
 <hr />
 <h2 id="how-items-work-in-the-engine">How items work in the engine<a class="headerlink" href="#how-items-work-in-the-engine" title="Permanent link">&para;</a></h2>
 <p>An item is <strong>data</strong>, not a GameMaker instance placed in a room. Each actual item is a struct constructed with <code>new</code>. The engine uses <code>item()</code> as the base constructor and provides specialized constructors for most item categories. <code>ITEM_TYPE</code> also distinguishes inventory destinations: storage is not a separate item class, and equipped gear and spells live on party members.</p>
@@ -2621,13 +2621,42 @@
 </tbody>
 </table>
 <hr />
-<h2 id="tutorial-your-first-item-chest-in-5-steps">Tutorial: Your first item &amp; chest in 5 steps<a class="headerlink" href="#tutorial-your-first-item-chest-in-5-steps" title="Permanent link">&para;</a></h2>
-<p>Let's create:
-1. A single-target consumable snack that heals 80 HP and triggers unique party dialogue quotes.
-2. A party-wide feast item that heals the entire team.
-3. A custom weapon for Kris that boosts attack.
-4. An overworld treasure chest (<code>o_ow_chest</code>) in your room that awards the item when opened.</p>
-<p>(Step 0 makes the script, Steps 1 to 4 make the four things, and Step 5 tests them.)</p>
+<h2 id="tutorial-treasures-along-the-existing-route">Tutorial: Treasures along the existing route<a class="headerlink" href="#tutorial-treasures-along-the-existing-route" title="Permanent link">&para;</a></h2>
+<p>No new room is needed. Add three rewards to the caves you already explored, and prepare one accessory for the next chapter's cafe. The equipment can be found or bought during normal play, without the developer console.</p>
+<p><img alt="Four original item illustrations and the two-frame treasure chest, enlarged" src="../../images/systems/preview/item-art.png" /></p>
+<p><a class="md-button md-button--primary" href="../../downloads/starlight-items.zip">Download the item artwork and chest sprite (.zip)</a></p>
+<table>
+<thead>
+<tr>
+<th>Reward</th>
+<th>Effect</th>
+<th>Where to obtain it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../../images/systems/item_star_candy.png">Star Candy</a></td>
+<td>40 HP, one ally</td>
+<td>Mushroom Cave: chest; cafe: 8 D$</td>
+</tr>
+<tr>
+<td><a href="../../images/systems/item_star_cake.png">Star Cake</a></td>
+<td>50 HP, everyone</td>
+<td>Corridor of Lights: chest; cafe: 16 D$</td>
+</tr>
+<tr>
+<td><a href="../../images/systems/item_starlight_sword.png">Starlight Sword</a></td>
+<td>+5 AT, +2 MAGIC; Kris only</td>
+<td>Forgotten Gate: chest beyond the switch</td>
+</tr>
+<tr>
+<td><a href="../../images/systems/item_lumen_charm.png">Lumen Charm</a></td>
+<td>+2 DEF, +1 MAGIC; either ally</td>
+<td>Starlight Cafe: 20 D$, one available (Chapter 31)</td>
+</tr>
+</tbody>
+</table>
+<p>The four 20 × 20 transparent item illustrations are reference art for your own item UI; the default engine menus show text and their existing category/equipment icons. Only the <a href="../../images/systems/spr_starlight_chest_strip2.png">chest strip</a> needs importing for this exercise. Leave the original engine sprites untouched.</p>
 <hr />
 <h3 id="step-0-create-your-items-script">Step 0 — Create your items script<a class="headerlink" href="#step-0-create-your-items-script" title="Permanent link">&para;</a></h3>
 <p>If you already have <strong><code>rpg_items</code></strong> from <a href="../../your-game/berto-stats/">Berto's stats, equipment and spell</a>, open that script and append the new constructors. Otherwise, create a Script named <code>rpg_items</code> in the Asset Browser and clear its default template. Do not delete existing item or spell constructors.</p>
@@ -2642,10 +2671,10 @@
 <a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>
 <a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    // 2. Descriptions: [Overworld menu, Battle submenu, Action summary, Shop preview]
 <a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    desc = [
-<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>        "A sugary, glowing star candy.\nRestores 80 HP.",
-<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>        "Heals 80HP",
-<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>        "Heals 80HP",
-<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>        "A sweet star that restores 80 HP."
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>        "A sugary, glowing star candy.\nRestores 40 HP.",
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>        "Heals 40HP",
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>        "Heals 40HP",
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>        "A sweet star that restores 40 HP."
 <a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>    ];
 <a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>
 <a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>    use_type = ITEM_USE.INDIVIDUAL; // Targets one party member
@@ -2654,7 +2683,7 @@
 <a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>    use = function(item_index, target_index, caller = -1) {
 <a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>        // target_index points to the selected character in global.party_names
 <a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>        var target_name = global.party_names[target_index];
-<a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>        party_heal(target_name, 80, caller);
+<a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>        party_heal(target_name, 40, caller);
 <a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>
 <a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a>        // Remove item from inventory upon consumption
 <a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a>        item_delete(item_index);
@@ -2663,51 +2692,48 @@
 <a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a>    // 4. Character reaction quotes when fed this item
 <a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a>    reactions = {
 <a id="__codelineno-0-27" name="__codelineno-0-27" href="#__codelineno-0-27"></a>        kris: "(It tastes like lemon and stardust.)",
-<a id="__codelineno-0-28" name="__codelineno-0-28" href="#__codelineno-0-28"></a>        susie: "Hell yeah, crunchy!",
-<a id="__codelineno-0-29" name="__codelineno-0-29" href="#__codelineno-0-29"></a>        ralsei: "It's so sparkly and sweet!",
-<a id="__codelineno-0-30" name="__codelineno-0-30" href="#__codelineno-0-30"></a>        noelle: "(Reminds me of holiday lights...)"
-<a id="__codelineno-0-31" name="__codelineno-0-31" href="#__codelineno-0-31"></a>    };
-<a id="__codelineno-0-32" name="__codelineno-0-32" href="#__codelineno-0-32"></a>
-<a id="__codelineno-0-33" name="__codelineno-0-33" href="#__codelineno-0-33"></a>    // 5. Economy values
-<a id="__codelineno-0-34" name="__codelineno-0-34" href="#__codelineno-0-34"></a>    buy_price = 120;
-<a id="__codelineno-0-35" name="__codelineno-0-35" href="#__codelineno-0-35"></a>    sell_price = 40;
-<a id="__codelineno-0-36" name="__codelineno-0-36" href="#__codelineno-0-36"></a>}
-<a id="__codelineno-0-37" name="__codelineno-0-37" href="#__codelineno-0-37"></a>item_register(item_star_candy);
+<a id="__codelineno-0-28" name="__codelineno-0-28" href="#__codelineno-0-28"></a>        berto: "It tastes like a tiny star!"
+<a id="__codelineno-0-29" name="__codelineno-0-29" href="#__codelineno-0-29"></a>    };
+<a id="__codelineno-0-30" name="__codelineno-0-30" href="#__codelineno-0-30"></a>
+<a id="__codelineno-0-31" name="__codelineno-0-31" href="#__codelineno-0-31"></a>    // 5. Economy values
+<a id="__codelineno-0-32" name="__codelineno-0-32" href="#__codelineno-0-32"></a>    buy_price = 8;
+<a id="__codelineno-0-33" name="__codelineno-0-33" href="#__codelineno-0-33"></a>    sell_price = 3;
+<a id="__codelineno-0-34" name="__codelineno-0-34" href="#__codelineno-0-34"></a>}
+<a id="__codelineno-0-35" name="__codelineno-0-35" href="#__codelineno-0-35"></a>item_register(item_star_candy);
 </code></pre></div>
 <hr />
 <p>The item index and target index are different: one selects an inventory slot, the other selects a character in <code>global.party_names</code>. Both indices are zero-based. The menu invokes the item's <code>use</code> function; <code>party_heal()</code> increases HP up to the character's maximum and <code>item_delete()</code> consumes that inventory entry. Here the third argument, <code>caller</code>, identifies the calling instance for visual feedback.</p>
-<p><img alt="Example with item index 0 and target index 1: heal Susie and remove one candy" src="../../images/systems/preview/consumable-target.svg" /></p>
+<p><img alt="Example with item index 0 and target index 1: heal Berto and remove one candy" src="../../images/systems/preview/consumable-target.svg" /></p>
 <p>The <code>reactions</code> field supplies character comments in the Dark World overworld menu. The battle has its own action dialogue; do not assume the exact reactions appear in both contexts.</p>
 <h3 id="step-2-write-a-team-wide-consumable">Step 2 — Write a team-wide consumable<a class="headerlink" href="#step-2-write-a-team-wide-consumable" title="Permanent link">&para;</a></h3>
-<p>If an item should heal or affect the entire party simultaneously (like the Top Cake or Spin Cake), set <code>use_type = ITEM_USE.EVERYONE</code> and call <code>party_heal_all()</code>:</p>
+<p>If an item should heal or affect the entire party simultaneously, set <code>use_type = ITEM_USE.EVERYONE</code> and call <code>party_heal_all()</code>:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>function item_star_cake() : item_consumable() constructor {
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>    name = ["StarCake", "Star Cake"];
 <a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>    desc = [
-<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>        "A fluffy cake decorated with star icing.\nRestores 100 HP to everyone.",
-<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>        "Heals team 100HP"
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>        "A fluffy cake decorated with star icing.\nRestores 50 HP to everyone.",
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>        "Heals team 50HP"
 <a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>    ];
 <a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>
 <a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>    use_type = ITEM_USE.EVERYONE; // Targets whole team
 <a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>
 <a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>    use = function(item_index, target_index, caller = -1) {
-<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>        party_heal_all(100, caller);
+<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>        party_heal_all(50, caller);
 <a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a>        item_delete(item_index);
 <a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a>    };
 <a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a>
 <a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a>    reactions = {
-<a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a>        susie: "Gimme the biggest slice!!",
-<a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a>        ralsei: "Delicious! Thank you, Kris!",
-<a id="__codelineno-1-18" name="__codelineno-1-18" href="#__codelineno-1-18"></a>        noelle: "Mmm! It's so warm and fluffy!"
-<a id="__codelineno-1-19" name="__codelineno-1-19" href="#__codelineno-1-19"></a>    };
-<a id="__codelineno-1-20" name="__codelineno-1-20" href="#__codelineno-1-20"></a>
-<a id="__codelineno-1-21" name="__codelineno-1-21" href="#__codelineno-1-21"></a>    buy_price = 300;
-<a id="__codelineno-1-22" name="__codelineno-1-22" href="#__codelineno-1-22"></a>    sell_price = 100;
-<a id="__codelineno-1-23" name="__codelineno-1-23" href="#__codelineno-1-23"></a>}
-<a id="__codelineno-1-24" name="__codelineno-1-24" href="#__codelineno-1-24"></a>item_register(item_star_cake);
+<a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a>        kris: "(A little too sweet.)",
+<a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a>        berto: "I saved you a slice!"
+<a id="__codelineno-1-18" name="__codelineno-1-18" href="#__codelineno-1-18"></a>    };
+<a id="__codelineno-1-19" name="__codelineno-1-19" href="#__codelineno-1-19"></a>
+<a id="__codelineno-1-20" name="__codelineno-1-20" href="#__codelineno-1-20"></a>    buy_price = 16;
+<a id="__codelineno-1-21" name="__codelineno-1-21" href="#__codelineno-1-21"></a>    sell_price = 5;
+<a id="__codelineno-1-22" name="__codelineno-1-22" href="#__codelineno-1-22"></a>}
+<a id="__codelineno-1-23" name="__codelineno-1-23" href="#__codelineno-1-23"></a>item_register(item_star_cake);
 </code></pre></div>
 <hr />
 <p>In this case the target selection is the whole party. The code calls <code>party_heal_all()</code> once and deletes only one cake, not one cake per ally.</p>
-<h3 id="step-3-write-a-custom-weapon-item_weapon">Step 3 — Write a custom weapon (<code>item_weapon</code>)<a class="headerlink" href="#step-3-write-a-custom-weapon-item_weapon" title="Permanent link">&para;</a></h3>
+<h3 id="step-3-write-a-custom-weapon-and-armor">Step 3 — Write a custom weapon and armor<a class="headerlink" href="#step-3-write-a-custom-weapon-and-armor" title="Permanent link">&para;</a></h3>
 <p>Weapons inherit from <code>item_weapon()</code> (<code>scripts/items_weapons/items_weapons.gml</code>). They provide stat boosts, weapon icons, and character whitelists.</p>
 <p><code>item_register(...)</code> after each constructor tags the item for the engine; every item the engine ships ends with it (<code>scripts/items_consumables/items_consumables.gml</code>), so do the same.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>function item_w_starlight_sword() : item_weapon() constructor {
@@ -2737,71 +2763,127 @@
 <a id="__codelineno-2-25" name="__codelineno-2-25" href="#__codelineno-2-25"></a>    // Character comments when inspecting this weapon in the EQUIP menu
 <a id="__codelineno-2-26" name="__codelineno-2-26" href="#__codelineno-2-26"></a>    reactions = {
 <a id="__codelineno-2-27" name="__codelineno-2-27" href="#__codelineno-2-27"></a>        kris: "Feels perfectly balanced.",
-<a id="__codelineno-2-28" name="__codelineno-2-28" href="#__codelineno-2-28"></a>        susie: "Pfft, too shiny for me.",
-<a id="__codelineno-2-29" name="__codelineno-2-29" href="#__codelineno-2-29"></a>        ralsei: "What a radiant blade!",
-<a id="__codelineno-2-30" name="__codelineno-2-30" href="#__codelineno-2-30"></a>        noelle: "(It glows so brightly...)"
-<a id="__codelineno-2-31" name="__codelineno-2-31" href="#__codelineno-2-31"></a>    };
-<a id="__codelineno-2-32" name="__codelineno-2-32" href="#__codelineno-2-32"></a>
-<a id="__codelineno-2-33" name="__codelineno-2-33" href="#__codelineno-2-33"></a>    // Light World counterpart (e.g. transforms into a shiny gel pen)
-<a id="__codelineno-2-34" name="__codelineno-2-34" href="#__codelineno-2-34"></a>    lw_counterpart = item_w_lw_pencil;
-<a id="__codelineno-2-35" name="__codelineno-2-35" href="#__codelineno-2-35"></a>
-<a id="__codelineno-2-36" name="__codelineno-2-36" href="#__codelineno-2-36"></a>    buy_price = 450;
-<a id="__codelineno-2-37" name="__codelineno-2-37" href="#__codelineno-2-37"></a>    sell_price = 150;
-<a id="__codelineno-2-38" name="__codelineno-2-38" href="#__codelineno-2-38"></a>}
-<a id="__codelineno-2-39" name="__codelineno-2-39" href="#__codelineno-2-39"></a>item_register(item_w_starlight_sword);
+<a id="__codelineno-2-28" name="__codelineno-2-28" href="#__codelineno-2-28"></a>        berto: "I will stick with my staff."
+<a id="__codelineno-2-29" name="__codelineno-2-29" href="#__codelineno-2-29"></a>    };
+<a id="__codelineno-2-30" name="__codelineno-2-30" href="#__codelineno-2-30"></a>
+<a id="__codelineno-2-31" name="__codelineno-2-31" href="#__codelineno-2-31"></a>    // Dark World treasure; keep the existing Light World equipment.
+<a id="__codelineno-2-32" name="__codelineno-2-32" href="#__codelineno-2-32"></a>    lw_counterpart = undefined;
+<a id="__codelineno-2-33" name="__codelineno-2-33" href="#__codelineno-2-33"></a>
+<a id="__codelineno-2-34" name="__codelineno-2-34" href="#__codelineno-2-34"></a>    buy_price = 28; // Reference value; not sold in the cafe
+<a id="__codelineno-2-35" name="__codelineno-2-35" href="#__codelineno-2-35"></a>    sell_price = 7;
+<a id="__codelineno-2-36" name="__codelineno-2-36" href="#__codelineno-2-36"></a>}
+<a id="__codelineno-2-37" name="__codelineno-2-37" href="#__codelineno-2-37"></a>item_register(item_w_starlight_sword);
 </code></pre></div>
 <hr />
 <p>The character has one weapon slot and two armor slots (<code>weapon</code>, <code>armor1</code>, <code>armor2</code>). The EQUIP menu filters allowed weapons using <code>weapon_whitelist</code> (armor uses <code>armor_blacklist</code>) and applies the new gear's stats after removing the previous gear's stats (<code>item_deapply</code> / <code>item_apply</code>, <code>objects/o_ui_menu/Step_0.gml</code>). A +5 attack weapon is not necessarily a +5 increase relative to the currently equipped weapon.</p>
 <p><img alt="Example weapon swap: attack 12 becomes 10 after removing the old +2 bonus and then 15 after applying the new +5 bonus" src="../../images/systems/preview/equipment-swap.svg" /></p>
-<h3 id="step-4-place-a-treasure-chest-in-your-room-o_ow_chest">Step 4 — Place a treasure chest in your room (<code>o_ow_chest</code>)<a class="headerlink" href="#step-4-place-a-treasure-chest-in-your-room-o_ow_chest" title="Permanent link">&para;</a></h3>
+<p><strong>Add an accessory, too.</strong> Armor is allowed for everyone unless their name appears in its blacklist. Append this constructor to the same script. The charm stays in the Dark World inventory unless you explicitly implement a Light World counterpart.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>function item_a_lumen_charm() : item_armor() constructor {
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>    name = ["Lumen Charm"];
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>    desc = ["A little crystal on a golden chain.\nDefense +2, Magic +1.",
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>            "--", "Defensive charm", "Defense +2, Magic +1."];
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>    stats = { attack: 0, defense: 2, magic: 1 };
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>    armor_blacklist = [];
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>    reactions = {
+<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>        kris: "(Warm to the touch.)",
+<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>        berto: "Now I feel a little braver!"
+<a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a>    };
+<a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a>    buy_price = 20;
+<a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a>    sell_price = 7;
+<a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a>}
+<a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a>item_register(item_a_lumen_charm);
+</code></pre></div>
+<p><a href="../../examples/starlight-items.gml">Complete GML for the four items</a> — append these constructors to your existing <code>rpg_items</code>; do not replace the earlier Berto items. Build before placing any chest.</p>
+<h3 id="step-4-import-the-chest-and-place-three-rewards">Step 4 — Import the chest and place three rewards<a class="headerlink" href="#step-4-import-the-chest-and-place-three-rewards" title="Permanent link">&para;</a></h3>
+<p><strong>4A — Make the chest once.</strong></p>
 <ol>
-<li>Open the existing mushroom cave (<code>room_dark_glowcave</code>) in the GameMaker Room Editor.</li>
-<li>Select the <strong><code>Instances</code></strong> layer; keep its existing depth.</li>
-<li>Place a new <strong><code>o_ow_chest</code></strong> at <strong>(60, 180)</strong>, away from both passages and the Sonso instance. Keep the existing cave objects (including any earlier chest in the meeting cave) unchanged.</li>
-<li>In the Inspector, open its <strong>Variable Definitions</strong>:</li>
-<li>Set <strong><code>item_inside</code></strong> to your struct instantiation:
-     <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>new item_star_candy()
-</code></pre></div></li>
-<li>An <code>o_ow_chest</code> holds one item. For anything else (money, a cutscene), set <code>open_override</code> to a function in the Creation Code — it is called instead of the normal opening (<code>objects/o_ow_chest/Create_0.gml</code>).</li>
+<li>Create a new Sprite named <strong><code>spr_starlight_chest</code></strong>. Import <code>spr_starlight_chest_strip2.png</code> from the zip. Import as a horizontal strip (total PNG size 40 × 20, 2 frames), not one wide frame. Use the two 20 × 20 frames in left-to-right order (closed → open), <strong>0 FPS</strong>, <strong>Bottom Centre (10, 20)</strong>. If needed, set the origin coordinates manually.</li>
+<li>Set <strong>Collision Mask → Manual → Rectangle</strong>: left 0, right 19, top 8, bottom 19, matching the base chest's footprint.</li>
+<li>Create an Object <strong><code>o_starlight_chest</code></strong> with Sprite <code>spr_starlight_chest</code> and Parent <strong><code>o_ow_chest</code></strong>. Leave the parent's events intact. The inherited instance variable <code>item_inside</code> defines each chest's contents. Use the same child object in every room.</li>
 </ol>
-<p><img alt="The mushroom cave plan reserves the lower-left position (60, 180) for the new chest." src="../../images/battle-system/preview/sonso-cave-plan.svg" /></p>
-<p><code>o_ow_chest</code> handles everything automatically (<code>objects/o_ow_chest/</code>):
-- Plays the opening sound (<code>snd_locker</code>) and shakes the screen.
-- Adds the item to inventory with <code>item_add()</code> and shows the pickup text.
-- Records the chest as opened (<code>memory_flick(state_group, id, true)</code>, with <code>state_group = "chests_open"</code>) so it stays open when you come back.</p>
-<p><img alt="Chest reward routing: bag, storage, or no space; the default chest records the opened state in every case" src="../../images/systems/preview/chest-inventory-flow.svg" /></p>
-<p>Test with room in the inventory: <code>item_add()</code> sends a consumable to storage if the bag is full. If both are full, the default chest still records itself as opened; a custom chest that guarantees pickup needs its own capacity check before opening. Chest memory survives room visits; save the game to persist it across sessions. If you set <code>open_override</code>, it replaces the default interaction, so you are responsible for the opening animation/state, sound and memory as well as the reward.</p>
-<hr />
-<h3 id="step-5-test-and-verify-checklist">Step 5 — Test and verify checklist<a class="headerlink" href="#step-5-test-and-verify-checklist" title="Permanent link">&para;</a></h3>
-<p>Run your game (<code>F5</code>) and test:</p>
+<p><strong>4B — Place one instance per reward.</strong> Open each existing room and select <strong>Instances</strong>. Set scale 1 × 1. Use the positions below (the origin is at the chest's bottom edge, not its upper-left corner). Open each instance's Variables and enter the corresponding expression for <code>item_inside</code> — not a quoted string.</p>
+<table>
+<thead>
+<tr>
+<th>Existing room</th>
+<th>Position</th>
+<th><code>item_inside</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>room_dark_glowcave</code></td>
+<td>(60, 180)</td>
+<td><code>new item_star_candy()</code></td>
+</tr>
+<tr>
+<td><code>room_dark_crossing</code></td>
+<td>(250, 180)</td>
+<td><code>new item_star_cake()</code></td>
+</tr>
+<tr>
+<td><code>room_dark_gate</code></td>
+<td>(220, 200)</td>
+<td><code>new item_w_starlight_sword()</code></td>
+</tr>
+</tbody>
+</table>
+<p><img alt="The Mushroom Cave: the candy chest is at (60, 180), away from the enemies and save crystal" src="../../images/battle-system/preview/sonso-cave-plan.svg" /></p>
+<p>The candy is accessible before facing Sonso. The cake is beyond the falling-mote lane. The sword is on the eastern side of Forgotten Gate, away from the optional slide, shortcut and return portal. The player must cross the gate partition before reaching it on the normal route.</p>
+<p><img alt="Corridor of Lights: cake chest on the safe side of the hazard lane" src="../../images/systems/preview/crossing-loot.svg" /></p>
+<p><img alt="Forgotten Gate: sword chest beyond the partition, clear of the return portal" src="../../images/systems/preview/gate-loot.svg" /></p>
+<p>If you already placed the candy chest in the previous version of this chapter, reuse that instance: change its object to <code>o_starlight_chest</code> and verify its contents. Do not add a second one on top of it. For testing rewards already opened in an earlier save, use a fresh test save rather than resetting the whole game’s memory.</p>
+<p>Keep the optional original Light Candy chest in <code>room_dark_meeting</code> from Chapter 15. Each chest is a separate instance; do not duplicate a room or change the existing warps.</p>
+<p><code>o_ow_chest</code> automatically plays a sound, changes to frame 1, calls <code>item_add()</code>, displays the pickup text and records the opened state in memory. The parent uses the instance ID to distinguish chests. Saving persists that state across sessions.</p>
+<p><img alt="Default chest reward routing: bag, storage, or no space" src="../../images/systems/preview/chest-inventory-flow.svg" /></p>
+<div class="admonition warning">
+<p class="admonition-title">A full bag and storage</p>
+<p>If neither the bag nor storage has capacity, the default chest still opens and records its opened state. Give yourself space before testing. To make your custom chest safer without changing the engine, add <strong>Other → User Event 0</strong> to <code>o_starlight_chest</code> and paste the guard below. The inherited event still handles normal opening and memory.</p>
+</div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>if image_index == 0 &amp;&amp; is_struct(item_inside) {
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>    var kind = item_get_type(item_inside);
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>    var full = item_get_count(kind) &gt;= item_get_maxcount(kind);
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>    if kind == ITEM_TYPE.CONSUMABLE &amp;&amp; full {
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>        full = item_get_count(ITEM_TYPE.STORAGE) &gt;= item_get_maxcount(ITEM_TYPE.STORAGE);
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>    }
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>    if full {
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>        dialogue_start("* No room for this treasure.");
+<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>        exit;
+<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a>    }
+<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a>}
+<a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a>event_inherited();
+</code></pre></div>
+<h3 id="step-5-test-along-the-route">Step 5 — Test along the route<a class="headerlink" href="#step-5-test-along-the-route" title="Permanent link">&para;</a></h3>
+<p>Run the game (F5), preferably from a save before the mushroom cave. Revisit the rooms through their normal doors.</p>
 <ul>
-<li>[ ] Approaching <code>o_ow_chest</code> and pressing confirm opens the chest and displays the pickup text.</li>
-<li>[ ] Opening the pause menu (<code>[C]</code> / <code>[CTRL]</code>) shows <code>StarCandy</code> in your <strong>ITEMS</strong> tab.</li>
-<li>[ ] With a character below max HP, using the item heals them (up to max HP), removes it from the bag and displays their custom reaction in the Dark World menu. In battle, choose <strong>ITEM</strong>, select the item and its target, and confirm.</li>
-<li>[ ] Opening the chest a second time shows it remains empty and already opened.</li>
-<li>[ ] In the <strong>EQUIP</strong> menu, Kris can equip <code>Starlight Sword</code> and their attack includes the new +5 bonus instead of the previous weapon bonus. (To get the sword without a shop, put <code>new item_w_starlight_sword()</code> in a second chest, or hold <span class="keys"><kbd class="key-tab">Tab</kbd></span> + <span class="keys"><kbd class="key-i">I</kbd></span> for Item Select.)</li>
+<li>[ ] Open the mushroom chest; consume the candy with a character below maximum HP. In battle, use ITEM to select the candy and target.</li>
+<li>[ ] Cross the Corridor of Lights, open the cake chest, and test healing both allies with one cake.</li>
+<li>[ ] Open the partition in Forgotten Gate and find the sword. Equip it on Kris (Berto cannot use it); verify the stats after swapping.</li>
+<li>[ ] Leave and re-enter each room. Open chests remain open and cannot give a second reward.</li>
+<li>[ ] Save and reload. The inventory, equipment and opened chests are preserved.</li>
+<li>[ ] Once Chapter 31 is complete, buy and equip the Lumen Charm on Kris or Berto. Check +2 defense and +1 magic relative to empty armor slots.</li>
 </ul>
 <hr />
 <h2 id="giving-and-managing-items-via-script">Giving and managing items via script<a class="headerlink" href="#giving-and-managing-items-via-script" title="Permanent link">&para;</a></h2>
 <p>You can grant items directly in cutscenes, dialogue scripts, or battle rewards. <code>item_add()</code> returns pickup-message text, not a boolean success flag. The default call already redirects a full consumable bag to storage. If both destinations are full, it returns a no-space message without adding an item. The count below counts occupied item slots rather than the array length; weapons, armor and storage may contain empty slots:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>// Add an item to the player's inventory
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>item_add(new item_star_candy());
-<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>
-<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>// Check if player has inventory space for a consumable
-<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>if item_get_count(ITEM_TYPE.CONSUMABLE) &lt; item_get_maxcount(ITEM_TYPE.CONSUMABLE) {
-<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>    item_add(new item_star_candy());
-<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>} else {
-<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>    if item_get_count(ITEM_TYPE.STORAGE) &lt; item_get_maxcount(ITEM_TYPE.STORAGE) {
-<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>        item_add(new item_star_candy(), ITEM_TYPE.STORAGE);
-<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a>    } else {
-<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a>        dialogue_start("* There is no room for the candy.");
-<a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a>    }
-<a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a>}
-<a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a>
-<a id="__codelineno-4-15" name="__codelineno-4-15" href="#__codelineno-4-15"></a>// Check if party possesses a specific key item
-<a id="__codelineno-4-16" name="__codelineno-4-16" href="#__codelineno-4-16"></a>if item_inventory_contains(item_key_cell_phone) {
-<a id="__codelineno-4-17" name="__codelineno-4-17" href="#__codelineno-4-17"></a>    // Trigger special dialogue
-<a id="__codelineno-4-18" name="__codelineno-4-18" href="#__codelineno-4-18"></a>}
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>// Add an item to the player's inventory
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>item_add(new item_star_candy());
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>// Check if player has inventory space for a consumable
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>if item_get_count(ITEM_TYPE.CONSUMABLE) &lt; item_get_maxcount(ITEM_TYPE.CONSUMABLE) {
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>    item_add(new item_star_candy());
+<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>} else {
+<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a>    if item_get_count(ITEM_TYPE.STORAGE) &lt; item_get_maxcount(ITEM_TYPE.STORAGE) {
+<a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a>        item_add(new item_star_candy(), ITEM_TYPE.STORAGE);
+<a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a>    } else {
+<a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a>        dialogue_start("* There is no room for the candy.");
+<a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a>    }
+<a id="__codelineno-5-13" name="__codelineno-5-13" href="#__codelineno-5-13"></a>}
+<a id="__codelineno-5-14" name="__codelineno-5-14" href="#__codelineno-5-14"></a>
+<a id="__codelineno-5-15" name="__codelineno-5-15" href="#__codelineno-5-15"></a>// Check if party possesses a specific key item
+<a id="__codelineno-5-16" name="__codelineno-5-16" href="#__codelineno-5-16"></a>if item_inventory_contains(item_key_cell_phone) {
+<a id="__codelineno-5-17" name="__codelineno-5-17" href="#__codelineno-5-17"></a>    // Trigger special dialogue
+<a id="__codelineno-5-18" name="__codelineno-5-18" href="#__codelineno-5-18"></a>}
 </code></pre></div>
 <hr />
 <h2 id="magic-spells">Magic spells<a class="headerlink" href="#magic-spells" title="Permanent link">&para;</a></h2>
@@ -2844,11 +2926,11 @@
 </table>
 <div class="admonition success">
 <p class="admonition-title">Checkpoint — Chapter 30</p>
-<p>Open the new chest in the mushroom cave, verify the reward in the menu, test healing from a reduced-HP state, equip the new weapon, and check that a second interaction does not grant a duplicate. Save and reload to test inventory persistence.</p>
+<p>Find all three treasures on the existing cave route, test both healing items, equip the sword and verify that each chest can only be collected once. Save and reload to test inventory persistence.</p>
 <p>Once this passes, <a href="../../getting-started/installation/#saving-your-progress">save a progress checkpoint</a>.</p>
 </div>
 <h2 id="next">Next<a class="headerlink" href="#next" title="Permanent link">&para;</a></h2>
-<p><a href="../shops-and-vendors/">Shops and vendors</a> sells these items in a shop of your own.</p>
+<p><a href="../shops-and-vendors/">Shops and vendors</a> makes the two consumables and Lumen Charm available in a shop of your own.</p>
 
 
 

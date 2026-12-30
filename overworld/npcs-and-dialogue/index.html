@@ -2859,7 +2859,7 @@
 <h2 id="environmental-text-the-prophecy-mural-o_ow_prophecy">Environmental text: the prophecy mural (<code>o_ow_prophecy</code>)<a class="headerlink" href="#environmental-text-the-prophecy-mural-o_ow_prophecy" title="Permanent link">&para;</a></h2>
 <p>Murals and sacred inscriptions use <strong><code>o_ow_prophecy</code></strong>, which draws glowing text over a picture instead of in a dialogue box. It does not wait for the confirm key: it is invisible until the room's lighting is turned on with <code>lighting_on()</code>, usually from a trigger (<code>objects/o_ow_prophecy/Step_0.gml</code>). <a href="../your-first-room/#step-5-the-prophecy-mural">The sanctuary</a> builds one, step by step. It is not part of Grandma’s conversation; you will build it in the final chapter.</p>
 <h2 id="chests-and-other-props">Chests and other props<a class="headerlink" href="#chests-and-other-props" title="Permanent link">&para;</a></h2>
-<p><code>o_ow_chest</code> follows the same recipe: it is an <code>o_ow_interactable</code> that gives an item and remembers it was opened (<a href="../../systems/items-and-equipment/#step-4-place-a-treasure-chest-in-your-room-o_ow_chest">Items and equipment</a> places one). When you need a new kind of prop, the fastest route is:</p>
+<p><code>o_ow_chest</code> follows the same recipe: it is an <code>o_ow_interactable</code> that gives an item and remembers it was opened (<a href="../../systems/items-and-equipment/#step-4-import-the-chest-and-place-three-rewards">Items and equipment</a> places one). When you need a new kind of prop, the fastest route is:</p>
 <ol>
 <li>Create an object, parent it to <strong><code>o_ow_interactable</code></strong>.</li>
 <li><code>event_inherited()</code> first line of Create.</li>

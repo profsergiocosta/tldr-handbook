@@ -2558,7 +2558,7 @@
 <p>The custom items from Chapter 30 compile. Return to Glowing Caves (<code>room_dark_rest</code>) with the lighting from Chapter 21. Keep its existing passages, save crystal, pool and shortcut. Use a separate return marker for the shop.</p>
 </div>
 <p>A shop is a place where players exchange their in-game money (Dark Dollars, D$) for items. Selling exchanges owned items back for money; talking does not normally change money or inventory. A shopkeeper can also be a character who reveals information about the world.</p>
-<p>Before programming a store, distinguish <strong>catalog</strong> (what the store offers), <strong>stock</strong> (how many are left), <strong>inventory</strong> (what the party owns) and <strong>money</strong> (the balance in the active save). Buying a weapon puts it in the weapon inventory; the player still needs to equip it, as in <a href="../items-and-equipment/">Items and equipment</a>.</p>
+<p>Before programming a store, distinguish <strong>catalog</strong> (what the store offers), <strong>stock</strong> (how many are left), <strong>inventory</strong> (what the party owns) and <strong>money</strong> (the balance in the active save). Buying an accessory puts it in the armor inventory; the player still needs to equip it, as in <a href="../items-and-equipment/">Items and equipment</a>.</p>
 <p>tlDR Engine implements two distinct shopping systems:
 1. <strong>Full Dedicated Shop Rooms</strong> (<code>shop_start()</code>) — transitions to the dedicated shop screen (<code>o_shop</code>) with an animated shopkeeper, buy/sell menus, conversation topics, and contextual dialogue reactions.
 2. <strong>Overworld Shops / Vending Machines</strong> (<code>shop_ow_start()</code>) — opens the same shop menu controller as an overlay in the current room, without a room transition. Configure the options to make it a simple vending machine if desired.</p>
@@ -2597,7 +2597,7 @@
 </table>
 <hr />
 <h2 id="tutorial-your-first-shop-in-5-steps">Tutorial: Your first shop in 5 steps<a class="headerlink" href="#tutorial-your-first-shop-in-5-steps" title="Permanent link">&para;</a></h2>
-<p>Let's build a custom vendor — the <strong>Starlight Cafe</strong> — in Glowing Caves, as a Dark World counterpart to the friendly baker from Chapter 24. The engine's built-in shops work with Dark Dollars and the Dark World inventories; the bakery remains a dialogue NPC in the Light World. Reuse the baker artwork for this first shop.</p>
+<p>Let's build a custom vendor — the <strong>Starlight Cafe</strong> — in Glowing Caves, as a Dark World counterpart to the friendly baker from Chapter 24. The engine's built-in shops work with Dark Dollars and the Dark World inventories; the bakery remains a dialogue NPC in the Light World. Reuse the baker artwork for this first shop. Sell the two snacks for 8 and 16 D$, and stock one Lumen Charm for 20 D$. The Starlight Sword remains an exploration reward, not an item sold here. These prices fit the small early battle rewards (Lumo, the patrol and Sonso carry 5, 5 and 12 D$ respectively before battle bonuses). Players who skip fights may need to earn more or sell spare items.</p>
 <hr />
 <h3 id="step-0-create-your-shop-script">Step 0 — Create your shop script<a class="headerlink" href="#step-0-create-your-shop-script" title="Permanent link">&para;</a></h3>
 <ol>
@@ -2618,10 +2618,10 @@
 <a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>    // 3. Items available for purchase
 <a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>    var item1 = new item_star_candy();
 <a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>    var item2 = new item_star_cake();
-<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>    var item3 = new item_w_starlight_sword();
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>    var item3 = new item_a_lumen_charm();
 <a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>
 <a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>    // Set stock limits (infinity by default)
-<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>    item3.shop_in_stock = 1; // Only 1 sword available in stock!
+<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>    item3.shop_in_stock = 1; // One Lumen Charm available!
 <a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>
 <a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>    var shop_catalog = [item1, item2, item3];
 </code></pre></div>
@@ -2675,8 +2675,8 @@
 <p>The comma immediately after <code>shop_option_sell(</code> is intentional: it leaves the first parameter (the array of sell categories) at its default, so the function you supply occupies the second parameter, <code>_talk_gen</code>. Passing the callback as the first argument would replace the categories with a function. You can pass an explicit array instead if you need custom sale categories.</p>
 <p>For a consumable, the engine checks the price and routes a successful purchase to the bag or storage. The returned context controls the vendor's response:</p>
 <p><img alt="The purchase decision branches on money and available consumable bag or storage space, then updates money and stock on success" src="../../images/systems/preview/shop-buy-flow.svg" /></p>
-<p>For example, with 500 D$ and room in the weapon inventory, buying the 450 D$ sword leaves 50 D$, adds one sword to the weapon inventory and reduces the available stock to zero. Selling it for 150 D$ leaves 200 D$; the sale removes the item but does not replenish the store's catalog.</p>
-<p><img alt="Illustrative balance, equipment inventory and shop stock before buying the sword, after buying, and after selling it" src="../../images/systems/preview/shop-transaction.svg" /></p>
+<p>For example, with 25 D$ and room in the armor inventory, buying the 20 D$ charm leaves 5 D$, adds one charm to the armor inventory and reduces the available stock to zero. Selling it unequipped for 7 D$ leaves 12 D$; the sale removes the item but does not replenish the store's catalog.</p>
+<p><img alt="Illustrative balance, equipment inventory and shop stock before buying the charm, after buying, and after selling it" src="../../images/systems/preview/shop-transaction.svg" /></p>
 <div class="admonition warning">
 <p class="admonition-title">Check equipment capacity before testing purchases</p>
 <p>The diagram describes the consumable branch. In the engine revision used by this book, the separate non-consumable branch in <code>scripts/shop_options/shop_options.gml</code> can report <code>NO_SPACE</code> but still attempt <code>item_add()</code>, decrement stock and subtract money when its count check fails. Test weapon and armor purchases with free inventory slots. Before releasing a custom game, correct or guard that branch so an unsuccessful equipment purchase cannot charge the player. The book does not modify the engine itself.</p>
@@ -2749,10 +2749,10 @@
 <p>Run your game (<code>F5</code>) and test your new shop:</p>
 <ul>
 <li>[ ] Interacting with the shopkeeper transitions cleanly to the shop screen with <code>mus_ex_hip_shop</code>.</li>
-<li>[ ] The <strong>BUY</strong> menu displays the 3 items with their respective prices.</li>
-<li>[ ] With 450 D$ or more and a free slot in the shared weapon inventory, buying the sword adds one weapon, deducts 450 D$ and shows SOLD OUT. Closing and reopening this store does not reset its stock.</li>
+<li>[ ] The <strong>BUY</strong> menu displays Star Candy (8 D$), Star Cake (16 D$) and Lumen Charm (20 D$). The sword does not appear in the catalog.</li>
+<li>[ ] With 20 D$ or more and a free slot in the shared armor inventory, buying the charm adds one accessory, deducts 20 D$ and shows SOLD OUT. Closing and reopening this store does not reset its stock. Equip the charm on either ally to check its bonuses; unequip it before selling.</li>
 <li>[ ] Attempting to buy an in-stock item without enough money displays the custom <code>NOT_ENOUGH</code> message without removing money. Test full consumable bag with room in storage, then full bag and storage.</li>
-<li>[ ] The <strong>SELL</strong> menu lists the categories and selling a candy credits 40 D$ and removes it. The TALK menu displays your 3 topics and renders the formatted dialogue.</li>
+<li>[ ] The <strong>SELL</strong> menu lists the categories and selling a candy credits 3 D$ and removes it. The TALK menu displays your 3 topics and renders the formatted dialogue.</li>
 <li>[ ] Selecting <strong>EXIT</strong> returns the party to marker 3 at (200, 150) in Glowing Caves, not the cave entrance or the player marker.</li>
 </ul>
 <hr />

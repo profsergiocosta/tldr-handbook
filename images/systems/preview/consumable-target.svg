@@ -17,9 +17,7 @@
 <rect x="426" y="105" width="286" height="25" rx="4" fill="#f3f6f8" stroke="#d4dce4" stroke-width="1.5"/>
 <text x="436" y="123" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="600" fill="#263238" text-anchor="start">0  ·  &quot;kris&quot;</text>
 <rect x="426" y="134" width="286" height="25" rx="4" fill="#e8f4e8" stroke="#2e7d32" stroke-width="1.5"/>
-<text x="436" y="152" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="600" fill="#263238" text-anchor="start">1  ·  &quot;susie&quot;</text>
-<rect x="426" y="163" width="286" height="25" rx="4" fill="#f3f6f8" stroke="#d4dce4" stroke-width="1.5"/>
-<text x="436" y="181" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="600" fill="#263238" text-anchor="start">2  ·  &quot;ralsei&quot;</text>
+<text x="436" y="152" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="600" fill="#263238" text-anchor="start">1  ·  &quot;berto&quot;</text>
 <path d="M193 204V224H380" fill="none" stroke="#627c92" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
 <path d="M569 204V224H380" fill="none" stroke="#627c92" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
 <path d="M380 224V248" fill="none" stroke="#627c92" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
@@ -28,7 +26,7 @@
 <path d="M380 303V319H200V338" fill="none" stroke="#627c92" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
 <path d="M380 319H560V338" fill="none" stroke="#627c92" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
 <rect x="30" y="340" width="340" height="54" rx="10" fill="#e8f4e8" stroke="#2e7d32" stroke-width="1.5"/>
-<text x="200" y="361" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="700" fill="#2e7d32" text-anchor="middle">party_heal(&quot;susie&quot;, 80, caller)</text>
+<text x="200" y="361" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="700" fill="#2e7d32" text-anchor="middle">party_heal(&quot;berto&quot;, 40, caller)</text>
 <text x="200" y="382" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#47596b" text-anchor="middle">HP is capped at max_hp.</text>
 <rect x="390" y="340" width="340" height="54" rx="10" fill="#fff4ce" stroke="#8a5b14" stroke-width="1.5"/>
 <text x="560" y="361" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="700" fill="#8a5b14" text-anchor="middle">item_delete(0)</text>
