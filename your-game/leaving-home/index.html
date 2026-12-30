@@ -3061,13 +3061,37 @@ the parent's code, so leave them alone.</p>
 types and stops while it waits for you. Talk again: one short line. Walk behind her:
 Kris passes behind her head and stops at the armchair.</p>
 <div class="admonition tip">
-<p class="admonition-title">Two people talking</p>
-<p>Each speaker needs a different <code>link_id</code>. In one text, <code>{link(1)}</code> makes the first
-one talk; <code>{unlink(1)}{link(2)}</code> stops the first and starts the second
-(<code>objects/o_text_typer/Other_10.gml:199-213</code>). Without the <code>unlink</code>, both move their
-mouths together. The <code>{char(...)}</code> tag that
-shows a face in the box is a different thing, for characters with a portrait; see
-<a href="../berto-party-member/#step-5-a-face-and-a-voice">Making Berto a party member</a>, later in this part.</p>
+<p class="admonition-title">Two people talking — choosing a link ID</p>
+<p><code>link_id</code> is a number you choose for a placed NPC. It is <strong>not</strong> the GameMaker
+instance ID, nor does it have to be unique throughout the game. By default,
+the text typer searches the active instances of <code>o_ow_npc</code> (including its
+children) for a matching <code>link_id</code>. Give each linked NPC in the same room
+a different number; you can reuse those numbers in other rooms. If you
+ever use persistent NPCs, make sure their IDs do not conflict with other
+active NPCs.</p>
+<p>For example, in the living room Grandma could have <code>link_id = 1</code> and
+a second NPC could have <code>link_id = 2</code>. In another room, a merchant and
+a guard could use 1 and 2 again. The numbers also do not need to be
+consecutive. A stationary NPC that needs no linked talking animation
+can leave <code>link_id</code> undefined.</p>
+<p>Suppose you had two NPCs in one room, with IDs 1 and 2. Here is a dialogue
+that alternates between their animations (illustration only; no new NPC
+is needed for Grandma's current exercise):</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>cutscene_dialogue([
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>    "{link(1)}* Good morning!",
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>    "{unlink(1)}{link(2)}* Hello!",
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>    "{unlink(2)}{link(1)}* How are you?"
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>])
+</code></pre></div>
+<p>The first box links NPC 1. When the player advances, the second box
+unlinks NPC 1 and links NPC 2; the third switches back. Without the
+<code>unlink</code>, both NPCs can animate together. The link persists between boxes
+in this dialogue, but the typer stops the animation while waiting for the
+player (<code>objects/o_text_typer/Other_10.gml:182-213</code>).</p>
+<p>The <code>{char(...)}</code> tag is different: it selects the portrait and voice of a
+party character, not the NPC on the map. See
+<a href="../berto-party-member/#step-5-a-face-and-a-voice">Making Berto a party member</a>,
+later in this part.</p>
 </div>
 <hr />
 <h2 id="step-6-a-front-door-that-knows-about-grandma">Step 6 — A front door that knows about Grandma<a class="headerlink" href="#step-6-a-front-door-that-knows-about-grandma" title="Permanent link">&para;</a></h2>
@@ -3082,15 +3106,15 @@ belong to the save file and not to any one object.</p>
    door was. The back wall's <code>o_block</code> covers it already.</li>
 <li>
 <p><strong>Instance Creation Code</strong>:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>// room_living_room, o_living_front_door: Instance Creation Code
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>interaction_code = function() {
-<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>    if memory_get("house", "got_key") {
-<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>        dialogue_start("* (You have the key. The bakery is at the end of the street.)")
-<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>    }
-<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>    else {
-<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>        dialogue_start("* (Locked. Grandma keeps the key.)")
-<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>    }
-<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>}
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>// room_living_room, o_living_front_door: Instance Creation Code
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>interaction_code = function() {
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>    if memory_get("house", "got_key") {
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>        dialogue_start("* (You have the key. The bakery is at the end of the street.)")
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>    }
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>    else {
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>        dialogue_start("* (Locked. Grandma keeps the key.)")
+<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>    }
+<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>}
 </code></pre></div>
 </li>
 </ol>

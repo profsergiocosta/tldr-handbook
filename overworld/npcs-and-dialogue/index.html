@@ -2788,7 +2788,7 @@
 </tr>
 <tr>
 <td><code>{link(1)}</code> / <code>{unlink(1)}</code></td>
-<td>connect or disconnect Grandma's talking animation</td>
+<td>connect or disconnect Grandma's talking animation (her <code>link_id</code> is 1)</td>
 </tr>
 <tr>
 <td><code>{choice(a, b)}</code></td>
@@ -2808,6 +2808,9 @@
 </tr>
 </tbody>
 </table>
+<p>Remember that <code>link_id</code> only needs to distinguish the active NPCs in this room.
+You can use 1 again in another room with non-persistent NPCs. See the
+<a href="../../your-game/leaving-home/#her-object">two-speaker example in Chapter 8</a>.</p>
 <p>The acceptance branch already highlights the house key with <code>{col(y)}</code> and restores the previous colour with <code>{reset_col}</code>. The refusal contains a timed pause, <code>{s(10)}</code>. Both are presentation choices, not new game states.</p>
 <p><img alt="Markup tokens set yellow, print a visible line, restore white, wait for confirm and end the dialogue" src="../../images/overworld/preview/dialogue-markup.svg" /></p>
 <p><strong>Optional experiment:</strong> in the acceptance branch, replace only its first dialogue line with this one; keep the remaining lines and the flag:</p>

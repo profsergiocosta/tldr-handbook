@@ -2536,11 +2536,23 @@
 <td>move the box to the top or bottom of the screen</td>
 </tr>
 <tr>
-<td><code>{link(id)}</code> / <code>{unlink(id)}</code></td>
-<td>animate an NPC while this text types</td>
+<td><code>{link(id)}</code></td>
+<td>link an NPC with matching <code>link_id</code> to the talking animation while the text types</td>
+</tr>
+<tr>
+<td><code>{unlink(id)}</code></td>
+<td>remove that NPC from the text's list of talkers</td>
 </tr>
 </tbody>
 </table>
+<p>The ID is a number assigned to the NPC (for example, <code>link_id = 1</code> in its
+Instance Creation Code). It must be unique among active linked NPCs in the
+same room, not across the game: non-persistent NPCs in different rooms may
+reuse it. To change speakers between dialogue boxes, use
+<code>{unlink(1)}{link(2)}</code> before the second speaker's text. See
+<a href="../../your-game/leaving-home/#her-object">Leaving home — Grandma's object</a>
+for the complete example. This is an animation link, not a portrait selector
+or a GameMaker instance ID.</p>
 <h2 id="text-colours">Text colours<a class="headerlink" href="#text-colours" title="Permanent link">&para;</a></h2>
 <p><code>{col(...)}</code> accepts these names (<code>string_to_color</code>, <code>scripts/misc/misc.gml</code>), plus <code>tired_aqua</code>, which the typer handles separately (<code>objects/o_text_typer/Other_10.gml:131</code>):</p>
 <table>
