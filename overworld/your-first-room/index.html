@@ -1653,6 +1653,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#download-the-sanctuary-artwork" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Download the sanctuary artwork
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#step-0-create-the-room-and-layer-stack" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1732,10 +1743,21 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#22-place-collision-blocks" class="md-nav__link">
+  <a href="#22-paint-a-real-foreground" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2.2 Place collision blocks
+        2.2 Paint a real foreground
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-place-collision-blocks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3 Place collision blocks
       
     </span>
   </a>
@@ -2554,6 +2576,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#download-the-sanctuary-artwork" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Download the sanctuary artwork
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#step-0-create-the-room-and-layer-stack" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2633,10 +2666,21 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#22-place-collision-blocks" class="md-nav__link">
+  <a href="#22-paint-a-real-foreground" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2.2 Place collision blocks
+        2.2 Paint a real foreground
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-place-collision-blocks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3 Place collision blocks
       
     </span>
   </a>
@@ -2881,7 +2925,7 @@
 <p class="admonition-title">Before you begin</p>
 <p>This is the optional final workshop (Part 7). Start with the game through Part 6, including the main route to the bakery, Sonso, items and the Dark World vendor. Build this room as an extension, not a new project. Use Glowing Caves' free central bottom passage; leave its existing exits, shortcut, save crystal, lights, pool and vendor in place.</p>
 </div>
-<p>From an empty canvas to a living overworld area, in nine steps. Every step ends with something you can <strong>run and walk through</strong>, bringing together collision, signs, an NPC with memory, a glowing prophecy mural with atmospheric lighting, a two-way passage back to Glowing Caves, and a final camera scene with Berto.</p>
+<p>From an empty canvas to a living overworld area, in nine steps. Every step ends with something you can <strong>run and walk through</strong>, bringing together collision, signs, an NPC with memory, a glowing prophecy compass with atmospheric lighting, a two-way passage back to Glowing Caves, and a final camera scene with Berto.</p>
 <p>This is the final integration exercise in the game you already built. It introduces tile layers and foregrounds, reusing the room and collision concepts from the bedroom. When you want every detail of one of them, the Reference has <a href="../rooms-and-collision/">Rooms and collision</a> and <a href="../tiles-and-tilesets/">Tiles and tilesets</a>. The words <em>layer</em>, <em>Inspector</em>, <em>Variable Definitions</em> and <em>Instance Creation Code</em> are explained in <a href="../../getting-started/gamemaker-basics/#rooms-layers-and-instances">GameMaker in twenty minutes</a>.</p>
 <hr />
 <h2 id="what-we-are-building">What we are building<a class="headerlink" href="#what-we-are-building" title="Permanent link">&para;</a></h2>
@@ -2889,9 +2933,9 @@
 from the save cave (<code>room_dark_rest</code>). Complete the previous chapters before starting here.
 The sanctuary is an optional extension; the main cave route from Part 3 leads to the bakery in Chapter 24, and none of Chapters 22–31 depends on this room.
 Chapter 21 added lighting to Glowing Caves; this workshop teaches a different set of skills in a larger room.</p>
-<p>The party arrives at the bottom of the room. On the left sits an introductory sign; in the middle, a friendly NPC greets the player and remembers if they speak again. Walking toward the altar at the top of the room triggers an atmospheric shift: the room dims with warm golden light, the camera frames the shrine, and a glowing prophecy mural materializes above the wall. Finally, the passage on the right returns to Glowing Caves.</p>
+<p>The party arrives through the eastern passage from Glowing Caves (the bottom player marker is used only when testing the room directly). The sanctuary is an ancient stone hall with gold inlay, turquoise crystals, a ceremonial carpet and a small covered arch. A crystal guardian named <strong>Aster</strong> greets the player and remembers if they speak again. At the northern altar, a celestial compass appears in a blue glow. The same eastern passage returns to Glowing Caves.</p>
 <p><img alt="Sanctuary plan with the world controller, spawn, sign, guide, mural, altar trigger, Berto scene trigger, collision walls and open right-hand exit" src="../../images/overworld/preview/sanctuary-plan.svg" /></p>
-<p>This is one suggested layout. The coordinates in the steps below match the plan; you may move things later.</p>
+<p>This is the finished layout, with the same coordinates used throughout the chapter. Build it step by step. The art is original to <em>Beyond the Door</em> and uses the same 20-pixel grid, violet stone and luminous turquoise of the earlier caves.</p>
 <table>
 <thead>
 <tr>
@@ -2918,17 +2962,17 @@ Chapter 21 added lighting to Glowing Caves; this workshop teaches a different se
 </tr>
 <tr>
 <td>The Sign</td>
-<td><code>o_ow_sign</code></td>
+<td><code>o_sanctuary_sign</code> (parent <code>o_ow_sign</code>)</td>
 <td>Simple dialogue with color formatting</td>
 </tr>
 <tr>
 <td>The Guide NPC</td>
-<td><code>o_ow_npc</code></td>
+<td><code>o_sanctuary_guide</code> (parent <code>o_ow_npc</code>)</td>
 <td>Cutscenes, portraits, and memory flags</td>
 </tr>
 <tr>
 <td>The Prophecy Mural</td>
-<td><code>o_ow_prophecy</code></td>
+<td><code>o_sanctuary_prophecy</code> (parent <code>o_ow_prophecy</code>)</td>
 <td>Surface shaders, animated auras, floating text</td>
 </tr>
 <tr>
@@ -2948,6 +2992,68 @@ Chapter 21 added lighting to Glowing Caves; this workshop teaches a different se
 </tr>
 </tbody>
 </table>
+<h2 id="download-the-sanctuary-artwork">Download the sanctuary artwork<a class="headerlink" href="#download-the-sanctuary-artwork" title="Permanent link">&para;</a></h2>
+<p><img alt="The sanctuary at normal lighting, with Aster, the sign, ceremonial aisle and empty shrine frame." src="../../images/sanctuary/preview/sanctuary-normal.png" /></p>
+<p><img alt="Design preview of the activated shrine: a luminous celestial compass appears in its frame. The actual engine adds its animated aura and prophecy text." src="../../images/sanctuary/preview/sanctuary-revealed.png" /></p>
+<p><a class="md-button md-button--primary" href="../../downloads/sanctuary.zip">Download the sanctuary artwork (.zip)</a></p>
+<p>Import all six new PNGs at their original size. The bottom passage uses the same existing cave artwork as Chapter 21 (included in the download for convenience).</p>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>GameMaker sprite</th>
+<th style="text-align: right;">Frame size</th>
+<th style="text-align: right;">Frames</th>
+<th>Origin</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../../images/sanctuary/spr_sanctuary_tiles.png">Tile atlas</a></td>
+<td><code>spr_sanctuary_tiles</code></td>
+<td style="text-align: right;">160 × 60</td>
+<td style="text-align: right;">1</td>
+<td>Top Left (0, 0)</td>
+</tr>
+<tr>
+<td><a href="../../images/sanctuary/spr_sanctuary_shrine.png">Shrine frame and altar</a></td>
+<td><code>spr_sanctuary_shrine</code></td>
+<td style="text-align: right;">180 × 100</td>
+<td style="text-align: right;">1</td>
+<td>Top Left (0, 0)</td>
+</tr>
+<tr>
+<td><a href="../../images/sanctuary/spr_sanctuary_prophecy.png">Prophecy compass mask</a></td>
+<td><code>spr_sanctuary_prophecy</code></td>
+<td style="text-align: right;">150 × 90</td>
+<td style="text-align: right;">1</td>
+<td>Bottom Centre (75, 90)</td>
+</tr>
+<tr>
+<td><a href="../../images/sanctuary/spr_sanctuary_sign.png">Sign</a></td>
+<td><code>spr_sanctuary_sign</code></td>
+<td style="text-align: right;">20 × 20</td>
+<td style="text-align: right;">1</td>
+<td>Bottom Centre (10, 20)</td>
+</tr>
+<tr>
+<td><a href="../../images/sanctuary/spr_sanctuary_guide.png">Aster</a></td>
+<td><code>spr_sanctuary_guide</code></td>
+<td style="text-align: right;">24 × 40</td>
+<td style="text-align: right;">1</td>
+<td>Bottom Centre (12, 40)</td>
+</tr>
+<tr>
+<td><a href="../../images/sanctuary/spr_face_sanctuary_guide_strip2.png">Aster's expressions</a></td>
+<td><code>spr_face_sanctuary_guide</code></td>
+<td style="text-align: right;">54 × 62</td>
+<td style="text-align: right;">2</td>
+<td>Middle Centre (27, 31)</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="Aster sprite, sign, two dialogue portraits and the separate shrine/compass art, enlarged" src="../../images/sanctuary/preview/sanctuary-props.png" /></p>
+<p>Set all sprites to <strong>0 FPS</strong>. Import the face as a horizontal strip of 108 × 62 pixels (two frames). Set the sign's collision mask to Manual → Rectangle, left 8, right 11, top 10, bottom 19; set Aster's mask to left 5, right 18, top 32, bottom 39. The remaining artwork is not used as a solid object. The shrine is ordinary static art; the separate monochrome compass is the mask for the engine's animated prophecy effect.</p>
 <hr />
 <h2 id="step-0-create-the-room-and-layer-stack">Step 0 — Create the room and layer stack<a class="headerlink" href="#step-0-create-the-room-and-layer-stack" title="Permanent link">&para;</a></h2>
 <ol>
@@ -2956,18 +3062,19 @@ Chapter 21 added lighting to Glowing Caves; this workshop teaches a different se
 <li>Set the grid to <strong>20 × 20 pixels</strong> (Snap: <code>20</code> X, <code>20</code> Y).</li>
 </ol>
 <h3 id="set-up-the-layer-hierarchy">Set up the layer hierarchy<a class="headerlink" href="#set-up-the-layer-hierarchy" title="Permanent link">&para;</a></h3>
-<p>A new room comes with an <code>Instances</code> layer and a <code>Background</code> layer. Add the others with the buttons at the bottom of the layer panel (there is one per layer type: Instances, Tiles, Background), and double-click a layer to rename it. Put them in this order, top to bottom, which is the order the engine's own rooms use:</p>
+<p>A new room comes with an <code>Instances</code> layer and a <code>Background</code> layer. Add the others with the buttons at the bottom of the layer panel (there is one per layer type: Instances, Tiles, Assets, Background), and double-click a layer to rename it. Put them in this order, top to bottom, which is the order the engine's own rooms use:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>Layer Name          Type        Depth      Contents
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>─────────────────────────────────────────────────────────────────────────────
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>t_foreground        Tiles       -4000      Awnings, pillars, canopy over player
 <a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>collisions          Instances       0      o_block (invisible solid walls)
 <a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>decor               Instances     200      Props that do not block
 <a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>Instances           Instances     300      Controllers, player, NPCs, signs, triggers
-<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>t_buildingstop      Tiles         500      Top of walls and roofs
-<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>t_buildings         Tiles         600      Walls and vertical structures
-<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>t_grounddecor       Tiles         700      Carpets, weeds, decorative tiles
-<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>t_ground            Tiles        1000      Walkable floor tiles
-<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>Background          Background   1200      Solid background color (#161224)
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>shrine_art          Assets        400      Shrine frame and altar artwork
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>t_buildingstop      Tiles         500      Top of walls and roofs
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>t_buildings         Tiles         600      Walls and vertical structures
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>t_grounddecor       Tiles         700      Carpets, weeds, decorative tiles
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>t_ground            Tiles        1000      Walkable floor tiles
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>Background          Background   1200      Solid background color (#161224)
 </code></pre></div>
 <p><img alt="Foreground is drawn in front of y-sorted actors; walls and ground are behind them" src="../../images/overworld/preview/room-depth-order.svg" /></p>
 <div class="admonition tip">
@@ -2980,8 +3087,8 @@ Chapter 21 added lighting to Glowing Caves; this workshop teaches a different se
 <h2 id="step-1-the-two-essential-objects">Step 1 — The two essential objects<a class="headerlink" href="#step-1-the-two-essential-objects" title="Permanent link">&para;</a></h2>
 <p>Switch to the <strong><code>Instances</code></strong> layer and place these two objects:</p>
 <ol>
-<li><strong><code>o_dev_world</code></strong>: Drop it anywhere in the room (e.g. at <code>(20, 20)</code>).</li>
-<li>In its <strong>Variables</strong> panel, ensure <code>world</code> is set to <code>WORLD_TYPE.DARK</code> (or <code>WORLD_TYPE.LIGHT</code> if your room is in the Light World).</li>
+<li><strong><code>o_dev_world</code></strong>: Drop it anywhere in the room (at <code>(0, 0)</code>).</li>
+<li>In its <strong>Variables</strong> panel, ensure <code>world</code> is set to <code>WORLD_TYPE.DARK</code>.</li>
 <li><strong><code>o_dev_playermarker</code></strong>: Place it at <code>(320, 380)</code> where the party should spawn.</li>
 </ol>
 <div class="admonition danger">
@@ -2999,23 +3106,127 @@ the permanent connection in Step 7 when it is ready. Test with Berto in your par
 <hr />
 <h2 id="step-2-laying-the-floor-and-solid-walls">Step 2 — Laying the floor and solid walls<a class="headerlink" href="#step-2-laying-the-floor-and-solid-walls" title="Permanent link">&para;</a></h2>
 <h3 id="21-draw-the-floor">2.1 Draw the floor<a class="headerlink" href="#21-draw-the-floor" title="Permanent link">&para;</a></h3>
-<p>Tiles are small 20 × 20 squares cut from a picture called a <strong>tile set</strong>. You paint them onto a Tiles layer like a stamp:</p>
+<p>Tiles are small 20 × 20 squares cut from a picture called a <strong>tile set</strong>. We will use the new original sanctuary atlas, not an example church from the engine.</p>
 <ol>
-<li>Select the <strong><code>t_ground</code></strong> layer (depth <code>1000</code>).</li>
-<li>In the layer's properties, choose its <strong>Tile Set</strong>: <code>tile_ex_church</code> or <code>tile_ex_ow_city</code>. A tile palette with the tile set's squares appears.</li>
-<li>Click a floor tile in the palette, then click and drag in the room to paint with it. Right-click erases.</li>
-<li>For the suggested plan, paint a hall from <code>(120, 160)</code> to <code>(600, 420)</code> (24 × 13 tiles), plus a right-hand corridor from <code>(600, 240)</code> to <code>(640, 300)</code>. The coordinate pairs are the top-left and exclusive bottom-right corners.</li>
+<li>In the Asset Browser, <strong>Create → Tile Set</strong>, name it <strong><code>tile_sanctuary</code></strong>.</li>
+<li>In the Tile Set Editor, select <code>spr_sanctuary_tiles</code> as the sprite. Set <strong>Tile Width = 20</strong>, <strong>Tile Height = 20</strong>, <strong>Horizontal/Vertical Offset = 0</strong>, <strong>Horizontal/Vertical Separation = 0</strong>. The atlas is 8 columns × 3 rows; tile 0 is blank (the eraser); cells 20–23 are unused. Do not resize the sprite.</li>
+<li>Select <code>tile_sanctuary</code> as the <strong>Tile Set</strong> for all five Tiles layers. Each layer has its own tilemap; they share the same atlas.</li>
 </ol>
-<p>GameMaker also has fill and rectangle tools for tiles; the brush is enough here. If the panels are not where I describe them in your GameMaker version, look for the tile palette in the room editor's window list.</p>
+<p><img alt="Numbered tile palette; indices run left to right, top to bottom, from the blank tile 0" src="../../images/sanctuary/preview/sanctuary-tile-key.png" /></p>
+<ol>
+<li>On <strong><code>t_ground</code></strong>, fill the hall from (120, 160) to (600, 420) with tile 1 (24 × 13 tiles), plus the corridor from (600, 240) to (640, 300) (2 × 3 tiles). Scatter a few tile 2 variants if desired. In these instructions the second coordinate of each rectangle is exclusive.</li>
+<li>Paint the other layers using the following placement key. Choose the rectangle or brush tool. The fully decorated preview above is a reference, not a second sprite to import.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Layer</th>
+<th style="text-align: right;">Tile</th>
+<th>Placement (exclusive end for rectangles)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>t_grounddecor</td>
+<td style="text-align: right;">4, 3, 3, 5</td>
+<td>Four adjacent columns x = 280, 300, 320, 340; y = 180–399</td>
+</tr>
+<tr>
+<td>t_grounddecor</td>
+<td style="text-align: right;">6</td>
+<td>Carpet caps: four tiles across x = 280–359 at y = 160 and y = 400</td>
+</tr>
+<tr>
+<td>t_grounddecor</td>
+<td style="text-align: right;">19</td>
+<td>Four floor medallions: (240, 240), (400, 240), (240, 340), (400, 340)</td>
+</tr>
+<tr>
+<td>t_grounddecor</td>
+<td style="text-align: right;">18</td>
+<td>Threshold: (600, 260) and (620, 260)</td>
+</tr>
+<tr>
+<td>t_buildings</td>
+<td style="text-align: right;">7</td>
+<td>North masonry: (100, 80) to (620, 140)</td>
+</tr>
+<tr>
+<td>t_buildings</td>
+<td style="text-align: right;">9</td>
+<td>North base: (100, 140) to (620, 160)</td>
+</tr>
+<tr>
+<td>t_buildings</td>
+<td style="text-align: right;">12</td>
+<td>Crystal wall plaques: (140, 100), (180, 100), (460, 100), (500, 100), (540, 100)</td>
+</tr>
+<tr>
+<td>t_buildings</td>
+<td style="text-align: right;">10</td>
+<td>Left wall: (100, 160) to (120, 420); right wall: (600, 160) to (620, 240) and (600, 300) to (620, 420)</td>
+</tr>
+<tr>
+<td>t_buildings</td>
+<td style="text-align: right;">11</td>
+<td>South wall: (100, 420) to (620, 440)</td>
+</tr>
+<tr>
+<td>t_buildingstop</td>
+<td style="text-align: right;">8</td>
+<td>North wall cap: (100, 60) to (620, 80)</td>
+</tr>
+</tbody>
+</table>
+<p>On <strong><code>shrine_art</code></strong> (Asset Layer, below Instances), drag <code>spr_sanctuary_shrine</code> into the room at <strong>(230, 60)</strong>, scale 1 × 1. It covers part of the north wall and ends exactly where the floor begins at y = 160. The separate glowing compass will be added in Step 5.</p>
+<h3 id="22-paint-a-real-foreground">2.2 Paint a real foreground<a class="headerlink" href="#22-paint-a-real-foreground" title="Permanent link">&para;</a></h3>
+<p>The small arch in the western aisle demonstrates why we keep <code>t_foreground</code> in front of the characters. Use these exact positions:</p>
+<table>
+<thead>
+<tr>
+<th>Layer</th>
+<th style="text-align: right;">Tile</th>
+<th>Position</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>t_buildings</td>
+<td style="text-align: right;">16</td>
+<td>(140, 280), (200, 280)</td>
+</tr>
+<tr>
+<td>t_buildings</td>
+<td style="text-align: right;">17</td>
+<td>(140, 300), (200, 300)</td>
+</tr>
+<tr>
+<td>t_foreground</td>
+<td style="text-align: right;">13</td>
+<td>(140, 260)</td>
+</tr>
+<tr>
+<td>t_foreground</td>
+<td style="text-align: right;">14</td>
+<td>(160, 260), (180, 260)</td>
+</tr>
+<tr>
+<td>t_foreground</td>
+<td style="text-align: right;">15</td>
+<td>(200, 260)</td>
+</tr>
+</tbody>
+</table>
+<p>The bridge is overhead; the centre (x = 160–199) remains walkable. Give only the two stone feet collision blocks in Step 2.3. Keep the thin arch at depth -4000; walking below it should briefly draw the bridge in front of the character sprite.</p>
 <div class="admonition warning">
 <p class="admonition-title">Painting a wall does not make a wall</p>
 <p>Tiles are only pictures. What stops the player is the <code>o_block</code> you place in the next part, never a tile (<a href="../tiles-and-tilesets/#building-a-room">Tiles and tilesets</a> explains why the two are kept apart).</p>
 </div>
-<h3 id="22-place-collision-blocks">2.2 Place collision blocks<a class="headerlink" href="#22-place-collision-blocks" title="Permanent link">&para;</a></h3>
+<h3 id="23-place-collision-blocks">2.3 Place collision blocks<a class="headerlink" href="#23-place-collision-blocks" title="Permanent link">&para;</a></h3>
 <p>Switch to the <strong><code>collisions</code></strong> layer (depth <code>0</code>):</p>
 <ol>
 <li>Drag <strong><code>o_block</code></strong> from the Asset Browser to the room.</li>
-<li>Stretch the instances along the boundaries of the hall, leaving a gap for the right-hand exit (y = 240 to 299). Use the five rectangles below for the suggested plan. Each <code>o_block</code> starts with a 20 × 20 mask and a top-left origin.</li>
+<li>Stretch the instances along the boundaries of the hall, leaving a gap for the right-hand exit (y = 240 to 299). Use the five boundary rectangles and two arch feet below for the suggested plan. Each <code>o_block</code> starts with a 20 × 20 mask and a top-left origin.</li>
 <li>If your room has diagonal corners, place <strong><code>o_block_diag</code></strong> and rotate or flip them to match the slope.</li>
 </ol>
 <table>
@@ -3052,20 +3263,30 @@ the permanent connection in Step 7 when it is ready. Test with Berto in your par
 <td>(600, 300)</td>
 <td>1 × 6</td>
 </tr>
+<tr>
+<td>Left arch foot</td>
+<td>(140, 300)</td>
+<td>1 × 1</td>
+</tr>
+<tr>
+<td>Right arch foot</td>
+<td>(200, 300)</td>
+<td>1 × 1</td>
+</tr>
 </tbody>
 </table>
 <p>The gap is 60 pixels tall. Do not place a collision block across it: the warp in
 Step 7 will occupy the last 20 pixels of walkable floor immediately before the gap.</p>
-<p><strong>Test:</strong> Run the game. Walk directly into the walls and push diagonally against them. The party should slide along the edges without getting stuck or clipping outside.</p>
+<p><strong>Test:</strong> Run the game. Walk directly into the walls and push diagonally against them. The party should slide along the edges without getting stuck or clipping outside. Walk between the two arch feet and verify the bridge draws in front of the party. The open eastern corridor is not connected until Step 7; avoid walking off the right edge while testing the unfinished room.</p>
 <hr />
 <h2 id="step-3-a-readable-sign">Step 3 — A readable sign<a class="headerlink" href="#step-3-a-readable-sign" title="Permanent link">&para;</a></h2>
 <p>Place a sign near the entrance so the player has something to inspect.</p>
 <ol>
-<li>Select the <strong><code>Instances</code></strong> layer (depth <code>300</code>).</li>
-<li>Drag <strong><code>o_ow_sign</code></strong> into the room at <code>(220, 360)</code>.</li>
+<li>Create <strong><code>o_sanctuary_sign</code></strong>, set Parent <strong><code>o_ow_sign</code></strong>, Sprite <strong><code>spr_sanctuary_sign</code></strong>. Give it no new events.</li>
+<li>On <strong><code>Instances</code></strong>, place the new sign at <strong>(220, 360)</strong>.</li>
 <li>Open its <strong>Instance Creation Code</strong> and enter:</li>
 </ol>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>text = "{col(y)}* Sanctuary of the Ancients.{br}{resetx}* Seekers of the prophecy may proceed north.{col(w)}{p}{e}"
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>text = "{col(y)}* Sanctuary of the Star Compass.{br}{resetx}* Follow the golden path to the shrine.{col(w)}{p}{e}"
 </code></pre></div>
 <h3 id="how-the-markup-works">How the markup works:<a class="headerlink" href="#how-the-markup-works" title="Permanent link">&para;</a></h3>
 <ul>
@@ -3078,29 +3299,36 @@ Step 7 will occupy the last 20 pixels of walkable floor immediately before the g
 <p><strong>Test:</strong> Approach the sign from below, face it, and press confirm (<span class="keys"><kbd class="key-z">Z</kbd></span> / <span class="keys"><kbd class="key-enter">Enter</kbd></span>). The text typer opens, renders the text, and closes on confirm.</p>
 <hr />
 <h2 id="step-4-a-guide-npc-with-memory-and-portrait">Step 4 — A guide NPC with memory and portrait<a class="headerlink" href="#step-4-a-guide-npc-with-memory-and-portrait" title="Permanent link">&para;</a></h2>
-<p>Let us add a friendly guide NPC who gives directions and remembers when you speak to them again.</p>
+<p>Let us add Aster, an original crystal guardian who gives directions and remembers when you speak to them again.</p>
+<p>First, register the new dialogue portrait. Append this to the existing <code>rpg_party</code> script without removing Berto’s constructor:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>function typer_char_aster() : typer_char() constructor {
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>    name = "aster";
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>    face_sprite = spr_face_sanctuary_guide;
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>    voice = snd_text;
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>}
+</code></pre></div>
+<p>In <strong><code>o_world</code> → Game Start</strong>, below <code>new typer_char_berto().__initialize()</code>, add <code>new typer_char_aster().__initialize();</code> once. The two portrait frames are 0 (neutral) and 1 (smiling).</p>
 <ol>
 <li>Create an object named <strong><code>o_sanctuary_guide</code></strong> with Parent <strong><code>o_ow_npc</code></strong>. Set
-   its Sprite in the <strong>Object Editor</strong> to <code>spr_ralsei_down</code> (or any appropriate NPC
-   sprite you have available). Give it no custom events; its parent supplies the behaviour.</li>
+   its Sprite in the <strong>Object Editor</strong> to <strong><code>spr_sanctuary_guide</code></strong>. Give it no custom events; its parent supplies the behaviour.</li>
 <li>On the <strong><code>Instances</code></strong> layer, place the new object at <code>(400, 320)</code>.</li>
 <li>Open its <strong>Instance Creation Code</strong> and paste:</li>
 </ol>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>interaction_code = function() {
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>    cutscene_create()
-<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>
-<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>    if memory_get("sanctuary", "guide_met") {
-<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>        cutscene_dialogue("{char(ralsei, 2)}* The prophecy is just ahead of you, Kris.{p}{e}")
-<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>    } else {
-<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>        cutscene_dialogue(
-<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>            "{char(ralsei, 0)}* Welcome to the inner sanctuary!{br}{resetx}"
-<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>          + "* Walk up to the altar to view the sacred mural.{p}{e}"
-<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>        )
-<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>        cutscene_func(memory_set, ["sanctuary", "guide_met", true])
-<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>    }
-<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>
-<a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a>    cutscene_play()
-<a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a>}
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>interaction_code = function() {
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>    cutscene_create()
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>    if memory_get("sanctuary", "guide_met") {
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>        cutscene_dialogue("{char(aster, 1)}* The compass still shines. Take your time.{p}{e}")
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>    } else {
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>        cutscene_dialogue(
+<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>            "{char(aster, 0)}* Welcome, travellers.{br}{resetx}"
+<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>          + "* The old compass wakes when you follow the golden path.{p}{e}"
+<a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a>        )
+<a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a>        cutscene_func(memory_set, ["sanctuary", "guide_met", true])
+<a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a>    }
+<a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a>
+<a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a>    cutscene_play()
+<a id="__codelineno-3-15" name="__codelineno-3-15" href="#__codelineno-3-15"></a>}
 </code></pre></div>
 <h3 id="why-this-works">Why this works:<a class="headerlink" href="#why-this-works" title="Permanent link">&para;</a></h3>
 <ul>
@@ -3111,15 +3339,17 @@ Step 7 will occupy the last 20 pixels of walkable floor immediately before the g
 <p><strong>Test:</strong> Talk to the NPC. On the first interaction, they give the welcome speech. Talk to them a second time, and they give the shorter follow-up line.</p>
 <hr />
 <h2 id="step-5-the-prophecy-mural">Step 5 — The prophecy mural<a class="headerlink" href="#step-5-the-prophecy-mural" title="Permanent link">&para;</a></h2>
-<p>Now we create the visual centerpiece: an ancient mural embedded into the north wall.</p>
+<p>The frame and altar are already visible on <code>shrine_art</code>. Now place the <strong>separate</strong> glowing artwork, not another copy of the frame.</p>
 <ol>
-<li>On the <strong><code>Instances</code></strong> layer, drag an <strong><code>o_ow_prophecy</code></strong> to the top center wall at <code>(320, 160)</code>.</li>
-<li>In the instance's <strong>Variables</strong> panel (or Creation Code), set:</li>
-<li><code>prophecy_text</code>:
-     <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>THREE HEROES APPEAR AT WORLDS' END.\nTO SEAL THE FOUNTAINS AND ASCEND.
-</code></pre></div></li>
-<li><code>sprite_index</code>: <code>spr_ow_prophecy_heroes</code> (or <code>spr_ex_ow_prophecy_main2</code>).</li>
+<li>Create an object <strong><code>o_sanctuary_prophecy</code></strong>, Parent <strong><code>o_ow_prophecy</code></strong>, Sprite <strong><code>spr_sanctuary_prophecy</code></strong>. No new events are needed.</li>
+<li>On <strong>Instances</strong>, place it at <strong>(320, 160)</strong>, scale 1 × 1. The sprite's Bottom Centre origin places the 150 × 90 mask inside the shrine frame. Enter the exact coordinates in the Inspector.</li>
+<li>In that instance's <strong>Creation Code</strong>, set the original inscription (two short lines) and the initial alpha:</li>
 </ol>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>sprite_index = spr_sanctuary_prophecy;
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>prophecy_text = "WHEN THE ROAD IS LOST,\nFOLLOW THE STAR WITHIN.";
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>image_alpha = 0;
+</code></pre></div>
+<p>The engine's parent object generates the blue shimmering image and text from the mask. The static gold frame stays visible normally; only the magical content appears when lighting turns on.</p>
 <div class="admonition info">
 <p class="admonition-title">Why the mural is invisible right now</p>
 <p>If you run the game immediately, the prophecy will appear invisible or black. That is expected! In <code>o_ow_prophecy/Step_0.gml</code>, the object sets its <code>image_alpha</code> equal to <code>o_eff_lighting_controller.lighting_alpha</code>. In normal room lighting, <code>lighting_alpha</code> is <code>0</code>. It only fades into view when the room's lighting is turned on.</p>
@@ -3132,39 +3362,41 @@ Step 7 will occupy the last 20 pixels of walkable floor immediately before the g
 <li><strong>Stretch the trigger</strong> across the entire walkway (e.g. set <code>scaleX = 7.0</code> and <code>scaleY = 2.0</code> in the inspector, making it 140 × 40 px).</li>
 <li>Open the trigger's <strong>Instance Creation Code</strong> and paste:</li>
 </ol>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>trigger_code = function() {
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>    // Lock vertical camera follow and pan up to frame the mural
-<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>    o_camera.follow_y = false
-<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>    camera_pan(undefined, y - 34, 40, "sine_out", true)
-<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>
-<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>    // Turn on the mystic golden lighting
-<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>    lighting_on(0xFFD042, 0xFF392A)
-<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>}
-<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>
-<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a>trigger_exit_code = function() {
-<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a>    // Turn off lighting (smooth automatic fade out)
-<a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a>    lighting_off()
-<a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a>
-<a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a>    // Restore camera tracking to the party leader
-<a id="__codelineno-4-15" name="__codelineno-4-15" href="#__codelineno-4-15"></a>    o_camera.follow_y = true
-<a id="__codelineno-4-16" name="__codelineno-4-16" href="#__codelineno-4-16"></a>    camera_unpan(get_leader(), 40, "cubic_out")
-<a id="__codelineno-4-17" name="__codelineno-4-17" href="#__codelineno-4-17"></a>
-<a id="__codelineno-4-18" name="__codelineno-4-18" href="#__codelineno-4-18"></a>    // Allow re-activation when the player steps back in
-<a id="__codelineno-4-19" name="__codelineno-4-19" href="#__codelineno-4-19"></a>    triggered = false
-<a id="__codelineno-4-20" name="__codelineno-4-20" href="#__codelineno-4-20"></a>}
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>trigger_code = function() {
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>    // Lock both axes and centre the view on the shrine.
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>    o_camera.follow_x = false;
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>    o_camera.follow_y = false;
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>    camera_pan(320, 146, 40, "sine_out", true);
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>
+<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>    // Blue highlights and a muted violet room tint.
+<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a>    lighting_on(make_color_rgb(66, 208, 255), make_color_rgb(104, 94, 143));
+<a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a>}
+<a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a>
+<a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a>trigger_exit_code = function() {
+<a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a>    // Turn off lighting (smooth automatic fade out)
+<a id="__codelineno-5-13" name="__codelineno-5-13" href="#__codelineno-5-13"></a>    lighting_off()
+<a id="__codelineno-5-14" name="__codelineno-5-14" href="#__codelineno-5-14"></a>
+<a id="__codelineno-5-15" name="__codelineno-5-15" href="#__codelineno-5-15"></a>    // Restore camera tracking to the party leader
+<a id="__codelineno-5-16" name="__codelineno-5-16" href="#__codelineno-5-16"></a>    o_camera.follow_x = true;
+<a id="__codelineno-5-17" name="__codelineno-5-17" href="#__codelineno-5-17"></a>    o_camera.follow_y = true;
+<a id="__codelineno-5-18" name="__codelineno-5-18" href="#__codelineno-5-18"></a>    camera_unpan(get_leader(), 40, "cubic_out")
+<a id="__codelineno-5-19" name="__codelineno-5-19" href="#__codelineno-5-19"></a>
+<a id="__codelineno-5-20" name="__codelineno-5-20" href="#__codelineno-5-20"></a>    // Allow re-activation when the player steps back in
+<a id="__codelineno-5-21" name="__codelineno-5-21" href="#__codelineno-5-21"></a>    triggered = false
+<a id="__codelineno-5-22" name="__codelineno-5-22" href="#__codelineno-5-22"></a>}
 </code></pre></div>
 <h3 id="the-result">The result:<a class="headerlink" href="#the-result" title="Permanent link">&para;</a></h3>
 <ul>
 <li>When the player steps into the trigger area:</li>
-<li><code>lighting_on(0xFFD042, 0xFF392A)</code> ramps up <code>lighting_alpha</code> from 0 to 1.</li>
-<li>The room darkens into a golden glow, and the mural smoothly fades in with a shimmering animated aura and glowing text.</li>
+<li><code>lighting_on()</code> ramps up <code>lighting_alpha</code> from 0 to 1.</li>
+<li>The room darkens into a blue-violet glow, and the mural smoothly fades in with a shimmering animated aura and glowing text.</li>
 <li>The camera pans upward to frame the full artwork.</li>
 <li>When the player steps backward out of the trigger:</li>
 <li><code>lighting_off()</code> fades <code>lighting_alpha</code> back to 0 (mural vanishes).</li>
 <li><code>camera_unpan()</code> returns focus to the leader.</li>
 <li><code>triggered = false</code> re-arms the trigger for future visits.</li>
 </ul>
-<p><strong>Test:</strong> Walk up to the mural. Watch the room dim, the camera tilt, and the text shimmer into view. Step backward and watch the sanctuary return to normal.</p>
+<p><strong>Test:</strong> Walk up to the mural. Watch the room dim, the camera pan, and the text shimmer into view. Step backward and watch the sanctuary return to normal.</p>
 <h3 id="three-things-about-triggers">Three things about triggers<a class="headerlink" href="#three-things-about-triggers" title="Permanent link">&para;</a></h3>
 <p>Almost every "my trigger does nothing" comes from one of these, not from the code:</p>
 <ol>
@@ -3279,7 +3511,7 @@ own room's marker. The party should arrive clear of the return warp.</p>
 <h3 id="option-b-doorway-with-opening-closing-sound-effects">Option B: Doorway with opening &amp; closing sound effects<a class="headerlink" href="#option-b-doorway-with-opening-closing-sound-effects" title="Permanent link">&para;</a></h3>
 <p>If you want a physical door <em>instead of</em> the open passage, keep the coordinates, rooms and markers in Option A and change the presentation:</p>
 <ol>
-<li><strong>Draw the door:</strong> Place your door tile on <code>t_buildings</code> or place a door prop sprite on <code>decor</code>.</li>
+<li><strong>Draw the door:</strong> Place your own door tile on <code>t_buildings</code> or place a door prop sprite on the <code>shrine_art</code> Asset Layer. The supplied layout uses an open corridor instead.</li>
 <li><strong>Place the warp trigger:</strong> Place an <strong><code>o_trigger_warp</code></strong> right at the threshold of the door.</li>
 <li><strong>Keep each trigger's scale:</strong> Use the scale in Option A for each room so it covers the passage.</li>
 <li><strong>Configure Variables in the Inspector:</strong></li>
@@ -3309,48 +3541,48 @@ own room's marker. The party should arrive clear of the return warp.</p>
 </div>
 <hr />
 <h2 id="step-8-a-final-cutscene-with-berto">Step 8 — A final cutscene with Berto<a class="headerlink" href="#step-8-a-final-cutscene-with-berto" title="Permanent link">&para;</a></h2>
-<p>With the sanctuary connected and Berto already in the party, put one <code>o_trigger</code> on Instances at (280, 360), scale 2 × 1. This is independent of the recruitment scene; the existing Berto is already an actor, and the story party does not change. Use a memory key for an event that does not change party membership. The room is large enough to pan the camera towards the northern shrine and then return to Kris. Select this trigger and place the following in its <strong>Instance Creation Code</strong>. If Berto has been chosen as the leader in a custom project, test with Kris as leader instead; the scene moves Berto independently.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>if memory_get("cutscenes", "sanctuary_berto_scene") {
-<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>    instance_destroy();
-<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>    exit;
-<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>}
-<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>
-<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>trigger_code = function() {
-<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>    var berto = party_get_inst("berto");
-<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a>    if !instance_exists(berto) {
-<a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a>        triggered = false;
-<a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a>        return;
-<a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a>    }
-<a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a>
-<a id="__codelineno-5-13" name="__codelineno-5-13" href="#__codelineno-5-13"></a>    var leader = get_leader();
-<a id="__codelineno-5-14" name="__codelineno-5-14" href="#__codelineno-5-14"></a>    cutscene_create();
-<a id="__codelineno-5-15" name="__codelineno-5-15" href="#__codelineno-5-15"></a>    cutscene_player_canmove(false);
-<a id="__codelineno-5-16" name="__codelineno-5-16" href="#__codelineno-5-16"></a>    cutscene_party_follow(false);
-<a id="__codelineno-5-17" name="__codelineno-5-17" href="#__codelineno-5-17"></a>
-<a id="__codelineno-5-18" name="__codelineno-5-18" href="#__codelineno-5-18"></a>    cutscene_audio_play(snd_exclamation);
-<a id="__codelineno-5-19" name="__codelineno-5-19" href="#__codelineno-5-19"></a>    cutscene_actor_move(berto,
-<a id="__codelineno-5-20" name="__codelineno-5-20" href="#__codelineno-5-20"></a>        new actor_movement(leader.x + 60, leader.y, 20,,, DIR.RIGHT));
-<a id="__codelineno-5-21" name="__codelineno-5-21" href="#__codelineno-5-21"></a>    cutscene_sleep(10);
-<a id="__codelineno-5-22" name="__codelineno-5-22" href="#__codelineno-5-22"></a>    cutscene_set_variable(berto, "dir", DIR.LEFT);
-<a id="__codelineno-5-23" name="__codelineno-5-23" href="#__codelineno-5-23"></a>    cutscene_dialogue([
-<a id="__codelineno-5-24" name="__codelineno-5-24" href="#__codelineno-5-24"></a>        "{char(berto, 0)}* Did you hear that, Kris?",
-<a id="__codelineno-5-25" name="__codelineno-5-25" href="#__codelineno-5-25"></a>        "{char(berto, 1)}* The crystals sound like music up here!"
-<a id="__codelineno-5-26" name="__codelineno-5-26" href="#__codelineno-5-26"></a>    ]);
-<a id="__codelineno-5-27" name="__codelineno-5-27" href="#__codelineno-5-27"></a>
-<a id="__codelineno-5-28" name="__codelineno-5-28" href="#__codelineno-5-28"></a>    // Frame the northern shrine, then return to the leader.
-<a id="__codelineno-5-29" name="__codelineno-5-29" href="#__codelineno-5-29"></a>    cutscene_set_variable(o_camera, "target", noone);
-<a id="__codelineno-5-30" name="__codelineno-5-30" href="#__codelineno-5-30"></a>    cutscene_camera_pan(320, 160, 30, true, "sine_out");
-<a id="__codelineno-5-31" name="__codelineno-5-31" href="#__codelineno-5-31"></a>    cutscene_sleep(15);
-<a id="__codelineno-5-32" name="__codelineno-5-32" href="#__codelineno-5-32"></a>    cutscene_camera_pan(leader.x, leader.y, 30, true, "sine_in_out");
-<a id="__codelineno-5-33" name="__codelineno-5-33" href="#__codelineno-5-33"></a>    cutscene_set_variable(o_camera, "target", leader);
-<a id="__codelineno-5-34" name="__codelineno-5-34" href="#__codelineno-5-34"></a>
-<a id="__codelineno-5-35" name="__codelineno-5-35" href="#__codelineno-5-35"></a>    cutscene_party_follow(true);
-<a id="__codelineno-5-36" name="__codelineno-5-36" href="#__codelineno-5-36"></a>    cutscene_party_interpolate();
-<a id="__codelineno-5-37" name="__codelineno-5-37" href="#__codelineno-5-37"></a>    cutscene_func(memory_set, ["cutscenes", "sanctuary_berto_scene", true]);
-<a id="__codelineno-5-38" name="__codelineno-5-38" href="#__codelineno-5-38"></a>    cutscene_player_canmove(true);
-<a id="__codelineno-5-39" name="__codelineno-5-39" href="#__codelineno-5-39"></a>    cutscene_func(instance_destroy, [id]);
-<a id="__codelineno-5-40" name="__codelineno-5-40" href="#__codelineno-5-40"></a>    cutscene_play();
-<a id="__codelineno-5-41" name="__codelineno-5-41" href="#__codelineno-5-41"></a>};
+<p>With the sanctuary connected and Berto already in the party, put one <code>o_trigger</code> on Instances at (280, 360), scale 2 × 1. This is independent of the recruitment scene; the existing Berto is already an actor, and the story party does not change. Use a memory key for an event that does not change party membership. The room is large enough to pan the camera towards the northern shrine and then return to Kris. The trigger lies on the ceremonial aisle near the southern end; after entering through the eastern passage, walk toward that area to see the scene. Select this trigger and place the following in its <strong>Instance Creation Code</strong>. If Berto has been chosen as the leader in a custom project, test with Kris as leader instead; the scene moves Berto independently.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>if memory_get("cutscenes", "sanctuary_berto_scene") {
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>    instance_destroy();
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>    exit;
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>}
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>trigger_code = function() {
+<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>    var berto = party_get_inst("berto");
+<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>    if !instance_exists(berto) {
+<a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a>        triggered = false;
+<a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a>        return;
+<a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a>    }
+<a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a>
+<a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a>    var leader = get_leader();
+<a id="__codelineno-6-14" name="__codelineno-6-14" href="#__codelineno-6-14"></a>    cutscene_create();
+<a id="__codelineno-6-15" name="__codelineno-6-15" href="#__codelineno-6-15"></a>    cutscene_player_canmove(false);
+<a id="__codelineno-6-16" name="__codelineno-6-16" href="#__codelineno-6-16"></a>    cutscene_party_follow(false);
+<a id="__codelineno-6-17" name="__codelineno-6-17" href="#__codelineno-6-17"></a>
+<a id="__codelineno-6-18" name="__codelineno-6-18" href="#__codelineno-6-18"></a>    cutscene_audio_play(snd_exclamation);
+<a id="__codelineno-6-19" name="__codelineno-6-19" href="#__codelineno-6-19"></a>    cutscene_actor_move(berto,
+<a id="__codelineno-6-20" name="__codelineno-6-20" href="#__codelineno-6-20"></a>        new actor_movement(leader.x + 60, leader.y, 20,,, DIR.RIGHT));
+<a id="__codelineno-6-21" name="__codelineno-6-21" href="#__codelineno-6-21"></a>    cutscene_sleep(10);
+<a id="__codelineno-6-22" name="__codelineno-6-22" href="#__codelineno-6-22"></a>    cutscene_set_variable(berto, "dir", DIR.LEFT);
+<a id="__codelineno-6-23" name="__codelineno-6-23" href="#__codelineno-6-23"></a>    cutscene_dialogue([
+<a id="__codelineno-6-24" name="__codelineno-6-24" href="#__codelineno-6-24"></a>        "{char(berto, 0)}* Did you hear that, Kris?",
+<a id="__codelineno-6-25" name="__codelineno-6-25" href="#__codelineno-6-25"></a>        "{char(berto, 1)}* The crystals sound like music up here!"
+<a id="__codelineno-6-26" name="__codelineno-6-26" href="#__codelineno-6-26"></a>    ]);
+<a id="__codelineno-6-27" name="__codelineno-6-27" href="#__codelineno-6-27"></a>
+<a id="__codelineno-6-28" name="__codelineno-6-28" href="#__codelineno-6-28"></a>    // Frame the northern shrine, then return to the leader.
+<a id="__codelineno-6-29" name="__codelineno-6-29" href="#__codelineno-6-29"></a>    cutscene_set_variable(o_camera, "target", noone);
+<a id="__codelineno-6-30" name="__codelineno-6-30" href="#__codelineno-6-30"></a>    cutscene_camera_pan(320, 160, 30, true, "sine_out");
+<a id="__codelineno-6-31" name="__codelineno-6-31" href="#__codelineno-6-31"></a>    cutscene_sleep(15);
+<a id="__codelineno-6-32" name="__codelineno-6-32" href="#__codelineno-6-32"></a>    cutscene_camera_pan(leader.x, leader.y, 30, true, "sine_in_out");
+<a id="__codelineno-6-33" name="__codelineno-6-33" href="#__codelineno-6-33"></a>    cutscene_set_variable(o_camera, "target", leader);
+<a id="__codelineno-6-34" name="__codelineno-6-34" href="#__codelineno-6-34"></a>
+<a id="__codelineno-6-35" name="__codelineno-6-35" href="#__codelineno-6-35"></a>    cutscene_party_follow(true);
+<a id="__codelineno-6-36" name="__codelineno-6-36" href="#__codelineno-6-36"></a>    cutscene_party_interpolate();
+<a id="__codelineno-6-37" name="__codelineno-6-37" href="#__codelineno-6-37"></a>    cutscene_func(memory_set, ["cutscenes", "sanctuary_berto_scene", true]);
+<a id="__codelineno-6-38" name="__codelineno-6-38" href="#__codelineno-6-38"></a>    cutscene_player_canmove(true);
+<a id="__codelineno-6-39" name="__codelineno-6-39" href="#__codelineno-6-39"></a>    cutscene_func(instance_destroy, [id]);
+<a id="__codelineno-6-40" name="__codelineno-6-40" href="#__codelineno-6-40"></a>    cutscene_play();
+<a id="__codelineno-6-41" name="__codelineno-6-41" href="#__codelineno-6-41"></a>};
 </code></pre></div>
 <p>The memory is written <strong>at the end</strong> so a scene that never completes is not permanently marked as finished. Test by crossing the trigger, listening to the dialogue, watching the camera look north and return, then leaving and returning. Panning alone does not reveal the prophecy mural; its existing altar trigger still controls its lighting. If Berto is absent, the trigger must not consume the flag. This optional scene demonstrates the contrast between a persistent event flag and the recruitment scene's party membership check.</p>
 <hr />
@@ -3361,7 +3593,7 @@ own room's marker. The party should arrive clear of the return warp.</p>
 <li>[ ] <strong>Collision:</strong> You cannot walk through <code>o_block</code> walls; diagonal movement slides cleanly.</li>
 <li>[ ] <strong>Sign:</strong> Facing <code>o_ow_sign</code> and pressing confirm displays the formatted text box.</li>
 <li>[ ] <strong>NPC Memory:</strong> The NPC gives the initial speech first, and switches to the short dialogue on repeated visits.</li>
-<li>[ ] <strong>Prophecy &amp; Lighting:</strong> Walking into the altar area smoothly dims the room into golden light, frames the camera, and renders the shimmering mural text.</li>
+<li>[ ] <strong>Prophecy &amp; Lighting:</strong> Walking into the altar area smoothly dims the room into blue-violet light, frames the camera, and renders the shimmering mural text.</li>
 <li>[ ] <strong>Berto’s camera scene:</strong> The camera pans and returns, both characters resume normal movement, and the event does not repeat after leaving and returning.</li>
 <li>[ ] <strong>Exit Transition:</strong> Returning from the sanctuary to the save cave and back works without moving the previous markers. Walking into <code>o_trigger_warp</code> fades the screen (playing <code>snd_dooropen</code> and <code>snd_doorclose</code> if configured as a door) and warps cleanly to the destination room marker.</li>
 </ul>
