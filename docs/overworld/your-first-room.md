@@ -3,7 +3,7 @@
 !!! info "Before you begin"
     This is the optional final workshop (Part 7). Start with the game through Part 6, including the main route to the bakery, Sonso, items and the Dark World vendor. Build this room as an extension, not a new project. Use Glowing Caves' free central bottom passage; leave its existing exits, shortcut, save crystal, lights, pool and vendor in place.
 
-From an empty canvas to a living overworld area, in nine steps. Every step ends with something you can **run and walk through**, bringing together collision, signs, an NPC with memory, a glowing prophecy mural with atmospheric lighting, a two-way passage back to Glowing Caves, and a final camera scene with Berto.
+From an empty canvas to a living overworld area, in nine steps. Every step ends with something you can **run and walk through**, bringing together collision, signs, an NPC with memory, a glowing prophecy compass with atmospheric lighting, a two-way passage back to Glowing Caves, and a final camera scene with Berto.
 
 This is the final integration exercise in the game you already built. It introduces tile layers and foregrounds, reusing the room and collision concepts from the bedroom. When you want every detail of one of them, the Reference has [Rooms and collision](rooms-and-collision.md) and [Tiles and tilesets](tiles-and-tilesets.md). The words *layer*, *Inspector*, *Variable Definitions* and *Instance Creation Code* are explained in [GameMaker in twenty minutes](../getting-started/gamemaker-basics.md#rooms-layers-and-instances).
 
@@ -16,23 +16,46 @@ from the save cave (`room_dark_rest`). Complete the previous chapters before sta
 The sanctuary is an optional extension; the main cave route from Part 3 leads to the bakery in Chapter 24, and none of Chapters 22–31 depends on this room.
 Chapter 21 added lighting to Glowing Caves; this workshop teaches a different set of skills in a larger room.
 
-The party arrives at the bottom of the room. On the left sits an introductory sign; in the middle, a friendly NPC greets the player and remembers if they speak again. Walking toward the altar at the top of the room triggers an atmospheric shift: the room dims with warm golden light, the camera frames the shrine, and a glowing prophecy mural materializes above the wall. Finally, the passage on the right returns to Glowing Caves.
+The party arrives through the eastern passage from Glowing Caves (the bottom player marker is used only when testing the room directly). The sanctuary is an ancient stone hall with gold inlay, turquoise crystals, a ceremonial carpet and a small covered arch. A crystal guardian named **Aster** greets the player and remembers if they speak again. At the northern altar, a celestial compass appears in a blue glow. The same eastern passage returns to Glowing Caves.
 
 ![Sanctuary plan with the world controller, spawn, sign, guide, mural, altar trigger, Berto scene trigger, collision walls and open right-hand exit](../images/overworld/preview/sanctuary-plan.svg)
 
-This is one suggested layout. The coordinates in the steps below match the plan; you may move things later.
+This is the finished layout, with the same coordinates used throughout the chapter. Build it step by step. The art is original to *Beyond the Door* and uses the same 20-pixel grid, violet stone and luminous turquoise of the earlier caves.
 
 | Area element | Object | What it demonstrates |
 |---|---|---|
 | The Controller | `o_dev_world` | World initialization and dark/light mode switch |
 | The Party Spawn | `o_dev_playermarker` | Party follower formation and camera attachment |
 | The Walls | `o_block` | Sub-pixel collision and diagonal sliding |
-| The Sign | `o_ow_sign` | Simple dialogue with color formatting |
-| The Guide NPC | `o_ow_npc` | Cutscenes, portraits, and memory flags |
-| The Prophecy Mural | `o_ow_prophecy` | Surface shaders, animated auras, floating text |
+| The Sign | `o_sanctuary_sign` (parent `o_ow_sign`) | Simple dialogue with color formatting |
+| The Guide NPC | `o_sanctuary_guide` (parent `o_ow_npc`) | Cutscenes, portraits, and memory flags |
+| The Prophecy Mural | `o_sanctuary_prophecy` (parent `o_ow_prophecy`) | Surface shaders, animated auras, floating text |
 | The Altar Trigger | `o_trigger` | Ambient lighting (`lighting_on`) and camera panning |
 | The Exit Door | `o_trigger_warp` | Room transition with landing marker |
 | Berto’s scene | `o_trigger` | Parallel character and camera choreography |
+
+## Download the sanctuary artwork
+
+![The sanctuary at normal lighting, with Aster, the sign, ceremonial aisle and empty shrine frame.](../images/sanctuary/preview/sanctuary-normal.png)
+
+![Design preview of the activated shrine: a luminous celestial compass appears in its frame. The actual engine adds its animated aura and prophecy text.](../images/sanctuary/preview/sanctuary-revealed.png)
+
+[Download the sanctuary artwork (.zip)](../downloads/sanctuary.zip){ .md-button .md-button--primary }
+
+Import all six new PNGs at their original size. The bottom passage uses the same existing cave artwork as Chapter 21 (included in the download for convenience).
+
+| File | GameMaker sprite | Frame size | Frames | Origin |
+|---|---|---:|---:|---|
+| [Tile atlas](../images/sanctuary/spr_sanctuary_tiles.png) | `spr_sanctuary_tiles` | 160 × 60 | 1 | Top Left (0, 0) |
+| [Shrine frame and altar](../images/sanctuary/spr_sanctuary_shrine.png) | `spr_sanctuary_shrine` | 180 × 100 | 1 | Top Left (0, 0) |
+| [Prophecy compass mask](../images/sanctuary/spr_sanctuary_prophecy.png) | `spr_sanctuary_prophecy` | 150 × 90 | 1 | Bottom Centre (75, 90) |
+| [Sign](../images/sanctuary/spr_sanctuary_sign.png) | `spr_sanctuary_sign` | 20 × 20 | 1 | Bottom Centre (10, 20) |
+| [Aster](../images/sanctuary/spr_sanctuary_guide.png) | `spr_sanctuary_guide` | 24 × 40 | 1 | Bottom Centre (12, 40) |
+| [Aster's expressions](../images/sanctuary/spr_face_sanctuary_guide_strip2.png) | `spr_face_sanctuary_guide` | 54 × 62 | 2 | Middle Centre (27, 31) |
+
+![Aster sprite, sign, two dialogue portraits and the separate shrine/compass art, enlarged](../images/sanctuary/preview/sanctuary-props.png)
+
+Set all sprites to **0 FPS**. Import the face as a horizontal strip of 108 × 62 pixels (two frames). Set the sign's collision mask to Manual → Rectangle, left 8, right 11, top 10, bottom 19; set Aster's mask to left 5, right 18, top 32, bottom 39. The remaining artwork is not used as a solid object. The shrine is ordinary static art; the separate monochrome compass is the mask for the engine's animated prophecy effect.
 
 ---
 
@@ -44,7 +67,7 @@ This is one suggested layout. The coordinates in the steps below match the plan;
 
 ### Set up the layer hierarchy
 
-A new room comes with an `Instances` layer and a `Background` layer. Add the others with the buttons at the bottom of the layer panel (there is one per layer type: Instances, Tiles, Background), and double-click a layer to rename it. Put them in this order, top to bottom, which is the order the engine's own rooms use:
+A new room comes with an `Instances` layer and a `Background` layer. Add the others with the buttons at the bottom of the layer panel (there is one per layer type: Instances, Tiles, Assets, Background), and double-click a layer to rename it. Put them in this order, top to bottom, which is the order the engine's own rooms use:
 
 ```text
 Layer Name          Type        Depth      Contents
@@ -53,6 +76,7 @@ t_foreground        Tiles       -4000      Awnings, pillars, canopy over player
 collisions          Instances       0      o_block (invisible solid walls)
 decor               Instances     200      Props that do not block
 Instances           Instances     300      Controllers, player, NPCs, signs, triggers
+shrine_art          Assets        400      Shrine frame and altar artwork
 t_buildingstop      Tiles         500      Top of walls and roofs
 t_buildings         Tiles         600      Walls and vertical structures
 t_grounddecor       Tiles         700      Carpets, weeds, decorative tiles
@@ -75,8 +99,8 @@ Background          Background   1200      Solid background color (#161224)
 
 Switch to the **`Instances`** layer and place these two objects:
 
-1. **`o_dev_world`**: Drop it anywhere in the room (e.g. at `(20, 20)`).
-   - In its **Variables** panel, ensure `world` is set to `WORLD_TYPE.DARK` (or `WORLD_TYPE.LIGHT` if your room is in the Light World).
+1. **`o_dev_world`**: Drop it anywhere in the room (at `(0, 0)`).
+   - In its **Variables** panel, ensure `world` is set to `WORLD_TYPE.DARK`.
 2. **`o_dev_playermarker`**: Place it at `(320, 380)` where the party should spawn.
 
 !!! danger "Do not place `o_camera` in any room"
@@ -98,23 +122,54 @@ You should see Kris (and your party members) standing in the middle of a blank r
 
 ### 2.1 Draw the floor
 
-Tiles are small 20 × 20 squares cut from a picture called a **tile set**. You paint them onto a Tiles layer like a stamp:
+Tiles are small 20 × 20 squares cut from a picture called a **tile set**. We will use the new original sanctuary atlas, not an example church from the engine.
 
-1. Select the **`t_ground`** layer (depth `1000`).
-2. In the layer's properties, choose its **Tile Set**: `tile_ex_church` or `tile_ex_ow_city`. A tile palette with the tile set's squares appears.
-3. Click a floor tile in the palette, then click and drag in the room to paint with it. Right-click erases.
-4. For the suggested plan, paint a hall from `(120, 160)` to `(600, 420)` (24 × 13 tiles), plus a right-hand corridor from `(600, 240)` to `(640, 300)`. The coordinate pairs are the top-left and exclusive bottom-right corners.
+1. In the Asset Browser, **Create → Tile Set**, name it **`tile_sanctuary`**.
+2. In the Tile Set Editor, select `spr_sanctuary_tiles` as the sprite. Set **Tile Width = 20**, **Tile Height = 20**, **Horizontal/Vertical Offset = 0**, **Horizontal/Vertical Separation = 0**. The atlas is 8 columns × 3 rows; tile 0 is blank (the eraser); cells 20–23 are unused. Do not resize the sprite.
+3. Select `tile_sanctuary` as the **Tile Set** for all five Tiles layers. Each layer has its own tilemap; they share the same atlas.
 
-GameMaker also has fill and rectangle tools for tiles; the brush is enough here. If the panels are not where I describe them in your GameMaker version, look for the tile palette in the room editor's window list.
+![Numbered tile palette; indices run left to right, top to bottom, from the blank tile 0](../images/sanctuary/preview/sanctuary-tile-key.png)
+
+4. On **`t_ground`**, fill the hall from (120, 160) to (600, 420) with tile 1 (24 × 13 tiles), plus the corridor from (600, 240) to (640, 300) (2 × 3 tiles). Scatter a few tile 2 variants if desired. In these instructions the second coordinate of each rectangle is exclusive.
+5. Paint the other layers using the following placement key. Choose the rectangle or brush tool. The fully decorated preview above is a reference, not a second sprite to import.
+
+| Layer | Tile | Placement (exclusive end for rectangles) |
+|---|---:|---|
+| t_grounddecor | 4, 3, 3, 5 | Four adjacent columns x = 280, 300, 320, 340; y = 180–399 |
+| t_grounddecor | 6 | Carpet caps: four tiles across x = 280–359 at y = 160 and y = 400 |
+| t_grounddecor | 19 | Four floor medallions: (240, 240), (400, 240), (240, 340), (400, 340) |
+| t_grounddecor | 18 | Threshold: (600, 260) and (620, 260) |
+| t_buildings | 7 | North masonry: (100, 80) to (620, 140) |
+| t_buildings | 9 | North base: (100, 140) to (620, 160) |
+| t_buildings | 12 | Crystal wall plaques: (140, 100), (180, 100), (460, 100), (500, 100), (540, 100) |
+| t_buildings | 10 | Left wall: (100, 160) to (120, 420); right wall: (600, 160) to (620, 240) and (600, 300) to (620, 420) |
+| t_buildings | 11 | South wall: (100, 420) to (620, 440) |
+| t_buildingstop | 8 | North wall cap: (100, 60) to (620, 80) |
+
+On **`shrine_art`** (Asset Layer, below Instances), drag `spr_sanctuary_shrine` into the room at **(230, 60)**, scale 1 × 1. It covers part of the north wall and ends exactly where the floor begins at y = 160. The separate glowing compass will be added in Step 5.
+
+### 2.2 Paint a real foreground
+
+The small arch in the western aisle demonstrates why we keep `t_foreground` in front of the characters. Use these exact positions:
+
+| Layer | Tile | Position |
+|---|---:|---|
+| t_buildings | 16 | (140, 280), (200, 280) |
+| t_buildings | 17 | (140, 300), (200, 300) |
+| t_foreground | 13 | (140, 260) |
+| t_foreground | 14 | (160, 260), (180, 260) |
+| t_foreground | 15 | (200, 260) |
+
+The bridge is overhead; the centre (x = 160–199) remains walkable. Give only the two stone feet collision blocks in Step 2.3. Keep the thin arch at depth -4000; walking below it should briefly draw the bridge in front of the character sprite.
 
 !!! warning "Painting a wall does not make a wall"
     Tiles are only pictures. What stops the player is the `o_block` you place in the next part, never a tile ([Tiles and tilesets](tiles-and-tilesets.md#building-a-room) explains why the two are kept apart).
 
-### 2.2 Place collision blocks
+### 2.3 Place collision blocks
 Switch to the **`collisions`** layer (depth `0`):
 
 1. Drag **`o_block`** from the Asset Browser to the room.
-2. Stretch the instances along the boundaries of the hall, leaving a gap for the right-hand exit (y = 240 to 299). Use the five rectangles below for the suggested plan. Each `o_block` starts with a 20 × 20 mask and a top-left origin.
+2. Stretch the instances along the boundaries of the hall, leaving a gap for the right-hand exit (y = 240 to 299). Use the five boundary rectangles and two arch feet below for the suggested plan. Each `o_block` starts with a 20 × 20 mask and a top-left origin.
 3. If your room has diagonal corners, place **`o_block_diag`** and rotate or flip them to match the slope.
 
 | Block | Position (x, y) | Scale X × Y |
@@ -124,12 +179,14 @@ Switch to the **`collisions`** layer (depth `0`):
 | Bottom | (120, 420) | 24 × 1 |
 | Right, above exit | (600, 160) | 1 × 4 |
 | Right, below exit | (600, 300) | 1 × 6 |
+| Left arch foot | (140, 300) | 1 × 1 |
+| Right arch foot | (200, 300) | 1 × 1 |
 
 The gap is 60 pixels tall. Do not place a collision block across it: the warp in
 Step 7 will occupy the last 20 pixels of walkable floor immediately before the gap.
 
 
-**Test:** Run the game. Walk directly into the walls and push diagonally against them. The party should slide along the edges without getting stuck or clipping outside.
+**Test:** Run the game. Walk directly into the walls and push diagonally against them. The party should slide along the edges without getting stuck or clipping outside. Walk between the two arch feet and verify the bridge draws in front of the party. The open eastern corridor is not connected until Step 7; avoid walking off the right edge while testing the unfinished room.
 
 ---
 
@@ -137,12 +194,12 @@ Step 7 will occupy the last 20 pixels of walkable floor immediately before the g
 
 Place a sign near the entrance so the player has something to inspect.
 
-1. Select the **`Instances`** layer (depth `300`).
-2. Drag **`o_ow_sign`** into the room at `(220, 360)`.
+1. Create **`o_sanctuary_sign`**, set Parent **`o_ow_sign`**, Sprite **`spr_sanctuary_sign`**. Give it no new events.
+2. On **`Instances`**, place the new sign at **(220, 360)**.
 3. Open its **Instance Creation Code** and enter:
 
 ```gml
-text = "{col(y)}* Sanctuary of the Ancients.{br}{resetx}* Seekers of the prophecy may proceed north.{col(w)}{p}{e}"
+text = "{col(y)}* Sanctuary of the Star Compass.{br}{resetx}* Follow the golden path to the shrine.{col(w)}{p}{e}"
 ```
 
 ### How the markup works:
@@ -158,11 +215,22 @@ text = "{col(y)}* Sanctuary of the Ancients.{br}{resetx}* Seekers of the prophec
 
 ## Step 4 — A guide NPC with memory and portrait
 
-Let us add a friendly guide NPC who gives directions and remembers when you speak to them again.
+Let us add Aster, an original crystal guardian who gives directions and remembers when you speak to them again.
+
+First, register the new dialogue portrait. Append this to the existing `rpg_party` script without removing Berto’s constructor:
+
+```gml
+function typer_char_aster() : typer_char() constructor {
+    name = "aster";
+    face_sprite = spr_face_sanctuary_guide;
+    voice = snd_text;
+}
+```
+
+In **`o_world` → Game Start**, below `new typer_char_berto().__initialize()`, add `new typer_char_aster().__initialize();` once. The two portrait frames are 0 (neutral) and 1 (smiling).
 
 1. Create an object named **`o_sanctuary_guide`** with Parent **`o_ow_npc`**. Set
-   its Sprite in the **Object Editor** to `spr_ralsei_down` (or any appropriate NPC
-   sprite you have available). Give it no custom events; its parent supplies the behaviour.
+   its Sprite in the **Object Editor** to **`spr_sanctuary_guide`**. Give it no custom events; its parent supplies the behaviour.
 2. On the **`Instances`** layer, place the new object at `(400, 320)`.
 3. Open its **Instance Creation Code** and paste:
 
@@ -171,11 +239,11 @@ interaction_code = function() {
     cutscene_create()
 
     if memory_get("sanctuary", "guide_met") {
-        cutscene_dialogue("{char(ralsei, 2)}* The prophecy is just ahead of you, Kris.{p}{e}")
+        cutscene_dialogue("{char(aster, 1)}* The compass still shines. Take your time.{p}{e}")
     } else {
         cutscene_dialogue(
-            "{char(ralsei, 0)}* Welcome to the inner sanctuary!{br}{resetx}"
-          + "* Walk up to the altar to view the sacred mural.{p}{e}"
+            "{char(aster, 0)}* Welcome, travellers.{br}{resetx}"
+          + "* The old compass wakes when you follow the golden path.{p}{e}"
         )
         cutscene_func(memory_set, ["sanctuary", "guide_met", true])
     }
@@ -195,15 +263,19 @@ interaction_code = function() {
 
 ## Step 5 — The prophecy mural
 
-Now we create the visual centerpiece: an ancient mural embedded into the north wall.
+The frame and altar are already visible on `shrine_art`. Now place the **separate** glowing artwork, not another copy of the frame.
 
-1. On the **`Instances`** layer, drag an **`o_ow_prophecy`** to the top center wall at `(320, 160)`.
-2. In the instance's **Variables** panel (or Creation Code), set:
-   - `prophecy_text`:
-     ```text
-     THREE HEROES APPEAR AT WORLDS' END.\nTO SEAL THE FOUNTAINS AND ASCEND.
-     ```
-   - `sprite_index`: `spr_ow_prophecy_heroes` (or `spr_ex_ow_prophecy_main2`).
+1. Create an object **`o_sanctuary_prophecy`**, Parent **`o_ow_prophecy`**, Sprite **`spr_sanctuary_prophecy`**. No new events are needed.
+2. On **Instances**, place it at **(320, 160)**, scale 1 × 1. The sprite's Bottom Centre origin places the 150 × 90 mask inside the shrine frame. Enter the exact coordinates in the Inspector.
+3. In that instance's **Creation Code**, set the original inscription (two short lines) and the initial alpha:
+
+```gml
+sprite_index = spr_sanctuary_prophecy;
+prophecy_text = "WHEN THE ROAD IS LOST,\nFOLLOW THE STAR WITHIN.";
+image_alpha = 0;
+```
+
+The engine's parent object generates the blue shimmering image and text from the mask. The static gold frame stays visible normally; only the magical content appears when lighting turns on.
 
 !!! info "Why the mural is invisible right now"
     If you run the game immediately, the prophecy will appear invisible or black. That is expected! In `o_ow_prophecy/Step_0.gml`, the object sets its `image_alpha` equal to `o_eff_lighting_controller.lighting_alpha`. In normal room lighting, `lighting_alpha` is `0`. It only fades into view when the room's lighting is turned on.
@@ -220,12 +292,13 @@ To reveal the mural, place an `o_trigger` on the floor in front of the altar tha
 
 ```gml
 trigger_code = function() {
-    // Lock vertical camera follow and pan up to frame the mural
-    o_camera.follow_y = false
-    camera_pan(undefined, y - 34, 40, "sine_out", true)
+    // Lock both axes and centre the view on the shrine.
+    o_camera.follow_x = false;
+    o_camera.follow_y = false;
+    camera_pan(320, 146, 40, "sine_out", true);
 
-    // Turn on the mystic golden lighting
-    lighting_on(0xFFD042, 0xFF392A)
+    // Blue highlights and a muted violet room tint.
+    lighting_on(make_color_rgb(66, 208, 255), make_color_rgb(104, 94, 143));
 }
 
 trigger_exit_code = function() {
@@ -233,7 +306,8 @@ trigger_exit_code = function() {
     lighting_off()
 
     // Restore camera tracking to the party leader
-    o_camera.follow_y = true
+    o_camera.follow_x = true;
+    o_camera.follow_y = true;
     camera_unpan(get_leader(), 40, "cubic_out")
 
     // Allow re-activation when the player steps back in
@@ -243,15 +317,15 @@ trigger_exit_code = function() {
 
 ### The result:
 - When the player steps into the trigger area:
-  1. `lighting_on(0xFFD042, 0xFF392A)` ramps up `lighting_alpha` from 0 to 1.
-  2. The room darkens into a golden glow, and the mural smoothly fades in with a shimmering animated aura and glowing text.
+  1. `lighting_on()` ramps up `lighting_alpha` from 0 to 1.
+  2. The room darkens into a blue-violet glow, and the mural smoothly fades in with a shimmering animated aura and glowing text.
   3. The camera pans upward to frame the full artwork.
 - When the player steps backward out of the trigger:
   1. `lighting_off()` fades `lighting_alpha` back to 0 (mural vanishes).
   2. `camera_unpan()` returns focus to the leader.
   3. `triggered = false` re-arms the trigger for future visits.
 
-**Test:** Walk up to the mural. Watch the room dim, the camera tilt, and the text shimmer into view. Step backward and watch the sanctuary return to normal.
+**Test:** Walk up to the mural. Watch the room dim, the camera pan, and the text shimmer into view. Step backward and watch the sanctuary return to normal.
 
 ### Three things about triggers
 
@@ -319,7 +393,7 @@ own room's marker. The party should arrive clear of the return warp.
 
 If you want a physical door *instead of* the open passage, keep the coordinates, rooms and markers in Option A and change the presentation:
 
-1. **Draw the door:** Place your door tile on `t_buildings` or place a door prop sprite on `decor`.
+1. **Draw the door:** Place your own door tile on `t_buildings` or place a door prop sprite on the `shrine_art` Asset Layer. The supplied layout uses an open corridor instead.
 2. **Place the warp trigger:** Place an **`o_trigger_warp`** right at the threshold of the door.
 3. **Keep each trigger's scale:** Use the scale in Option A for each room so it covers the passage.
 4. **Configure Variables in the Inspector:**
@@ -353,7 +427,7 @@ Whichever transition style you use, the destination room **must** know where the
 
 ## Step 8 — A final cutscene with Berto
 
-With the sanctuary connected and Berto already in the party, put one `o_trigger` on Instances at (280, 360), scale 2 × 1. This is independent of the recruitment scene; the existing Berto is already an actor, and the story party does not change. Use a memory key for an event that does not change party membership. The room is large enough to pan the camera towards the northern shrine and then return to Kris. Select this trigger and place the following in its **Instance Creation Code**. If Berto has been chosen as the leader in a custom project, test with Kris as leader instead; the scene moves Berto independently.
+With the sanctuary connected and Berto already in the party, put one `o_trigger` on Instances at (280, 360), scale 2 × 1. This is independent of the recruitment scene; the existing Berto is already an actor, and the story party does not change. Use a memory key for an event that does not change party membership. The room is large enough to pan the camera towards the northern shrine and then return to Kris. The trigger lies on the ceremonial aisle near the southern end; after entering through the eastern passage, walk toward that area to see the scene. Select this trigger and place the following in its **Instance Creation Code**. If Berto has been chosen as the leader in a custom project, test with Kris as leader instead; the scene moves Berto independently.
 
 ```gml
 if memory_get("cutscenes", "sanctuary_berto_scene") {
@@ -411,7 +485,7 @@ Play through your new room and verify each interaction:
 - [ ] **Collision:** You cannot walk through `o_block` walls; diagonal movement slides cleanly.
 - [ ] **Sign:** Facing `o_ow_sign` and pressing confirm displays the formatted text box.
 - [ ] **NPC Memory:** The NPC gives the initial speech first, and switches to the short dialogue on repeated visits.
-- [ ] **Prophecy & Lighting:** Walking into the altar area smoothly dims the room into golden light, frames the camera, and renders the shimmering mural text.
+- [ ] **Prophecy & Lighting:** Walking into the altar area smoothly dims the room into blue-violet light, frames the camera, and renders the shimmering mural text.
 - [ ] **Berto’s camera scene:** The camera pans and returns, both characters resume normal movement, and the event does not repeat after leaving and returning.
 - [ ] **Exit Transition:** Returning from the sanctuary to the save cave and back works without moving the previous markers. Walking into `o_trigger_warp` fades the screen (playing `snd_dooropen` and `snd_doorclose` if configured as a door) and warps cleanly to the destination room marker.
 

@@ -213,3 +213,15 @@ spr_berto_right_light_strip4
 o_starlight_chest
 spr_starlight_chest
 spr_starlight_chest_strip2
+
+# Chapter 32 — original sanctuary artwork
+spr_sanctuary_tiles
+tile_sanctuary
+spr_sanctuary_shrine
+spr_sanctuary_prophecy
+spr_sanctuary_guide
+spr_face_sanctuary_guide
+spr_face_sanctuary_guide_strip2
+spr_sanctuary_sign
+o_sanctuary_sign
+o_sanctuary_prophecy
