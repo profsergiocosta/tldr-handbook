@@ -253,7 +253,7 @@ Murals and sacred inscriptions use **`o_ow_prophecy`**, which draws glowing text
 
 ## Chests and other props
 
-`o_ow_chest` follows the same recipe: it is an `o_ow_interactable` that gives an item and remembers it was opened ([Items and equipment](../systems/items-and-equipment.md#step-4-place-a-treasure-chest-in-your-room-o_ow_chest) places one). When you need a new kind of prop, the fastest route is:
+`o_ow_chest` follows the same recipe: it is an `o_ow_interactable` that gives an item and remembers it was opened ([Items and equipment](../systems/items-and-equipment.md#step-4-import-the-chest-and-place-three-rewards) places one). When you need a new kind of prop, the fastest route is:
 
 1. Create an object, parent it to **`o_ow_interactable`**.
 2. `event_inherited()` first line of Create.
