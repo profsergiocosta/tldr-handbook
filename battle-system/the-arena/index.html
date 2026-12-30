@@ -1607,6 +1607,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#optional-put-the-two-cat-encounter-on-the-map" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Optional — Put the two-cat encounter on the map
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -2696,6 +2707,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#optional-put-the-two-cat-encounter-on-the-map" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Optional — Put the two-cat encounter on the map
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -3280,7 +3302,48 @@
 </code></pre></div>
 <p>If you genuinely want <strong>two independent turns</strong>, set <code>allow_same_turns = true</code> in <code>o_turn_sonso</code>'s Create. Both patterns now share the same box. Coordinate arena changes to avoid conflicting writes, and store the bullet IDs created by each controller so one Destroy event cannot remove the other controller’s bullets.</p>
 </div>
-<p><strong>Test:</strong> <span class="keys"><kbd class="key-tab">Tab</kbd></span> + <span class="keys"><kbd class="key-e">E</kbd></span> → <code>rpg_enc_set_sonso_double</code>. Check that two names appear in the list, that you can choose which to attack, and that the attack got denser than with one cat.</p>
+<p><strong>Test:</strong> in Glowing Caves, use <span class="keys"><kbd class="key-tab">Tab</kbd></span> + <span class="keys"><kbd class="key-e">E</kbd></span> → <code>rpg_enc_set_sonso_double</code> in an expendable session. Check that two names appear in the list, that you can target them separately, that their poses reflect their own moods, and that the attack got denser than with one cat. Do not save the test results.</p>
+<h3 id="optional-put-the-two-cat-encounter-on-the-map">Optional — Put the two-cat encounter on the map<a class="headerlink" href="#optional-put-the-two-cat-encounter-on-the-map" title="Permanent link">&para;</a></h3>
+<p>Instead of making another room, return to <strong>the meeting cave</strong> (<code>room_dark_meeting</code>), where Berto originally joined. After the single Sonso fight, two cats can be found there on the return journey. Only add this challenge once the double encounter works. It is separate from the single Sonso encounter and is optional for the story.</p>
+<p>In the <code>rpg_enc_set_sonso_double()</code> constructor you just created in <code>rpg_enc_sets</code>, add these fields inside its braces (keep its own enemy array, positions, and BGM):</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>    flavor = "* Two cats are watching you."
+<a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a>    ev_win = function() {
+<a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a>        memory_set("dark_world", "sonso_pair_met", true)
+<a id="__codelineno-19-4" name="__codelineno-19-4" href="#__codelineno-19-4"></a>    }
+</code></pre></div>
+<p>In the <strong>Room Editor</strong>, open <strong><code>room_dark_meeting</code></strong>. Add <strong>one</strong> existing <code>o_actor_sonso</code> to <strong>Instances</strong> at <strong>(220, 170)</strong>. Set <code>encounter</code> to <code>new rpg_enc_set_sonso_double()</code>, leave <code>enable_chasing = true</code> and <code>chase_dist = undefined</code>. The actor uses the same original idle sprite as the first Sonso. You need only one actor on the map: the encounter's two enemy structs tell the engine to reuse that actor and create a second cat in battle.</p>
+<p><img alt="The meeting cave after Berto's recruitment: keep both warps and landing markers, the optional chest, and the original recruitment instances. One new Sonso actor at (220,170) starts the optional two-cat encounter." src="../../images/battle-system/preview/sonso-pair-plan.svg" /></p>
+<p>Open the <strong>new cat's Instance Creation Code</strong>, not the object Create event, and paste:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a>if !party_contains("berto", true) ||
+<a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a>   !memory_get("dark_world", "sonso_met") ||
+<a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a>   memory_get("dark_world", "sonso_pair_met") {
+<a id="__codelineno-20-4" name="__codelineno-20-4" href="#__codelineno-20-4"></a>    instance_destroy()
+<a id="__codelineno-20-5" name="__codelineno-20-5" href="#__codelineno-20-5"></a>    exit
+<a id="__codelineno-20-6" name="__codelineno-20-6" href="#__codelineno-20-6"></a>}
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Encounter</th>
+<th>Story flag</th>
+<th>What the flag remembers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Single Sonso in the mushroom cave</td>
+<td><code>sonso_met</code></td>
+<td>First cat resolved</td>
+</tr>
+<tr>
+<td>Double encounter in the meeting cave</td>
+<td><code>sonso_pair_met</code></td>
+<td>Both cats resolved</td>
+</tr>
+</tbody>
+</table>
+<p>The flags are independent and use the same <code>"dark_world"</code> category. Do not change the original Berto NPC or recruitment trigger: those disappear on later visits according to the Chapter 23 guard. Keep both exit triggers, both landing markers, and the optional chest at (120, 160).</p>
+<p><strong>Test the route:</strong> load a save after the first Sonso fight in the mushroom cave. Leave through its left arch to the meeting cave. A cat should be waiting in the lower-right part of the floor. Touch it to start the two-cat fight. Resolve both enemies, leave and re-enter; the cat must stay gone without changing Lumo's or Sonso's previous flags. Save in a test slot and verify a reload. If you choose not to install this optional encounter, the single Sonso fight remains the only cat encounter in the game.</p>
 <div class="admonition info">
 <p class="admonition-title">How many fit?</p>
 <p>There is no limit in the code, but the enemy name list is drawn at <code>375 + 30*i</code> in a 480px-tall interface (<code>o_enc/Draw_64.gml:190</code>). In practice: <strong>3 comfortably, 4 tight</strong>. The engine's examples use 2.</p>
@@ -3289,39 +3352,39 @@
 <h2 id="step-8-your-own-win-condition">Step 8 — Your own win condition<a class="headerlink" href="#step-8-your-own-win-condition" title="Permanent link">&para;</a></h2>
 <p>By default the fight ends when every enemy has left the field. But <code>win_condition</code> is your function — you can end it for any reason.</p>
 <p>Try this in a <strong>separate encounter</strong> first, not in the main story encounter. Create another constructor in <code>rpg_enc_sets</code> that inherits from <code>rpg_enc_set_sonso()</code>, register its function in the developer picker, and leave the overworld actor pointing to the original. A Sonso who just wants to be left alone: survive three rounds and he leaves on his own. (The code below does not check whether you attacked him; that would need a flag set in your FIGHT handling, for example in <code>ev_hurt</code>.)</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>function rpg_enc_set_sonso_trial() : rpg_enc_set_sonso() constructor {
-<a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a>    ev_win = -1    // do not mark the story encounter as resolved
-<a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a>    win_condition = function() {
-<a id="__codelineno-19-4" name="__codelineno-19-4" href="#__codelineno-19-4"></a>        if o_enc.turn_count &gt;= 3
-<a id="__codelineno-19-5" name="__codelineno-19-5" href="#__codelineno-19-5"></a>            return true
-<a id="__codelineno-19-6" name="__codelineno-19-6" href="#__codelineno-19-6"></a>
-<a id="__codelineno-19-7" name="__codelineno-19-7" href="#__codelineno-19-7"></a>        for (var i = 0; i &lt; array_length(o_enc.encounter_data.enemies); ++i)
-<a id="__codelineno-19-8" name="__codelineno-19-8" href="#__codelineno-19-8"></a>            if enc_enemy_is_fighting(i)
-<a id="__codelineno-19-9" name="__codelineno-19-9" href="#__codelineno-19-9"></a>                return false
-<a id="__codelineno-19-10" name="__codelineno-19-10" href="#__codelineno-19-10"></a>
-<a id="__codelineno-19-11" name="__codelineno-19-11" href="#__codelineno-19-11"></a>        return true    // the default rule: nobody left fighting
-<a id="__codelineno-19-12" name="__codelineno-19-12" href="#__codelineno-19-12"></a>    }
-<a id="__codelineno-19-13" name="__codelineno-19-13" href="#__codelineno-19-13"></a>}
+<div class="highlight"><pre><span></span><code><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a>function rpg_enc_set_sonso_trial() : rpg_enc_set_sonso() constructor {
+<a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a>    ev_win = -1    // do not mark the story encounter as resolved
+<a id="__codelineno-21-3" name="__codelineno-21-3" href="#__codelineno-21-3"></a>    win_condition = function() {
+<a id="__codelineno-21-4" name="__codelineno-21-4" href="#__codelineno-21-4"></a>        if o_enc.turn_count &gt;= 3
+<a id="__codelineno-21-5" name="__codelineno-21-5" href="#__codelineno-21-5"></a>            return true
+<a id="__codelineno-21-6" name="__codelineno-21-6" href="#__codelineno-21-6"></a>
+<a id="__codelineno-21-7" name="__codelineno-21-7" href="#__codelineno-21-7"></a>        for (var i = 0; i &lt; array_length(o_enc.encounter_data.enemies); ++i)
+<a id="__codelineno-21-8" name="__codelineno-21-8" href="#__codelineno-21-8"></a>            if enc_enemy_is_fighting(i)
+<a id="__codelineno-21-9" name="__codelineno-21-9" href="#__codelineno-21-9"></a>                return false
+<a id="__codelineno-21-10" name="__codelineno-21-10" href="#__codelineno-21-10"></a>
+<a id="__codelineno-21-11" name="__codelineno-21-11" href="#__codelineno-21-11"></a>        return true    // the default rule: nobody left fighting
+<a id="__codelineno-21-12" name="__codelineno-21-12" href="#__codelineno-21-12"></a>    }
+<a id="__codelineno-21-13" name="__codelineno-21-13" href="#__codelineno-21-13"></a>}
 </code></pre></div>
 <p>The engine evaluates it <strong>before each queued action</strong> while actions run (<code>o_enc/Step_0.gml:231</code>) and when advancing battle states (<code>__battle_state_advance()</code> in <code>objects/o_enc/Create_0.gml</code>). A satisfied condition can skip the remaining actions or the next phase. Here, <code>turn_count</code> increases before <code>ev_post_turn</code> and the transition back to MENU, so the third completed defence round can end the fight without another choice.</p>
 <p>Other conditions the same structure allows: survive until <code>o_enc.turn_count == N</code>, accumulate TP (<code>o_enc.tp &gt;= 100</code>), defeat one specific enemy, or a flag an ACT flips.</p>
 <hr />
 <h2 id="step-9-where-the-party-stands">Step 9 — Where the party stands<a class="headerlink" href="#step-9-where-the-party-stands" title="Permanent link">&para;</a></h2>
 <p>The team is positionable too, from <code>enc_set()</code>:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a>    party_pos = function(i) {           // i = the member's index
-<a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a>        return [
-<a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a>            guipos_x() + 52,
-<a id="__codelineno-20-4" name="__codelineno-20-4" href="#__codelineno-20-4"></a>            guipos_y() + 130 - 22 * party_length() + i*44,
-<a id="__codelineno-20-5" name="__codelineno-20-5" href="#__codelineno-20-5"></a>        ]
-<a id="__codelineno-20-6" name="__codelineno-20-6" href="#__codelineno-20-6"></a>    }
+<div class="highlight"><pre><span></span><code><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a>    party_pos = function(i) {           // i = the member's index
+<a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a>        return [
+<a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a>            guipos_x() + 52,
+<a id="__codelineno-22-4" name="__codelineno-22-4" href="#__codelineno-22-4"></a>            guipos_y() + 130 - 22 * party_length() + i*44,
+<a id="__codelineno-22-5" name="__codelineno-22-5" href="#__codelineno-22-5"></a>        ]
+<a id="__codelineno-22-6" name="__codelineno-22-6" href="#__codelineno-22-6"></a>    }
 </code></pre></div>
 <p>That is the default — a column on the left, vertically centred according to party size. For a different staging, return other coordinates:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a>    party_pos = function(i) {           // a horizontal row along the bottom
-<a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a>        return [
-<a id="__codelineno-21-3" name="__codelineno-21-3" href="#__codelineno-21-3"></a>            guipos_x() + 90 + i*60,
-<a id="__codelineno-21-4" name="__codelineno-21-4" href="#__codelineno-21-4"></a>            guipos_y() + 190,
-<a id="__codelineno-21-5" name="__codelineno-21-5" href="#__codelineno-21-5"></a>        ]
-<a id="__codelineno-21-6" name="__codelineno-21-6" href="#__codelineno-21-6"></a>    }
+<div class="highlight"><pre><span></span><code><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a>    party_pos = function(i) {           // a horizontal row along the bottom
+<a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a>        return [
+<a id="__codelineno-23-3" name="__codelineno-23-3" href="#__codelineno-23-3"></a>            guipos_x() + 90 + i*60,
+<a id="__codelineno-23-4" name="__codelineno-23-4" href="#__codelineno-23-4"></a>            guipos_y() + 190,
+<a id="__codelineno-23-5" name="__codelineno-23-5" href="#__codelineno-23-5"></a>        ]
+<a id="__codelineno-23-6" name="__codelineno-23-6" href="#__codelineno-23-6"></a>    }
 </code></pre></div>
 <p><code>guipos_x()</code> and <code>guipos_y()</code> are the interface corner — always add them, or the positions drift when the camera moves.</p>
 <hr />
@@ -3454,37 +3517,37 @@
 <p class="admonition-title"><code>o_enc_box</code> and <code>o_enc.mybox</code> are the same box</p>
 <p>The engine uses both forms: <code>o_turn_default</code> writes <code>o_enc_box.x</code>, <code>o_ex_turn_complex_box</code> writes <code>o_enc.mybox.x</code>. There is only one instance per turn, so it makes no difference. Use <code>o_enc.mybox</code> when you want to make clear it is <em>this</em> battle's box.</p>
 </div>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a>// the box (exists from the turn object's User Event 2 onward)
-<a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a>o_enc.mybox.width / .height      // size, default 75x75
-<a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a>o_enc.mybox.x / .y               // position
-<a id="__codelineno-22-4" name="__codelineno-22-4" href="#__codelineno-22-4"></a>o_enc.mybox.image_angle          // tilt
-<a id="__codelineno-22-5" name="__codelineno-22-5" href="#__codelineno-22-5"></a>o_enc.mybox.sprite_index         // frame
-<a id="__codelineno-22-6" name="__codelineno-22-6" href="#__codelineno-22-6"></a>o_enc.mybox.mask_index           // walls (HOLLOW mask)
-<a id="__codelineno-22-7" name="__codelineno-22-7" href="#__codelineno-22-7"></a>o_enc.mybox.sprite_back          // interior fill
-<a id="__codelineno-22-8" name="__codelineno-22-8" href="#__codelineno-22-8"></a>o_enc.mybox.color                // frame colour
-<a id="__codelineno-22-9" name="__codelineno-22-9" href="#__codelineno-22-9"></a>// after swapping sprites: recalculate sprite_w / sprite_h
-<a id="__codelineno-22-10" name="__codelineno-22-10" href="#__codelineno-22-10"></a>
-<a id="__codelineno-22-11" name="__codelineno-22-11" href="#__codelineno-22-11"></a>// obstacles: any extra o_enc_box_solid becomes a wall
-<a id="__codelineno-22-12" name="__codelineno-22-12" href="#__codelineno-22-12"></a>instance_create(o_enc_box_solid, xx, yy, DEPTH_ENCOUNTER.BOX - 1)
-<a id="__codelineno-22-13" name="__codelineno-22-13" href="#__codelineno-22-13"></a>// remember sprite_index, visible = true, and destroying them in Destroy
-<a id="__codelineno-22-14" name="__codelineno-22-14" href="#__codelineno-22-14"></a>
-<a id="__codelineno-22-15" name="__codelineno-22-15" href="#__codelineno-22-15"></a>// in enc_set()
-<a id="__codelineno-22-16" name="__codelineno-22-16" href="#__codelineno-22-16"></a>enemies             // how many and which
-<a id="__codelineno-22-17" name="__codelineno-22-17" href="#__codelineno-22-17"></a>enemies_pos         // [[x, y, relative], ...] or function(i, xx, yy)
-<a id="__codelineno-22-18" name="__codelineno-22-18" href="#__codelineno-22-18"></a>party_pos           // function(i) -&gt; [x, y]
-<a id="__codelineno-22-19" name="__codelineno-22-19" href="#__codelineno-22-19"></a>bg_type             // ENC_BG.GRID | ENC_BG.NONE
-<a id="__codelineno-22-20" name="__codelineno-22-20" href="#__codelineno-22-20"></a>win_condition       // function() -&gt; bool
-<a id="__codelineno-22-21" name="__codelineno-22-21" href="#__codelineno-22-21"></a>target_calculation  // ENC_TARGET.RANDOM | ANY | ALL
-<a id="__codelineno-22-22" name="__codelineno-22-22" href="#__codelineno-22-22"></a>display_target      // show who is about to be hit
-<a id="__codelineno-22-23" name="__codelineno-22-23" href="#__codelineno-22-23"></a>bgm / bgm_pitch / bgm_gain
-<a id="__codelineno-22-24" name="__codelineno-22-24" href="#__codelineno-22-24"></a>
-<a id="__codelineno-22-25" name="__codelineno-22-25" href="#__codelineno-22-25"></a>// in the turn object
-<a id="__codelineno-22-26" name="__codelineno-22-26" href="#__codelineno-22-26"></a>buff                // how many identical enemies attack together (0 = just one)
-<a id="__codelineno-22-27" name="__codelineno-22-27" href="#__codelineno-22-27"></a>allow_same_turns    // false: duplicate turns become buff; true: independent turns
-<a id="__codelineno-22-28" name="__codelineno-22-28" href="#__codelineno-22-28"></a>
-<a id="__codelineno-22-29" name="__codelineno-22-29" href="#__codelineno-22-29"></a>// utilities
-<a id="__codelineno-22-30" name="__codelineno-22-30" href="#__codelineno-22-30"></a>sine(divisor, amplitude)                            // per-frame sine
-<a id="__codelineno-22-31" name="__codelineno-22-31" href="#__codelineno-22-31"></a>animate(from, to, frames, curve, inst, "field")     // animate any variable
+<div class="highlight"><pre><span></span><code><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a>// the box (exists from the turn object's User Event 2 onward)
+<a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a>o_enc.mybox.width / .height      // size, default 75x75
+<a id="__codelineno-24-3" name="__codelineno-24-3" href="#__codelineno-24-3"></a>o_enc.mybox.x / .y               // position
+<a id="__codelineno-24-4" name="__codelineno-24-4" href="#__codelineno-24-4"></a>o_enc.mybox.image_angle          // tilt
+<a id="__codelineno-24-5" name="__codelineno-24-5" href="#__codelineno-24-5"></a>o_enc.mybox.sprite_index         // frame
+<a id="__codelineno-24-6" name="__codelineno-24-6" href="#__codelineno-24-6"></a>o_enc.mybox.mask_index           // walls (HOLLOW mask)
+<a id="__codelineno-24-7" name="__codelineno-24-7" href="#__codelineno-24-7"></a>o_enc.mybox.sprite_back          // interior fill
+<a id="__codelineno-24-8" name="__codelineno-24-8" href="#__codelineno-24-8"></a>o_enc.mybox.color                // frame colour
+<a id="__codelineno-24-9" name="__codelineno-24-9" href="#__codelineno-24-9"></a>// after swapping sprites: recalculate sprite_w / sprite_h
+<a id="__codelineno-24-10" name="__codelineno-24-10" href="#__codelineno-24-10"></a>
+<a id="__codelineno-24-11" name="__codelineno-24-11" href="#__codelineno-24-11"></a>// obstacles: any extra o_enc_box_solid becomes a wall
+<a id="__codelineno-24-12" name="__codelineno-24-12" href="#__codelineno-24-12"></a>instance_create(o_enc_box_solid, xx, yy, DEPTH_ENCOUNTER.BOX - 1)
+<a id="__codelineno-24-13" name="__codelineno-24-13" href="#__codelineno-24-13"></a>// remember sprite_index, visible = true, and destroying them in Destroy
+<a id="__codelineno-24-14" name="__codelineno-24-14" href="#__codelineno-24-14"></a>
+<a id="__codelineno-24-15" name="__codelineno-24-15" href="#__codelineno-24-15"></a>// in enc_set()
+<a id="__codelineno-24-16" name="__codelineno-24-16" href="#__codelineno-24-16"></a>enemies             // how many and which
+<a id="__codelineno-24-17" name="__codelineno-24-17" href="#__codelineno-24-17"></a>enemies_pos         // [[x, y, relative], ...] or function(i, xx, yy)
+<a id="__codelineno-24-18" name="__codelineno-24-18" href="#__codelineno-24-18"></a>party_pos           // function(i) -&gt; [x, y]
+<a id="__codelineno-24-19" name="__codelineno-24-19" href="#__codelineno-24-19"></a>bg_type             // ENC_BG.GRID | ENC_BG.NONE
+<a id="__codelineno-24-20" name="__codelineno-24-20" href="#__codelineno-24-20"></a>win_condition       // function() -&gt; bool
+<a id="__codelineno-24-21" name="__codelineno-24-21" href="#__codelineno-24-21"></a>target_calculation  // ENC_TARGET.RANDOM | ANY | ALL
+<a id="__codelineno-24-22" name="__codelineno-24-22" href="#__codelineno-24-22"></a>display_target      // show who is about to be hit
+<a id="__codelineno-24-23" name="__codelineno-24-23" href="#__codelineno-24-23"></a>bgm / bgm_pitch / bgm_gain
+<a id="__codelineno-24-24" name="__codelineno-24-24" href="#__codelineno-24-24"></a>
+<a id="__codelineno-24-25" name="__codelineno-24-25" href="#__codelineno-24-25"></a>// in the turn object
+<a id="__codelineno-24-26" name="__codelineno-24-26" href="#__codelineno-24-26"></a>buff                // how many identical enemies attack together (0 = just one)
+<a id="__codelineno-24-27" name="__codelineno-24-27" href="#__codelineno-24-27"></a>allow_same_turns    // false: duplicate turns become buff; true: independent turns
+<a id="__codelineno-24-28" name="__codelineno-24-28" href="#__codelineno-24-28"></a>
+<a id="__codelineno-24-29" name="__codelineno-24-29" href="#__codelineno-24-29"></a>// utilities
+<a id="__codelineno-24-30" name="__codelineno-24-30" href="#__codelineno-24-30"></a>sine(divisor, amplitude)                            // per-frame sine
+<a id="__codelineno-24-31" name="__codelineno-24-31" href="#__codelineno-24-31"></a>animate(from, to, frames, curve, inst, "field")     // animate any variable
 </code></pre></div>
 <div class="admonition success">
 <p class="admonition-title">Checkpoint — Chapter 28</p>

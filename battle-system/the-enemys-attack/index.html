@@ -3189,7 +3189,7 @@ like any other:</p>
 <a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>
 <a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>    ev_hurt = method(self, function() {      // ←— HERE, inside the constructor
 <a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>        if hp &lt;= max_hp * 0.4 &amp;&amp; mood != "annoyed" {
-<a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>            mood = "annoyed"
+<a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>            set_mood("annoyed")
 <a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a>            enc_enemy_set_tired(slot, true)
 <a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a>        }
 <a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a>    })
@@ -3249,7 +3249,7 @@ over and over is the slow way.</p>
 <a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>            party: [],
 <a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a>            exec: function(slot, user) {
 <a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a>                var me = o_enc.encounter_data.enemies[slot]
-<a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a>                me.mood = "annoyed"            // swap: "calm" | "annoyed" | "curious"
+<a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a>                me.set_mood("annoyed")        // swap: "calm" | "annoyed" | "curious"
 <a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a>                enc_enemy_set_tired(slot, true)
 <a id="__codelineno-10-9" name="__codelineno-10-9" href="#__codelineno-10-9"></a>            }
 <a id="__codelineno-10-10" name="__codelineno-10-10" href="#__codelineno-10-10"></a>        },
@@ -3295,6 +3295,10 @@ What to watch for <strong>after that hit</strong>:</p>
 <tr>
 <td>The status now reads <code>(Tired)</code></td>
 <td>same</td>
+</tr>
+<tr>
+<td>Sonso returns from the hurt pose to the annoyed pose</td>
+<td>the enemy sprite</td>
 </tr>
 <tr>
 <td>The line becomes "Sonso hisses. His ears are flat."</td>
@@ -3412,7 +3416,7 @@ other.</p>
 </table>
 <p>Open the files as plain text and copy into the corresponding GameMaker editors; they are source snippets, not importable asset packages. Register the encounter in the picker as before and test all three moods and SPARE before placing Sonso in the room. The files are assembled from the chapter's examples and statically checked, not play-tested in GameMaker.</p>
 <h2 id="step-11-putting-the-cat-in-the-world">Step 11 — Putting the cat in the world<a class="headerlink" href="#step-11-putting-the-cat-in-the-world" title="Permanent link">&para;</a></h2>
-<p>Return to <strong><code>room_dark_glowcave</code></strong>, the existing mushroom cave from <a href="../../your-game/the-first-fight/">Chapter 15</a>. Keep its two warps, both landing markers, and Lumo's original instance. Sonso appears on a <strong>later visit</strong>, only after Lumo's fight has been resolved. No new room is required.</p>
+<p>Return to <strong><code>room_dark_glowcave</code></strong>, the existing mushroom cave from <a href="../../your-game/the-first-fight/">Chapter 15</a>. Keep its two warps, both landing markers, the save crystal at (110, 150), and Lumo's original instance. Sonso appears on a <strong>later visit</strong>, only after Lumo's fight has been resolved. No new room is required.</p>
 <p><img alt="Actor contact, room trigger and direct script or debug picker each start the same encounter definition" src="../../images/battle-system/preview/encounter-entry.svg" /></p>
 <h3 id="a-from-an-actor-on-the-map-the-canonical-way">A. From an actor on the map (the canonical way)<a class="headerlink" href="#a-from-an-actor-on-the-map-the-canonical-way" title="Permanent link">&para;</a></h3>
 <p>First, in the existing <code>rpg_enc_set_sonso()</code> constructor in <code>rpg_enc_sets</code>, add this field before its closing brace:</p>
@@ -3434,7 +3438,7 @@ other.</p>
 <a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a>}
 </code></pre></div>
 <p><img alt="Mushroom cave placement: the existing Lumo instance and the new Sonso are in separate locations; only one is present according to the flags. The future chest location is reserved." src="../../images/battle-system/preview/sonso-cave-plan.svg" /></p>
-<p>Touching Sonso starts the fight. The actor on the map is reused as the battle enemy (<code>objects/o_enc_anim/Alarm_4.gml</code> tries <code>actor_find</code> before creating a new one). His <code>s_intro</code> from Step 1 supplies the startled pose.</p>
+<p>Touching Sonso starts the fight. On the Room Editor canvas, the visible sprite is the idle cat imported in Chapter 26. The actor on the map is reused as the battle enemy (<code>objects/o_enc_anim/Alarm_4.gml</code> tries <code>actor_find</code> before creating a new one). His <code>s_intro</code> from Step 1 supplies the startled pose.</p>
 <p><strong>Test the story route:</strong> start a fresh test file, resolve Lumo, leave the mushroom cave and return. Sonso should now be waiting. Defeat or spare him, return to the room and confirm he is absent. The original warp to Glowing Caves still works. Save and reload to check that the two memory flags persist.</p>
 <h3 id="b-from-an-altar-trigger">B. From a room trigger (alternative practice)<a class="headerlink" href="#b-from-an-altar-trigger" title="Permanent link">&para;</a></h3>
 <p>If you prefer an ambush, try this as a separate temporary exercise in a test copy, <strong>instead of</strong> placing Sonso as an actor. Do not leave both encounter starters in the finished game.</p>
