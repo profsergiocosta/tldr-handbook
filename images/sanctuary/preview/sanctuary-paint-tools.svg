@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="760" height="548" viewBox="0 0 760 548" role="img"><title>Tile painting tools and rectangle drag for the sanctuary floor</title>
+<defs><image id="atlas" width="160" height="60" xlink:href="data:image/png;base64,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" image-rendering="pixelated"/><clipPath id="swatchClip"><rect x="46" y="270" width="50" height="50"/></clipPath><pattern id="floor" width="18" height="18" patternUnits="userSpaceOnUse"><use xlink:href="#atlas" transform="scale(.9) translate(-20 0)"/></pattern><pattern id="grid" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M18 0H0V18" stroke="#a5a1c0" stroke-opacity=".42" stroke-width=".7" fill="none"/></pattern><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4 0 8Z" fill="#f2c76b"/></marker></defs>
+<rect x="0" y="0" width="760" height="548" rx="14" fill="#191626" stroke="none" stroke-width="1"/>
+<text x="24" y="32" font-family="Arial,sans-serif" font-size="23" fill="#ede7f5" text-anchor="start" font-weight="700">Paint tiles faster</text>
+<text x="24" y="55" font-family="Arial,sans-serif" font-size="15" fill="#c0b6d5" text-anchor="start" font-weight="400">Room Editor → select a Tiles layer → use its Layer Toolbox</text>
+<rect x="24" y="75" width="112" height="100" rx="8" fill="#29243a" stroke="#4b425c" stroke-width="1"/>
+<g transform="translate(59 83)" stroke="#c1b4d9" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M9 29l4-10L29 3l8 8-16 16-12 2zM13 19l8 8M25 7l8 8"/></g>
+<text x="80" y="139" font-family="Arial,sans-serif" font-size="15" fill="#ede7f5" text-anchor="middle" font-weight="700">Pencil</text>
+<text x="80" y="159" font-family="Arial,sans-serif" font-size="12" fill="#c0b6d5" text-anchor="middle" font-weight="400">Freehand</text>
+<rect x="144" y="75" width="112" height="100" rx="8" fill="#29243a" stroke="#4b425c" stroke-width="1"/>
+<g transform="translate(179 83)" stroke="#c1b4d9" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M5 23L24 4l13 13-19 19H15zM19 11l13 13M16 36h24"/></g>
+<text x="200" y="139" font-family="Arial,sans-serif" font-size="15" fill="#ede7f5" text-anchor="middle" font-weight="700">Eraser</text>
+<text x="200" y="159" font-family="Arial,sans-serif" font-size="12" fill="#c0b6d5" text-anchor="middle" font-weight="400">Remove tiles</text>
+<rect x="264" y="75" width="112" height="100" rx="8" fill="#29243a" stroke="#4b425c" stroke-width="1"/>
+<g transform="translate(299 83)" stroke="#c1b4d9" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M8 19L23 4l16 16-13 13a4 4 0 0 1-6 0L8 21zM17 10l-6-6M5 19h33M37 26q8 10 2 12-6 0-2-12z"/></g>
+<text x="320" y="139" font-family="Arial,sans-serif" font-size="15" fill="#ede7f5" text-anchor="middle" font-weight="700">Fill</text>
+<text x="320" y="159" font-family="Arial,sans-serif" font-size="12" fill="#c0b6d5" text-anchor="middle" font-weight="400">Flood a region</text>
+<rect x="384" y="75" width="112" height="100" rx="8" fill="#29243a" stroke="#4b425c" stroke-width="1"/>
+<g transform="translate(419 83)" stroke="#c1b4d9" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M7 33L34 6"/><circle cx="7" cy="33" r="3"/><circle cx="34" cy="6" r="3"/></g>
+<text x="440" y="139" font-family="Arial,sans-serif" font-size="15" fill="#ede7f5" text-anchor="middle" font-weight="700">Line</text>
+<text x="440" y="159" font-family="Arial,sans-serif" font-size="12" fill="#c0b6d5" text-anchor="middle" font-weight="400">One stroke</text>
+<rect x="504" y="75" width="112" height="100" rx="8" fill="#392d37" stroke="#f2c76b" stroke-width="2"/>
+<g transform="translate(539 83)" stroke="#f2c76b" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" fill="none"><rect x="4" y="8" width="34" height="24" rx="1"/><path d="M8 14h26M8 20h26M8 26h26M16 11v18M26 11v18" stroke-opacity=".6"/></g>
+<text x="560" y="139" font-family="Arial,sans-serif" font-size="15" fill="#ffe0a0" text-anchor="middle" font-weight="700">Rectangle</text>
+<text x="560" y="159" font-family="Arial,sans-serif" font-size="12" fill="#c0b6d5" text-anchor="middle" font-weight="400">Filled area</text>
+<rect x="624" y="75" width="112" height="100" rx="8" fill="#29243a" stroke="#4b425c" stroke-width="1"/>
+<g transform="translate(659 83)" stroke="#c1b4d9" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" fill="none"><rect x="4" y="8" width="34" height="24" stroke-dasharray="5 3"/></g>
+<text x="680" y="139" font-family="Arial,sans-serif" font-size="15" fill="#ede7f5" text-anchor="middle" font-weight="700">Selection</text>
+<text x="680" y="159" font-family="Arial,sans-serif" font-size="12" fill="#c0b6d5" text-anchor="middle" font-weight="400">Choose area</text>
+<text x="24" y="204" font-family="Arial,sans-serif" font-size="18" fill="#ede7f5" text-anchor="start" font-weight="700">Example: the main hall on t_ground</text>
+<rect x="24" y="225" width="222" height="250" rx="8" fill="#242036" stroke="#4b425c" stroke-width="1"/>
+<text x="40" y="251" font-family="Arial,sans-serif" font-size="17" fill="#ede7f5" text-anchor="start" font-weight="700">1. Select tile 1</text>
+<rect x="42" y="266" width="58" height="58" rx="4" fill="#161224" stroke="#f2c76b" stroke-width="2"/>
+<g clip-path="url(#swatchClip)"><use xlink:href="#atlas" transform="translate(-4 270) scale(2.5)"/></g>
+<text x="113" y="287" font-family="Arial,sans-serif" font-size="13" fill="#c0b6d5" text-anchor="start" font-weight="400">20 × 20 px</text>
+<text x="113" y="308" font-family="Arial,sans-serif" font-size="14" fill="#ede7f5" text-anchor="start" font-weight="400">Floor brush</text>
+<text x="40" y="354" font-family="Arial,sans-serif" font-size="16" fill="#ede7f5" text-anchor="start" font-weight="700">2. Choose Rectangle</text>
+<text x="40" y="381" font-family="Arial,sans-serif" font-size="15" fill="#ede7f5" text-anchor="start" font-weight="400">3. Hold the left button</text>
+<text x="40" y="402" font-family="Arial,sans-serif" font-size="15" fill="#ede7f5" text-anchor="start" font-weight="400">and drag diagonally.</text>
+<text x="40" y="439" font-family="Arial,sans-serif" font-size="16" fill="#ede7f5" text-anchor="start" font-weight="700">4. Release to paint</text>
+<text x="40" y="459" font-family="Arial,sans-serif" font-size="15" fill="#ffe0a0" text-anchor="start" font-weight="400">all 312 tiles at once.</text>
+<text x="278" y="236" font-family="Arial,sans-serif" font-size="15" fill="#ffe0a0" text-anchor="start" font-weight="700">First cell: (120, 160)</text>
+<g transform="translate(278 246)">
+<rect x="0" y="0" width="432" height="234" rx="0" fill="url(#floor)" stroke="#f2c76b" stroke-width="1.7"/>
+<rect x="0" y="0" width="432" height="234" rx="0" fill="url(#grid)" stroke="none" stroke-width="1"/>
+<rect x="0" y="0" width="18" height="18" rx="0" fill="#f2c76b" stroke="#f2c76b" stroke-width="1"/>
+<rect x="414" y="216" width="18" height="18" rx="0" fill="#f2c76b" stroke="#f2c76b" stroke-width="1"/>
+<path d="M9 9L423 225" fill="none" stroke="#f2c76b" stroke-width="2.5" stroke-dasharray="7 4" marker-end="url(#arrow)"/>
+<rect x="109" y="97" width="214" height="37" rx="9" fill="#191626" stroke="#72627e" stroke-width="1"/>
+<text x="216" y="121" font-family="Arial,sans-serif" font-size="18" fill="#fff" text-anchor="middle" font-weight="700">24 × 13 = 312 tiles</text>
+</g>
+<text x="710" y="501" font-family="Arial,sans-serif" font-size="15" fill="#ffe0a0" text-anchor="end" font-weight="700">Last cell: (580, 400)</text>
+<text x="24" y="529" font-family="Arial,sans-serif" font-size="13" fill="#c0b6d5" text-anchor="start" font-weight="400">Diagram, not an IDE screenshot. Tile tools appear only when a Tiles layer is selected.</text>
+</svg>
