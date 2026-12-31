@@ -130,63 +130,130 @@ Tiles are small 20 × 20 squares cut from a picture called a **tile set**. We wi
 
 ![Numbered tile palette; indices run left to right, top to bottom, from the blank tile 0](../images/sanctuary/preview/sanctuary-tile-key.png)
 
-4. On **`t_ground`**, fill the hall from (120, 160) to (600, 420) with tile 1 (24 × 13 tiles), plus the corridor from (600, 240) to (640, 300) (2 × 3 tiles). Scatter a few tile 2 variants if desired. In these instructions the second coordinate of each rectangle is exclusive.
-5. Paint the other layers using the following placement key. Choose the rectangle or brush tool. The fully decorated preview above is a reference, not a second sprite to import.
+!!! important "How to read the tile coordinates"
+    Every coordinate below refers to the **top-left corner of a tile in the room**, not its position in the atlas. The room grid is 20 × 20 pixels, starting at (0, 0).
 
-| Layer | Tile | Placement (exclusive end for rectangles) |
-|---|---:|---|
-| t_grounddecor | 4, 3, 3, 5 | Four adjacent columns x = 280, 300, 320, 340; y = 180–399 |
-| t_grounddecor | 6 | Carpet caps: four tiles across x = 280–359 at y = 160 and y = 400 |
-| t_grounddecor | 19 | Four floor medallions: (240, 240), (400, 240), (240, 340), (400, 340) |
-| t_grounddecor | 18 | Threshold: (600, 260) and (620, 260) |
-| t_buildings | 7 | North masonry: (100, 80) to (620, 140) |
-| t_buildings | 9 | North base: (100, 140) to (620, 160) |
-| t_buildings | 12 | Crystal wall plaques: (140, 100), (180, 100), (460, 100), (500, 100), (540, 100) |
-| t_buildings | 10 | Left wall: (100, 160) to (120, 420); right wall: (600, 160) to (620, 240) and (600, 300) to (620, 420) |
-| t_buildings | 11 | South wall: (100, 420) to (620, 440) |
-| t_buildingstop | 8 | North wall cap: (100, 60) to (620, 80) |
+    For a rectangle, the tables give the **first tile and the last tile to paint, both included**. Select one tile in the palette, then use the rectangle tool to paint from the first grid cell to the last. For a single tile, use the brush. Do not scale tile artwork or paint an extra row or column at the far edge.
 
-On **`shrine_art`** (Asset Layer, below Instances), drag `spr_sanctuary_shrine` into the room at **(230, 60)**, scale 1 × 1. It covers part of the north wall and ends exactly where the floor begins at y = 160. The separate glowing compass will be added in Step 5.
+The diagrams below are cumulative editor-style plans made from the downloadable artwork, not screenshots or new sprites to import. Compare your room with each diagram before moving to the next layer. Gold dashed outlines highlight the new work.
+
+#### A — Paint the ground
+
+Select **`t_ground`** in the Layers panel and **tile 1** in the tile palette. Using the rectangle tool, paint just these two areas:
+
+| Area | First tile (x, y) | Last tile (x, y) | Size in tiles |
+|---|---|---|---:|
+| Main hall | (120, 160) | (580, 400) | 24 × 13 |
+| East corridor | (600, 240) | (620, 280) | 2 × 3 |
+
+The last tile of the hall starts at (580, 400); its right and bottom edges are at (600, 420). **Do not paint another tile at (600, 420).** The corridor adds a small two-column, three-row extension to the right, all the way to the room edge.
+
+![Step 2.1A: tile 1 fills the hall and a small corridor to its right; the rest of the room remains empty](../images/sanctuary/preview/sanctuary-build-01.svg)
+
+This is the floor before you add any walls. Optionally replace a few floor tiles with tile 2 for variety, after checking the shape.
+
+#### B — Paint the carpet and floor decorations
+
+Select **`t_grounddecor`**. Leave the floor you just painted on `t_ground` intact. Paint each carpet column separately using its indicated tile. Then add the caps, medallions and threshold.
+
+| Tile | First tile (x, y) | Last tile (x, y) | Size in tiles |
+|---:|---|---|---:|
+| 4 (carpet left edge) | (280, 180) | (280, 380) | 1 × 11 |
+| 3 (carpet middle) | (300, 180) | (320, 380) | 2 × 11 |
+| 5 (carpet right edge) | (340, 180) | (340, 380) | 1 × 11 |
+| 6 (top cap) | (280, 160) | (340, 160) | 4 × 1 |
+| 6 (bottom cap) | (280, 400) | (340, 400) | 4 × 1 |
+| 18 (corridor threshold) | (600, 260) | (620, 260) | 2 × 1 |
+
+With the brush, paint **tile 19** once at each of these four positions: (240, 240), (400, 240), (240, 340), (400, 340).
+
+![Step 2.1B: carpet centered on the hall, four medallions and the corridor threshold](../images/sanctuary/preview/sanctuary-build-02.svg)
+
+#### C — Paint the walls
+
+Select **`t_buildings`**. Paint these rectangles, keeping the right-hand corridor open:
+
+| Tile | Area | First tile (x, y) | Last tile (x, y) | Size in tiles |
+|---:|---|---|---|---:|
+| 7 | North masonry | (100, 80) | (600, 120) | 26 × 3 |
+| 9 | North base | (100, 140) | (600, 140) | 26 × 1 |
+| 10 | Left wall | (100, 160) | (100, 400) | 1 × 13 |
+| 10 | Right wall, above exit | (600, 160) | (600, 220) | 1 × 4 |
+| 10 | Right wall, below exit | (600, 300) | (600, 400) | 1 × 6 |
+| 11 | South wall | (100, 420) | (600, 420) | 26 × 1 |
+
+On the same layer, use the brush to replace five masonry tiles with **tile 12**, the crystal wall plaques: (140, 100), (180, 100), (460, 100), (500, 100), (540, 100).
+
+![Step 2.1C: the masonry is painted around the floor, except for the open right-hand corridor](../images/sanctuary/preview/sanctuary-build-03.svg)
+
+#### D — Paint the north wall cap
+
+Select **`t_buildingstop`**. With **tile 8**, paint a single row of 26 tiles, from (100, 60) to (600, 60), including both ends. This finishes the upper edge of the wall.
+
+![Step 2.1D: a single new row caps the north wall](../images/sanctuary/preview/sanctuary-build-04.svg)
+
+#### E — Place the shrine artwork
+
+Select **`shrine_art`** (Asset Layer, below Instances). Drag the sprite **`spr_sanctuary_shrine`** into the room at **(230, 60)**, scale 1 × 1. This is a whole sprite, not a tile; temporarily disable grid snapping or enter its exact X and Y in the editor inspector, since x = 230 is between two grid lines. Remember to restore 20 × 20 snapping afterwards.
+
+The sprite is 180 × 100 pixels. It covers part of the north wall and ends exactly where the floor begins at y = 160. The separate glowing compass will be added in Step 5.
+
+![Step 2.1E: the shrine frame and altar are centered above the carpet](../images/sanctuary/preview/sanctuary-build-05.svg)
 
 ### 2.2 Paint a real foreground
 
-The small arch in the western aisle demonstrates why we keep `t_foreground` in front of the characters. Use these exact positions:
+The small arch in the western aisle demonstrates why we keep `t_foreground` in front of the characters.
 
-| Layer | Tile | Position |
-|---|---:|---|
-| t_buildings | 16 | (140, 280), (200, 280) |
-| t_buildings | 17 | (140, 300), (200, 300) |
-| t_foreground | 13 | (140, 260) |
-| t_foreground | 14 | (160, 260), (180, 260) |
-| t_foreground | 15 | (200, 260) |
+#### A — Draw the two pillars
 
-The bridge is overhead; the centre (x = 160–199) remains walkable. Give only the two stone feet collision blocks in Step 2.3. Keep the thin arch at depth -4000; walking below it should briefly draw the bridge in front of the character sprite.
+Go back to **`t_buildings`**. Paint each pillar with the brush: tile 16 above tile 17.
+
+| Tile | Positions |
+|---:|---|
+| 16 (upper pillar) | (140, 280), (200, 280) |
+| 17 (foot) | (140, 300), (200, 300) |
+
+![Step 2.2A: two pillars on the left side of the room, with an empty space between them](../images/sanctuary/preview/sanctuary-build-06.svg)
+
+#### B — Draw the roof on the foreground layer
+
+Switch to **`t_foreground`**, the layer with depth **-4000**. Paint these four cells in a single horizontal row:
+
+| Tile | Positions |
+|---:|---|
+| 13 (left end) | (140, 260) |
+| 14 (centre) | (160, 260), (180, 260) |
+| 15 (right end) | (200, 260) |
+
+![Step 2.2B: a four-tile overhead arch connects the pillars](../images/sanctuary/preview/sanctuary-build-07.svg)
+
+The arch is overhead; the centre (x = 160–199) remains walkable. Give only the two stone feet collision blocks in Step 2.3. Walking below the arch should briefly draw the roof in front of the character sprite.
 
 !!! warning "Painting a wall does not make a wall"
     Tiles are only pictures. What stops the player is the `o_block` you place in the next part, never a tile ([Tiles and tilesets](tiles-and-tilesets.md#building-a-room) explains why the two are kept apart).
 
 ### 2.3 Place collision blocks
-Switch to the **`collisions`** layer (depth `0`):
 
-1. Drag **`o_block`** from the Asset Browser to the room.
-2. Stretch the instances along the boundaries of the hall, leaving a gap for the right-hand exit (y = 240 to 299). Use the five boundary rectangles and two arch feet below for the suggested plan. Each `o_block` starts with a 20 × 20 mask and a top-left origin.
-3. If your room has diagonal corners, place **`o_block_diag`** and rotate or flip them to match the slope.
+Switch to the **`collisions`** layer (Instance Layer, above the ordinary artwork):
+
+1. Drag **`o_block`** from the Asset Browser into the room seven times, one instance per row of the table below.
+2. Set each instance's X, Y, Scale X and Scale Y to the indicated values in its Inspector. Each `o_block` starts with a 20 × 20 mask and a top-left origin. Unlike the tiles, these instances may be stretched.
 
 | Block | Position (x, y) | Scale X × Y |
-|---|---|---|
-| Top | (120, 140) | 24 × 1 |
-| Left | (100, 160) | 1 × 13 |
-| Bottom | (120, 420) | 24 × 1 |
-| Right, above exit | (600, 160) | 1 × 4 |
-| Right, below exit | (600, 300) | 1 × 6 |
-| Left arch foot | (140, 300) | 1 × 1 |
-| Right arch foot | (200, 300) | 1 × 1 |
+|---|---|---:|
+| 1. Top | (120, 140) | 24 × 1 |
+| 2. Left | (100, 160) | 1 × 13 |
+| 3. Bottom | (120, 420) | 24 × 1 |
+| 4. Right, above exit | (600, 160) | 1 × 4 |
+| 5. Right, below exit | (600, 300) | 1 × 6 |
+| 6. Left arch foot | (140, 300) | 1 × 1 |
+| 7. Right arch foot | (200, 300) | 1 × 1 |
 
-The gap is 60 pixels tall. Do not place a collision block across it: the warp in
-Step 7 will occupy the last 20 pixels of walkable floor immediately before the gap.
+![Step 2.3: seven numbered collision rectangles, including the arch feet; the eastern corridor remains open](../images/sanctuary/preview/sanctuary-build-08.svg)
 
+The passage is three tiles (60 pixels) tall. Do not place a collision block across it: the warp in Step 7 will occupy the last 20 pixels of the hall immediately before the corridor. No diagonal blocks are needed for this rectangular layout. Nor should the roof of the arch have a collision block.
 
-**Test:** Run the game. Walk directly into the walls and push diagonally against them. The party should slide along the edges without getting stuck or clipping outside. Walk between the two arch feet and verify the bridge draws in front of the party. The open eastern corridor is not connected until Step 7; avoid walking off the right edge while testing the unfinished room.
+**Test:** Run the game. Walk directly into the walls and push diagonally against them. The party should slide along the edges without getting stuck or clipping outside. Walk between the two arch feet and verify the arch draws in front of the party. The open eastern corridor is not connected until Step 7; avoid walking off the right edge while testing the unfinished room.
 
 ---
 
