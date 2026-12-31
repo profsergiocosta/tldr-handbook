@@ -1740,6 +1740,67 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="2.1 Draw the floor">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#a-paint-the-ground" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A — Paint the ground
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#b-paint-the-carpet-and-floor-decorations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        B — Paint the carpet and floor decorations
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#c-paint-the-walls" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        C — Paint the walls
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#d-paint-the-north-wall-cap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        D — Paint the north wall cap
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#e-place-the-shrine-artwork" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        E — Place the shrine artwork
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
         
           <li class="md-nav__item">
@@ -1750,6 +1811,34 @@
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="2.2 Paint a real foreground">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#a-draw-the-two-pillars" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A — Draw the two pillars
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#b-draw-the-roof-on-the-foreground-layer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        B — Draw the roof on the foreground layer
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
         
@@ -2674,6 +2763,67 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="2.1 Draw the floor">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#a-paint-the-ground" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A — Paint the ground
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#b-paint-the-carpet-and-floor-decorations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        B — Paint the carpet and floor decorations
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#c-paint-the-walls" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        C — Paint the walls
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#d-paint-the-north-wall-cap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        D — Paint the north wall cap
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#e-place-the-shrine-artwork" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        E — Place the shrine artwork
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
         
           <li class="md-nav__item">
@@ -2684,6 +2834,34 @@
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="2.2 Paint a real foreground">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#a-draw-the-two-pillars" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A — Draw the two pillars
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#b-draw-the-roof-on-the-foreground-layer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        B — Draw the roof on the foreground layer
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
         
@@ -3135,171 +3313,267 @@ the permanent connection in Step 7 when it is ready. Test with Berto in your par
 <li>Select <code>tile_sanctuary</code> as the <strong>Tile Set</strong> for all five Tiles layers. Each layer has its own tilemap; they share the same atlas.</li>
 </ol>
 <p><img alt="Numbered tile palette; indices run left to right, top to bottom, from the blank tile 0" src="../../images/sanctuary/preview/sanctuary-tile-key.png" /></p>
-<ol>
-<li>On <strong><code>t_ground</code></strong>, fill the hall from (120, 160) to (600, 420) with tile 1 (24 × 13 tiles), plus the corridor from (600, 240) to (640, 300) (2 × 3 tiles). Scatter a few tile 2 variants if desired. In these instructions the second coordinate of each rectangle is exclusive.</li>
-<li>Paint the other layers using the following placement key. Choose the rectangle or brush tool. The fully decorated preview above is a reference, not a second sprite to import.</li>
-</ol>
+<div class="admonition important">
+<p class="admonition-title">How to read the tile coordinates</p>
+<p>Every coordinate below refers to the <strong>top-left corner of a tile in the room</strong>, not its position in the atlas. The room grid is 20 × 20 pixels, starting at (0, 0).</p>
+<p>For a rectangle, the tables give the <strong>first tile and the last tile to paint, both included</strong>. Select one tile in the palette, then use the rectangle tool to paint from the first grid cell to the last. For a single tile, use the brush. Do not scale tile artwork or paint an extra row or column at the far edge.</p>
+</div>
+<p>The diagrams below are cumulative editor-style plans made from the downloadable artwork, not screenshots or new sprites to import. Compare your room with each diagram before moving to the next layer. Gold dashed outlines highlight the new work.</p>
+<h4 id="a-paint-the-ground">A — Paint the ground<a class="headerlink" href="#a-paint-the-ground" title="Permanent link">&para;</a></h4>
+<p>Select <strong><code>t_ground</code></strong> in the Layers panel and <strong>tile 1</strong> in the tile palette. Using the rectangle tool, paint just these two areas:</p>
 <table>
 <thead>
 <tr>
-<th>Layer</th>
-<th style="text-align: right;">Tile</th>
-<th>Placement (exclusive end for rectangles)</th>
+<th>Area</th>
+<th>First tile (x, y)</th>
+<th>Last tile (x, y)</th>
+<th style="text-align: right;">Size in tiles</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>t_grounddecor</td>
-<td style="text-align: right;">4, 3, 3, 5</td>
-<td>Four adjacent columns x = 280, 300, 320, 340; y = 180–399</td>
+<td>Main hall</td>
+<td>(120, 160)</td>
+<td>(580, 400)</td>
+<td style="text-align: right;">24 × 13</td>
 </tr>
 <tr>
-<td>t_grounddecor</td>
-<td style="text-align: right;">6</td>
-<td>Carpet caps: four tiles across x = 280–359 at y = 160 and y = 400</td>
-</tr>
-<tr>
-<td>t_grounddecor</td>
-<td style="text-align: right;">19</td>
-<td>Four floor medallions: (240, 240), (400, 240), (240, 340), (400, 340)</td>
-</tr>
-<tr>
-<td>t_grounddecor</td>
-<td style="text-align: right;">18</td>
-<td>Threshold: (600, 260) and (620, 260)</td>
-</tr>
-<tr>
-<td>t_buildings</td>
-<td style="text-align: right;">7</td>
-<td>North masonry: (100, 80) to (620, 140)</td>
-</tr>
-<tr>
-<td>t_buildings</td>
-<td style="text-align: right;">9</td>
-<td>North base: (100, 140) to (620, 160)</td>
-</tr>
-<tr>
-<td>t_buildings</td>
-<td style="text-align: right;">12</td>
-<td>Crystal wall plaques: (140, 100), (180, 100), (460, 100), (500, 100), (540, 100)</td>
-</tr>
-<tr>
-<td>t_buildings</td>
-<td style="text-align: right;">10</td>
-<td>Left wall: (100, 160) to (120, 420); right wall: (600, 160) to (620, 240) and (600, 300) to (620, 420)</td>
-</tr>
-<tr>
-<td>t_buildings</td>
-<td style="text-align: right;">11</td>
-<td>South wall: (100, 420) to (620, 440)</td>
-</tr>
-<tr>
-<td>t_buildingstop</td>
-<td style="text-align: right;">8</td>
-<td>North wall cap: (100, 60) to (620, 80)</td>
+<td>East corridor</td>
+<td>(600, 240)</td>
+<td>(620, 280)</td>
+<td style="text-align: right;">2 × 3</td>
 </tr>
 </tbody>
 </table>
-<p>On <strong><code>shrine_art</code></strong> (Asset Layer, below Instances), drag <code>spr_sanctuary_shrine</code> into the room at <strong>(230, 60)</strong>, scale 1 × 1. It covers part of the north wall and ends exactly where the floor begins at y = 160. The separate glowing compass will be added in Step 5.</p>
-<h3 id="22-paint-a-real-foreground">2.2 Paint a real foreground<a class="headerlink" href="#22-paint-a-real-foreground" title="Permanent link">&para;</a></h3>
-<p>The small arch in the western aisle demonstrates why we keep <code>t_foreground</code> in front of the characters. Use these exact positions:</p>
+<p>The last tile of the hall starts at (580, 400); its right and bottom edges are at (600, 420). <strong>Do not paint another tile at (600, 420).</strong> The corridor adds a small two-column, three-row extension to the right, all the way to the room edge.</p>
+<p><img alt="Step 2.1A: tile 1 fills the hall and a small corridor to its right; the rest of the room remains empty" src="../../images/sanctuary/preview/sanctuary-build-01.svg" /></p>
+<p>This is the floor before you add any walls. Optionally replace a few floor tiles with tile 2 for variety, after checking the shape.</p>
+<h4 id="b-paint-the-carpet-and-floor-decorations">B — Paint the carpet and floor decorations<a class="headerlink" href="#b-paint-the-carpet-and-floor-decorations" title="Permanent link">&para;</a></h4>
+<p>Select <strong><code>t_grounddecor</code></strong>. Leave the floor you just painted on <code>t_ground</code> intact. Paint each carpet column separately using its indicated tile. Then add the caps, medallions and threshold.</p>
 <table>
 <thead>
 <tr>
-<th>Layer</th>
 <th style="text-align: right;">Tile</th>
-<th>Position</th>
+<th>First tile (x, y)</th>
+<th>Last tile (x, y)</th>
+<th style="text-align: right;">Size in tiles</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>t_buildings</td>
-<td style="text-align: right;">16</td>
+<td style="text-align: right;">4 (carpet left edge)</td>
+<td>(280, 180)</td>
+<td>(280, 380)</td>
+<td style="text-align: right;">1 × 11</td>
+</tr>
+<tr>
+<td style="text-align: right;">3 (carpet middle)</td>
+<td>(300, 180)</td>
+<td>(320, 380)</td>
+<td style="text-align: right;">2 × 11</td>
+</tr>
+<tr>
+<td style="text-align: right;">5 (carpet right edge)</td>
+<td>(340, 180)</td>
+<td>(340, 380)</td>
+<td style="text-align: right;">1 × 11</td>
+</tr>
+<tr>
+<td style="text-align: right;">6 (top cap)</td>
+<td>(280, 160)</td>
+<td>(340, 160)</td>
+<td style="text-align: right;">4 × 1</td>
+</tr>
+<tr>
+<td style="text-align: right;">6 (bottom cap)</td>
+<td>(280, 400)</td>
+<td>(340, 400)</td>
+<td style="text-align: right;">4 × 1</td>
+</tr>
+<tr>
+<td style="text-align: right;">18 (corridor threshold)</td>
+<td>(600, 260)</td>
+<td>(620, 260)</td>
+<td style="text-align: right;">2 × 1</td>
+</tr>
+</tbody>
+</table>
+<p>With the brush, paint <strong>tile 19</strong> once at each of these four positions: (240, 240), (400, 240), (240, 340), (400, 340).</p>
+<p><img alt="Step 2.1B: carpet centered on the hall, four medallions and the corridor threshold" src="../../images/sanctuary/preview/sanctuary-build-02.svg" /></p>
+<h4 id="c-paint-the-walls">C — Paint the walls<a class="headerlink" href="#c-paint-the-walls" title="Permanent link">&para;</a></h4>
+<p>Select <strong><code>t_buildings</code></strong>. Paint these rectangles, keeping the right-hand corridor open:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Tile</th>
+<th>Area</th>
+<th>First tile (x, y)</th>
+<th>Last tile (x, y)</th>
+<th style="text-align: right;">Size in tiles</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">7</td>
+<td>North masonry</td>
+<td>(100, 80)</td>
+<td>(600, 120)</td>
+<td style="text-align: right;">26 × 3</td>
+</tr>
+<tr>
+<td style="text-align: right;">9</td>
+<td>North base</td>
+<td>(100, 140)</td>
+<td>(600, 140)</td>
+<td style="text-align: right;">26 × 1</td>
+</tr>
+<tr>
+<td style="text-align: right;">10</td>
+<td>Left wall</td>
+<td>(100, 160)</td>
+<td>(100, 400)</td>
+<td style="text-align: right;">1 × 13</td>
+</tr>
+<tr>
+<td style="text-align: right;">10</td>
+<td>Right wall, above exit</td>
+<td>(600, 160)</td>
+<td>(600, 220)</td>
+<td style="text-align: right;">1 × 4</td>
+</tr>
+<tr>
+<td style="text-align: right;">10</td>
+<td>Right wall, below exit</td>
+<td>(600, 300)</td>
+<td>(600, 400)</td>
+<td style="text-align: right;">1 × 6</td>
+</tr>
+<tr>
+<td style="text-align: right;">11</td>
+<td>South wall</td>
+<td>(100, 420)</td>
+<td>(600, 420)</td>
+<td style="text-align: right;">26 × 1</td>
+</tr>
+</tbody>
+</table>
+<p>On the same layer, use the brush to replace five masonry tiles with <strong>tile 12</strong>, the crystal wall plaques: (140, 100), (180, 100), (460, 100), (500, 100), (540, 100).</p>
+<p><img alt="Step 2.1C: the masonry is painted around the floor, except for the open right-hand corridor" src="../../images/sanctuary/preview/sanctuary-build-03.svg" /></p>
+<h4 id="d-paint-the-north-wall-cap">D — Paint the north wall cap<a class="headerlink" href="#d-paint-the-north-wall-cap" title="Permanent link">&para;</a></h4>
+<p>Select <strong><code>t_buildingstop</code></strong>. With <strong>tile 8</strong>, paint a single row of 26 tiles, from (100, 60) to (600, 60), including both ends. This finishes the upper edge of the wall.</p>
+<p><img alt="Step 2.1D: a single new row caps the north wall" src="../../images/sanctuary/preview/sanctuary-build-04.svg" /></p>
+<h4 id="e-place-the-shrine-artwork">E — Place the shrine artwork<a class="headerlink" href="#e-place-the-shrine-artwork" title="Permanent link">&para;</a></h4>
+<p>Select <strong><code>shrine_art</code></strong> (Asset Layer, below Instances). Drag the sprite <strong><code>spr_sanctuary_shrine</code></strong> into the room at <strong>(230, 60)</strong>, scale 1 × 1. This is a whole sprite, not a tile; temporarily disable grid snapping or enter its exact X and Y in the editor inspector, since x = 230 is between two grid lines. Remember to restore 20 × 20 snapping afterwards.</p>
+<p>The sprite is 180 × 100 pixels. It covers part of the north wall and ends exactly where the floor begins at y = 160. The separate glowing compass will be added in Step 5.</p>
+<p><img alt="Step 2.1E: the shrine frame and altar are centered above the carpet" src="../../images/sanctuary/preview/sanctuary-build-05.svg" /></p>
+<h3 id="22-paint-a-real-foreground">2.2 Paint a real foreground<a class="headerlink" href="#22-paint-a-real-foreground" title="Permanent link">&para;</a></h3>
+<p>The small arch in the western aisle demonstrates why we keep <code>t_foreground</code> in front of the characters.</p>
+<h4 id="a-draw-the-two-pillars">A — Draw the two pillars<a class="headerlink" href="#a-draw-the-two-pillars" title="Permanent link">&para;</a></h4>
+<p>Go back to <strong><code>t_buildings</code></strong>. Paint each pillar with the brush: tile 16 above tile 17.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Tile</th>
+<th>Positions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">16 (upper pillar)</td>
 <td>(140, 280), (200, 280)</td>
 </tr>
 <tr>
-<td>t_buildings</td>
-<td style="text-align: right;">17</td>
+<td style="text-align: right;">17 (foot)</td>
 <td>(140, 300), (200, 300)</td>
 </tr>
+</tbody>
+</table>
+<p><img alt="Step 2.2A: two pillars on the left side of the room, with an empty space between them" src="../../images/sanctuary/preview/sanctuary-build-06.svg" /></p>
+<h4 id="b-draw-the-roof-on-the-foreground-layer">B — Draw the roof on the foreground layer<a class="headerlink" href="#b-draw-the-roof-on-the-foreground-layer" title="Permanent link">&para;</a></h4>
+<p>Switch to <strong><code>t_foreground</code></strong>, the layer with depth <strong>-4000</strong>. Paint these four cells in a single horizontal row:</p>
+<table>
+<thead>
 <tr>
-<td>t_foreground</td>
-<td style="text-align: right;">13</td>
+<th style="text-align: right;">Tile</th>
+<th>Positions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">13 (left end)</td>
 <td>(140, 260)</td>
 </tr>
 <tr>
-<td>t_foreground</td>
-<td style="text-align: right;">14</td>
+<td style="text-align: right;">14 (centre)</td>
 <td>(160, 260), (180, 260)</td>
 </tr>
 <tr>
-<td>t_foreground</td>
-<td style="text-align: right;">15</td>
+<td style="text-align: right;">15 (right end)</td>
 <td>(200, 260)</td>
 </tr>
 </tbody>
 </table>
-<p>The bridge is overhead; the centre (x = 160–199) remains walkable. Give only the two stone feet collision blocks in Step 2.3. Keep the thin arch at depth -4000; walking below it should briefly draw the bridge in front of the character sprite.</p>
+<p><img alt="Step 2.2B: a four-tile overhead arch connects the pillars" src="../../images/sanctuary/preview/sanctuary-build-07.svg" /></p>
+<p>The arch is overhead; the centre (x = 160–199) remains walkable. Give only the two stone feet collision blocks in Step 2.3. Walking below the arch should briefly draw the roof in front of the character sprite.</p>
 <div class="admonition warning">
 <p class="admonition-title">Painting a wall does not make a wall</p>
 <p>Tiles are only pictures. What stops the player is the <code>o_block</code> you place in the next part, never a tile (<a href="../tiles-and-tilesets/#building-a-room">Tiles and tilesets</a> explains why the two are kept apart).</p>
 </div>
 <h3 id="23-place-collision-blocks">2.3 Place collision blocks<a class="headerlink" href="#23-place-collision-blocks" title="Permanent link">&para;</a></h3>
-<p>Switch to the <strong><code>collisions</code></strong> layer (depth <code>0</code>):</p>
+<p>Switch to the <strong><code>collisions</code></strong> layer (Instance Layer, above the ordinary artwork):</p>
 <ol>
-<li>Drag <strong><code>o_block</code></strong> from the Asset Browser to the room.</li>
-<li>Stretch the instances along the boundaries of the hall, leaving a gap for the right-hand exit (y = 240 to 299). Use the five boundary rectangles and two arch feet below for the suggested plan. Each <code>o_block</code> starts with a 20 × 20 mask and a top-left origin.</li>
-<li>If your room has diagonal corners, place <strong><code>o_block_diag</code></strong> and rotate or flip them to match the slope.</li>
+<li>Drag <strong><code>o_block</code></strong> from the Asset Browser into the room seven times, one instance per row of the table below.</li>
+<li>Set each instance's X, Y, Scale X and Scale Y to the indicated values in its Inspector. Each <code>o_block</code> starts with a 20 × 20 mask and a top-left origin. Unlike the tiles, these instances may be stretched.</li>
 </ol>
 <table>
 <thead>
 <tr>
 <th>Block</th>
 <th>Position (x, y)</th>
-<th>Scale X × Y</th>
+<th style="text-align: right;">Scale X × Y</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Top</td>
+<td>1. Top</td>
 <td>(120, 140)</td>
-<td>24 × 1</td>
+<td style="text-align: right;">24 × 1</td>
 </tr>
 <tr>
-<td>Left</td>
+<td>2. Left</td>
 <td>(100, 160)</td>
-<td>1 × 13</td>
+<td style="text-align: right;">1 × 13</td>
 </tr>
 <tr>
-<td>Bottom</td>
+<td>3. Bottom</td>
 <td>(120, 420)</td>
-<td>24 × 1</td>
+<td style="text-align: right;">24 × 1</td>
 </tr>
 <tr>
-<td>Right, above exit</td>
+<td>4. Right, above exit</td>
 <td>(600, 160)</td>
-<td>1 × 4</td>
+<td style="text-align: right;">1 × 4</td>
 </tr>
 <tr>
-<td>Right, below exit</td>
+<td>5. Right, below exit</td>
 <td>(600, 300)</td>
-<td>1 × 6</td>
+<td style="text-align: right;">1 × 6</td>
 </tr>
 <tr>
-<td>Left arch foot</td>
+<td>6. Left arch foot</td>
 <td>(140, 300)</td>
-<td>1 × 1</td>
+<td style="text-align: right;">1 × 1</td>
 </tr>
 <tr>
-<td>Right arch foot</td>
+<td>7. Right arch foot</td>
 <td>(200, 300)</td>
-<td>1 × 1</td>
+<td style="text-align: right;">1 × 1</td>
 </tr>
 </tbody>
 </table>
-<p>The gap is 60 pixels tall. Do not place a collision block across it: the warp in
-Step 7 will occupy the last 20 pixels of walkable floor immediately before the gap.</p>
-<p><strong>Test:</strong> Run the game. Walk directly into the walls and push diagonally against them. The party should slide along the edges without getting stuck or clipping outside. Walk between the two arch feet and verify the bridge draws in front of the party. The open eastern corridor is not connected until Step 7; avoid walking off the right edge while testing the unfinished room.</p>
+<p><img alt="Step 2.3: seven numbered collision rectangles, including the arch feet; the eastern corridor remains open" src="../../images/sanctuary/preview/sanctuary-build-08.svg" /></p>
+<p>The passage is three tiles (60 pixels) tall. Do not place a collision block across it: the warp in Step 7 will occupy the last 20 pixels of the hall immediately before the corridor. No diagonal blocks are needed for this rectangular layout. Nor should the roof of the arch have a collision block.</p>
+<p><strong>Test:</strong> Run the game. Walk directly into the walls and push diagonally against them. The party should slide along the edges without getting stuck or clipping outside. Walk between the two arch feet and verify the arch draws in front of the party. The open eastern corridor is not connected until Step 7; avoid walking off the right edge while testing the unfinished room.</p>
 <hr />
 <h2 id="step-3-a-readable-sign">Step 3 — A readable sign<a class="headerlink" href="#step-3-a-readable-sign" title="Permanent link">&para;</a></h2>
 <p>Place a sign near the entrance so the player has something to inspect.</p>
