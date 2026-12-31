@@ -109,7 +109,7 @@ Both are explained below. Get these two right and any size works.
 
 ![Four schematic walking frames with the same feet origin (10, 39) and a 15 by 8 collision mask on the down sprite; frame zero is the standing pose.](../images/berto/preview/feet-origin-mask.svg)
 
-The figure is a schematic, not a replacement for the example artwork. The red rectangle is the suggested mask; the green dot is the instance position.
+The figure is a schematic, not a replacement for the example artwork. The red rectangle is the required 15 × 8 mask for this example; the green dot is the instance position.
 
 
 `down` is the most important sprite, because the engine uses it as the character's
@@ -156,7 +156,28 @@ collision shape (more on that in a moment).
 
 ![Actual Berto down frame on a pixel grid: origin 10,39; Manual Rectangle mask, Left 3, Right 17, Top 31, Bottom 38, covering 15 by 8 pixels.](../images/berto/preview/berto-down-mask-coordinates.svg)
 
-For the example Berto, type **Left `3`, Right `17`, Top `31`, Bottom `38`** in the Collision Mask settings. GameMaker counts both the first and last included pixel, so `17 - 3 + 1 = 15` and `38 - 31 + 1 = 8`. Set these values on the sprite after importing the strip (one frame is 20 × 40, not 80 × 40).
+!!! danger "Do not set Berto’s collision mask by eye — use these exact values"
+    For the example character in this game, the **15 × 8 pixel mask is essential** to later mechanics. A larger rectangle may seem to work perfectly when walking around, colliding with walls or talking to NPCs, yet prevent Berto from climbing in Chapter 18.
+
+    In **`spr_berto_down`**, type these values into the Sprite Editor and check them after importing or replacing the artwork:
+
+    | Setting | Required value |
+    |---|---|
+    | Frame size | 20 × 40 px |
+    | Origin (X, Y) | **(10, 39)** — use Custom if Bottom Centre sets Y to 40 |
+    | Collision Mask Mode | Manual |
+    | Collision Mask Type | Rectangle |
+    | Left | **3** |
+    | Right | **17** |
+    | Top | **31** |
+    | Bottom | **38** |
+    | Resulting mask | **15 × 8 px** |
+
+    The endpoints are inclusive: `17 - 3 + 1 = 15` and `38 - 31 + 1 = 8`. The mask ends one row above the origin. **Type the coordinates; do not estimate them from the preview.**
+
+    **Confirmed in a play-test:** Berto walked normally with an 18 × 11 mask (Left 1, Right 18, Top 27, Bottom 37) and origin (10, 40), but became stuck on the first climb grip while Kris climbed normally. The climbing controller uses the actor's collision mask to identify the current grip; a taller, shifted mask can overlap a neighbouring grip as well. Restoring the exact values above fixed the climb without moving any room objects. See [Chapter 18 — climbing troubleshooting](../overworld/climbing.md#troubleshooting-berto-grabs-a-grip-but-cannot-climb).
+
+    This is the verified configuration for the tutorial's Berto, not a universal rule that all games or all character sprites must have a 15 × 8 mask. Custom characters need a correctly aligned mask tested against their movement mechanics.
 
 ### Where the mask really comes from
 

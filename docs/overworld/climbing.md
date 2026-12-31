@@ -212,6 +212,15 @@ show_debug_message("Climb triggers: " + string(instance_number(o_dev_climb_auto)
 
 Run and enter Crystal Cliff. The GameMaker **Output** panel should show `Climb tiles: 12`, `Climb markers: 2` and `Climb triggers: 2` before you touch a trigger. A count of zero identifies the missing object type. Correct the room placement, then remove the three diagnostic lines. Do not replace the engine's climbing functions just to hide this error.
 
+### Troubleshooting: Berto grabs a grip but cannot climb
+
+!!! warning "Walking works, but climbing does not"
+    If Berto enters his climbing pose but cannot move to the next grip, try the same climb with the default leader (Kris). If Kris climbs normally, check Berto's collision mask before changing the room, the slope or the engine.
+
+    In `o_actor_berto`, the Collision Mask must explicitly be `spr_berto_down`, not Same as Sprite or the new slide or climbing sprite. Open `spr_berto_down` and verify the 20 × 40 frame, origin **(10, 39)** and Manual Rectangle mask: **Left 3, Right 17, Top 31, Bottom 38** (15 × 8 pixels). See [Chapter 10 — Step 1](../your-game/berto-sprites.md#step-1-the-down-sprite-size-origin-and-collision-mask).
+
+    A larger mask can overlap two neighbouring grips. The controller's `__find_tile` method uses `instance_place` to identify the current grip; it then excludes that grip from its search for the next one. In a play-test, correcting Berto's mask and origin resolved this exact symptom. There is no need to move the twelve grip objects if Kris already climbs normally.
+
 ## How climbing works in the engine
 
 | Object / function | Role |
