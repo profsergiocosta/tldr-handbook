@@ -130,6 +130,30 @@ Tiles are small 20 × 20 squares cut from a picture called a **tile set**. We wi
 
 ![Numbered tile palette; indices run left to right, top to bottom, from the blank tile 0](../images/sanctuary/preview/sanctuary-tile-key.png)
 
+#### Paint many tiles at once
+
+**You do not need to click every tile individually.** Select a Tiles layer (start with `t_ground`) in the Room Editor, then choose a tile in the Tile Editing window. The tile-specific tools appear in the Layer Toolbox at the top of the IDE. If you closed the tile palette, reopen it from **Room → Tile Editing**.
+
+![Illustrated tile painting tools and a diagonal rectangle drag that fills the sanctuary floor in one operation](../images/sanctuary/preview/sanctuary-paint-tools.svg)
+
+| Tool | When to use it |
+|---|---|
+| **Rectangle** | Fill a rectangular area: the hall, walls and carpet. |
+| **Line** | Draw a row or column of tiles with one drag. |
+| **Pencil** | Paint individual details, or hold the left button and draw freely. |
+| **Eraser** | Remove unwanted tiles. |
+| **Fill** | Flood a connected area of matching tiles, or fill a selected region. |
+| **Selection** | Limit painting to an area or copy and paste a group of tiles. Press Escape to clear the area selection. |
+
+!!! tip "Use Rectangle for the sanctuary"
+    Choose a single tile from the palette, click **Rectangle**, then press and hold the left mouse button inside the first room cell, drag to the last cell and release. For the main hall, this paints all **312 tiles in one operation**. Repeat for each rectangle in the tables below. A one-tile-wide rectangle also works for a wall or carpet column.
+
+    Avoid **Fill** on the empty ground layer: without an area selection or an existing boundary it may fill the entire empty room, not just the hall. The Rectangle tool is more predictable here.
+
+You can also drag across several adjacent cells **in the tile palette** to use them together as a brush. For example, select two adjacent decorative tiles and stamp them together with Pencil. The [Brush Builder](https://manual.gamemaker.io/lts/en/The_Asset_Editors/Tile_Set_Editors/Brush_Builder.htm) lets you save a reusable arrangement for more complex patterns. These are native GameMaker tools, not engine objects.
+
+See the [official Tile Layer tools](https://manual.gamemaker.io/lts/en/The_Asset_Editors/Room_Properties/Layer_Properties.htm) for the actual toolbar icons and the [keyboard shortcuts](https://manual.gamemaker.io/lts/en/IDE_Navigation/Keyboard_Shortcuts.htm) for your IDE version.
+
 !!! important "How to read the tile coordinates"
     Every coordinate below refers to the **top-left corner of a tile in the room**, not its position in the atlas. The room grid is 20 × 20 pixels, starting at (0, 0).
 
@@ -139,7 +163,7 @@ The diagrams below are cumulative editor-style plans made from the downloadable 
 
 #### A — Paint the ground
 
-Select **`t_ground`** in the Layers panel and **tile 1** in the tile palette. Using the rectangle tool, paint just these two areas:
+Select **`t_ground`** in the Layers panel and **tile 1** in the tile palette. Click **Rectangle** in the Layer Toolbox. For each row below, hold the left mouse button inside the first grid cell, drag to the last grid cell, then release. This is only **two drags**, not 318 individual clicks.
 
 | Area | First tile (x, y) | Last tile (x, y) | Size in tiles |
 |---|---|---|---:|

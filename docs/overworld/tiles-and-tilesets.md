@@ -33,6 +33,12 @@ The naming is a convention too: tile layers are prefixed `t_`, which makes them 
 
 **Instances at 300** does not decide where the party and NPCs are drawn. They set their own depth every step, `-2000 - y` (`objects/o_actor/Step_2.gml:1`, `objects/o_ow_depthobj/Step_2.gml:1`), so they are in front of every tile layer except the foreground. Anything they should walk *behind* goes on the foreground layer, or becomes a depth-sorted object (below).
 
+## Painting efficiently
+
+Choose a Tiles layer in the Room Editor to reveal the layer-specific painting tools. Use **Rectangle** for large rectangular regions, **Line** for rows and columns, and **Pencil** for individual details. Select multiple tiles in the palette to paint with a composite brush.
+
+The sanctuary workshop has an [illustrated guide to the painting tools](your-first-room.md#paint-many-tiles-at-once), including how to fill a 312-tile floor in one mouse drag. The [GameMaker manual](https://manual.gamemaker.io/lts/en/The_Asset_Editors/Room_Properties/Layer_Properties.htm) explains the full toolbox.
+
 ## Building a room
 
 A practical order that avoids rework. ([The sanctuary](your-first-room.md) places `o_dev_world` and the player marker first, so that you can walk around from the start; either order works.)
