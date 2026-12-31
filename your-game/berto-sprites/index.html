@@ -2637,7 +2637,7 @@ not the size of the picture but two things the engine reads from it:</p>
 <hr />
 <h2 id="step-1-the-down-sprite-size-origin-and-collision-mask">Step 1 — The <code>down</code> sprite: size, origin and collision mask<a class="headerlink" href="#step-1-the-down-sprite-size-origin-and-collision-mask" title="Permanent link">&para;</a></h2>
 <p><img alt="Four schematic walking frames with the same feet origin (10, 39) and a 15 by 8 collision mask on the down sprite; frame zero is the standing pose." src="../../images/berto/preview/feet-origin-mask.svg" /></p>
-<p>The figure is a schematic, not a replacement for the example artwork. The red rectangle is the suggested mask; the green dot is the instance position.</p>
+<p>The figure is a schematic, not a replacement for the example artwork. The red rectangle is the required 15 × 8 mask for this example; the green dot is the instance position.</p>
 <p><code>down</code> is the most important sprite, because the engine uses it as the character's
 collision shape (more on that in a moment).</p>
 <ol>
@@ -2711,7 +2711,60 @@ close to a wall without their head stopping them. A box at the feet lets the
 head pass in front of a wall while the feet stay on the floor.</p>
 </div>
 <p><img alt="Actual Berto down frame on a pixel grid: origin 10,39; Manual Rectangle mask, Left 3, Right 17, Top 31, Bottom 38, covering 15 by 8 pixels." src="../../images/berto/preview/berto-down-mask-coordinates.svg" /></p>
-<p>For the example Berto, type <strong>Left <code>3</code>, Right <code>17</code>, Top <code>31</code>, Bottom <code>38</code></strong> in the Collision Mask settings. GameMaker counts both the first and last included pixel, so <code>17 - 3 + 1 = 15</code> and <code>38 - 31 + 1 = 8</code>. Set these values on the sprite after importing the strip (one frame is 20 × 40, not 80 × 40).</p>
+<div class="admonition danger">
+<p class="admonition-title">Do not set Berto’s collision mask by eye — use these exact values</p>
+<p>For the example character in this game, the <strong>15 × 8 pixel mask is essential</strong> to later mechanics. A larger rectangle may seem to work perfectly when walking around, colliding with walls or talking to NPCs, yet prevent Berto from climbing in Chapter 18.</p>
+<p>In <strong><code>spr_berto_down</code></strong>, type these values into the Sprite Editor and check them after importing or replacing the artwork:</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Required value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Frame size</td>
+<td>20 × 40 px</td>
+</tr>
+<tr>
+<td>Origin (X, Y)</td>
+<td><strong>(10, 39)</strong> — use Custom if Bottom Centre sets Y to 40</td>
+</tr>
+<tr>
+<td>Collision Mask Mode</td>
+<td>Manual</td>
+</tr>
+<tr>
+<td>Collision Mask Type</td>
+<td>Rectangle</td>
+</tr>
+<tr>
+<td>Left</td>
+<td><strong>3</strong></td>
+</tr>
+<tr>
+<td>Right</td>
+<td><strong>17</strong></td>
+</tr>
+<tr>
+<td>Top</td>
+<td><strong>31</strong></td>
+</tr>
+<tr>
+<td>Bottom</td>
+<td><strong>38</strong></td>
+</tr>
+<tr>
+<td>Resulting mask</td>
+<td><strong>15 × 8 px</strong></td>
+</tr>
+</tbody>
+</table>
+<p>The endpoints are inclusive: <code>17 - 3 + 1 = 15</code> and <code>38 - 31 + 1 = 8</code>. The mask ends one row above the origin. <strong>Type the coordinates; do not estimate them from the preview.</strong></p>
+<p><strong>Confirmed in a play-test:</strong> Berto walked normally with an 18 × 11 mask (Left 1, Right 18, Top 27, Bottom 37) and origin (10, 40), but became stuck on the first climb grip while Kris climbed normally. The climbing controller uses the actor's collision mask to identify the current grip; a taller, shifted mask can overlap a neighbouring grip as well. Restoring the exact values above fixed the climb without moving any room objects. See <a href="../../overworld/climbing/#troubleshooting-berto-grabs-a-grip-but-cannot-climb">Chapter 18 — climbing troubleshooting</a>.</p>
+<p>This is the verified configuration for the tutorial's Berto, not a universal rule that all games or all character sprites must have a 15 × 8 mask. Custom characters need a correctly aligned mask tested against their movement mechanics.</p>
+</div>
 <h3 id="where-the-mask-really-comes-from">Where the mask really comes from<a class="headerlink" href="#where-the-mask-really-comes-from" title="Permanent link">&para;</a></h3>
 <p>The rectangle is stored in the <strong>sprite</strong>. The <strong>object</strong> chooses which sprite supplies its collision mask, independently of the sprite currently being drawn. In the engine, each party
 actor object (<code>o_actor_kris</code>, <code>o_actor_susie</code>, …) has its <em>Collision Mask</em> set to
