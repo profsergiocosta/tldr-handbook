@@ -105,9 +105,9 @@ The baker gives the bread once through a story flag, not a new inventory item. T
 
 ## Step 3 — Add a return portal in Forgotten Gate
 
-Open **`room_dark_gate`**, not the save room. Keep its two existing northern arches, left warp, markers, switch, partition and right-arch shortcut to Glowing Caves. The new portal needs a different position.
+Open **`room_dark_gate`**, not the save room. Keep its two existing northern arches, left warp, markers, switch, partition and right-arch shortcut to Glowing Caves. Keep the shortcut instance at **(270, 80)** with its existing `door_draw_offset_y = -20`; it is the north-east stone door to Glowing Caves, not the portal to the bakery. Use the area reserved in Chapter 20, in the **lower-right corner**, for the separate exit to the Light World.
 
-![Forgotten Gate after the new exit: the old right arch is the shortcut, the freestanding portal at (250, 150) is the exit to the Light World](../images/bakery/preview/gate-portal-plan.svg)
+![Forgotten Gate after the new exit: the north-east stone door is the shortcut to Glowing Caves, the lower-right freestanding portal at (250, 150) and its warp at (250, 190) form the exit to the Light World](../images/bakery/preview/gate-portal-plan.svg)
 
 1. Select **walls** and place `spr_dark_return_portal` at **(250, 150)**, scale 1 × 1, Top Left origin. It occupies x = 250–289 and y = 150–189.
 2. On **collisions**, add one `o_block` at **(250, 170)**, scale **2 × 1**. This blocks the base of the artwork, not the approaching trigger.
