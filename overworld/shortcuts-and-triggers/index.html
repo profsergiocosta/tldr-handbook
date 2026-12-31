@@ -2772,7 +2772,7 @@
 <p>Beyond the Corridor of Lights, an old gate blocks the party. A nearby switch opens it, revealing a shortcut door at the right arch, leading back to the save crystal in Glowing Caves. We will use ordinary collision, one persistent flag, and an engine-provided travel menu.</p>
 <p><img alt="The route through the caves, with the unlockable shortcut from Forgotten Gate to the save crystal in Glowing Caves." src="../../images/expansion/preview/expansion-route.svg" /></p>
 <h2 id="why-build-a-shortcut">Why build a shortcut?<a class="headerlink" href="#why-build-a-shortcut" title="Permanent link">&para;</a></h2>
-<p>The first time through these caves, the player follows the long route: climbing the cliff, crossing the corridor and opening the gate. Once the gate is open, the shortcut doors connect the Forgotten Gate directly to the familiar save room. From then on, the party can return in either direction without repeating those challenges. This completes a loop through the caves: the right arch of Forgotten Gate is the shortcut itself, not an unfinished passage to a fifth cave. Chapter 21 takes place back in Glowing Caves; <a href="../light-and-dark-world/">Chapter 24</a> later adds a separate portal on the eastern floor to return to the Light World.</p>
+<p>The first time through these caves, the player follows the long route: climbing the cliff, crossing the corridor and opening the gate. Once the gate is open, the shortcut doors connect the Forgotten Gate directly to the familiar save room. From then on, the party can return in either direction without repeating those challenges. This completes a loop through the caves: the right arch of Forgotten Gate is the shortcut itself, not an unfinished passage to a fifth cave. Chapter 21 takes place back in Glowing Caves; <a href="../light-and-dark-world/#step-3-add-a-return-portal-in-forgotten-gate">Chapter 24</a> later adds a separate portal in the <strong>lower-right corner</strong> to return to the Light World. The north-east stone door and the lower-right portal are two different connections.</p>
 <table>
 <thead>
 <tr>
@@ -2792,14 +2792,19 @@
 <td>Face the shortcut door, press <span class="keys"><kbd class="key-z">Z</kbd></span>, choose Glowing Caves</td>
 <td><code>room_dark_rest</code>, player marker at (50, 100)</td>
 </tr>
+<tr>
+<td>Lower-right floor (reserved for Chapter 24)</td>
+<td>Walk into a separate portal, added later</td>
+<td><code>room_light_bakery</code>, landing marker 0</td>
+</tr>
 </tbody>
 </table>
 <p>The return shortcut in Glowing Caves leads to Forgotten Gate's player marker at (60, 100). There is no separate normal warp beneath the right arch in Forgotten Gate.</p>
 <p>This is a <strong>level-design</strong> technique as well as a programming exercise. Unlocking a useful new connection rewards exploration and changes how the existing world can be traversed. In this chapter, the switch changes the gate's appearance and collision, a memory flag remembers that it is open, and the shortcut provides fast travel between rooms.</p>
 <p><img alt="A shortcut selects a room and spawns the party at its player marker; an ordinary warp selects a numbered landing marker in the destination." src="../../images/overworld/preview/shortcut-versus-warp.svg" /></p>
 <h2 id="room-plan-finished-layout">Room plan — finished layout<a class="headerlink" href="#room-plan-finished-layout" title="Permanent link">&para;</a></h2>
-<p>The new room is <strong>Forgotten Gate</strong>, <code>room_dark_gate</code>. This is the complete Room Editor layout at the end of the chapter. It shows the exact coordinates of all placed objects, the six ordinary collision blocks and the special gate instance.</p>
-<p><img alt="Complete Forgotten Gate room plan: 320 by 240 pixels, four outside collision blocks and two partition blocks, a gate in the gap, a switch on the left, the shortcut door directly beneath the right arch, the left warp and the entry markers." src="../../images/expansion/preview/gate.svg" /></p>
+<p>The new room is <strong>Forgotten Gate</strong>, <code>room_dark_gate</code>. This is the complete layout at the end of Chapter 20. It shows the door <strong>as it appears in-game</strong>, with its artwork fitting into the right arch. The cyan rectangle and dot below it mark the actual editor interaction mask and instance origin. The six ordinary collision blocks and special gate are unchanged. The dashed purple area in the lower-right corner is reserved for the later Light World portal; it is not an object or collision block to place now.</p>
+<p><img alt="Complete Forgotten Gate room plan: 320 by 240 pixels, four outside collision blocks and two partition blocks, a gate in the gap, a switch on the left, the shortcut artwork inside the right arch, its interaction mask on the walkable floor, the left warp and entry markers, and the reserved lower-right Light World portal area." src="../../images/expansion/preview/gate.svg" /></p>
 <p><strong>Do not place everything at once.</strong> Use the complete plan as a reference, then follow Steps 1–5 in order. Build and test the empty room, connect the ordinary warps, make the gate work, and finally install and test the two shortcut doors. You will also extend two existing rooms without changing their existing exits:</p>
 <table>
 <thead>
@@ -2825,7 +2830,7 @@
 </table>
 <div class="admonition note">
 <p class="admonition-title">Updating an earlier edition</p>
-<p>The slide now belongs to <a href="../climbing/#step-6-make-a-quick-way-down">Crystal Cliff, Chapter 18, Step 6</a>, where it provides a fast descent from the upper floor. If you already added it here, remove only the <code>spr_p6_slide</code> artwork on <code>walls</code> and the <code>o_trigger_slide</code> instance on <code>Instances</code>, both at (200, 120) in <code>room_dark_gate</code>. Do not delete the shared object or Berto's sprite asset. Keep all gate, switch and shortcut placements unchanged.</p>
+<p>The slide now belongs to <a href="../climbing/#step-6-make-a-quick-way-down">Crystal Cliff, Chapter 18, Step 6</a>, where it provides a fast descent from the upper floor. If you already added it here, remove only the <code>spr_p6_slide</code> artwork on <code>walls</code> and the <code>o_trigger_slide</code> instance on <code>Instances</code>, both at (200, 120) in <code>room_dark_gate</code>. Do not delete the shared object or Berto's sprite asset. Keep all gate, switch and shortcut placements unchanged. If you have already completed Chapter 24, also keep its portal artwork at (250, 150), base block at (250, 170) and Light World warp at (250, 190).</p>
 </div>
 <h2 id="step-1-build-the-forgotten-gate">Step 1 — Build the Forgotten Gate<a class="headerlink" href="#step-1-build-the-forgotten-gate" title="Permanent link">&para;</a></h2>
 <h3 id="1a-import-the-artwork-and-set-the-masks">1A — Import the artwork and set the masks<a class="headerlink" href="#1a-import-the-artwork-and-set-the-masks" title="Permanent link">&para;</a></h3>
@@ -3303,15 +3308,15 @@
 </code></pre></div>
 <p>The parent's Create event builds the list of destinations from the instance's Variables. Its inherited User Event 0 shows the travel menu, opens the door (frame 1) and changes rooms. Its inherited Draw event calls <code>drawer</code>; replacing only this function removes the example fire artwork so it draws your own door frames. The <code>door_draw_offset_y</code> variable lets us move the artwork vertically without moving its collision mask or interaction point. Do <strong>not</strong> add a new Draw event, User Event 0 or an ordinary warp next to the door.</p>
 <h3 id="4b-place-one-instance-in-each-room">4B — Place one instance in each room<a class="headerlink" href="#4b-place-one-instance-in-each-room" title="Permanent link">&para;</a></h3>
-<p>Open <strong><code>room_dark_gate</code></strong> and add <strong>one instance</strong> on <strong><code>Instances</code></strong> at <strong>(270, 80)</strong>, scale <strong>1 × 1</strong>, directly in front of the right arch. The door's bottom-centre origin puts its interaction base on the walkable floor, below the back wall (which ends at y = 60). This door is the exit to Glowing Caves. Leave the back-wall collision in place and <strong>do not add an <code>o_trigger_warp</code> below this arch</strong>: the door's interaction handles the transition.</p>
+<p>Open <strong><code>room_dark_gate</code></strong> and add <strong>one instance</strong> on <strong><code>Instances</code></strong> at <strong>(270, 80)</strong>, scale <strong>1 × 1</strong>, directly in front of the right arch. The door's bottom-centre origin puts its interaction base on the walkable floor, below the back wall (which ends at y = 60). This door is the shortcut to <strong>Glowing Caves</strong>, not the Light World exit. Leave the lower-right floor (x = 250–290, y = 150–210) free for the separate portal in Chapter 24. Leave the back-wall collision in place and <strong>do not add an <code>o_trigger_warp</code> below this arch</strong>: the door's interaction handles the transition.</p>
 <p>Select this <strong>gate-room instance</strong>, open <strong>Instance Creation Code</strong> and enter:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>door_draw_offset_y = -20;
 </code></pre></div>
-<p>In the game, the door is drawn 20 pixels higher, fitting into the existing stone arch rather than looking like a smaller door standing in front of it. The Room Editor still shows the sprite at its actual instance position; only its drawing changes at runtime. The collision remains at (270, 80) so the party can approach from below and press <span class="keys"><kbd class="key-z">Z</kbd></span>. Do not move the instance into the wall.</p>
+<p>In the game, the door is drawn 20 pixels higher, fitting into the existing stone arch rather than looking like a smaller door standing in front of it. The Room Editor still shows the sprite at its actual instance position; only its drawing changes at runtime. The collision remains at (270, 80) so the party can approach from below and press <span class="keys"><kbd class="key-z">Z</kbd></span>. Do not move the instance into the wall. The placement at (270, 80) is the interaction origin, not the upper-left position of the drawing.</p>
 <p><img alt="Right arch in Forgotten Gate: the stone door artwork is raised by 20 pixels in-game, while its original interaction mask and instance position remain on the walkable floor." src="../../images/expansion/preview/gate-shortcut-arch.svg" /></p>
 <div class="admonition note">
 <p class="admonition-title">If you built the earlier layout</p>
-<p>Move your existing gate-room shortcut door from (240, 190) or (260, 190) to (270, 80). Keep its Variables and object code. If you also installed the earlier ordinary right-arch warp to the separate lantern room, remove that warp at (250, 60) from Forgotten Gate and its now-unused marker 1 at (270, 100), but retain marker 0 and the left warp. You do not have to delete the old lantern room or any custom work. The revised route does not use it.</p>
+<p>Move your existing gate-room shortcut door from (240, 190) or (260, 190) to (270, 80). Keep its Variables and object code. If you also installed the earlier ordinary right-arch warp to the separate lantern room, remove that warp at (250, 60) from Forgotten Gate and its now-unused marker 1 at (270, 100), but retain marker 0 and the left warp. You do not have to delete the old lantern room or any custom work. The revised route does not use it. Do <strong>not</strong> remove the separate Light World portal warp at (250, 190) if you have already built Chapter 24.</p>
 </div>
 <p>Then open <strong><code>room_dark_rest</code></strong> — this is <strong>Glowing Caves</strong>, the save room from Chapter 16, extended in Chapter 18, <strong>not</strong> <code>room_dark_glowcave</code> (the earlier mushroom cave). Add <strong>one instance of the same object</strong> on <strong><code>Instances</code></strong> at <strong>(240, 190)</strong>, scale 1 × 1. This door is freestanding, so leave its drawing offset at the default 0.</p>
 <p><img alt="Glowing Caves after Step 4: keep the two existing arch warps, both landing markers and the save crystal; add only the new shortcut door at (240, 190)." src="../../images/expansion/preview/rest-shortcut.svg" /></p>
@@ -3398,6 +3403,7 @@
 <li>[ ] Both shortcut doors lead to their respective player markers after unlocking.</li>
 <li>[ ] Saving at the crystal and reloading preserves the flag and keeps the shortcut available.</li>
 <li>[ ] The right arch contains the shortcut door; it returns to Glowing Caves without a separate warp or additional room.</li>
+<li>[ ] The lower-right floor remains free for Chapter 24, or retains its separate Light World portal if that chapter has already been completed.</li>
 </ul>
 <h3 id="if-something-does-not-work">If something does not work<a class="headerlink" href="#if-something-does-not-work" title="Permanent link">&para;</a></h3>
 <table>
