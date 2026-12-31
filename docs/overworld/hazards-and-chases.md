@@ -78,7 +78,7 @@ On **`collisions`**, drag in four separate **`o_block`** objects. Each has a 20 
 
 ### 2A — Place the destination markers
 
-Open **`room_dark_climb`** from Chapter 18. Do not change the lower exit to Glowing Caves or any climbing objects. On **`Instances`**, add **one new `o_dev_marker_land`** at **(160, 100)** and set **`m_id = 1`** in its Variables.
+Open **`room_dark_climb`** from Chapter 18. Do not change the lower exit to Glowing Caves or any climbing or slide objects. On **`Instances`**, add **one new `o_dev_marker_land`** at **(160, 100)** and set **`m_id = 1`** in its Variables.
 
 There is already an `o_dev_marker_climb` at that point from [Chapter 18, Step 4B](climbing.md#4b-place-the-two-climb-landing-markers). Keep it: the two different instances share coordinates but serve different purposes. The existing bottom warp marker 0 also remains exactly where it is.
 
@@ -102,7 +102,7 @@ Open the respective room and select **`Instances`**. Drag in `o_trigger_warp`, s
 
 The `target_marker` is the ID **in the destination room**. It is not the nearest marker and it is not the source room's ID. `DIR.DOWN` is the direction the leader faces on arrival, away from the upper arch.
 
-**Test both directions before adding any hazards:** from Glowing Caves, climb up Crystal Cliff, walk through the top arch and arrive at (60, 100) in the corridor. Walk north into the corridor's left arch and arrive at (160, 100) above the cliff. Descend back to the save room. The corridor's right arch remains closed until Chapter 20.
+**Test both directions before adding any hazards:** from Glowing Caves, climb up Crystal Cliff, walk through the top arch and arrive at (60, 100) in the corridor. Walk north into the corridor's left arch and arrive at (160, 100) above the cliff. Use the right-hand slope to descend to the lower floor, then return to the save room. The corridor's right arch remains closed until Chapter 20.
 
 ## Step 3 — Reuse the mushroom enemy
 

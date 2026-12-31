@@ -237,7 +237,7 @@ item_register(item_a_lumen_charm);
 
 ![The Mushroom Cave: the candy chest is at (60, 180), away from the enemies and save crystal](../images/battle-system/preview/sonso-cave-plan.svg)
 
-The candy is accessible before facing Sonso. The cake is beyond the falling-mote lane. The sword is on the eastern side of Forgotten Gate, away from the optional slide, shortcut and return portal. The player must cross the gate partition before reaching it on the normal route.
+The candy is accessible before facing Sonso. The cake is beyond the falling-mote lane. The sword is on the eastern side of Forgotten Gate, away from the shortcut and return portal. The player must cross the gate partition before reaching it on the normal route.
 
 ![Corridor of Lights: cake chest on the safe side of the hazard lane](../images/systems/preview/crossing-loot.svg)
 

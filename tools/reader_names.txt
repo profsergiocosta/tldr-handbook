@@ -164,6 +164,7 @@ spr_face_berto_strip2
 room_dark_climb
 spr_p6_rest_arch
 spr_p6_cliff
+spr_p6_cliff_slide
 spr_p6_bottom_exit
 room_dark_crossing
 spr_p6_crossing

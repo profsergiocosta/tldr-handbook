@@ -7,7 +7,7 @@ Part 3 continues **Beyond the Door**, the game you built in Part 2. We will exte
 
 ![The route for Part 3, with Crystal Cliff highlighted. This chapter opens the passage from Glowing Caves; the dashed connections are built in later chapters.](../images/expansion/preview/climbing-route.svg)
 
-*In this chapter, connect Glowing Caves to Crystal Cliff and learn how to climb. Later chapters extend the route.*
+*In this chapter, connect Glowing Caves to Crystal Cliff, climb the rock and use a one-way slope to descend quickly. Later chapters extend the route.*
 
 !!! note "Testing scope"
     Keep your working Part 2 project and make a backup. The original rooms, Berto, Lumo, inventory, and save system stay in place. These chapters form the main route to the Light World in Chapter 24 and are checked against the engine source, but the new room layouts have not yet been play-tested in GameMaker. Use each test before moving on. If you followed the export chapter, the console remains available when running from the editor (see [Step 6](../your-game/game-over-and-export.md#step-6-the-console-only-while-you-build)).
@@ -26,7 +26,7 @@ Part 3 continues **Beyond the Door**, the game you built in Part 2. We will exte
 | [`spr_dark_wall.png`](../images/dark-world/spr_dark_wall.png) | 320 × 60 | Top Left (reuse) |
 | [`spr_dark_floor.png`](../images/dark-world/spr_dark_floor.png) | 20 × 20 | Top Left (reuse) |
 
-Extract the ZIP. Create the three new Sprite assets and use **Import** in the Sprite Editor. Do not enlarge the files and do not import a sprite again if you already have it. All three new sprites are static artwork, placed on an asset layer, not solid objects.
+Extract the ZIP. Create the three new Sprite assets and use **Import** in the Sprite Editor. Do not enlarge the files and do not import a sprite again if you already have it. All three new sprites are static artwork, placed on an asset layer, not solid objects. The ZIP also includes the slope and Berto slide sprites: leave those two for Step 6.
 
 ## Step 2 — Build the new room
 
@@ -55,9 +55,9 @@ Place five `o_block` instances on **collisions** (positions are top-left; scales
 | Bottom | (0, 300) | 16 × 1 |
 | Cliff | (20, 140) | 14 × 4 |
 
-![Collision setup: one continuous o_block at (20, 140), scale 14 × 4, covering the entire 280 × 80 cliff. The twelve grip objects will overlap its centre in Step 4; do not split the block or cut a hole through it.](../images/expansion/preview/cliff-collision-and-grips.svg)
+![Collision setup: one continuous o_block at (20, 140), scale 14 × 4, covering the entire 280 × 80 cliff. The twelve grip objects will overlap its centre in Step 4; keep it intact until the climbing test is complete.](../images/expansion/preview/cliff-collision-and-grips.svg)
 
-**Keep the cliff as one continuous collision block.** The whole rock blocks normal walking, including the central route. In Step 4 you will place twelve separate grip objects **on top of** this same block; do not create a gap or add additional blocks around the grips.
+**For Steps 2–5, keep the cliff as one continuous collision block.** The whole rock blocks normal walking, including the central route. In Step 4 you will place twelve separate grip objects **on top of** this same block; do not create a gap or add additional blocks around the grips. You will open a separate descent lane on the right in Step 6, after testing the climb.
 
 The player marker and land marker are **two separate instances**, even though they have the same position. The climb exit is a third object that you will add at this position in Step 4.
 
@@ -128,7 +128,7 @@ Do not create new object resources or import sprites for these; the engine alrea
 | 3 | (140, 190) | (160, 190) | (180, 190) |
 | Bottom | (140, 210) | (160, 210) | (180, 210) |
 
-Check the layer's instances: there must be **12 actual `o_dev_climb_tile` objects**, not just twelve visible grips drawn in `spr_p6_cliff`. Keep the single cliff `o_block` at (20, 140), scale 14 × 4, underneath all twelve grip instances. The 3 × 4 grip array occupies only the central 60 × 80 pixels of that continuous 280 × 80 collision rectangle. The engine searches for the objects themselves, not for pixels in the artwork.
+Check the layer's instances: there must be **12 actual `o_dev_climb_tile` objects**, not just twelve visible grips drawn in `spr_p6_cliff`. For this first test, keep the single cliff `o_block` at (20, 140), scale 14 × 4, underneath all twelve grip instances. The 3 × 4 grip array occupies only the central 60 × 80 pixels of that continuous 280 × 80 collision rectangle. The engine searches for the objects themselves, not for pixels in the artwork.
 
 ### 4B — Place the two climb landing markers
 
@@ -180,9 +180,9 @@ The spelling `item_key_claimbclaws` is the engine's existing constructor. This l
 
 ![Complete room_dark_climb after Step 4: twelve cyan grip objects, two pink trigger rectangles, top and bottom climb markers and the three coincident markers at the bottom.](../images/expansion/preview/climb.svg)
 
-Compare the diagram with your Room Editor. The blue outline marks the **single, uninterrupted cliff collision block**; each cyan square is one grip instance placed over it. The markers are on the walkable floor, outside the trigger rectangles. The bottom warp still returns to the save cave. The north arch remains closed until Chapter 19.
+Compare the diagram with your Room Editor. At this stage, the blue outline marks the **single, uninterrupted cliff collision block**; each cyan square is one grip instance placed over it. The markers are on the walkable floor, outside the trigger rectangles. The bottom warp still returns to the save cave. The north arch remains closed until Chapter 19.
 
-## Step 5 — Test the traversal
+## Step 5 — Test climbing
 
 Run from GameMaker, or load your save in Glowing Caves.
 
@@ -227,8 +227,65 @@ Run and enter Crystal Cliff. The GameMaker **Output** panel should show `Climb t
 The controller switches the leader's sprite to `s_climb` and manages movement across grips rather than ordinary walk collision. The current leader must have the climbing animation fields set (the engine's default leader already does). Berto is still a follower in the main route; the optional section below explains how to test him as a leader and give him his own climbing sprites. See `scripts/climb/climb.gml` and `objects/o_dev_climb_controller/Step_0.gml`.
 
 
+## Step 6 — Make a quick way down
+
+Climbing brings the party to the upper floor. But why make the player climb every time they want to revisit the save crystal? Add a **one-way descent** on the right side of the same cliff. Now the party can climb in the centre on the way up and slide down the right-hand slope on the way back. The slope does not unlock a door or change rooms; it connects the two heights of Crystal Cliff.
+
+After the normal climb works, open **`room_dark_climb`** again. Keep the twelve grips, both pink climb triggers, both climb markers and the bottom warp unchanged.
+
+### 6A — Import the two slope assets
+
+Both PNGs are in the Crystal Cliff ZIP from Step 1. Create these Sprite assets and import the corresponding real-size PNGs.
+
+| PNG / Sprite asset name (without .png) | Frame size | Frames | Origin |
+|---|---:|---:|---|
+| [`spr_p6_cliff_slide.png`](../images/expansion/spr_p6_cliff_slide.png) | 40 × 120 | 1 | Top Left (0, 0) |
+| [`spr_berto_slide.png`](../images/berto/spr_berto_slide.png) | 20 × 40 | 1 | (10, 39) |
+
+Set Berto's animation speed to **0 FPS**: this single sliding pose is displayed while the engine moves him downhill. The engine automatically looks up `spr_berto_slide` through Berto's existing party sprite name. The default leader already has a slide pose. Keep the Collision Mask of `o_actor_berto` set to `spr_berto_down`; do not change it to the new slide sprite.
+
+![Berto’s new one-frame downhill slide pose, enlarged six times.](../images/berto/preview/slide-pose.png){ width="120" }
+
+If you duplicated Berto's walking frame as a temporary slide sprite in an earlier edition, import the new PNG into that existing asset instead of creating a duplicate, and check its origin and speed.
+
+### 6B — Open a lane through the rock
+
+On **`collisions`**, select the existing cliff block at **(20, 140)**. Change its Scale X from **14** to **11**, leaving Scale Y at **4**. Add **one new `o_block`** at **(280, 140)**, Scale X = **1**, Scale Y = **4**.
+
+| Cliff collision | Position (top-left) | Scale X × Y | Width × height |
+|---|---|---|---|
+| Existing block (resize) | (20, 140) | 11 × 4 | 220 × 80 |
+| New right rock block | (280, 140) | 1 × 4 | 20 × 80 |
+
+The gap between the two blocks is **40 pixels wide**, from x = 240 to x = 280. All twelve grips still overlap the left rock block. Keep the four boundary blocks, so there are six ordinary `o_block` instances altogether. Do not leave the original 14 × 4 block beneath the new gap or add collision inside the lane.
+
+### 6C — Place the slope and its trigger
+
+| Layer | Sprite or object | Position (top-left) | Scale X × Y |
+|---|---|---|---|
+| `walls` | `spr_p6_cliff_slide` (sprite) | (240, 120) | 1 × 1 |
+| `Instances` | `o_trigger_slide` (existing object) | (240, 120) | 2 × 6 |
+
+Drag the slope artwork onto **`walls`**, in front of the existing cliff image. It covers the lane across the rock plus the approach and exit. Do not replace the original `spr_p6_cliff`. The arrows show the downward direction.
+
+The trigger's editor sprite is 20 × 20 with a Top Left origin. Scaling it to **2 × 6** makes one continuous **40 × 120** area matching the artwork. Leave its Variables and Creation Code unchanged. Unlike the twelve individual climbing grips, this is **one scaled trigger**, not twelve separate objects. No extra landing marker, warp or cutscene is needed.
+
+![Crystal Cliff after Step 6: central grips and climb triggers unchanged; the right rock is split around a 40-pixel-wide clear slide lane from (240, 120) to (280, 240). The downhill arrow leads onto the lower floor, not to another room.](../images/expansion/preview/cliff-slide.svg)
+
+### 6D — Test the descent
+
+1. Enter Crystal Cliff from Glowing Caves and climb the middle route as before.
+2. From the upper landing at (160, 100), walk right toward x = 260, then down into the golden-arrow slope.
+3. The engine should switch the party to their slide poses, push them down and restore normal walking beyond the bottom of the trigger, on the lower floor near y = 240. The exact feet position depends on the actor's collision mask and movement.
+4. Walk left toward the original bottom exit and return to the crystal. Try entering the slope from below: you should be pushed back down instead of reaching the upper floor. Use the central grips to climb again.
+5. Verify the rock on both sides of the slope still blocks normal walking, and that climbing normally in the middle still works in either direction.
+
+If the party gets stuck, check the two cliff blocks' sizes, the trigger's 2 × 6 scale and the unobstructed lower floor. If Berto turns into another character, check the exact `spr_berto_slide` name. In the next chapter, returning from the Corridor of Lights to the upper floor gives this descent an everyday use.
+
+**How it works:** `o_trigger_slide` temporarily overrides the actor's walking sprite with `s_slide`, disables ordinary vertical input by default, and moves the leader down by `global.slide_speed` each Step while the trigger is active. Its exit event restores normal movement. Followers also use their own slide poses. Because this is automatic movement, keep the whole descent and landing clear of solid objects.
+
 !!! success "Checkpoint — Chapter 18"
-    Walk from Glowing Caves to Crystal Cliff, climb up and down with the default leader and return to the crystal. Check spawn, numbered warp marker and climb marker separately. Save a checkpoint before adding hazards.
+    Walk from Glowing Caves to Crystal Cliff, climb up and down with the default leader, then use the new slope to descend and return to the crystal. Check spawn, numbered warp marker and climb marker separately. Save a checkpoint before adding hazards.
 
     Once this passes, [save a progress checkpoint](../getting-started/installation.md#saving-your-progress).
 
