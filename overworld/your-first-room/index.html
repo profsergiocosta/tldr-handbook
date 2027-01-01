@@ -3662,6 +3662,10 @@ the permanent connection in Step 7 when it is ready. Test with Berto in your par
 <hr />
 <h2 id="step-4-a-guide-npc-with-memory-and-portrait">Step 4 — A guide NPC with memory and portrait<a class="headerlink" href="#step-4-a-guide-npc-with-memory-and-portrait" title="Permanent link">&para;</a></h2>
 <p>Let us add Aster, an original crystal guardian who gives directions and remembers when you speak to them again.</p>
+<div class="admonition important">
+<p class="admonition-title">Portrait origin is different from the walking sprite</p>
+<p>Open <strong><code>spr_face_sanctuary_guide</code></strong> in the Sprite Editor. Verify two frames, each <strong>54 × 62</strong>, and set the origin to <strong>Middle Centre (27, 31)</strong>. Do not use the Bottom Centre origin of <code>spr_sanctuary_guide</code> here. A portrait anchored at its feet will stick out above the dialogue frame. The engine draws portraits at an offset from the text anchor in <code>objects/o_text_face/Draw_64.gml</code>, expecting a centred portrait.</p>
+</div>
 <p>First, register the new dialogue portrait. Append this to the existing <code>rpg_party</code> script without removing Berto’s constructor:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>function typer_char_aster() : typer_char() constructor {
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>    name = "aster";
@@ -3680,12 +3684,12 @@ the permanent connection in Step 7 when it is ready. Test with Berto in your par
 <a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>    cutscene_create()
 <a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>
 <a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>    if memory_get("sanctuary", "guide_met") {
-<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>        cutscene_dialogue("{char(aster, 1)}* The compass still shines. Take your time.{p}{e}")
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>        cutscene_dialogue("{char(aster, 1)}* The compass still shines. Take your time.")
 <a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>    } else {
-<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>        cutscene_dialogue(
-<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>            "{char(aster, 0)}* Welcome, travellers.{br}{resetx}"
-<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>          + "* The old compass wakes when you follow the golden path.{p}{e}"
-<a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a>        )
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>        cutscene_dialogue([
+<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>            "{char(aster, 0)}* Welcome, travellers.",
+<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>            "{char(aster, 0)}* Follow the golden path to wake the compass."
+<a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a>        ])
 <a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a>        cutscene_func(memory_set, ["sanctuary", "guide_met", true])
 <a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a>    }
 <a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a>
@@ -3697,8 +3701,14 @@ the permanent connection in Step 7 when it is ready. Test with Berto in your par
 <li><code>memory_get(category, key)</code> checks a persistent flag.</li>
 <li><code>cutscene_func(memory_set, ["sanctuary", "guide_met", true])</code> queues the flag update inside the cutscene sequence so it only sets once the line finishes.</li>
 <li><code>{char(name, expression)}</code> loads the character's portrait and facial expression in the text box.</li>
+<li>Passing an array to <code>cutscene_dialogue</code> makes each string a separate page. The engine inserts <code>{p}{c}</code> between pages and appends <code>{p}{e}</code> at the end by default. There is no need to type those commands manually here.</li>
 </ul>
-<p><strong>Test:</strong> Talk to the NPC. On the first interaction, they give the welcome speech. Talk to them a second time, and they give the shorter follow-up line.</p>
+<div class="admonition warning">
+<p class="admonition-title">A line break is not a new dialogue page</p>
+<p><code>{br}</code> moves the text down, but it does not clear the box. With a portrait, the text has less horizontal space, so automatic wrapping can create more lines than the box can hold. Keep each page short (aim for at most three visible lines in the standard overworld box). Use the array form above to split a longer speech, and test with the portrait visible. See <a href="../npcs-and-dialogue/">NPCs and dialogue</a>.</p>
+</div>
+<p><strong>Test:</strong> Talk to the NPC. The first welcome should fit inside the dialogue frame, then pressing confirm should show the second page, with the portrait still entirely inside the frame. Talk to Aster a second time: they should give the shorter follow-up line with expression 1.</p>
+<p>If you already spoke to Aster and saved, the memory flag may skip the welcome. To retest, load a save from before meeting Aster, or temporarily add <code>memory_set("sanctuary", "guide_met", false)</code> just before the <code>interaction_code</code> definition in the guide's Instance Creation Code. Remove that temporary line after testing so future visits preserve the memory.</p>
 <hr />
 <h2 id="step-5-the-prophecy-mural">Step 5 — The prophecy mural<a class="headerlink" href="#step-5-the-prophecy-mural" title="Permanent link">&para;</a></h2>
 <p>The frame and altar are already visible on <code>shrine_art</code>. Now place the <strong>separate</strong> glowing artwork, not another copy of the frame.</p>
@@ -3996,6 +4006,14 @@ own room's marker. The party should arrive clear of the return warp.</p>
 <tr>
 <td>The prophecy mural is always black/invisible</td>
 <td>The trigger did not call <code>lighting_on()</code> or <code>o_eff_lighting_controller</code> was disabled</td>
+</tr>
+<tr>
+<td>Aster’s portrait extends above the dialogue frame</td>
+<td>Check that <code>spr_face_sanctuary_guide</code> has two 54 × 62 frames and Middle Centre origin (27, 31), not Bottom Centre</td>
+</tr>
+<tr>
+<td>Dialogue text extends below the frame</td>
+<td>Split the speech into pages using a <code>cutscene_dialogue</code> array; <code>{br}</code> only adds a line</td>
 </tr>
 <tr>
 <td>The NPC does not turn or speak</td>
