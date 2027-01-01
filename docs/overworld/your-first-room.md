@@ -308,6 +308,9 @@ text = "{col(y)}* Sanctuary of the Star Compass.{br}{resetx}* Follow the golden 
 
 Let us add Aster, an original crystal guardian who gives directions and remembers when you speak to them again.
 
+!!! important "Portrait origin is different from the walking sprite"
+    Open **`spr_face_sanctuary_guide`** in the Sprite Editor. Verify two frames, each **54 × 62**, and set the origin to **Middle Centre (27, 31)**. Do not use the Bottom Centre origin of `spr_sanctuary_guide` here. A portrait anchored at its feet will stick out above the dialogue frame. The engine draws portraits at an offset from the text anchor in `objects/o_text_face/Draw_64.gml`, expecting a centred portrait.
+
 First, register the new dialogue portrait. Append this to the existing `rpg_party` script without removing Berto’s constructor:
 
 ```gml
@@ -330,12 +333,12 @@ interaction_code = function() {
     cutscene_create()
 
     if memory_get("sanctuary", "guide_met") {
-        cutscene_dialogue("{char(aster, 1)}* The compass still shines. Take your time.{p}{e}")
+        cutscene_dialogue("{char(aster, 1)}* The compass still shines. Take your time.")
     } else {
-        cutscene_dialogue(
-            "{char(aster, 0)}* Welcome, travellers.{br}{resetx}"
-          + "* The old compass wakes when you follow the golden path.{p}{e}"
-        )
+        cutscene_dialogue([
+            "{char(aster, 0)}* Welcome, travellers.",
+            "{char(aster, 0)}* Follow the golden path to wake the compass."
+        ])
         cutscene_func(memory_set, ["sanctuary", "guide_met", true])
     }
 
@@ -347,8 +350,14 @@ interaction_code = function() {
 - `memory_get(category, key)` checks a persistent flag.
 - `cutscene_func(memory_set, ["sanctuary", "guide_met", true])` queues the flag update inside the cutscene sequence so it only sets once the line finishes.
 - `{char(name, expression)}` loads the character's portrait and facial expression in the text box.
+- Passing an array to `cutscene_dialogue` makes each string a separate page. The engine inserts `{p}{c}` between pages and appends `{p}{e}` at the end by default. There is no need to type those commands manually here.
 
-**Test:** Talk to the NPC. On the first interaction, they give the welcome speech. Talk to them a second time, and they give the shorter follow-up line.
+!!! warning "A line break is not a new dialogue page"
+    `{br}` moves the text down, but it does not clear the box. With a portrait, the text has less horizontal space, so automatic wrapping can create more lines than the box can hold. Keep each page short (aim for at most three visible lines in the standard overworld box). Use the array form above to split a longer speech, and test with the portrait visible. See [NPCs and dialogue](npcs-and-dialogue.md).
+
+**Test:** Talk to the NPC. The first welcome should fit inside the dialogue frame, then pressing confirm should show the second page, with the portrait still entirely inside the frame. Talk to Aster a second time: they should give the shorter follow-up line with expression 1.
+
+If you already spoke to Aster and saved, the memory flag may skip the welcome. To retest, load a save from before meeting Aster, or temporarily add `memory_set("sanctuary", "guide_met", false)` just before the `interaction_code` definition in the guide's Instance Creation Code. Remove that temporary line after testing so future visits preserve the memory.
 
 ---
 
@@ -593,6 +602,8 @@ Play through your new room and verify each interaction:
 | The trigger never activates | The trigger is still 20×20 px — select it and stretch its `scaleX` and `scaleY` |
 | The trigger fires once and never again | Missing `triggered = false` inside `trigger_exit_code` |
 | The prophecy mural is always black/invisible | The trigger did not call `lighting_on()` or `o_eff_lighting_controller` was disabled |
+| Aster’s portrait extends above the dialogue frame | Check that `spr_face_sanctuary_guide` has two 54 × 62 frames and Middle Centre origin (27, 31), not Bottom Centre |
+| Dialogue text extends below the frame | Split the speech into pages using a `cutscene_dialogue` array; `{br}` only adds a line |
 | The NPC does not turn or speak | The instance is not parented to `o_ow_npc` or `o_ow_interactable` |
 | Warping lands the party on the target room's `o_dev_playermarker`, not at the door | The target room is missing an `o_dev_marker_land` with matching `m_id`; without one, the warp leaves the party where the player marker made it (`scripts/party_scripts/party_scripts.gml:67-88`) |
 
