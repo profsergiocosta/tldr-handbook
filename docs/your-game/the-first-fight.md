@@ -29,6 +29,9 @@ You do not need those later chapters to complete Lumo.
     [Berto's stats, equipment and spell](berto-stats.md). The weapon matters most:
     without one, the game stops the first time he attacks.
 
+!!! tip "Never played a battle like this?"
+    Read the [player's guide to a fight](../battle-system/overview.md#what-the-player-actually-does) before building Lumo. It explains the menu, HP, MERCY, TP, choosing actions for two allies, attack timing and the enemy's dodging phase, with Lumo as the example. Read only the conceptual section for now; the practical steps in Chapter 25 assume you have finished this chapter.
+
 ---
 
 ## What we are building

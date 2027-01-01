@@ -39,10 +39,10 @@ function my_enemy() : enemy() constructor {
 
 | Field | Default | Meaning |
 |---|---|---|
-| `mercy` | `0` | The MERCY bar, 0–100. **At 100 the SPARE button becomes usable** |
-| `can_spare` | `true` | Whether this enemy is sparable at all. **Must be a boolean** |
-| `mercy_add_pity_percent` | `20` | MERCY granted by a failed spare attempt |
-| `no_mercy_text` | *(a line)* | Shown when the player tries to spare too early |
+| `mercy` | `0` | The MERCY bar, 0–100. **At 100 a SPARE attempt succeeds** |
+| `can_spare` | `true` | Controls the crossed-out MERCY bar and whether failed SPARE attempts add MERCY. **Must be a boolean** |
+| `mercy_add_pity_percent` | `20` | MERCY granted by a failed spare attempt when `can_spare = true` |
+| `no_mercy_text` | *(a line)* | Shown for an unsuccessful SPARE on an enemy without pity MERCY |
 | `tired` | `false` | TIRED state. Mercy spells look for it |
 | `low_hp_tired` | `true` | Become TIRED automatically at low HP |
 | `low_hp_tired_threshold` | `1/2` | HP fraction below which that happens |
@@ -50,7 +50,7 @@ function my_enemy() : enemy() constructor {
 !!! danger "`can_spare` is a bool, never a function"
     It is read in direct boolean context every frame while drawing the MERCY bar (`objects/o_enc/Draw_64.gml:229`) and again in `scripts/enc_actions/enc_actions.gml:369`. A method there crashes at runtime.
 
-    "Only sparable when the bar is full" is already the default behaviour — the button is gated on `mercy >= 100` (`objects/o_enc/Create_0.gml:184`), not on this field.
+    "Only sparable when the bar is full" is already the default behaviour — the button is gated on `mercy >= 100` (`objects/o_enc/Create_0.gml:184`), not on this field. The current action code also checks MERCY directly, so do not set MERCY to 100 on an enemy intended to be unspareable.
 
 ## ACTs
 

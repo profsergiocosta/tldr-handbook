@@ -100,7 +100,7 @@ With `ENC_BG.NONE` the grid disappears but the darkening veil (`o_eff_bg.fade`) 
 | Field | Default | Meaning |
 |---|---|---|
 | `win_condition` | all enemies gone | Function returning `bool`; `true` ends the fight |
-| `can_change_turnlen` | `true` | Whether defending shortens the turn |
+| `can_change_turnlen` | `true` | Declared for shortening turns by defending, but not read by the current engine; DEFEND grants TP and reduces damage. Grazing can shorten eligible turn objects. |
 | `display_target` | `false` | Show which party member is about to be hit |
 | `target_calculation` | `ENC_TARGET.RANDOM` | How the enemy picks a target |
 | `target_recalculate_condition` | `undefined` | When to re-pick targets mid-turn |

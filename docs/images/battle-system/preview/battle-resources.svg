@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="470" viewBox="0 0 760 470" role="img" aria-labelledby="title desc">
+  <title id="title">Three distinct resources in Lumo's fight</title>
+  <desc id="desc">Illustrative values: Kris and Berto have individual health. Lumo has health and mercy that can change independently. TP is shared by both allies.</desc>
+  <rect x="1" y="1" width="758" height="468" rx="18" fill="#f4f7fb" stroke="#c9d6e2" stroke-width="2"/>
+  <g font-family="Arial, sans-serif" fill="#263238">
+    <text x="28" y="43" font-size="26" font-weight="bold">Three resources, three different jobs</text>
+    <text x="28" y="68" font-size="16" fill="#47596b">Example values during a fight — not a screenshot.</text>
+    <rect x="28" y="88" width="340" height="236" rx="12" fill="#fff" stroke="#b9cbdc"/>
+    <rect x="392" y="88" width="340" height="236" rx="12" fill="#fff" stroke="#b9cbdc"/>
+    <text x="48" y="117" font-size="21" font-weight="bold" fill="#1565c0">Party: individual HP</text>
+    <text x="48" y="148" font-size="18" font-weight="bold">Kris</text>
+    <text x="348" y="148" text-anchor="end" font-size="18">80%</text>
+    <rect x="48" y="158" width="300" height="18" rx="6" fill="#e4e9ef"/>
+    <rect x="48" y="158" width="240" height="18" rx="6" fill="#2e7d32"/>
+    <text x="48" y="206" font-size="18" font-weight="bold">Berto</text>
+    <text x="348" y="206" text-anchor="end" font-size="18">50%</text>
+    <rect x="48" y="216" width="300" height="18" rx="6" fill="#e4e9ef"/>
+    <rect x="48" y="216" width="150" height="18" rx="6" fill="#2e7d32"/>
+    <text x="48" y="265" font-size="17" fill="#47596b">A hit on Berto does not reduce</text>
+    <text x="48" y="286" font-size="17" fill="#47596b">Kris's HP.</text>
+    <text x="412" y="117" font-size="21" font-weight="bold" fill="#1565c0">Enemy: two separate bars</text>
+    <text x="412" y="148" font-size="18" font-weight="bold">Lumo: HP</text>
+    <text x="712" y="148" text-anchor="end" font-size="18">40 / 40</text>
+    <rect x="412" y="158" width="300" height="18" rx="6" fill="#2e7d32"/>
+    <text x="412" y="206" font-size="18" font-weight="bold">Lumo: MERCY</text>
+    <text x="712" y="206" text-anchor="end" font-size="18">100%</text>
+    <rect x="412" y="216" width="300" height="18" rx="6" fill="#edb538"/>
+    <text x="412" y="265" font-size="17" fill="#47596b">Ready to SPARE after Hum,</text>
+    <text x="412" y="286" font-size="17" fill="#47596b">even with full HP.</text>
+    <rect x="28" y="344" width="704" height="100" rx="12" fill="#fff" stroke="#b9cbdc"/>
+    <text x="48" y="373" font-size="21" font-weight="bold" fill="#1565c0">TP: shared by Kris and Berto</text>
+    <rect x="48" y="388" width="290" height="20" rx="6" fill="#e4e9ef"/>
+    <rect x="48" y="388" width="92.8" height="20" rx="6" fill="#da6d29"/>
+    <text x="350" y="405" font-size="19" font-weight="bold">32%</text>
+    <text x="414" y="388" font-size="17" fill="#47596b">Zap spends 16 points.</text>
+    <text x="414" y="411" font-size="17" fill="#47596b">Both allies use the same pool.</text>
+  </g>
+</svg>

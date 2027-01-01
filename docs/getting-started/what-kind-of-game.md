@@ -43,17 +43,17 @@ Each party member gets a row of **five buttons** (`objects/o_enc/Create_0.gml:82
 | **ACT** *or* **MAGIC** | One shared slot. It is **ACT** for a character who has the `item_s_act` spell, and **MAGIC** otherwise. |
 | **ITEM** | Use an inventory item. |
 | **SPARE** | Succeeds on a sparable enemy with `mercy >= 100`. Earlier attempts may increase MERCY. |
-| **DEFEND** | Damage taken drops to 2/3 and the turn gets shorter. |
+| **DEFEND** | The defending ally takes roughly 2/3 of the usual damage and the party gains TP. Grazing eligible bullets can shorten attacks. |
 
 !!! warning "Only Kris has ACT"
     In the shipped party data, only Kris carries `item_s_act` (`scripts/party_init/party_init.gml:206`). Susie, Ralsei and Noelle show **MAGIC** in that slot instead. If you test a fight with Susie selected and cannot find the ACT button, that is why — not a bug.
 
     To give the other characters an enemy-specific action, use the sibling field `acts_special`, which has one entry per character name and appears inside their MAGIC menu. There is a worked example on the virovirokun in `scripts/enc_enemies/enc_enemies.gml:239`.
 
-Choices are resolved in a fixed order regardless of the order you picked them (`objects/o_enc/Create_0.gml:126`):
+Except for DEFEND, which is applied immediately when selected, choices are resolved in a fixed order regardless of the order you picked them (`objects/o_enc/Create_0.gml:126`):
 
 ```text
-act → item → power → spare → fight → defend
+act → item → power → spare → fight
 ```
 
 ## MERCY, the hidden bar
@@ -63,7 +63,7 @@ Every enemy has an internal **MERCY** value from 0 to 100. At 100, **SPARE** suc
 Two things are easy to confuse:
 
 - **`mercy`** (number, 0–100) — this is what **allows a successful SPARE**. The engine literally checks `_enemy.mercy >= 100` (`objects/o_enc/Create_0.gml:184`).
-- **`can_spare`** (**boolean**, default `true`) — whether this enemy is sparable *in principle*. If `false`, the MERCY bar is drawn crossed out and SPARE never works, whatever the mercy value.
+- **`can_spare`** (**boolean**, default `true`) — whether this enemy is sparable *in principle*. If `false`, the MERCY bar is drawn crossed out and failed attempts give no MERCY. The current SPARE success check tests the numeric MERCY value directly, so do not raise MERCY to 100 on an intentionally unspareable enemy.
 
 !!! danger "`can_spare` must be a bool, not a function"
     The engine reads it in direct boolean context, every frame, while drawing the bar (`objects/o_enc/Draw_64.gml:229`) and again in `scripts/enc_actions/enc_actions.gml:369`. A method there crashes at runtime. If you want "only sparable when full", that is already the default — leave `can_spare = true`.
@@ -131,6 +131,8 @@ The game runs at **30 frames per second**, and every duration in this book is gi
 
 !!! success "Checkpoint — Chapter 1"
     Explain the difference between exploration and the menu/dodging phases of a battle, and how MERCY differs from HP. There is no project change to commit.
+
+For a more detailed walkthrough of the commands, party actions, attack timing, dodging and two ways to win Lumo’s fight, see [How a fight works](../battle-system/overview.md#what-the-player-actually-does). You can read that conceptual section now or return to it during Chapter 15.
 
 ## Next
 
