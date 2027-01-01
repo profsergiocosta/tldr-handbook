@@ -249,7 +249,7 @@ interaction_code = function() {
 };
 ```
 
-Place an **`o_dev_marker_land`** in `room_dark_rest` on **Instances** at **(200, 150)**, below the vendor. Set its **`m_id = 3`** (match `return_marker` in the code). Keep markers 0 and 1 for cave travel; reserve marker 2 and the central bottom passage for the final sanctuary workshop. It is a landing location, not an NPC or an exit trigger.
+Place an **`o_dev_marker_land`** in `room_dark_rest` on **Instances** at **(200, 150)**, below the vendor. Set its **`m_id = 3`** (match `return_marker` in the code). Keep markers 0 and 1 for cave travel, and keep the existing marker 2 at (160, 180) and the central bottom sanctuary passage from Chapter 21B. It is a landing location, not an NPC or an exit trigger.
 
 ![Glowing Caves shop plan with the existing room objects and the new vendor and marker 3.](../images/systems/preview/rest-shop-plan.svg)
 
@@ -395,13 +395,13 @@ The `flavor_prefix` link is used for the greeting and small-talk sidebar. For ot
 
 
 !!! success "Checkpoint — Chapter 31"
-    Buy and sell a test item, check the balance and stock, Talk and Exit; verify the vendor returns the party to its designated marker. If you tried the optional overlay, test it separately and remove the temporary instance. Before continuing to the optional final workshop, use the complete play-through checklist below.
+    Buy and sell a test item, check the balance and stock, Talk and Exit; verify the vendor returns the party to its designated marker. If you tried the optional overlay, test it separately and remove the temporary instance. Use the complete play-through checklist below.
 
     Once this passes, [save a progress checkpoint](../getting-started/installation.md#saving-your-progress).
 
 ## Final play-through — test the entire project
 
-This checklist tests the full game through Chapter 31; you do not need to build the optional sanctuary. Use a genuinely unused test slot (neither a regular save nor a completion record), not Room Select, for this final acceptance test. A successful build is only the start of validation. Follow the normal route and record the actual GameMaker IDE/runtime version, whether each test passed, and the commit of your project. Do not mark a test passed merely because the corresponding chapter exists.
+This checklist tests the full game through Chapter 31, including the sanctuary you built and upgraded in Chapters 21B–23. Use a genuinely unused test slot (neither a regular save nor a completion record), not Room Select, for this final acceptance test. A successful build is only the start of validation. Follow the normal route and record the actual GameMaker IDE/runtime version, whether each test passed, and the commit of your project. Do not mark a test passed merely because the corresponding chapter exists.
 
 | Checkpoint | Action | Expected result |
 |---|---|---|
@@ -411,12 +411,12 @@ This checklist tests the full game through Chapter 31; you do not need to build 
 | Save (16–17) | Save at Glowing Caves; reload, lose a practice battle and CONTINUE | Correct cave and party; no demo select room |
 | Cliff and corridor (18–19) | Climb both ways, pass patrol, enter and exit dodge lane | Legal climb markers, independent enemy flag, hazards stop |
 | Gate (20) | Try locked shortcut, open switch, take both shortcut directions | Gate remains open; shortcut arrives at the destination's player marker: Glowing Caves (50, 100), Forgotten Gate (60, 100). Numbered warps still use landing-marker IDs |
-| Atmosphere (21) | Walk around the pool then leave its area | Static and moving light, reflection and restored ambience |
+| Atmosphere (21A) | Walk around the pool then leave its area | Static and moving light, reflection and restored ambience |
+| Sanctuary (21B–23) | From Glowing Caves, enter the sanctuary, talk to Aster, trigger Berto’s scene and the altar; return via the eastern passage and the shortcut | Foreground and collisions work; both camera sequences restore control; Aster remembers; the scene does not repeat; normal route still works |
 | Bakery (24) | Cross the portal, talk to baker, go home, speak to Grandma | Light World sprites, errand confirmed once, separate completion record; short return to the caves |
 | Sonso (26–29) | Re-enter Mushroom Cave after resolving Lumo; test all moods | Single cat, all three arena sizes, stones, curved claws, clean consecutive rounds; two Ignores give 100% MERCY |
 | Rewards (30) | Open the three chests; test full inventory separately | Items obtained once; full chest remains closed |
 | Cafe (31) | Buy, sell, talk, exit; test full armor before buying the limited charm in a separate session | Portrait, accurate stock/balance and marker 3 |
-| Sanctuary (32, optional) | Visit via Glowing Caves; test mural/camera/return | No misplaced foreground or player; camera restores; normal route still works |
 
 Finishing Grandma’s errand does not remove any cave access: after returning home, use the front door to revisit Sonso, collect outstanding rewards and visit the shop or sanctuary. If you need money for the cafe, fight Lumo, its patrol and Sonso before buying, or sell spare items. Do not rely on the debug encounter picker to fund the real story.
 
@@ -424,4 +424,4 @@ Finally save at a crystal, quit, reload, revisit Grandma to confirm the shorter 
 
 ## Next
 
-Play the complete game from an unused save slot and export an updated build using [Game over and exporting](../your-game/game-over-and-export.md#step-8-making-the-executable). Then, if you want to combine the skills from the whole book in a larger location, continue to the [final workshop: The sanctuary](../overworld/your-first-room.md).
+Play the complete game from an unused save slot and export an updated build using [Game over and exporting](../your-game/game-over-and-export.md#step-8-making-the-executable). You have already combined many skills in the sanctuary. Keep this working game as a reference while creating a new, original game of your own.

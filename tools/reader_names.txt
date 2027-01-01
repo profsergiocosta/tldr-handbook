@@ -215,7 +215,7 @@ o_starlight_chest
 spr_starlight_chest
 spr_starlight_chest_strip2
 
-# Chapter 32 — original sanctuary artwork
+# Chapter 21B — original sanctuary artwork
 spr_sanctuary_tiles
 tile_sanctuary
 spr_sanctuary_shrine

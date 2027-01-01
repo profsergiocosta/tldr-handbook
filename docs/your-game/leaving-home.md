@@ -406,7 +406,7 @@ How the pieces fit:
   (`objects/o_text_typer/Other_12.gml:22` only stops the talking).
 - **The memory is set after she speaks.** `cutscene_func` puts `memory_set` in the
   cutscene's list, after the dialogue, as in the guide NPC of
-  [The sanctuary](../overworld/your-first-room.md#step-4-a-guide-npc-with-memory-and-portrait).
+  [The sanctuary](../overworld/npcs-and-dialogue.md#step-4-a-guide-npc-with-memory-and-portrait).
   The key is handed over at the end of the talk, so that is when the flag goes up.
   The flag has a new category, `house`, because it belongs to the whole house, not to
   the bedroom.

@@ -1,26 +1,25 @@
 # A larger room: the sanctuary { #your-first-room }
 
 !!! info "Before you begin"
-    This is the optional final workshop (Part 7). Start with the game through Part 6, including the main route to the bakery, Sonso, items and the Dark World vendor. Build this room as an extension, not a new project. Use Glowing Caves' free central bottom passage; leave its existing exits, shortcut, save crystal, lights, pool and vendor in place.
+    This is the second lesson of Chapter 21. Complete [Lighting and atmosphere](lighting-and-atmosphere.md) (21A), including the pool and existing shortcut in Glowing Caves. Build the sanctuary as an extension of that same project, not a new game. Leave the other caves and their exits in place.
 
-From an empty canvas to a living overworld area, in nine steps. Every step ends with something you can **run and walk through**, bringing together collision, signs, an NPC with memory, a glowing prophecy compass with atmospheric lighting, a two-way passage back to Glowing Caves, and a final camera scene with Berto.
+    **Already completed the earlier sanctuary workshop?** Keep every asset, trigger, marker and script you already tested. This edition introduces the same room earlier, in stages. Compare each step with your project; never create duplicate instances or register Aster twice.
 
-This is the final integration exercise in the game you already built. It introduces tile layers and foregrounds, reusing the room and collision concepts from the bedroom. When you want every detail of one of them, the Reference has [Rooms and collision](rooms-and-collision.md) and [Tiles and tilesets](tiles-and-tilesets.md). The words *layer*, *Inspector*, *Variable Definitions* and *Instance Creation Code* are explained in [GameMaker in twenty minutes](../getting-started/gamemaker-basics.md#rooms-layers-and-instances).
+Instead of another small cave, we will build a larger, visually distinct hall and give it a purpose in the adventure. Create the floor, foreground, collision and entrance first, then use the lighting techniques from 21A to reveal an ancient compass. In Chapter 22 Aster will greet the party; in Chapter 23 Berto will notice the shrine and the camera will pan across the hall. The same room grows as you learn.
+
+This lesson introduces tile layers and foregrounds, reusing the room and collision concepts from the bedroom. When you want every detail of one of them, the Reference has [Rooms and collision](rooms-and-collision.md) and [Tiles and tilesets](tiles-and-tilesets.md). The words *layer*, *Inspector*, *Variable Definitions* and *Instance Creation Code* are explained in [GameMaker in twenty minutes](../getting-started/gamemaker-basics.md#rooms-layers-and-instances).
 
 ---
 
 ## What we are building
 
-A quiet sanctuary called **`room_sanctuary`**, a separate workshop room accessible
-from the save cave (`room_dark_rest`). Complete the previous chapters before starting here.
-The sanctuary is an optional extension; the main cave route from Part 3 leads to the bakery in Chapter 24, and none of Chapters 22–31 depends on this room.
-Chapter 21 added lighting to Glowing Caves; this workshop teaches a different set of skills in a larger room.
+A quiet sanctuary called **`room_sanctuary`**, accessible from the save cave (`room_dark_rest`). It becomes a place of discovery on the way back from Forgotten Gate: after unlocking the shortcut, the party can visit the shrine before returning to the gate and the Light World portal in Chapter 24. This visit is part of the course's recommended route, not a new lock on the exit.
 
-The party arrives through the eastern passage from Glowing Caves (the bottom player marker is used only when testing the room directly). The sanctuary is an ancient stone hall with gold inlay, turquoise crystals, a ceremonial carpet and a small covered arch. A crystal guardian named **Aster** greets the player and remembers if they speak again. At the northern altar, a celestial compass appears in a blue glow. The same eastern passage returns to Glowing Caves.
+The party arrives through the eastern passage from Glowing Caves (the bottom player marker is used only when testing the room directly). The sanctuary is an ancient stone hall with gold inlay, turquoise crystals, a ceremonial carpet and a small covered arch. At the northern altar, a celestial compass will appear in a blue glow. The same eastern passage returns to Glowing Caves. Later we add the crystal guardian **Aster** and Berto's camera scene.
 
-![Sanctuary plan with the world controller, spawn, sign, guide, mural, altar trigger, Berto scene trigger, collision walls and open right-hand exit](../images/overworld/preview/sanctuary-plan.svg)
+![Sanctuary hall at the end of this lesson: collisions, sign, mural, altar trigger and eastern passage](../images/overworld/preview/sanctuary-ch21b-plan.svg)
 
-This is the finished layout, with the same coordinates used throughout the chapter. Build it step by step. The art is original to *Beyond the Door* and uses the same 20-pixel grid, violet stone and luminous turquoise of the earlier caves.
+This is the layout to build **now**, without Aster or Berto's cutscene trigger. Their coordinates are introduced in Chapters 22–23. The art is original to *Beyond the Door* and uses the same 20-pixel grid, violet stone and luminous turquoise of the earlier caves.
 
 | Area element | Object | What it demonstrates |
 |---|---|---|
@@ -28,21 +27,21 @@ This is the finished layout, with the same coordinates used throughout the chapt
 | The Party Spawn | `o_dev_playermarker` | Party follower formation and camera attachment |
 | The Walls | `o_block` | Sub-pixel collision and diagonal sliding |
 | The Sign | `o_sanctuary_sign` (parent `o_ow_sign`) | Simple dialogue with color formatting |
-| The Guide NPC | `o_sanctuary_guide` (parent `o_ow_npc`) | Cutscenes, portraits, and memory flags |
 | The Prophecy Mural | `o_sanctuary_prophecy` (parent `o_ow_prophecy`) | Surface shaders, animated auras, floating text |
 | The Altar Trigger | `o_trigger` | Ambient lighting (`lighting_on`) and camera panning |
 | The Exit Door | `o_trigger_warp` | Room transition with landing marker |
-| Berto’s scene | `o_trigger` | Parallel character and camera choreography |
+| Later: Aster (Chapter 22) | `o_sanctuary_guide` | Portraits and memory |
+| Later: Berto (Chapter 23) | `o_trigger` | Camera choreography |
 
 ## Download the sanctuary artwork
 
-![The sanctuary at normal lighting, with Aster, the sign, ceremonial aisle and empty shrine frame.](../images/sanctuary/preview/sanctuary-normal.png)
+![Preview of the hall after Chapter 22, with Aster, the sign, ceremonial aisle and empty shrine frame.](../images/sanctuary/preview/sanctuary-normal.png)
 
 ![Design preview of the activated shrine: a luminous celestial compass appears in its frame. The actual engine adds its animated aura and prophecy text.](../images/sanctuary/preview/sanctuary-revealed.png)
 
 [Download the sanctuary artwork (.zip)](../downloads/sanctuary.zip){ .md-button .md-button--primary }
 
-Import all six new PNGs at their original size. The bottom passage uses the same existing cave artwork as Chapter 21 (included in the download for convenience).
+Import all six new PNGs at their original size. The same download also includes the bottom passage sprite for Glowing Caves. Import Aster and the portrait now, but do not create the NPC object until Chapter 22. The two preview images show the later appearance, including Aster.
 
 | File | GameMaker sprite | Frame size | Frames | Origin |
 |---|---|---:|---:|---|
@@ -114,7 +113,7 @@ You should see Kris (and your party members) standing in the middle of a blank r
 
 !!! tip "Start the game in this room"
     Keep the startup code from Part 2. Use Room Select for tests, or enter through
-    the permanent connection in Step 7 when it is ready. Test with Berto in your party.
+    the permanent connection in Step 4 when it is ready. Test with Berto in your party.
 
 ---
 
@@ -277,7 +276,7 @@ Switch to the **`collisions`** layer (Instance Layer, above the ordinary artwork
 
 The passage is three tiles (60 pixels) tall. Do not place a collision block across it: the warp in Step 7 will occupy the last 20 pixels of the hall immediately before the corridor. No diagonal blocks are needed for this rectangular layout. Nor should the roof of the arch have a collision block.
 
-**Test:** Run the game. Walk directly into the walls and push diagonally against them. The party should slide along the edges without getting stuck or clipping outside. Walk between the two arch feet and verify the arch draws in front of the party. The open eastern corridor is not connected until Step 7; avoid walking off the right edge while testing the unfinished room.
+**Test:** Run the game. Walk directly into the walls and push diagonally against them. The party should slide along the edges without getting stuck or clipping outside. Walk between the two arch feet and verify the arch draws in front of the party. The open eastern corridor is not connected until Step 4; avoid walking off the right edge while testing the unfinished room.
 
 ---
 
@@ -304,69 +303,92 @@ text = "{col(y)}* Sanctuary of the Star Compass.{br}{resetx}* Follow the golden 
 
 ---
 
-## Step 4 — A guide NPC with memory and portrait
+## Step 4 — Room exits: Corridors vs. Doors { #step-7-room-exits-corridors-vs-doors }
 
-Let us add Aster, an original crystal guardian who gives directions and remembers when you speak to them again.
+Now that the floor, collision and sign work, connect the sanctuary to the rest of the world before adding the shrine interaction. In tlDR Engine, room transitions (whether an open archway or a solid door) are powered by **`o_trigger_warp`**.
 
-!!! note "Talking to Aster is optional for the player"
-    Aster gives a hint about the golden path. This is a dialogue-only interaction: the memory flag changes what Aster says on later visits, but does not unlock the shrine, grant an item, or start Berto's cutscene. The altar and the return passage work even if the player never talks to Aster. Build the NPC to practise dialogue and persistent memory; speaking to the NPC is not required to progress.
+### The two styles of transitions
 
-!!! important "Portrait origin is different from the walking sprite"
-    Open **`spr_face_sanctuary_guide`** in the Sprite Editor. Verify two frames, each **54 × 62**, and set the origin to **Middle Centre (27, 31)**. Do not use the Bottom Centre origin of `spr_sanctuary_guide` here. A portrait anchored at its feet will stick out above the dialogue frame. The engine draws portraits at an offset from the text anchor in `objects/o_text_face/Draw_64.gml`, expecting a centred portrait.
+| Transition Type | Visual | Audio Settings | Typical Usage |
+|---|---|---|---|
+| **Open corridor / Archway** | Empty passageway on the map | No sounds (`enter_sound = ""` and `exit_sound = ""`) | Moving between roads, forest paths, or adjacent hallways |
+| **Door / Building entrance** | Door graphic on the wall | `enter_sound = snd_dooropen`<br>`exit_sound = snd_doorclose` | Entering shops, houses, temples, or closed chambers |
 
-First, register the new dialogue portrait. Append this to the existing `rpg_party` script without removing Berto’s constructor:
+---
 
-```gml
-function typer_char_aster() : typer_char() constructor {
-    name = "aster";
-    face_sprite = spr_face_sanctuary_guide;
-    voice = snd_text;
-}
-```
+### Option A: Open corridor transition
 
-In **`o_world` → Game Start**, below `new typer_char_berto().__initialize()`, add `new typer_char_aster().__initialize();` once. The two portrait frames are 0 (neutral) and 1 (smiling).
+Connect this room to the existing **Glowing Caves** save room, `room_dark_rest`.
+Do not change its left return, the save crystal, the right-hand passage from Part 3, the shortcut door or the lighting from 21A. Keep the pool at (40, 160); the central bottom passage remains clear. If you already built the later cafe, leave it and its return marker in place.
 
-1. Create an object named **`o_sanctuary_guide`** with Parent **`o_ow_npc`**. Set
-   its Sprite in the **Object Editor** to **`spr_sanctuary_guide`**. Give it no custom events; its parent supplies the behaviour.
-2. On the **`Instances`** layer, place the new object at `(400, 320)`.
-3. Open its **Instance Creation Code** and paste:
+On the `walls` layer of `room_dark_rest` place
+[`spr_p6_bottom_exit.png`](../images/expansion/spr_p6_bottom_exit.png) at (140, 220),
+Top Left origin, scale 1 × 1. Import it as `spr_p6_bottom_exit` if it is not already present.
+Keep the bottom collision wall: the warp is on the walkable row just above the wall.
 
-```gml
-interaction_code = function() {
-    cutscene_create()
+On Instances, add the markers first. ID 2 is used in the rest room to avoid
+conflicting with the existing left marker 0 and right marker 1. Chapter 31 will use marker 3 for the cafe.
 
-    if memory_get("sanctuary", "guide_met") {
-        cutscene_dialogue("{char(aster, 1)}* The compass still shines. Take your time.")
-    } else {
-        cutscene_dialogue([
-            "{char(aster, 0)}* Welcome, travellers.",
-            "{char(aster, 0)}* Follow the golden path to wake the compass."
-        ])
-        cutscene_func(memory_set, ["sanctuary", "guide_met", true])
-    }
+| Room | Landing marker | Position | `m_id` |
+|---|---|---|---:|
+| `room_dark_rest` | `o_dev_marker_land` | (160, 180) | 2 |
+| `room_sanctuary` | `o_dev_marker_land` | (560, 270) | 0 |
 
-    cutscene_play()
-}
-```
+Both player markers stay at their original positions. If you already built the cafe, keep its return marker 3 at (200, 150). Add the two warps on Instances:
 
-### Why this works:
-- `memory_get(category, key)` checks a persistent flag.
-- `cutscene_func(memory_set, ["sanctuary", "guide_met", true])` queues the flag update inside the cutscene sequence so it only sets once the line finishes.
-- `{char(name, expression)}` loads the character's portrait and facial expression in the text box.
-- Passing an array to `cutscene_dialogue` makes each string a separate page. The engine inserts `{p}{c}` between pages and appends `{p}{e}` at the end by default. There is no need to type those commands manually here.
+| Room | Warp position | Scale X × Y | `target_room` | `target_marker` | `exit_direction` |
+|---|---|---|---|---:|---|
+| `room_dark_rest` | (140, 200) | 2 × 1 | `room_sanctuary` | 0 | `DIR.LEFT` |
+| `room_sanctuary` | (580, 240) | 1 × 3 | `room_dark_rest` | 2 | `DIR.UP` |
 
-!!! warning "A line break is not a new dialogue page"
-    `{br}` moves the text down, but it does not clear the box. With a portrait, the text has less horizontal space, so automatic wrapping can create more lines than the box can hold. Keep each page short (aim for at most three visible lines in the standard overworld box). Use the array form above to split a longer speech, and test with the portrait visible. See [NPCs and dialogue](npcs-and-dialogue.md).
+![The two rooms show the bottom warp in Glowing Caves, the right-edge warp in the sanctuary, and their distinct numbered landing markers](../images/overworld/preview/sanctuary-warp-layout.svg)
 
-**Test:** Talk to the NPC. The first welcome should fit inside the dialogue frame, then pressing confirm should show the second page, with the portrait still entirely inside the frame. Talk to Aster a second time: they should give the shorter follow-up line with expression 1.
+*The diagram shows the relevant area of each room, not its full decoration. The two warps target markers in the other room; the markers are placed clear of the warp rectangles.*
 
-If you already spoke to Aster and saved, the memory flag may skip the welcome. To retest, load a save from before meeting Aster, or temporarily add `memory_set("sanctuary", "guide_met", false)` just before the `interaction_code` definition in the guide's Instance Creation Code. Remove that temporary line after testing so future visits preserve the memory.
+Leave the sounds empty. In the sanctuary, add `o_dev_music` on Instances at
+(20, 20), with `mus = mus_caves`, to keep the cave music. Test both directions
+before continuing. Each warp uses the destination room's marker number, not its
+own room's marker. The party should arrive clear of the return warp.
+
+### Option B: Doorway with opening & closing sound effects
+
+If you want a physical door *instead of* the open passage, keep the coordinates, rooms and markers in Option A and change the presentation:
+
+1. **Draw the door:** Place your own door tile on `t_buildings` or place a door prop sprite on the `shrine_art` Asset Layer. The supplied layout uses an open corridor instead.
+2. **Place the warp trigger:** Place an **`o_trigger_warp`** right at the threshold of the door.
+3. **Keep each trigger's scale:** Use the scale in Option A for each room so it covers the passage.
+4. **Configure Variables in the Inspector:**
+   - `target_room` and `target_marker`: Keep the matching values from Option A.
+   - `enter_sound`: **`snd_dooropen`** *(plays the door handle/creak when Kris touches the threshold)*.
+   - `exit_sound`: **`snd_doorclose`** *(plays the door shutting when the screen fades into the new room)*.
+   - `exit_direction`: Keep the direction from Option A.
+
+!!! note "How the engine executes the door transition"
+    When the player touches `o_trigger_warp` (`objects/o_trigger_warp/Other_10.gml`), it immediately plays `enter_sound` (`snd_dooropen`), locks player input, and triggers a 7-frame screen fade (`fader_fade(0, 1, 7)`). In `Alarm[0]`, the room switches, `exit_sound` (`snd_doorclose`) plays, the party appears on the destination marker, and the screen fades back in!
+
+---
+
+### Setting up the destination landing marker (`o_dev_marker_land`)
+
+Whichever transition style you use, the destination room **must** know where the party should land:
+
+![A source warp targets another room and chooses a landing marker whose m_id matches target_marker; the player marker creates the party separately](../images/overworld/preview/warp-and-landing.svg)
+
+1. Open your destination room in the Room Editor.
+2. On the **`Instances`** layer, place an **`o_dev_marker_land`** right outside the doorway/corridor where the party should appear.
+3. In its **Variables** panel, set:
+   - `m_id`: The matching identifier configured in `target_marker` (e.g. `0` or `"entrance"`).
+
+---
+
+!!! tip "What about DELTARUNE's Fast-Travel Shortcut Door?"
+    If you are looking for the iconic black door wrapped in red fire that opens a menu with multiple destination choices (`{choice(...)}`), tlDR Engine provides a specialized object: **`o_ow_shortcut_door`**. It is in [Shortcut doors and mechanisms](shortcuts-and-triggers.md), in Part 3.
 
 ---
 
 ## Step 5 — The prophecy mural
 
-The frame and altar are already visible on `shrine_art`. Now place the **separate** glowing artwork, not another copy of the frame.
+After testing the passage both ways, return to the sanctuary. The frame and altar are already visible on `shrine_art`. Now place the **separate** glowing artwork, not another copy of the frame.
 
 1. Create an object **`o_sanctuary_prophecy`**, Parent **`o_ow_prophecy`**, Sprite **`spr_sanctuary_prophecy`**. No new events are needed.
 2. On **Instances**, place it at **(320, 160)**, scale 1 × 1. The sprite's Bottom Centre origin places the 150 × 90 mask inside the shrine frame. Enter the exact coordinates in the Inspector.
@@ -445,206 +467,36 @@ Put `show_debug_message(">>> TRIGGER FIRED")` as the first line of `trigger_code
 
 ---
 
-## Step 7 — Room exits: Corridors vs. Doors
+## Testing checklist — Chapter 21B
 
-Finally, let us connect your sanctuary to the rest of the world. In tlDR Engine, room transitions (whether an open archway or a solid door) are powered by **`o_trigger_warp`**.
-
-### The two styles of transitions
-
-| Transition Type | Visual | Audio Settings | Typical Usage |
-|---|---|---|---|
-| **Open corridor / Archway** | Empty passageway on the map | No sounds (`enter_sound = ""` and `exit_sound = ""`) | Moving between roads, forest paths, or adjacent hallways |
-| **Door / Building entrance** | Door graphic on the wall | `enter_sound = snd_dooropen`<br>`exit_sound = snd_doorclose` | Entering shops, houses, temples, or closed chambers |
-
----
-
-### Option A: Open corridor transition
-
-Connect this room to the existing **Glowing Caves** save room, `room_dark_rest`.
-Do not change its left return, the save crystal, the right-hand passage from Part 3, the shortcut door, or the shop added in Chapter 31. Keep the pool at (40, 160); the central bottom passage remains clear. Compare the [shop room plan from Chapter 31](../systems/shops-and-vendors.md#step-4-build-the-overworld-storefront-shop_start) before placing the new exit.
-
-On the `walls` layer of `room_dark_rest` place
-[`spr_p6_bottom_exit.png`](../images/expansion/spr_p6_bottom_exit.png) at (140, 220),
-Top Left origin, scale 1 × 1. Import it as `spr_p6_bottom_exit` if it is not already present.
-Keep the bottom collision wall: the warp is on the walkable row just above the wall.
-
-On Instances, add the markers first. ID 2 is used in the rest room to avoid
-conflicting with the existing left marker 0, right marker 1 or shop return marker 3.
-
-| Room | Landing marker | Position | `m_id` |
-|---|---|---|---:|
-| `room_dark_rest` | `o_dev_marker_land` | (160, 180) | 2 |
-| `room_sanctuary` | `o_dev_marker_land` | (560, 270) | 0 |
-
-Both player markers stay at their original positions. The shop return marker 3 stays at (200, 150). Add the two warps on Instances:
-
-| Room | Warp position | Scale X × Y | `target_room` | `target_marker` | `exit_direction` |
-|---|---|---|---|---:|---|
-| `room_dark_rest` | (140, 200) | 2 × 1 | `room_sanctuary` | 0 | `DIR.LEFT` |
-| `room_sanctuary` | (580, 240) | 1 × 3 | `room_dark_rest` | 2 | `DIR.UP` |
-
-![The two rooms show the bottom warp in Glowing Caves, the right-edge warp in the sanctuary, and their distinct numbered landing markers](../images/overworld/preview/sanctuary-warp-layout.svg)
-
-*The diagram shows the relevant area of each room, not its full decoration. The two warps target markers in the other room; the markers are placed clear of the warp rectangles.*
-
-Leave the sounds empty. In the sanctuary, add `o_dev_music` on Instances at
-(20, 20), with `mus = mus_caves`, to keep the cave music. Test both directions
-before continuing. Each warp uses the destination room's marker number, not its
-own room's marker. The party should arrive clear of the return warp.
-
-### Option B: Doorway with opening & closing sound effects
-
-If you want a physical door *instead of* the open passage, keep the coordinates, rooms and markers in Option A and change the presentation:
-
-1. **Draw the door:** Place your own door tile on `t_buildings` or place a door prop sprite on the `shrine_art` Asset Layer. The supplied layout uses an open corridor instead.
-2. **Place the warp trigger:** Place an **`o_trigger_warp`** right at the threshold of the door.
-3. **Keep each trigger's scale:** Use the scale in Option A for each room so it covers the passage.
-4. **Configure Variables in the Inspector:**
-   - `target_room` and `target_marker`: Keep the matching values from Option A.
-   - `enter_sound`: **`snd_dooropen`** *(plays the door handle/creak when Kris touches the threshold)*.
-   - `exit_sound`: **`snd_doorclose`** *(plays the door shutting when the screen fades into the new room)*.
-   - `exit_direction`: Keep the direction from Option A.
-
-!!! note "How the engine executes the door transition"
-    When the player touches `o_trigger_warp` (`objects/o_trigger_warp/Other_10.gml`), it immediately plays `enter_sound` (`snd_dooropen`), locks player input, and triggers a 7-frame screen fade (`fader_fade(0, 1, 7)`). In `Alarm[0]`, the room switches, `exit_sound` (`snd_doorclose`) plays, the party appears on the destination marker, and the screen fades back in!
-
----
-
-### Setting up the destination landing marker (`o_dev_marker_land`)
-
-Whichever transition style you use, the destination room **must** know where the party should land:
-
-![A source warp targets another room and chooses a landing marker whose m_id matches target_marker; the player marker creates the party separately](../images/overworld/preview/warp-and-landing.svg)
-
-1. Open your destination room in the Room Editor.
-2. On the **`Instances`** layer, place an **`o_dev_marker_land`** right outside the doorway/corridor where the party should appear.
-3. In its **Variables** panel, set:
-   - `m_id`: The matching identifier configured in `target_marker` (e.g. `0` or `"entrance"`).
-
----
-
-!!! tip "What about DELTARUNE's Fast-Travel Shortcut Door?"
-    If you are looking for the iconic black door wrapped in red fire that opens a menu with multiple destination choices (`{choice(...)}`), tlDR Engine provides a specialized object: **`o_ow_shortcut_door`**. It is in [Shortcut doors and mechanisms](shortcuts-and-triggers.md), in Part 3.
-
----
-
-## Step 8 — A final cutscene with Berto
-
-With the sanctuary connected and Berto already in the party, open **`room_sanctuary`** in the Room Editor. Stay in this room, not `room_dark_rest`. Add a new trigger, separate from the altar trigger in Step 6.
-
-| Layer | Object | Position (x, y) | Scale X × Y |
-|---|---|---|---:|
-| Instances | `o_trigger` | (280, 220) | 4 × 10 |
-
-Resize the Berto trigger to cover the **entire carpet approach below the altar trigger**: x = 280–359 and y = 220–419 (80 × 200 pixels, or 4 × 10 grid cells). The bottom edge aligns with the start of the southern collision wall at y = 420. Keep the Step 6 altar trigger at **(250, 180)**, scale **7 × 2**; the two trigger areas are adjacent, not overlapping. If you already placed the cutscene trigger as a narrow strip in an earlier version, move or resize that same instance rather than creating a duplicate.
-
-!!! tip "Why cover the carpet?"
-    The scene starts as soon as Kris steps onto the aisle from the east, west or south, rather than only when the party is already close to the altar. The camera therefore has more distance to travel towards the shrine, making the pan much easier to see. The altar remains a separate interaction.
-
-![Sanctuary route: enter at the right-hand landing marker, activate Berto's scene on first entering the carpet, then walk north into the separate prophecy trigger](../images/overworld/preview/sanctuary-cutscene-route.svg)
-
-**Suggested play sequence:**
-
-1. Travel from `room_dark_rest` to the sanctuary. The party arrives at the eastern landing marker, **(560, 270)**, facing left. The player marker at (320, 380) is only for starting the room directly during tests; it is inside the enlarged scene area, so a fresh test started there may trigger the scene as soon as control is enabled.
-2. Walk west towards the carpet. Talking to Aster near (400, 320) is optional.
-3. As soon as Kris enters the carpet around y = 270, the enlarged Berto trigger activates. Stop and watch Berto notice the crystals and the camera pan north to the shrine and back.
-4. Once control returns to Kris, turn north and follow the carpet into the separate altar trigger at (250, 180) to reveal the prophecy. Step away to restore normal lighting.
-5. Return through the eastern passage to Glowing Caves.
-
-The cutscene is a one-time optional scene, not a lock on the altar: a player who completely avoids the carpet approach can still reach the altar trigger from the side. The scene is independent of the recruitment scene: Berto is already a party member, so do not create another NPC or change the party roster.
-
-Use a memory key to make the scene play once. The room is large enough to pan the camera towards the northern shrine and then return to Kris. Select the new trigger and paste the following into its **Instance Creation Code**. If Berto has been chosen as the leader in a custom project, test with Kris as leader instead; the scene moves Berto independently.
-
-```gml
-if memory_get("cutscenes", "sanctuary_berto_scene") {
-    instance_destroy();
-    exit;
-}
-
-trigger_code = function() {
-    var berto = party_get_inst("berto");
-    if !instance_exists(berto) {
-        triggered = false;
-        return;
-    }
-
-    var leader = get_leader();
-    cutscene_create();
-    cutscene_player_canmove(false);
-    cutscene_party_follow(false);
-
-    cutscene_audio_play(snd_exclamation);
-    cutscene_actor_move(berto,
-        new actor_movement(leader.x + 60, leader.y, 20,,, DIR.RIGHT));
-    cutscene_sleep(10);
-    cutscene_set_variable(berto, "dir", DIR.LEFT);
-    cutscene_dialogue([
-        "{char(berto, 0)}* Did you hear that, Kris?",
-        "{char(berto, 1)}* The crystals sound like music up here!"
-    ]);
-
-    // Frame the northern shrine, then return to the leader.
-    cutscene_set_variable(o_camera, "target", noone);
-    cutscene_camera_pan(320, 160, 30, true, "sine_out");
-    cutscene_sleep(15);
-    cutscene_camera_pan(leader.x, leader.y, 30, true, "sine_in_out");
-    cutscene_set_variable(o_camera, "target", leader);
-
-    cutscene_party_follow(true);
-    cutscene_party_interpolate();
-    cutscene_func(memory_set, ["cutscenes", "sanctuary_berto_scene", true]);
-    cutscene_player_canmove(true);
-    cutscene_func(instance_destroy, [id]);
-    cutscene_play();
-};
-```
-
-The memory is written **at the end** so a scene that never completes is not permanently marked as finished. Test by entering from Glowing Caves, following the illustrated route, stepping onto the carpet from the eastern entrance, listening to the dialogue, watching the camera look north and return, and continuing into the separate altar trigger. Leave and return to verify the scene does not repeat. Panning alone does not reveal the prophecy mural; its existing altar trigger still controls its lighting. If Berto is absent, the trigger must not consume the flag. This optional scene demonstrates the contrast between a persistent event flag and the recruitment scene's party membership check.
-
----
-
-## Testing checklist
-
-Play through your new room and verify each interaction:
-
-- [ ] **Spawning:** The party spawns at `o_dev_playermarker` and follows in a line.
-- [ ] **Collision:** You cannot walk through `o_block` walls; diagonal movement slides cleanly.
-- [ ] **Sign:** Facing `o_ow_sign` and pressing confirm displays the formatted text box.
-- [ ] **NPC Memory:** The NPC gives the initial speech first, and switches to the short dialogue on repeated visits.
-- [ ] **Prophecy & Lighting:** Walking into the altar area smoothly dims the room into blue-violet light, frames the camera, and renders the shimmering mural text.
-- [ ] **Berto’s camera scene:** Arrive via the eastern passage, step onto the carpet (Berto trigger at (280, 220), scale 4 × 10), and check that the camera pans and returns, both characters resume normal movement, then the separate altar trigger activates when approached. The event does not repeat after leaving and returning.
-- [ ] **Exit Transition:** Returning from the sanctuary to the save cave and back works without moving the previous markers. Walking into `o_trigger_warp` fades the screen (playing `snd_dooropen` and `snd_doorclose` if configured as a door) and warps cleanly to the destination room marker.
-
----
+- [ ] **Spawning and collision:** Start directly in the room, walk along the walls and through the arch without clipping. Verify that the roof draws in front of the party.
+- [ ] **Sign:** Face the sign and confirm; the text fits in the dialogue box.
+- [ ] **Passage:** From Glowing Caves, enter the bottom warp and land at (560, 270). Return through the eastern warp and land at (160, 180). Check the other cave exits and the shortcut still work.
+- [ ] **Prophecy & lighting:** Approach the altar, watch the camera and mural, then back away. Confirm that lighting and camera tracking return to normal. Repeat the interaction.
+- [ ] **Recovery:** Save at the cave crystal and revisit the sanctuary. Neither Aster nor Berto's new scene is required yet.
 
 ## Common problems
 
 | Symptom | Cause |
 |---|---|
-| The room is pitch black and input does not respond | Missing `o_dev_world` on the `Instances` layer |
-| The screen is pitch black even with `o_dev_world` | You placed `o_camera` in the room; delete it (see Step 1) |
-| The party never appears | Missing `o_dev_playermarker` |
-| The player walks through the wall | Missing or mis-scaled `o_block`, or its `collide` variable was set to `false` (the layer name does not determine collision) |
-| The trigger never activates | The trigger is still 20×20 px — select it and stretch its `scaleX` and `scaleY` |
-| The trigger fires once and never again | Missing `triggered = false` inside `trigger_exit_code` |
-| The prophecy mural is always black/invisible | The trigger did not call `lighting_on()` or `o_eff_lighting_controller` was disabled |
-| Aster’s portrait extends above the dialogue frame | Check that `spr_face_sanctuary_guide` has two 54 × 62 frames and Middle Centre origin (27, 31), not Bottom Centre |
-| Dialogue text extends below the frame | Split the speech into pages using a `cutscene_dialogue` array; `{br}` only adds a line |
-| The NPC does not turn or speak | The instance is not parented to `o_ow_npc` or `o_ow_interactable` |
-| Warping lands the party on the target room's `o_dev_playermarker`, not at the door | The target room is missing an `o_dev_marker_land` with matching `m_id`; without one, the warp leaves the party where the player marker made it (`scripts/party_scripts/party_scripts.gml:67-88`) |
+| The room is pitch black and input does not respond | Missing `o_dev_world` on the Instances layer, or you added a second `o_camera` |
+| Walking through walls or outside the hall | Missing or mis-scaled `o_block` instances |
+| The arch does not cover the party | Foreground layer depth is not -4000 |
+| Warping lands at a player marker instead of the door | Missing `o_dev_marker_land` with matching `m_id` |
+| The altar trigger never activates | Check the position and 7 × 2 scale; test without holding Tab |
+| The altar trigger fires only once | Missing `triggered = false` in its exit code |
+| The prophecy stays invisible | Check `lighting_on()` and the prophecy mask |
 
----
-
-
-!!! success "Checkpoint — Chapter 32"
-    Reach the 640 × 480 sanctuary from the save cave and return, then test foreground layers, collision, signs, guide and altar. Test the camera scene with Berto in the party, save and reload, and verify that the main cave network, shop, Sonso and bakery still work.
+!!! success "Checkpoint — Chapter 21B"
+    Reach the 640 × 480 sanctuary from Glowing Caves, read the sign, reveal the compass and return. The rest of the cave network stays intact. This is the same layout as the former final workshop, now built earlier in the course.
 
     Once this passes, [save a progress checkpoint](../getting-started/installation.md#saving-your-progress).
 
-## Final play-through — test the entire project
+## Next — Bring the room to life
 
-Repeat the [complete play-through checklist in Chapter 31](../systems/shops-and-vendors.md#final-play-through-test-the-entire-project), including its optional sanctuary row. It tests the full story, battles, purchases and persistence even if you skip this workshop. In the sanctuary specifically, enter and leave via the central passage, trigger the mural and camera scene, return to the save crystal and confirm all the earlier routes still work.
+The room is built once. In [Chapter 22 — NPCs and advanced dialogue](npcs-and-dialogue.md), first revisit Grandma and then meet Aster here. In [Chapter 23 — Cutscenes and camera](cutscenes.md), improve Berto's first meeting and use the larger sanctuary for a real camera pan. Chapter 24 takes the party back to the Light World.
 
-## What next?
+<span id="step-4-a-guide-npc-with-memory-and-portrait"></span>
+<span id="step-8-a-final-cutscene-with-berto"></span>
 
-You have completed *Beyond the Door*, from its first bedroom to a connected world with battles, shops, quests and an optional large sanctuary. Replay from a fresh test file, then [export the completed project](../your-game/game-over-and-export.md#step-8-making-the-executable). Use the appendices and Reference as you design your own original game.
+Looking for the former workshop steps? [Aster's guide NPC](npcs-and-dialogue.md#step-4-a-guide-npc-with-memory-and-portrait) and [Berto's sanctuary scene](cutscenes.md#step-8-a-final-cutscene-with-berto) now have their full instructions in those chapters. Existing projects do not need to repeat them.

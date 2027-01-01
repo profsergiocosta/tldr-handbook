@@ -1,11 +1,11 @@
 # Cutscenes and camera
 
 !!! info "Before you begin"
-    Keep your working game, including the meeting cave from Chapter 12. We will upgrade the original recruitment scene using a separate fresh test slot with Berto absent. The sanctuary from Chapter 32 is not required for the main exercise; it is available for optional practice with camera movement.
+    Keep your working game, including the meeting cave from Chapter 12. We will upgrade the original recruitment scene using a separate fresh test slot with Berto absent. Keep the sanctuary from Chapter 21B, with Aster added in Chapter 22. After the recruitment exercise, use a save with Berto already in the party for the sanctuary scene.
 
 In tlDR Engine, cinematic sequences are not hardcoded timers or complex timeline assets. They are built using an asynchronous **event queue** (`scripts/cutscenes/cutscenes.gml`). You queue up a list of actions — dialogues, actor movements, sound effects, camera pans, variable changes — and the engine starts them in queue order, waiting for events that have a resume condition. Instantaneous events can finish within the same callback.
 
-This chapter explains the queue, revisits Berto's first meeting to build a more cinematic version, and then explores building blocks for bigger scenes. The full lists of functions and arguments are in the [cutscene reference](../reference/cutscene-functions.md).
+This chapter explains the queue, revisits Berto's first meeting to build a more cinematic version, and then explores building blocks for bigger scenes and applies them in the sanctuary. The full lists of functions and arguments are in the [cutscene reference](../reference/cutscene-functions.md).
 
 ---
 
@@ -254,15 +254,9 @@ There are several details worth understanding:
 
 ### Step 6 — Why not pan the camera here?
 
-The meeting cave is 320 × 240, exactly the engine's normal world view. A confined camera cannot pan far in a room that is the size of its viewport. Forcing an unconfined camera outside its bounds would reveal empty space. The encounter already uses simultaneous action, dialogue, timed animation and sound. Save larger camera movements for the optional sanctuary in Chapter 32, where there is real space beyond the viewport.
+The meeting cave is 320 × 240, exactly the engine's normal world view. A confined camera cannot pan far in a room that is the size of its viewport. Forcing an unconfined camera outside its bounds would reveal empty space. The encounter already uses simultaneous action, dialogue, timed animation and sound. Use the sanctuary built in Chapter 21B for larger camera movements, where there is real space beyond the viewport.
 
 The [camera choreography](#4-camera-choreography) section below explains how to detach, pan and restore the target; try that technique in the sanctuary rather than creating another cave.
-
-## Optional practice — a later scene in the sanctuary
-
-The complete camera exercise is now in the [final workshop, Step 8](your-first-room.md#step-8-a-final-cutscene-with-berto). There is no need to build a large room now.
-
----
 
 ## Core building blocks & advanced techniques
 
@@ -390,6 +384,83 @@ cutscene_func(party_heal, ["kris", 50]);
 !!! tip "Keep the story upgrade"
     Retain the Chapter 23 recruitment scene after testing. The earlier Chapter 12 dialogue is replaced, not a second way to recruit Berto. Use a fresh slot to test the initial scene and a later slot to test that it does not repeat.
 
+## Second exercise — Berto’s scene in the sanctuary { #step-8-a-final-cutscene-with-berto }
+
+With the sanctuary connected and Berto already in the party, open **`room_sanctuary`** in the Room Editor. Stay in this room, not `room_dark_rest`. Add a new trigger, separate from the altar trigger in [Chapter 21B, Step 6](your-first-room.md#step-6-the-atmospheric-altar-trigger). If you already completed this scene in the former workshop, resize or retain the existing trigger instead of duplicating it.
+
+| Layer | Object | Position (x, y) | Scale X × Y |
+|---|---|---|---:|
+| Instances | `o_trigger` | (280, 220) | 4 × 10 |
+
+Resize the Berto trigger to cover the **entire carpet approach below the altar trigger**: x = 280–359 and y = 220–419 (80 × 200 pixels, or 4 × 10 grid cells). The bottom edge aligns with the start of the southern collision wall at y = 420. Keep the Chapter 21B altar trigger at **(250, 180)**, scale **7 × 2**; the two trigger areas are adjacent, not overlapping. If you already placed the cutscene trigger as a narrow strip in an earlier version, move or resize that same instance rather than creating a duplicate.
+
+!!! tip "Why cover the carpet?"
+    The scene starts as soon as Kris steps onto the aisle from the east, west or south, rather than only when the party is already close to the altar. The camera therefore has more distance to travel towards the shrine, making the pan much easier to see. The altar remains a separate interaction.
+
+![Sanctuary route: enter at the right-hand landing marker, activate Berto's scene on first entering the carpet, then walk north into the separate prophecy trigger](../images/overworld/preview/sanctuary-cutscene-route.svg)
+
+![Finished sanctuary plan, including Aster and both trigger regions](../images/overworld/preview/sanctuary-plan.svg)
+
+**Suggested play sequence:**
+
+1. Travel from `room_dark_rest` to the sanctuary. The party arrives at the eastern landing marker, **(560, 270)**, facing left. The player marker at (320, 380) is only for starting the room directly during tests; it is inside the enlarged scene area, so a fresh test started there may trigger the scene as soon as control is enabled.
+2. Walk west towards the carpet. Talking to Aster near (400, 320) is optional.
+3. As soon as Kris enters the carpet around y = 270, the enlarged Berto trigger activates. Stop and watch Berto notice the crystals and the camera pan north to the shrine and back.
+4. Once control returns to Kris, turn north and follow the carpet into the separate altar trigger at (250, 180) to reveal the prophecy. Step away to restore normal lighting.
+5. Return through the eastern passage to Glowing Caves.
+
+The cutscene is a one-time optional scene, not a lock on the altar: a player who completely avoids the carpet approach can still reach the altar trigger from the side. The scene is independent of the recruitment scene: Berto is already a party member, so do not create another NPC or change the party roster.
+
+Use a memory key to make the scene play once. The room is large enough to pan the camera towards the northern shrine and then return to Kris. Select the new trigger and paste the following into its **Instance Creation Code**. If Berto has been chosen as the leader in a custom project, test with Kris as leader instead; the scene moves Berto independently.
+
+```gml
+if memory_get("cutscenes", "sanctuary_berto_scene") {
+    instance_destroy();
+    exit;
+}
+
+trigger_code = function() {
+    var berto = party_get_inst("berto");
+    if !instance_exists(berto) {
+        triggered = false;
+        return;
+    }
+
+    var leader = get_leader();
+    cutscene_create();
+    cutscene_player_canmove(false);
+    cutscene_party_follow(false);
+
+    cutscene_audio_play(snd_exclamation);
+    cutscene_actor_move(berto,
+        new actor_movement(leader.x + 60, leader.y, 20,,, DIR.RIGHT));
+    cutscene_sleep(10);
+    cutscene_set_variable(berto, "dir", DIR.LEFT);
+    cutscene_dialogue([
+        "{char(berto, 0)}* Did you hear that, Kris?",
+        "{char(berto, 1)}* The crystals sound like music up here!"
+    ]);
+
+    // Frame the northern shrine, then return to the leader.
+    cutscene_set_variable(o_camera, "target", noone);
+    cutscene_camera_pan(320, 160, 30, true, "sine_out");
+    cutscene_sleep(15);
+    cutscene_camera_pan(leader.x, leader.y, 30, true, "sine_in_out");
+    cutscene_set_variable(o_camera, "target", leader);
+
+    cutscene_party_follow(true);
+    cutscene_party_interpolate();
+    cutscene_func(memory_set, ["cutscenes", "sanctuary_berto_scene", true]);
+    cutscene_player_canmove(true);
+    cutscene_func(instance_destroy, [id]);
+    cutscene_play();
+};
+```
+
+The memory is written **at the end** so a scene that never completes is not permanently marked as finished. Test by entering from Glowing Caves, following the illustrated route, stepping onto the carpet from the eastern entrance, listening to the dialogue, watching the camera look north and return, and continuing into the separate altar trigger. Leave and return to verify the scene does not repeat. Panning alone does not reveal the prophecy mural; its existing altar trigger still controls its lighting. If Berto is absent, the trigger must not consume the flag. This one-time scene demonstrates the contrast between a persistent event flag and the recruitment scene's party membership check.
+
+---
+
 ## Common problems
 
 | Symptom | Cause |
@@ -410,8 +481,10 @@ cutscene_func(party_heal, ["kris", 50]);
 !!! success "Checkpoint — Chapter 23"
     Start with Kris alone and trigger the meeting automatically. Watch the two characters approach while dialogue is open; advance the introduction to see the surprised pose and then the ordinary pose. Check that Berto joins exactly once, the music and controls return, and the NPC and trigger disappear on later visits. Test a saved game after recruitment.
 
+    With Berto already recruited, enter the sanctuary via Glowing Caves, step onto the carpet and check that the camera pans and returns. Walk north to reveal the compass separately. Leave, return, then save at the Glowing Caves crystal and reload that save: the camera scene must not repeat. Aster and the exit still work.
+
     Once this passes, [save a progress checkpoint](../getting-started/installation.md#saving-your-progress).
 
 ## Next
 
-[Light World and Dark World](light-and-dark-world.md): what decides which of the two worlds a room is in, and what changes with it.
+[Light World and Dark World](light-and-dark-world.md): after visiting the sanctuary, return to Glowing Caves, take the unlocked shortcut to Forgotten Gate and open the portal home.

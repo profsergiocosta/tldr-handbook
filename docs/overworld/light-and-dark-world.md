@@ -1,7 +1,7 @@
 # Light World and Dark World
 
 !!! info "Before you begin"
-    Complete the game through Chapter 21, including the open partition and the shortcut in Forgotten Gate. Keep your working bedroom, living room and caves, together with Berto's party data. Complete Chapter 22's choice-based Grandma and Chapter 23's recruitment upgrade before continuing; the sanctuary workshop in Chapter 32 is not needed. Back up your project and use a test save.
+    Complete the game through Chapter 21, including the open partition and the shortcut in Forgotten Gate. Keep your working bedroom, living room and caves, together with Berto's party data. Complete Chapter 21B’s sanctuary, Chapter 22’s choice-based Grandma and Aster, and Chapter 23’s recruitment and sanctuary camera scenes before continuing. Back up your project and use a test save.
 
 When Grandma asked Kris to buy bread in [Chapter 8](../your-game/leaving-home.md), nobody expected a journey underground. The party has now crossed the caves, opened the Forgotten Gate and found the way back. In this chapter we finish that first adventure: **open a passage to the Starlight Bakery in the Light World**.
 
@@ -10,6 +10,9 @@ The same game supports both worlds. We will observe the change during a real sto
 ![The journey from Grandma's house through the caves, the shortcut loop, and the new Light World bakery](../images/bakery/preview/return-route.svg)
 
 **Keep the shortcut.** It still returns to Glowing Caves; the new portal is a separate exit on the eastern side of the gate room. The normal route requires the player to open the partition, so the bakery is a reward for completing the Dark World journey.
+
+!!! tip "Visit the sanctuary before returning home"
+    From Forgotten Gate, take the unlocked shortcut to Glowing Caves, walk through the central bottom passage into the sanctuary and step onto the carpet to watch Berto’s scene. Continue north to reveal the compass (Aster’s conversation is optional). Return through the eastern passage, save at the crystal, and take the shortcut back to Forgotten Gate. The portal remains on the lower-right side of Forgotten Gate, exactly where Step 3 places it. There is no new warp, mandatory item or prophecy flag required for this visit.
 
 ## Step 1 — Import the new artwork
 
@@ -188,7 +191,7 @@ if memory_get("house", "got_bread") {
 
 This branch runs first because a player who has bread also normally has the key. Grandma confirms the main errand once per active story state. Talking to her again gives the shorter reply. Players who return without speaking to the baker still receive the original reminder and may go back.
 
-`save_complete()` writes the current slot's separate completion record (see `scripts/save/save.gml:244-246`). It does **not** replace the ordinary crystal save or change the startup room. The game intentionally remains explorable after completing the main errand; the cat, treasures, cafe and optional sanctuary are subsequent discoveries, not a second ending. Save again at the crystal on a later visit to persist the ordinary memory flags. If you reload an earlier crystal save, you can repeat the errand-completion dialogue; the completion record remains separate. This also keeps Chapters 25–32 available for continued development.
+`save_complete()` writes the current slot's separate completion record (see `scripts/save/save.gml:244-246`). It does **not** replace the ordinary crystal save or change the startup room. The game intentionally remains explorable after completing the main errand; the cat, treasures and cafe are subsequent discoveries, not a second ending. The sanctuary remains accessible for revisits. Save again at the crystal on a later visit to persist the ordinary memory flags. If you reload an earlier crystal save, you can repeat the errand-completion dialogue; the completion record remains separate. This also keeps Chapters 25–32 available for continued development.
 
 !!! note "An empty save slot is not always a fresh test"
     The regular crystal save restores the room, party and memory flags. The separate completion record is used by the chapter/save selection screens. The save menu's Erase operation calls `save_delete()`, which removes the normal save but not the completion record (`scripts/save/save.gml:202-208`). Choose a genuinely unused test slot or disposable system profile. For a test slot only, the engine provides `save_erase_completion(slot, chapter)` (`scripts/save/save.gml:248-254`); it removes that slot's completion record, not its normal save. Do not erase your real progress. You can inspect `save_is_slot_completed()` in a temporary `show_debug_message` at the end of the completion callback, then remove the message.
@@ -280,10 +283,10 @@ These fields take **constructor references**, not strings. Check both new and ol
 | The bakery is silent | Intended for this chapter; the exit warp stops the cave music |
 
 !!! success "Checkpoint — Chapter 24"
-    In a test save, travel from the house through the complete Dark World route to Forgotten Gate. Unlock the switch, test the original shortcut and then enter the new portal. Compare the menu, equipment and all four walking directions in the bakery; talk to the baker and return home via the blue door. Verify that Berto remains in the party, Grandma recognises the bread and creates the completion record; the short return to the caves preserves the party and flags. Save and reload to check that the completed errand persists.
+    In a test save, travel from the house through the complete Dark World route to Forgotten Gate. Unlock the switch, test the original shortcut, visit the sanctuary for the camera scene and compass, return via Glowing Caves and the shortcut, and then enter the new portal. Compare the menu, equipment and all four walking directions in the bakery; talk to the baker and return home via the blue door. Verify that Berto remains in the party, Grandma recognises the bread and creates the completion record; the short return to the caves preserves the party and flags. Save and reload to check that the completed errand persists.
 
     Save at the existing cave crystal when you revisit the Dark World and [save a progress checkpoint](../getting-started/installation.md#saving-your-progress). The steps have been checked against the engine source; the new room and transition still need a real GameMaker play-through.
 
 ## Next
 
-The first story arc is complete. Part 5 starts with [How a fight works](../battle-system/overview.md), where we deepen the combat system from the game you have already built. The larger sanctuary workshop is still available for advanced room and camera practice later.
+The first story arc is complete. Part 5 starts with [How a fight works](../battle-system/overview.md), where we deepen the combat system from the game you have already built. The sanctuary you have already built remains available without changing any exits or save markers.

@@ -199,7 +199,7 @@ Two pages of text appear in the Light World box.
 
 The desk is a little different: the first time, it tells you what is on it; after that,
 it remembers. This is the memory pattern from the guide NPC in
-[The sanctuary](../overworld/your-first-room.md#step-4-a-guide-npc-with-memory-and-portrait),
+[The sanctuary](../overworld/npcs-and-dialogue.md#step-4-a-guide-npc-with-memory-and-portrait),
 without the cutscene.
 
 1. **Create → Object**, name it **`o_bedroom_desk`**, **Sprite** `spr_default_alt_2`

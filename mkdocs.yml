@@ -108,7 +108,8 @@ nav:
     - "Ch 18: Climbing and Traversal":   overworld/climbing.md
     - "Ch 19: Hazards and Dodging":      overworld/hazards-and-chases.md
     - "Ch 20: Shortcuts and Mechanisms": overworld/shortcuts-and-triggers.md
-    - "Ch 21: Lighting and Atmosphere":  overworld/lighting-and-atmosphere.md
+    - "Ch 21A: Lighting and Atmosphere": overworld/lighting-and-atmosphere.md
+    - "Ch 21B: A Larger Room — The Sanctuary": overworld/your-first-room.md
 
   - Part 4 — Mastering the Overworld:
     - "Ch 22: NPCs and Advanced Dialogue":         overworld/npcs-and-dialogue.md
@@ -125,9 +126,6 @@ nav:
   - Part 6 — Items, Equipment and Shops:
     - "Ch 30: Items and Equipment":      systems/items-and-equipment.md
     - "Ch 31: Shops and Vendors":        systems/shops-and-vendors.md
-
-  - Part 7 — Final Workshop:
-    - "Ch 32: A Larger Room: The Sanctuary": overworld/your-first-room.md
 
   - Appendix:
     - "More About Fonts":                appendix/fonts.md

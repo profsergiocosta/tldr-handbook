@@ -96,16 +96,16 @@ Pushing to `main` publishes to GitHub Pages automatically
 
 ## Contents
 
-32 chapters in 6 parts, two appendices and 13 reference pages.
+31 numbered chapters in 6 parts (Chapter 21 has two lessons), two appendices and 13 reference pages.
 
 | Part | |
 |---|---|
-| **1 Getting Started** | what kind of game this is; installing the project; GameMaker in twenty minutes; fonts and accents |
-| **2 The Overworld** | your first room; NPCs and dialogue; cutscenes and camera; Light World and Dark World |
-| **3 The Battle System** | how a fight works; your first enemy and its attack; the arena; advanced patterns |
-| **4 Items and Shops** | items and equipment; shops and vendors |
-| **5 Your Own Game** | one game built step by step: how it starts, the bedroom, leaving home, the fall to the Dark World, a character of your own (Berto) who joins the party, the first fight, a save point and music, game over and exporting |
-| **6 More of the World** (optional) | climbing, hazards and dodging, shortcuts, lighting |
+| **1 Getting Started** | game style; installation; GameMaker in twenty minutes |
+| **2 Build Your First Game** | bedroom, dialogue, leaving home, the fall, Berto, the first fight, saving and exporting |
+| **3 Expand Your Game** | climbing, hazards, shortcuts, lighting (21A), sanctuary tiles and prophecy (21B) |
+| **4 Mastering the Overworld** | Grandma and Aster; Berto’s recruitment and sanctuary camera scene; Light World return |
+| **5 Mastering the Battle System** | how a fight works; Sonso and his attack; arena; advanced patterns |
+| **6 Items, Equipment and Shops** | items, equipment, rewards and vendors |
 | **Appendices** | more about fonts; a quick course in pixel art |
 | **Reference** | rooms, tiles, the console, dialogue markup, cutscene functions, `enemy()`, `enc_set()`, the turn object, `item()`, `shop()`, party members, `chapter_option`, User Events |
 

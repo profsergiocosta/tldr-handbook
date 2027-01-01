@@ -15,7 +15,7 @@ Part of the **[LambdaGeo](https://lambdageo.github.io/ebooks/)** collection of o
 |---|---|
 | **Who it is for** | Anyone who wants to build a DELTARUNE-style game — including people who have never opened GameMaker. Where the book assumes GameMaker or GML knowledge, it says so |
 | **Prerequisites** | GameMaker installed; no prior DELTARUNE-style battle experience assumed |
-| **Structure** | 32 chapters in 7 parts, two appendices and 13 reference pages |
+| **Structure** | 31 numbered chapters in 6 parts (Chapter 21 has two lessons), two appendices and 13 reference pages |
 | **Status** | Work in progress — written as I learn, and still moving |
 | **Engine version** | Source and example checks reviewed in December 2026 against [`0ae53448`](https://github.com/tweenko/tldr-engine/commit/0ae53448e0f09920233bf82e57302202f22726d4). The IDE version recorded in the project is `2026.1.0.27`. Static checks are not a substitute for running every chapter in GameMaker. |
 | **Licence** | Text under CC BY 4.0. The engine itself is MIT, © tweenko |
@@ -25,11 +25,11 @@ If you have never played DELTARUNE or Undertale, the first chapter, **[What kind
 !!! tip "Start by making a game"
     **Recommended learning path:** follow Parts 1 and 2 in order to build *Beyond the Door*. You begin with a room you can walk around in, then add artwork, dialogue, transitions, a companion, a battle, music, saving and an export. You do not need to study the later parts first.
 
-    **Continue the same project:** Part 3 expands the caves and is part of the main route. Parts 4–6 upgrade existing scenes, return the party to the Light World and deepen combat and shops. Part 7 finishes with Chapter 32, an optional sanctuary workshop that combines the skills from the entire book. No earlier chapter requires that room.
+    **Continue the same project:** Part 3 expands the caves and is part of the main route. Chapter 21 first lights Glowing Caves (21A), then builds the much larger sanctuary (21B). Parts 4–6 reuse those locations, add Aster and Berto’s camera scene, return the party to the Light World, and deepen combat and shops. No separate final workshop is needed.
 
     **Already know GameMaker?** Skim Part 1, then start at [The bedroom](your-game/the-bedroom.md). If you came to look up a particular mechanic, use the Reference or the chapters by topic.
 
-    **Following the older edition?** The chapter order has changed, but all chapter URLs, asset names and downloads remain in place. Keep your current project and resume at the chapter that matches what you have built. Do not create duplicate objects or scripts.
+    **Following the older edition?** The chapter order has changed, but all chapter URLs, asset names and downloads remain in place. Keep your current project and resume at the chapter that matches what you have built. The former Chapter 32 sanctuary is now Chapter 21B, with Aster in 22 and Berto’s camera scene in 23. The layouts, assets and room transitions are unchanged. Do not create duplicate objects or scripts.
 
 ---
 
@@ -71,11 +71,11 @@ Congratulations and thank you to **tweenko** and everyone who contributed to the
 
 ## The world you will build
 
-![Complete route through the house, eight Dark World locations and the bakery, with the unlocked shortcut and optional sanctuary highlighted](images/overworld/preview/beyond-the-door-world.svg)
+![Complete route through the house, eight Dark World locations and the bakery, with the unlocked shortcut and sanctuary branch highlighted](images/overworld/preview/beyond-the-door-world.svg)
 
-The map shows the finished course project, not the starting project. Chapters 4–17 build the house and the first four caves; Chapters 18–20 open the route through Crystal Cliff, Corridor of Lights and Forgotten Gate; Chapter 24 returns the party to the Light World. The sanctuary is optional. The cafe is inside Glowing Caves, not another traversable room. For exact object positions, destination IDs and the distinction between a normal warp and a shortcut, see [the complete transition table](overworld/rooms-and-collision.md#beyond-the-door-transition-checklist).
+The map shows the finished course project, not the starting project. Chapters 4–17 build the house and the first four caves; Chapters 18–20 open the route through Crystal Cliff, Corridor of Lights and Forgotten Gate; Chapter 21B adds the sanctuary via Glowing Caves, and Chapters 22–23 bring it to life. Visit it before taking the portal in Chapter 24. The cafe is inside Glowing Caves, not another traversable room. For exact object positions, destination IDs and the distinction between a normal warp and a shortcut, see [the complete transition table](overworld/rooms-and-collision.md#beyond-the-door-transition-checklist).
 
-**The story goal:** help Grandma get bread, find Berto in the caves, find the way home, collect the bread and speak to Grandma again. Battles and treasures can be revisited; the workshop is not needed to finish the story.
+**The story goal:** help Grandma get bread, find Berto in the caves, find the way home, collect the bread and speak to Grandma again. Discover the compass with Berto at the sanctuary before returning home. The sanctuary is a recommended story visit, not a condition required to unlock the bakery portal. Battles and treasures can be revisited.
 
 ## 🎯 Structure
 
@@ -124,22 +124,23 @@ After each successful checkpoint, save all assets, test from a fresh slot and co
 
 ### 🧭 Part 3 — Expand Your Game
 
-Continue from the save crystal in Glowing Caves. The first three chapters open connected caves, with downloadable sprites and placement diagrams. The fourth revisits the existing save room to add atmosphere instead of building another cave. Work through them in order. Test the complete expanded route before exporting it again.
+Continue from the save crystal in Glowing Caves. The first three chapters open connected caves, with downloadable sprites and placement diagrams. Chapter 21A revisits the existing save room to add atmosphere instead of building another cave. Chapter 21B builds a visually distinct large hall, the sanctuary, that will also serve the next two chapters. Work through them in order. Test the complete expanded route before exporting it again.
 
 * **[Climbing and traversal](overworld/climbing.md)** — open a second tunnel in Glowing Caves, and climb the Crystal Cliff
 * **[Hazards, chases, and dodging](overworld/hazards-and-chases.md)** — a second mushroom patrols the Corridor of Lights, where falling crystals turn exploration into real-time dodging
 * **[Shortcut doors and mechanisms](overworld/shortcuts-and-triggers.md)** — unlock the Forgotten Gate and open a two-way shortcut to the save crystal
-* **[Lighting and atmosphere](overworld/lighting-and-atmosphere.md)** — upgrade Glowing Caves: static crystal lights, a mobile light, water reflections, footsteps and a repeatable atmosphere trigger
+* **[Lighting and atmosphere (21A)](overworld/lighting-and-atmosphere.md)** — upgrade Glowing Caves: static crystal lights, a mobile light, water reflections, footsteps and a repeatable atmosphere trigger
+* **[A larger room: the sanctuary (21B)](overworld/your-first-room.md)** — build the 640 × 480 hall with tile layers and a foreground, connect it to Glowing Caves and reveal the star compass with lighting
 
 <span id="part-2-the-overworld"></span>
 
 ### 📙 Part 4 — Mastering the Overworld
 
-Now that you have a working game, deepen its overworld mechanics. Chapters 22 and 23 return to the living room and meeting cave. Chapter 24 completes the Part 3 cave route by bringing the party back to the Light World. The larger-room workshop is reserved for the final chapter.
+Now that you have a working game, deepen its overworld mechanics. Chapters 22 and 23 return to the living room, meeting cave and sanctuary. Chapter 24 completes the Part 3 cave route by bringing the party back to the Light World.
 
-* **[NPCs and advanced dialogue](overworld/npcs-and-dialogue.md)** — return to Grandma: choices, branching conversations, text effects and the timing of cutscene callbacks
-* **[Cutscenes and camera](overworld/cutscenes.md)** — the event queue, moving characters, a first scripted scene, and camera choreography
-* **[Light World and Dark World](overworld/light-and-dark-world.md)** — enter the return portal at Forgotten Gate, build the bakery, and see how sprites, menu and items change with the world
+* **[NPCs and advanced dialogue](overworld/npcs-and-dialogue.md)** — return to Grandma for branching choices and then add Aster, the sanctuary guide who remembers earlier conversations
+* **[Cutscenes and camera](overworld/cutscenes.md)** — the event queue, Berto’s cinematic recruitment and a second scene in the sanctuary that pans the camera to the shrine
+* **[Light World and Dark World](overworld/light-and-dark-world.md)** — visit the sanctuary, return via the shortcut to Forgotten Gate, enter the portal, build the bakery, and see how sprites, menu and items change with the world
 
 <span id="part-3-the-battle-system"></span>
 
@@ -161,10 +162,6 @@ Add treasure to Mushroom Cave, Corridor of Lights and Forgotten Gate, and meet M
 
 * **[Items and equipment](systems/items-and-equipment.md)** — consumables, weapons and treasure chests
 * **[Shops and vendors](systems/shops-and-vendors.md)** — shop rooms, shopkeeper reactions, talk topics, and vending machines
-
-### 🏛️ Part 7 — Final Workshop
-
-* **[A larger room: the sanctuary](overworld/your-first-room.md)** — Chapter 32, an optional capstone: extend Glowing Caves with a 640 × 480 sanctuary, tile and foreground layers, an NPC, a prophecy mural, lighting and a camera sequence with Berto. Everything you have built so far stays in place.
 
 ### 📎 Appendices
 

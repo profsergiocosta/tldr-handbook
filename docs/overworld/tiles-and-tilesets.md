@@ -37,7 +37,7 @@ The naming is a convention too: tile layers are prefixed `t_`, which makes them 
 
 Choose a Tiles layer in the Room Editor to reveal the layer-specific painting tools. Use **Rectangle** for large rectangular regions, **Line** for rows and columns, and **Pencil** for individual details. Select multiple tiles in the palette to paint with a composite brush.
 
-The sanctuary workshop has an [illustrated guide to the painting tools](your-first-room.md#paint-many-tiles-at-once), including how to fill a 312-tile floor in one mouse drag. The [GameMaker manual](https://manual.gamemaker.io/lts/en/The_Asset_Editors/Room_Properties/Layer_Properties.htm) explains the full toolbox.
+Chapter 21B’s sanctuary lesson has an [illustrated guide to the painting tools](your-first-room.md#paint-many-tiles-at-once), including how to fill a 312-tile floor in one mouse drag. The [GameMaker manual](https://manual.gamemaker.io/lts/en/The_Asset_Editors/Room_Properties/Layer_Properties.htm) explains the full toolbox.
 
 ## Building a room
 

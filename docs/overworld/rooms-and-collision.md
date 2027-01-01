@@ -115,9 +115,9 @@ Give landing markers distinct IDs within each destination room. For two doors in
 
 ## Beyond the Door transition checklist
 
-![Complete route through all story rooms and the optional sanctuary](../images/overworld/preview/beyond-the-door-world.svg)
+![Complete route through all story rooms and the sanctuary](../images/overworld/preview/beyond-the-door-world.svg)
 
-This table describes the finished game, including Chapters 18–24 and the optional Chapter 32. During earlier chapters, later doors do not exist yet. For custom artwork, measure the actual door position and keep the marker outside its trigger. All entries use `o_trigger_warp` on Instances unless explicitly stated.
+This table describes the finished game, including Chapters 18–24 and the sanctuary passage from 21B. During earlier chapters, later doors do not exist yet. For custom artwork, measure the actual door position and keep the marker outside its trigger. All entries use `o_trigger_warp` on Instances unless explicitly stated.
 
 | Ch. | Source room | Warp position / scale | Destination room | `target_marker` | Landing position | Direction |
 |---:|---|---|---|---:|---|---|
@@ -135,10 +135,10 @@ This table describes the finished game, including Chapters 18–24 and the optio
 | 19 | dark_crossing | (40, 60), 2×1 | dark_climb | 1 | (160, 100) | DOWN |
 | 20 | dark_crossing | (250, 60), 2×1 | dark_gate | 0 | (60, 100) | DOWN |
 | 20 | dark_gate | (40, 60), 2×1 | dark_crossing | 1 | (270, 100) | DOWN |
+| 21B | dark_rest | (140, 200), 2×1 | sanctuary | 0 | (560, 270) | LEFT |
+| 21B | sanctuary | (580, 240), 1×3 | dark_rest | 2 | (160, 180) | UP |
 | 24 | dark_gate | (250, 190), 2×1 | light_bakery | 0 | (276, 100) | DOWN |
 | 24 | light_bakery | (256, 60), 2×1 | living_room | 1 | (280, 100) | DOWN |
-| 32 | dark_rest | (140, 200), 2×1 | sanctuary | 0 | (560, 270) | LEFT |
-| 32 | sanctuary | (580, 240), 1×3 | dark_rest | 2 | (160, 180) | UP |
 
 Room names in the table omit the shared `room_` prefix only to fit the screen. Enter the complete asset names in GameMaker. Directions are values of `DIR`, e.g. `DIR.DOWN`. Each destination needs one distinct `o_dev_marker_land` with `m_id` equal to the target number. Do not confuse it with the player or climb marker.
 

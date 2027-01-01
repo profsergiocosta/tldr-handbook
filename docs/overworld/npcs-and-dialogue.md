@@ -1,7 +1,7 @@
 # NPCs and advanced dialogue
 
 !!! info "Before you begin"
-    Continue the same project after Part 3. The dialogue exercise itself only needs the house from Part 2. This chapter uses **Grandma in the living room** from [Chapter 8](../your-game/leaving-home.md#step-5-grandma), and keeps the front door from [Chapter 9](../your-game/the-fall.md). The exercise modifies only the house. Complete Part 3 for the main route in Chapter 24; the sanctuary from Chapter 32 is not required here. Back up your project and use a fresh test save: an existing save that already has the house key will correctly skip the new choice.
+    Continue the same project after Part 3. The dialogue exercise itself only needs the house from Part 2. This chapter uses **Grandma in the living room** from [Chapter 8](../your-game/leaving-home.md#step-5-grandma), and keeps the front door from [Chapter 9](../your-game/the-fall.md). First modify the house, then add Aster to the sanctuary you built in [Chapter 21B](your-first-room.md). No new room is needed. Back up your project and use a fresh test save: an existing save that already has the house key will correctly skip the new choice.
 
 In the original version of *Beyond the Door*, Grandma gives Kris the house key as soon as they speak. Now she will ask whether Kris wants to buy bread. Accepting gives the key; refusing leaves the front door locked and lets the player ask again.
 
@@ -9,7 +9,7 @@ We already used signs, NPCs, talking sprites and memory flags in the house, and 
 
 ![The existing living room with Grandma in her armchair, the couch and two doors](../images/living-room/preview/room_living_room_x3.png)
 
-Keep the same room, sprites and objects. Only Grandma's conversation changes.
+Keep the house, sprites and objects. Only Grandma's conversation changes there. The second exercise brings Aster into the sanctuary.
 
 ## How interaction works
 
@@ -251,9 +251,69 @@ Three entry points, and they behave differently:
 
 Using the wrong one is a classic bug: `dialogue_start()` inside a battle opens the overworld box in the wrong place. In combat, always `encounter_scene_dialogue()`.
 
+## Second exercise — Aster, a guide NPC with memory and portrait { #step-4-a-guide-npc-with-memory-and-portrait }
+
+Open **`room_sanctuary`** from [Chapter 21B](your-first-room.md). Import the guide and portrait sprites from its artwork bundle if needed. Let us add Aster, an original crystal guardian who gives directions and remembers when you speak to them again. Keep the sign, altar, lighting and eastern warp unchanged; do not create another room. If Aster already exists from the previous edition, compare and test the existing instance instead of adding another.
+
+!!! note "Talking to Aster is optional for the player"
+    Aster gives a hint about the golden path. This is a dialogue-only interaction: the memory flag changes what Aster says on later visits, but does not unlock the shrine, grant an item, or start Berto's cutscene. The altar and the return passage work even if the player never talks to Aster. Build the NPC to practise dialogue and persistent memory; speaking to the NPC is not required to progress.
+
+!!! important "Portrait origin is different from the walking sprite"
+    Open **`spr_face_sanctuary_guide`** in the Sprite Editor. Verify two frames, each **54 × 62**, and set the origin to **Middle Centre (27, 31)**. Do not use the Bottom Centre origin of `spr_sanctuary_guide` here. A portrait anchored at its feet will stick out above the dialogue frame. The engine draws portraits at an offset from the text anchor in `objects/o_text_face/Draw_64.gml`, expecting a centred portrait.
+
+First, register the new dialogue portrait. Append this to the existing `rpg_party` script without removing Berto’s constructor:
+
+```gml
+function typer_char_aster() : typer_char() constructor {
+    name = "aster";
+    face_sprite = spr_face_sanctuary_guide;
+    voice = snd_text;
+}
+```
+
+In **`o_world` → Game Start**, below `new typer_char_berto().__initialize()`, add `new typer_char_aster().__initialize();` once. The two portrait frames are 0 (neutral) and 1 (smiling).
+
+1. Create an object named **`o_sanctuary_guide`** with Parent **`o_ow_npc`**. Set
+   its Sprite in the **Object Editor** to **`spr_sanctuary_guide`**. Give it no custom events; its parent supplies the behaviour.
+2. On the **`Instances`** layer, place the new object at `(400, 320)`.
+3. Open its **Instance Creation Code** and paste:
+
+```gml
+interaction_code = function() {
+    cutscene_create()
+
+    if memory_get("sanctuary", "guide_met") {
+        cutscene_dialogue("{char(aster, 1)}* The compass still shines. Take your time.")
+    } else {
+        cutscene_dialogue([
+            "{char(aster, 0)}* Welcome, travellers.",
+            "{char(aster, 0)}* Follow the golden path to wake the compass."
+        ])
+        cutscene_func(memory_set, ["sanctuary", "guide_met", true])
+    }
+
+    cutscene_play()
+}
+```
+
+### Why this works:
+- `memory_get(category, key)` checks a persistent flag.
+- `cutscene_func(memory_set, ["sanctuary", "guide_met", true])` queues the flag update inside the cutscene sequence so it only sets once the line finishes.
+- `{char(name, expression)}` loads the character's portrait and facial expression in the text box.
+- Passing an array to `cutscene_dialogue` makes each string a separate page. The engine inserts `{p}{c}` between pages and appends `{p}{e}` at the end by default. There is no need to type those commands manually here.
+
+!!! warning "A line break is not a new dialogue page"
+    `{br}` moves the text down, but it does not clear the box. With a portrait, the text has less horizontal space, so automatic wrapping can create more lines than the box can hold. Keep each page short (aim for at most three visible lines in the standard overworld box). Use the array form above to split a longer speech, and test with the portrait visible. See [Dialogue markup](#dialogue-markup) above.
+
+**Test:** Talk to the NPC. The first welcome should fit inside the dialogue frame, then pressing confirm should show the second page, with the portrait still entirely inside the frame. Talk to Aster a second time: they should give the shorter follow-up line with expression 1.
+
+If you already spoke to Aster and saved, the memory flag may skip the welcome. To retest, load a save from before meeting Aster, or temporarily add `memory_set("sanctuary", "guide_met", false)` just before the `interaction_code` definition in the guide's Instance Creation Code. Remove that temporary line after testing so future visits preserve the memory.
+
+---
+
 ## Environmental text: the prophecy mural (`o_ow_prophecy`)
 
-Murals and sacred inscriptions use **`o_ow_prophecy`**, which draws glowing text over a picture instead of in a dialogue box. It does not wait for the confirm key: it is invisible until the room's lighting is turned on with `lighting_on()`, usually from a trigger (`objects/o_ow_prophecy/Step_0.gml`). [The sanctuary](your-first-room.md#step-5-the-prophecy-mural) builds one, step by step. It is not part of Grandma’s conversation; you will build it in the final chapter.
+Murals and sacred inscriptions use **`o_ow_prophecy`**, which draws glowing text over a picture instead of in a dialogue box. It does not wait for the confirm key: it is invisible until the room's lighting is turned on with `lighting_on()`, usually from a trigger (`objects/o_ow_prophecy/Step_0.gml`). You already built one at the [sanctuary altar](your-first-room.md#step-5-the-prophecy-mural) in Chapter 21B. Compare the automatic environmental text when approaching the shrine with Aster’s confirm-key dialogue.
 
 ## Chests and other props
 
@@ -280,16 +340,17 @@ Both parents can block movement. Use **`o_actor_interactable`** when the object 
 | Grandma moves her mouth while the choices are displayed | put `{unlink(1)}` before the choice tag and `{link(1)}` at the start of her reply |
 | Kris cannot move after the reply | the second queue is missing `cutscene_player_canmove(true)` or `cutscene_play()` |
 | The front door opens after refusing, or stays locked after accepting | confirm that you changed only Grandma and queued `memory_set` for `"house", "got_key", true` only on acceptance; an old save might already have the key |
+| Aster’s portrait extends above the frame or the text extends below it | Use Middle Centre (27, 31) on the 54 × 62 portrait and split long speeches into separate pages |
 | Accents missing only in battle bubbles | `{preset(enemy_text)}` uses a different font — see [More about fonts](../appendix/fonts.md#font_dotumche-the-enemy-bubble) |
 
 
 !!! success "Checkpoint — Chapter 22"
     On a fresh test file, refuse first and verify that the front door is still locked. Then accept and read the gift to the end. Check that Grandma offers only the reminder after you revisit the living room, animation and controls work, and the existing door takes Kris into the Dark World. Keep the upgraded conversation.
 
-    The exercise was checked against the engine's source; it still needs a play-through in GameMaker.
+    Return to the sanctuary, talk to Aster twice, and check the portrait, shorter follow-up line and altar. Talking to Aster is not required to reveal the prophecy. Save and reload to verify the remembered greeting. The sequence of exercises has been reorganized; verify it in GameMaker on a fresh test slot.
 
     Once this passes, [save a progress checkpoint](../getting-started/installation.md#saving-your-progress).
 
 ## Next
 
-[Cutscenes and camera](cutscenes.md): return to the meeting cave and turn the original Berto recruitment into a scripted encounter with movement, expressions and sound. You can do the main exercise without the sanctuary.
+[Cutscenes and camera](cutscenes.md): return to the meeting cave and turn the original Berto recruitment into a scripted encounter with movement, expressions and sound. Then revisit the sanctuary for a larger camera movement with Berto already in the party.

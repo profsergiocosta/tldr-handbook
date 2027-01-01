@@ -3,7 +3,7 @@
 !!! info "Before you begin"
     Keep your working game from Chapter 20. In Forgotten Gate, cross the opened partition, face the shortcut door beneath the right arch at (270, 80), press ++z++ and choose **Glowing Caves**. Save at the crystal in a test slot.
 
-This time we will **improve an existing room**, rather than build another cave. Glowing Caves already has a save crystal, golden crystals on its back wall, and a comfortable space to rest. Let us make those crystals emit soft light, give the party a light that follows them, and add a little reflective pool that changes the atmosphere when approached.
+In Chapter 21A we will **improve an existing room**, rather than build another cave. Glowing Caves already has a save crystal, golden crystals on its back wall, and a comfortable space to rest. Let us make those crystals emit soft light, give the party a light that follows them, and add a little reflective pool that changes the atmosphere when approached.
 
 No new Room asset, wall, collision block, warp, landing marker or save point is needed. The new feature is lighting, not room construction.
 
@@ -253,17 +253,17 @@ The standard party actor creates the separate `o_eff_lighting_controller` automa
 
 ## What you built
 
-With Chapters 18–20, the Part 2 game has three additional connected rooms with climbing, an enemy patrol, real-time dodging, a gate and a shortcut. Chapter 21 brings you back to a room you already know and makes it richer without adding another room. The same lighting and reflection techniques can be applied to the bedroom, a forest or any other room in your own game.
+With Chapters 18–20, the Part 2 game has three additional connected rooms with climbing, an enemy patrol, real-time dodging, a gate and a shortcut. Chapter 21A brings you back to a room you already know and makes it richer without adding another room. The same lighting and reflection techniques can be applied to the bedroom, a forest or any other room in your own game.
 
 The dark-lighting controller draws the shadow layer separately from the room-wide tint controlled by `lighting_on` and `lighting_off`. The light cookie's alpha and scale control the shape and falloff of each hole, and the trigger changes the atmospheric effect when the player walks into its region.
 
 Return to [the game over and export chapter](../your-game/game-over-and-export.md) to build an updated release after testing the expansion.
 
-!!! success "Checkpoint — Chapter 21"
+!!! success "Checkpoint — Chapter 21A"
     In the same Glowing Caves room, verify the fixed lights, moving light, reflection, footsteps and repeatable atmosphere trigger. Revisit the older rooms and test the save point and existing exits. No new room was needed.
 
     Once this passes, [save a progress checkpoint](../getting-started/installation.md#saving-your-progress).
 
 ## Next
 
-Continue to [NPCs and advanced dialogue](npcs-and-dialogue.md): improve the conversation with Grandma in the living room. Keep the central bottom path in Glowing Caves free for the [final sanctuary workshop](your-first-room.md) in Chapter 32.
+Continue to [Chapter 21B — The sanctuary](your-first-room.md). Use the free central bottom path in Glowing Caves for the two-way passage to a larger hall, and reuse the atmosphere trigger concept to reveal its compass. The next chapters will add NPC dialogue and a camera scene to that same hall.
