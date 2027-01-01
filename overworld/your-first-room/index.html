@@ -3662,6 +3662,10 @@ the permanent connection in Step 7 when it is ready. Test with Berto in your par
 <hr />
 <h2 id="step-4-a-guide-npc-with-memory-and-portrait">Step 4 — A guide NPC with memory and portrait<a class="headerlink" href="#step-4-a-guide-npc-with-memory-and-portrait" title="Permanent link">&para;</a></h2>
 <p>Let us add Aster, an original crystal guardian who gives directions and remembers when you speak to them again.</p>
+<div class="admonition note">
+<p class="admonition-title">Talking to Aster is optional for the player</p>
+<p>Aster gives a hint about the golden path. This is a dialogue-only interaction: the memory flag changes what Aster says on later visits, but does not unlock the shrine, grant an item, or start Berto's cutscene. The altar and the return passage work even if the player never talks to Aster. Build the NPC to practise dialogue and persistent memory; speaking to the NPC is not required to progress.</p>
+</div>
 <div class="admonition important">
 <p class="admonition-title">Portrait origin is different from the walking sprite</p>
 <p>Open <strong><code>spr_face_sanctuary_guide</code></strong> in the Sprite Editor. Verify two frames, each <strong>54 × 62</strong>, and set the origin to <strong>Middle Centre (27, 31)</strong>. Do not use the Bottom Centre origin of <code>spr_sanctuary_guide</code> here. A portrait anchored at its feet will stick out above the dialogue frame. The engine draws portraits at an offset from the text anchor in <code>objects/o_text_face/Draw_64.gml</code>, expecting a centred portrait.</p>
@@ -3913,7 +3917,27 @@ own room's marker. The party should arrive clear of the return warp.</p>
 </div>
 <hr />
 <h2 id="step-8-a-final-cutscene-with-berto">Step 8 — A final cutscene with Berto<a class="headerlink" href="#step-8-a-final-cutscene-with-berto" title="Permanent link">&para;</a></h2>
-<p>With the sanctuary connected and Berto already in the party, put one <code>o_trigger</code> on Instances at (280, 360), scale 2 × 1. This is independent of the recruitment scene; the existing Berto is already an actor, and the story party does not change. Use a memory key for an event that does not change party membership. The room is large enough to pan the camera towards the northern shrine and then return to Kris. The trigger lies on the ceremonial aisle near the southern end; after entering through the eastern passage, walk toward that area to see the scene. Select this trigger and place the following in its <strong>Instance Creation Code</strong>. If Berto has been chosen as the leader in a custom project, test with Kris as leader instead; the scene moves Berto independently.</p>
+<p>With the sanctuary connected and Berto already in the party, open <strong><code>room_sanctuary</code></strong> in the Room Editor. Stay in this room, not <code>room_dark_rest</code>. Add a new trigger, separate from the altar trigger in Step 6.</p>
+<table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Object</th>
+<th>Position (x, y)</th>
+<th style="text-align: right;">Scale X × Y</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Instances</td>
+<td><code>o_trigger</code></td>
+<td>(280, 360)</td>
+<td style="text-align: right;">2 × 1</td>
+</tr>
+</tbody>
+</table>
+<p>This trigger is on the ceremonial aisle near the southern end of the golden carpet. After entering through the eastern passage, walk onto that area to start the scene. You do not need to talk to Aster first. The scene is independent of the recruitment scene: Berto is already a party member, so do not create another NPC or change the party roster.</p>
+<p>Use a memory key to make the scene play once. The room is large enough to pan the camera towards the northern shrine and then return to Kris. Select the new trigger and paste the following into its <strong>Instance Creation Code</strong>. If Berto has been chosen as the leader in a custom project, test with Kris as leader instead; the scene moves Berto independently.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>if memory_get("cutscenes", "sanctuary_berto_scene") {
 <a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>    instance_destroy();
 <a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>    exit;
