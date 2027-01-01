@@ -19,7 +19,7 @@
         <link rel="prev" href="../items-and-equipment/">
       
       
-        <link rel="next" href="../../overworld/your-first-room/">
+        <link rel="next" href="../../appendix/fonts/">
       
       
         
@@ -1037,7 +1037,35 @@
   <span class="md-ellipsis">
     
   
-    Ch 21: Lighting and Atmosphere
+    Ch 21A: Lighting and Atmosphere
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../overworld/your-first-room/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 21B: A Larger Room — The Sanctuary
   
 
     
@@ -1777,7 +1805,7 @@
   <span class="md-ellipsis">
     
   
-    Part 7 — Final Workshop
+    Appendix
   
 
     
@@ -1790,95 +1818,6 @@
         
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_9">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Part 7 — Final Workshop
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../overworld/your-first-room/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Ch 32: A Larger Room: The Sanctuary
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    
-    
-    
-    
-      
-        
-        
-      
-    
-    
-    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
-      
-        
-        
-          
-        
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_10" >
-        
-          
-          <label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Appendix
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_10">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1973,10 +1912,10 @@
         
           
         
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_11" >
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_10" >
         
           
-          <label class="md-nav__link" for="__nav_11" id="__nav_11_label" tabindex="">
+          <label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="">
             
   
   
@@ -1994,8 +1933,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_11_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_11">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2839,7 +2778,7 @@ battle reward.</p>
 <a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>    shop_start(new shop_starlight_cafe(), room, return_marker);
 <a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>};
 </code></pre></div>
-<p>Place an <strong><code>o_dev_marker_land</code></strong> in <code>room_dark_rest</code> on <strong>Instances</strong> at <strong>(200, 150)</strong>, below the vendor. Set its <strong><code>m_id = 3</code></strong> (match <code>return_marker</code> in the code). Keep markers 0 and 1 for cave travel; reserve marker 2 and the central bottom passage for the final sanctuary workshop. It is a landing location, not an NPC or an exit trigger.</p>
+<p>Place an <strong><code>o_dev_marker_land</code></strong> in <code>room_dark_rest</code> on <strong>Instances</strong> at <strong>(200, 150)</strong>, below the vendor. Set its <strong><code>m_id = 3</code></strong> (match <code>return_marker</code> in the code). Keep markers 0 and 1 for cave travel, and keep the existing marker 2 at (160, 180) and the central bottom sanctuary passage from Chapter 21B. It is a landing location, not an NPC or an exit trigger.</p>
 <p><img alt="Glowing Caves shop plan with the existing room objects and the new vendor and marker 3." src="../../images/systems/preview/rest-shop-plan.svg" /></p>
 <p><img alt="The full store moves to room_shop and uses the original room and marker ID to return; the overlay never changes rooms" src="../../images/systems/preview/shop-return-marker.svg" /></p>
 <p>The full shop always opens the engine's <code>room_shop</code>. The exit option uses the stored return room and marker ID; it faces the leader down by default unless you pass a different <code>return_direction</code> to <code>shop_start()</code>.</p>
@@ -2991,11 +2930,11 @@ play-through with normal rewards and without debug items.</p>
 </table>
 <div class="admonition success">
 <p class="admonition-title">Checkpoint — Chapter 31</p>
-<p>Buy and sell a test item, check the balance and stock, Talk and Exit; verify the vendor returns the party to its designated marker. If you tried the optional overlay, test it separately and remove the temporary instance. Before continuing to the optional final workshop, use the complete play-through checklist below.</p>
+<p>Buy and sell a test item, check the balance and stock, Talk and Exit; verify the vendor returns the party to its designated marker. If you tried the optional overlay, test it separately and remove the temporary instance. Use the complete play-through checklist below.</p>
 <p>Once this passes, <a href="../../getting-started/installation/#saving-your-progress">save a progress checkpoint</a>.</p>
 </div>
 <h2 id="final-play-through-test-the-entire-project">Final play-through — test the entire project<a class="headerlink" href="#final-play-through-test-the-entire-project" title="Permanent link">&para;</a></h2>
-<p>This checklist tests the full game through Chapter 31; you do not need to build the optional sanctuary. Use a genuinely unused test slot (neither a regular save nor a completion record), not Room Select, for this final acceptance test. A successful build is only the start of validation. Follow the normal route and record the actual GameMaker IDE/runtime version, whether each test passed, and the commit of your project. Do not mark a test passed merely because the corresponding chapter exists.</p>
+<p>This checklist tests the full game through Chapter 31, including the sanctuary you built and upgraded in Chapters 21B–23. Use a genuinely unused test slot (neither a regular save nor a completion record), not Room Select, for this final acceptance test. A successful build is only the start of validation. Follow the normal route and record the actual GameMaker IDE/runtime version, whether each test passed, and the commit of your project. Do not mark a test passed merely because the corresponding chapter exists.</p>
 <table>
 <thead>
 <tr>
@@ -3036,9 +2975,14 @@ play-through with normal rewards and without debug items.</p>
 <td>Gate remains open; shortcut arrives at the destination's player marker: Glowing Caves (50, 100), Forgotten Gate (60, 100). Numbered warps still use landing-marker IDs</td>
 </tr>
 <tr>
-<td>Atmosphere (21)</td>
+<td>Atmosphere (21A)</td>
 <td>Walk around the pool then leave its area</td>
 <td>Static and moving light, reflection and restored ambience</td>
+</tr>
+<tr>
+<td>Sanctuary (21B–23)</td>
+<td>From Glowing Caves, enter the sanctuary, talk to Aster, trigger Berto’s scene and the altar; return via the eastern passage and the shortcut</td>
+<td>Foreground and collisions work; both camera sequences restore control; Aster remembers; the scene does not repeat; normal route still works</td>
 </tr>
 <tr>
 <td>Bakery (24)</td>
@@ -3060,17 +3004,12 @@ play-through with normal rewards and without debug items.</p>
 <td>Buy, sell, talk, exit; test full armor before buying the limited charm in a separate session</td>
 <td>Portrait, accurate stock/balance and marker 3</td>
 </tr>
-<tr>
-<td>Sanctuary (32, optional)</td>
-<td>Visit via Glowing Caves; test mural/camera/return</td>
-<td>No misplaced foreground or player; camera restores; normal route still works</td>
-</tr>
 </tbody>
 </table>
 <p>Finishing Grandma’s errand does not remove any cave access: after returning home, use the front door to revisit Sonso, collect outstanding rewards and visit the shop or sanctuary. If you need money for the cafe, fight Lumo, its patrol and Sonso before buying, or sell spare items. Do not rely on the debug encounter picker to fund the real story.</p>
 <p>Finally save at a crystal, quit, reload, revisit Grandma to confirm the shorter reply, then <a href="../../your-game/game-over-and-export/#step-8-making-the-executable">export from the selected platform</a> and verify the executable with a clean test save. The source checker and MkDocs build cannot replace these runtime tests.</p>
 <h2 id="next">Next<a class="headerlink" href="#next" title="Permanent link">&para;</a></h2>
-<p>Play the complete game from an unused save slot and export an updated build using <a href="../../your-game/game-over-and-export/#step-8-making-the-executable">Game over and exporting</a>. Then, if you want to combine the skills from the whole book in a larger location, continue to the <a href="../../overworld/your-first-room/">final workshop: The sanctuary</a>.</p>
+<p>Play the complete game from an unused save slot and export an updated build using <a href="../../your-game/game-over-and-export/#step-8-making-the-executable">Game over and exporting</a>. You have already combined many skills in the sanctuary. Keep this working game as a reference while creating a new, original game of your own.</p>
 
 
 

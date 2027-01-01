@@ -1037,7 +1037,35 @@
   <span class="md-ellipsis">
     
   
-    Ch 21: Lighting and Atmosphere
+    Ch 21A: Lighting and Atmosphere
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../your-first-room/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 21B: A Larger Room — The Sanctuary
   
 
     
@@ -1553,7 +1581,7 @@
   <span class="md-ellipsis">
     
   
-    Part 7 — Final Workshop
+    Appendix
   
 
     
@@ -1566,95 +1594,6 @@
         
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_9">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Part 7 — Final Workshop
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../your-first-room/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Ch 32: A Larger Room: The Sanctuary
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    
-    
-    
-    
-      
-        
-        
-      
-    
-    
-    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
-      
-        
-        
-          
-        
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_10" >
-        
-          
-          <label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Appendix
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_10">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1749,10 +1688,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11" checked>
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" checked>
         
           
-          <label class="md-nav__link" for="__nav_11" id="__nav_11_label" tabindex="">
+          <label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="">
             
   
   
@@ -1770,8 +1709,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_11_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_11">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_10">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2478,7 +2417,7 @@
 <p><strong>Instances at 300</strong> does not decide where the party and NPCs are drawn. They set their own depth every step, <code>-2000 - y</code> (<code>objects/o_actor/Step_2.gml:1</code>, <code>objects/o_ow_depthobj/Step_2.gml:1</code>), so they are in front of every tile layer except the foreground. Anything they should walk <em>behind</em> goes on the foreground layer, or becomes a depth-sorted object (below).</p>
 <h2 id="painting-efficiently">Painting efficiently<a class="headerlink" href="#painting-efficiently" title="Permanent link">&para;</a></h2>
 <p>Choose a Tiles layer in the Room Editor to reveal the layer-specific painting tools. Use <strong>Rectangle</strong> for large rectangular regions, <strong>Line</strong> for rows and columns, and <strong>Pencil</strong> for individual details. Select multiple tiles in the palette to paint with a composite brush.</p>
-<p>The sanctuary workshop has an <a href="../your-first-room/#paint-many-tiles-at-once">illustrated guide to the painting tools</a>, including how to fill a 312-tile floor in one mouse drag. The <a href="https://manual.gamemaker.io/lts/en/The_Asset_Editors/Room_Properties/Layer_Properties.htm">GameMaker manual</a> explains the full toolbox.</p>
+<p>Chapter 21B’s sanctuary lesson has an <a href="../your-first-room/#paint-many-tiles-at-once">illustrated guide to the painting tools</a>, including how to fill a 312-tile floor in one mouse drag. The <a href="https://manual.gamemaker.io/lts/en/The_Asset_Editors/Room_Properties/Layer_Properties.htm">GameMaker manual</a> explains the full toolbox.</p>
 <h2 id="building-a-room">Building a room<a class="headerlink" href="#building-a-room" title="Permanent link">&para;</a></h2>
 <p>A practical order that avoids rework. (<a href="../your-first-room/">The sanctuary</a> places <code>o_dev_world</code> and the player marker first, so that you can walk around from the start; either order works.)</p>
 <ol>

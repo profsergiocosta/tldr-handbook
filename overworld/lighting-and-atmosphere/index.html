@@ -19,7 +19,7 @@
         <link rel="prev" href="../shortcuts-and-triggers/">
       
       
-        <link rel="next" href="../npcs-and-dialogue/">
+        <link rel="next" href="../your-first-room/">
       
       
         
@@ -30,7 +30,7 @@
     
     
       
-        <title>Ch 21: Lighting and Atmosphere - The tlDR Engine Handbook</title>
+        <title>Ch 21A: Lighting and Atmosphere - The tlDR Engine Handbook</title>
       
     
     
@@ -113,7 +113,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Ch 21: Lighting and Atmosphere
+              Ch 21A: Lighting and Atmosphere
             
           </span>
         </div>
@@ -1046,7 +1046,7 @@
   <span class="md-ellipsis">
     
   
-    Ch 21: Lighting and Atmosphere
+    Ch 21A: Lighting and Atmosphere
   
 
     
@@ -1064,7 +1064,7 @@
   <span class="md-ellipsis">
     
   
-    Ch 21: Lighting and Atmosphere
+    Ch 21A: Lighting and Atmosphere
   
 
     
@@ -1287,6 +1287,34 @@
   
 </nav>
       
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../your-first-room/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch 21B: A Larger Room — The Sanctuary
+  
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
@@ -1794,7 +1822,7 @@
   <span class="md-ellipsis">
     
   
-    Part 7 — Final Workshop
+    Appendix
   
 
     
@@ -1807,95 +1835,6 @@
         
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_9">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Part 7 — Final Workshop
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../your-first-room/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Ch 32: A Larger Room: The Sanctuary
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    
-    
-    
-    
-      
-        
-        
-      
-    
-    
-    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
-      
-        
-        
-          
-        
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_10" >
-        
-          
-          <label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Appendix
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_10">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1990,10 +1929,10 @@
         
           
         
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_11" >
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_10" >
         
           
-          <label class="md-nav__link" for="__nav_11" id="__nav_11_label" tabindex="">
+          <label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="">
             
   
   
@@ -2011,8 +1950,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_11_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_11">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2635,7 +2574,7 @@
 <p class="admonition-title">Before you begin</p>
 <p>Keep your working game from Chapter 20. In Forgotten Gate, cross the opened partition, face the shortcut door beneath the right arch at (270, 80), press <span class="keys"><kbd class="key-z">Z</kbd></span> and choose <strong>Glowing Caves</strong>. Save at the crystal in a test slot.</p>
 </div>
-<p>This time we will <strong>improve an existing room</strong>, rather than build another cave. Glowing Caves already has a save crystal, golden crystals on its back wall, and a comfortable space to rest. Let us make those crystals emit soft light, give the party a light that follows them, and add a little reflective pool that changes the atmosphere when approached.</p>
+<p>In Chapter 21A we will <strong>improve an existing room</strong>, rather than build another cave. Glowing Caves already has a save crystal, golden crystals on its back wall, and a comfortable space to rest. Let us make those crystals emit soft light, give the party a light that follows them, and add a little reflective pool that changes the atmosphere when approached.</p>
 <p>No new Room asset, wall, collision block, warp, landing marker or save point is needed. The new feature is lighting, not room construction.</p>
 <h2 id="2a-create-one-extra-layer">First — Create the lighting layer<a class="headerlink" href="#2a-create-one-extra-layer" title="Permanent link">&para;</a></h2>
 <p>Before importing or placing anything, open <strong><code>room_dark_rest</code></strong> (Glowing Caves), not <code>room_dark_glowcave</code> (the mushroom cave). This is the same 320 × 240 room you built in <a href="../../your-game/save-and-music/">Chapter 16</a>, extended in Chapters 18 and 20.</p>
@@ -2987,16 +2926,16 @@
 </tbody>
 </table>
 <h2 id="what-you-built">What you built<a class="headerlink" href="#what-you-built" title="Permanent link">&para;</a></h2>
-<p>With Chapters 18–20, the Part 2 game has three additional connected rooms with climbing, an enemy patrol, real-time dodging, a gate and a shortcut. Chapter 21 brings you back to a room you already know and makes it richer without adding another room. The same lighting and reflection techniques can be applied to the bedroom, a forest or any other room in your own game.</p>
+<p>With Chapters 18–20, the Part 2 game has three additional connected rooms with climbing, an enemy patrol, real-time dodging, a gate and a shortcut. Chapter 21A brings you back to a room you already know and makes it richer without adding another room. The same lighting and reflection techniques can be applied to the bedroom, a forest or any other room in your own game.</p>
 <p>The dark-lighting controller draws the shadow layer separately from the room-wide tint controlled by <code>lighting_on</code> and <code>lighting_off</code>. The light cookie's alpha and scale control the shape and falloff of each hole, and the trigger changes the atmospheric effect when the player walks into its region.</p>
 <p>Return to <a href="../../your-game/game-over-and-export/">the game over and export chapter</a> to build an updated release after testing the expansion.</p>
 <div class="admonition success">
-<p class="admonition-title">Checkpoint — Chapter 21</p>
+<p class="admonition-title">Checkpoint — Chapter 21A</p>
 <p>In the same Glowing Caves room, verify the fixed lights, moving light, reflection, footsteps and repeatable atmosphere trigger. Revisit the older rooms and test the save point and existing exits. No new room was needed.</p>
 <p>Once this passes, <a href="../../getting-started/installation/#saving-your-progress">save a progress checkpoint</a>.</p>
 </div>
 <h2 id="next">Next<a class="headerlink" href="#next" title="Permanent link">&para;</a></h2>
-<p>Continue to <a href="../npcs-and-dialogue/">NPCs and advanced dialogue</a>: improve the conversation with Grandma in the living room. Keep the central bottom path in Glowing Caves free for the <a href="../your-first-room/">final sanctuary workshop</a> in Chapter 32.</p>
+<p>Continue to <a href="../your-first-room/">Chapter 21B — The sanctuary</a>. Use the free central bottom path in Glowing Caves for the two-way passage to a larger hall, and reuse the atmosphere trigger concept to reveal its compass. The next chapters will add NPC dialogue and a camera scene to that same hall.</p>
 
 
 
