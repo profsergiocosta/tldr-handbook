@@ -2515,7 +2515,7 @@
 </tr>
 <tr>
 <td><strong>DEFEND</strong></td>
-<td>Damage taken drops to 2/3 and the turn gets shorter.</td>
+<td>The defending ally takes roughly 2/3 of the usual damage and the party gains TP. Grazing eligible bullets can shorten attacks.</td>
 </tr>
 </tbody>
 </table>
@@ -2524,15 +2524,15 @@
 <p>In the shipped party data, only Kris carries <code>item_s_act</code> (<code>scripts/party_init/party_init.gml:206</code>). Susie, Ralsei and Noelle show <strong>MAGIC</strong> in that slot instead. If you test a fight with Susie selected and cannot find the ACT button, that is why — not a bug.</p>
 <p>To give the other characters an enemy-specific action, use the sibling field <code>acts_special</code>, which has one entry per character name and appears inside their MAGIC menu. There is a worked example on the virovirokun in <code>scripts/enc_enemies/enc_enemies.gml:239</code>.</p>
 </div>
-<p>Choices are resolved in a fixed order regardless of the order you picked them (<code>objects/o_enc/Create_0.gml:126</code>):</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>act → item → power → spare → fight → defend
+<p>Except for DEFEND, which is applied immediately when selected, choices are resolved in a fixed order regardless of the order you picked them (<code>objects/o_enc/Create_0.gml:126</code>):</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>act → item → power → spare → fight
 </code></pre></div>
 <h2 id="mercy-the-hidden-bar">MERCY, the hidden bar<a class="headerlink" href="#mercy-the-hidden-bar" title="Permanent link">&para;</a></h2>
 <p>Every enemy has an internal <strong>MERCY</strong> value from 0 to 100. At 100, <strong>SPARE</strong> succeeds if the enemy can be spared.</p>
 <p>Two things are easy to confuse:</p>
 <ul>
 <li><strong><code>mercy</code></strong> (number, 0–100) — this is what <strong>allows a successful SPARE</strong>. The engine literally checks <code>_enemy.mercy &gt;= 100</code> (<code>objects/o_enc/Create_0.gml:184</code>).</li>
-<li><strong><code>can_spare</code></strong> (<strong>boolean</strong>, default <code>true</code>) — whether this enemy is sparable <em>in principle</em>. If <code>false</code>, the MERCY bar is drawn crossed out and SPARE never works, whatever the mercy value.</li>
+<li><strong><code>can_spare</code></strong> (<strong>boolean</strong>, default <code>true</code>) — whether this enemy is sparable <em>in principle</em>. If <code>false</code>, the MERCY bar is drawn crossed out and failed attempts give no MERCY. The current SPARE success check tests the numeric MERCY value directly, so do not raise MERCY to 100 on an intentionally unspareable enemy.</li>
 </ul>
 <div class="admonition danger">
 <p class="admonition-title"><code>can_spare</code> must be a bool, not a function</p>
@@ -2605,6 +2605,7 @@
 <p class="admonition-title">Checkpoint — Chapter 1</p>
 <p>Explain the difference between exploration and the menu/dodging phases of a battle, and how MERCY differs from HP. There is no project change to commit.</p>
 </div>
+<p>For a more detailed walkthrough of the commands, party actions, attack timing, dodging and two ways to win Lumo’s fight, see <a href="../../battle-system/overview/#what-the-player-actually-does">How a fight works</a>. You can read that conceptual section now or return to it during Chapter 15.</p>
 <h2 id="next">Next<a class="headerlink" href="#next" title="Permanent link">&para;</a></h2>
 <p><a href="../installation/">Installation</a>: getting the engine open and running.</p>
 

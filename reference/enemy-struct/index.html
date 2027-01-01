@@ -2635,22 +2635,22 @@
 <tr>
 <td><code>mercy</code></td>
 <td><code>0</code></td>
-<td>The MERCY bar, 0–100. <strong>At 100 the SPARE button becomes usable</strong></td>
+<td>The MERCY bar, 0–100. <strong>At 100 a SPARE attempt succeeds</strong></td>
 </tr>
 <tr>
 <td><code>can_spare</code></td>
 <td><code>true</code></td>
-<td>Whether this enemy is sparable at all. <strong>Must be a boolean</strong></td>
+<td>Controls the crossed-out MERCY bar and whether failed SPARE attempts add MERCY. <strong>Must be a boolean</strong></td>
 </tr>
 <tr>
 <td><code>mercy_add_pity_percent</code></td>
 <td><code>20</code></td>
-<td>MERCY granted by a failed spare attempt</td>
+<td>MERCY granted by a failed spare attempt when <code>can_spare = true</code></td>
 </tr>
 <tr>
 <td><code>no_mercy_text</code></td>
 <td><em>(a line)</em></td>
-<td>Shown when the player tries to spare too early</td>
+<td>Shown for an unsuccessful SPARE on an enemy without pity MERCY</td>
 </tr>
 <tr>
 <td><code>tired</code></td>
@@ -2672,7 +2672,7 @@
 <div class="admonition danger">
 <p class="admonition-title"><code>can_spare</code> is a bool, never a function</p>
 <p>It is read in direct boolean context every frame while drawing the MERCY bar (<code>objects/o_enc/Draw_64.gml:229</code>) and again in <code>scripts/enc_actions/enc_actions.gml:369</code>. A method there crashes at runtime.</p>
-<p>"Only sparable when the bar is full" is already the default behaviour — the button is gated on <code>mercy &gt;= 100</code> (<code>objects/o_enc/Create_0.gml:184</code>), not on this field.</p>
+<p>"Only sparable when the bar is full" is already the default behaviour — the button is gated on <code>mercy &gt;= 100</code> (<code>objects/o_enc/Create_0.gml:184</code>), not on this field. The current action code also checks MERCY directly, so do not set MERCY to 100 on an enemy intended to be unspareable.</p>
 </div>
 <h2 id="acts">ACTs<a class="headerlink" href="#acts" title="Permanent link">&para;</a></h2>
 <table>
