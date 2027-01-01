@@ -308,6 +308,9 @@ text = "{col(y)}* Sanctuary of the Star Compass.{br}{resetx}* Follow the golden 
 
 Let us add Aster, an original crystal guardian who gives directions and remembers when you speak to them again.
 
+!!! note "Talking to Aster is optional for the player"
+    Aster gives a hint about the golden path. This is a dialogue-only interaction: the memory flag changes what Aster says on later visits, but does not unlock the shrine, grant an item, or start Berto's cutscene. The altar and the return passage work even if the player never talks to Aster. Build the NPC to practise dialogue and persistent memory; speaking to the NPC is not required to progress.
+
 !!! important "Portrait origin is different from the walking sprite"
     Open **`spr_face_sanctuary_guide`** in the Sprite Editor. Verify two frames, each **54 × 62**, and set the origin to **Middle Centre (27, 31)**. Do not use the Bottom Centre origin of `spr_sanctuary_guide` here. A portrait anchored at its feet will stick out above the dialogue frame. The engine draws portraits at an offset from the text anchor in `objects/o_text_face/Draw_64.gml`, expecting a centred portrait.
 
@@ -527,7 +530,15 @@ Whichever transition style you use, the destination room **must** know where the
 
 ## Step 8 — A final cutscene with Berto
 
-With the sanctuary connected and Berto already in the party, put one `o_trigger` on Instances at (280, 360), scale 2 × 1. This is independent of the recruitment scene; the existing Berto is already an actor, and the story party does not change. Use a memory key for an event that does not change party membership. The room is large enough to pan the camera towards the northern shrine and then return to Kris. The trigger lies on the ceremonial aisle near the southern end; after entering through the eastern passage, walk toward that area to see the scene. Select this trigger and place the following in its **Instance Creation Code**. If Berto has been chosen as the leader in a custom project, test with Kris as leader instead; the scene moves Berto independently.
+With the sanctuary connected and Berto already in the party, open **`room_sanctuary`** in the Room Editor. Stay in this room, not `room_dark_rest`. Add a new trigger, separate from the altar trigger in Step 6.
+
+| Layer | Object | Position (x, y) | Scale X × Y |
+|---|---|---|---:|
+| Instances | `o_trigger` | (280, 360) | 2 × 1 |
+
+This trigger is on the ceremonial aisle near the southern end of the golden carpet. After entering through the eastern passage, walk onto that area to start the scene. You do not need to talk to Aster first. The scene is independent of the recruitment scene: Berto is already a party member, so do not create another NPC or change the party roster.
+
+Use a memory key to make the scene play once. The room is large enough to pan the camera towards the northern shrine and then return to Kris. Select the new trigger and paste the following into its **Instance Creation Code**. If Berto has been chosen as the leader in a custom project, test with Kris as leader instead; the scene moves Berto independently.
 
 ```gml
 if memory_get("cutscenes", "sanctuary_berto_scene") {
