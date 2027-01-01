@@ -534,21 +534,24 @@ With the sanctuary connected and Berto already in the party, open **`room_sanctu
 
 | Layer | Object | Position (x, y) | Scale X × Y |
 |---|---|---|---:|
-| Instances | `o_trigger` | (280, 220) | 4 × 1 |
+| Instances | `o_trigger` | (280, 220) | 4 × 10 |
 
-The new trigger spans the full width of the golden carpet, immediately south of the altar trigger. Keep the Step 6 altar trigger at **(250, 180)**, scale **7 × 2**. If you placed the cutscene trigger at (280, 360) in an earlier version of the chapter, move that instance and resize it rather than creating a duplicate.
+Resize the Berto trigger to cover the **entire carpet approach below the altar trigger**: x = 280–359 and y = 220–419 (80 × 200 pixels, or 4 × 10 grid cells). The bottom edge aligns with the start of the southern collision wall at y = 420. Keep the Step 6 altar trigger at **(250, 180)**, scale **7 × 2**; the two trigger areas are adjacent, not overlapping. If you already placed the cutscene trigger as a narrow strip in an earlier version, move or resize that same instance rather than creating a duplicate.
 
-![Sanctuary route: enter at the right-hand landing marker, follow the aisle north to Berto's trigger, then step into the separate prophecy trigger in front of the altar](../images/overworld/preview/sanctuary-cutscene-route.svg)
+!!! tip "Why cover the carpet?"
+    The scene starts as soon as Kris steps onto the aisle from the east, west or south, rather than only when the party is already close to the altar. The camera therefore has more distance to travel towards the shrine, making the pan much easier to see. The altar remains a separate interaction.
+
+![Sanctuary route: enter at the right-hand landing marker, activate Berto's scene on first entering the carpet, then walk north into the separate prophecy trigger](../images/overworld/preview/sanctuary-cutscene-route.svg)
 
 **Suggested play sequence:**
 
-1. Travel from `room_dark_rest` to the sanctuary. The party arrives at the eastern landing marker, **(560, 270)**, facing left. The player marker at (320, 380) is only for starting the room directly during tests.
+1. Travel from `room_dark_rest` to the sanctuary. The party arrives at the eastern landing marker, **(560, 270)**, facing left. The player marker at (320, 380) is only for starting the room directly during tests; it is inside the enlarged scene area, so a fresh test started there may trigger the scene as soon as control is enabled.
 2. Walk west towards the carpet. Talking to Aster near (400, 320) is optional.
-3. Turn north on the carpet and cross the Berto trigger at (280, 220). Berto notices the crystals; after the cutscene, control returns to Kris.
-4. Keep walking north into the altar trigger at (250, 180) to reveal the prophecy. Step away to restore normal lighting.
+3. As soon as Kris enters the carpet around y = 270, the enlarged Berto trigger activates. Stop and watch Berto notice the crystals and the camera pan north to the shrine and back.
+4. Once control returns to Kris, turn north and follow the carpet into the separate altar trigger at (250, 180) to reveal the prophecy. Step away to restore normal lighting.
 5. Return through the eastern passage to Glowing Caves.
 
-The cutscene is a one-time optional scene, not a lock on the altar: a player who approaches from the side can bypass the strip. The scene is independent of the recruitment scene: Berto is already a party member, so do not create another NPC or change the party roster.
+The cutscene is a one-time optional scene, not a lock on the altar: a player who completely avoids the carpet approach can still reach the altar trigger from the side. The scene is independent of the recruitment scene: Berto is already a party member, so do not create another NPC or change the party roster.
 
 Use a memory key to make the scene play once. The room is large enough to pan the camera towards the northern shrine and then return to Kris. Select the new trigger and paste the following into its **Instance Creation Code**. If Berto has been chosen as the leader in a custom project, test with Kris as leader instead; the scene moves Berto independently.
 
@@ -596,7 +599,7 @@ trigger_code = function() {
 };
 ```
 
-The memory is written **at the end** so a scene that never completes is not permanently marked as finished. Test by entering from Glowing Caves, following the illustrated route, crossing Berto’s trigger from the south, listening to the dialogue, watching the camera look north and return, and continuing into the separate altar trigger. Leave and return to verify the scene does not repeat. Panning alone does not reveal the prophecy mural; its existing altar trigger still controls its lighting. If Berto is absent, the trigger must not consume the flag. This optional scene demonstrates the contrast between a persistent event flag and the recruitment scene's party membership check.
+The memory is written **at the end** so a scene that never completes is not permanently marked as finished. Test by entering from Glowing Caves, following the illustrated route, stepping onto the carpet from the eastern entrance, listening to the dialogue, watching the camera look north and return, and continuing into the separate altar trigger. Leave and return to verify the scene does not repeat. Panning alone does not reveal the prophecy mural; its existing altar trigger still controls its lighting. If Berto is absent, the trigger must not consume the flag. This optional scene demonstrates the contrast between a persistent event flag and the recruitment scene's party membership check.
 
 ---
 
@@ -609,7 +612,7 @@ Play through your new room and verify each interaction:
 - [ ] **Sign:** Facing `o_ow_sign` and pressing confirm displays the formatted text box.
 - [ ] **NPC Memory:** The NPC gives the initial speech first, and switches to the short dialogue on repeated visits.
 - [ ] **Prophecy & Lighting:** Walking into the altar area smoothly dims the room into blue-violet light, frames the camera, and renders the shimmering mural text.
-- [ ] **Berto’s camera scene:** Arrive via the eastern passage, cross the carpet strip at (280, 220), and check that the camera pans and returns, both characters resume normal movement, then the separate altar trigger activates when approached. The event does not repeat after leaving and returning.
+- [ ] **Berto’s camera scene:** Arrive via the eastern passage, step onto the carpet (Berto trigger at (280, 220), scale 4 × 10), and check that the camera pans and returns, both characters resume normal movement, then the separate altar trigger activates when approached. The event does not repeat after leaving and returning.
 - [ ] **Exit Transition:** Returning from the sanctuary to the save cave and back works without moving the previous markers. Walking into `o_trigger_warp` fades the screen (playing `snd_dooropen` and `snd_doorclose` if configured as a door) and warps cleanly to the destination room marker.
 
 ---
