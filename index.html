@@ -2634,7 +2634,7 @@
 </ul>
 <p><span id="part-5-your-own-game"></span></p>
 <h3 id="part-2-build-your-first-game">🎮 Part 2 — Build Your First Game<a class="headerlink" href="#part-2-build-your-first-game" title="Permanent link">&para;</a></h3>
-<p>Build <strong>Beyond the Door</strong> one working feature at a time. The first three practical chapters give you a furnished room and working dialogue before you replace the demo startup. Leave the engine in place, create your own resources and use the Reference for deeper explanations. Download the example artwork, audio and Sonso code checkpoints in <a href="downloads/all-example-files.zip">one ZIP</a> or the individual bundles in each chapter.</p>
+<p>Build <strong>Beyond the Door</strong> one working feature at a time. Chapters 4 and 5 give you a furnished room and working dialogue; Chapter 6 is optional, and Chapter 7 replaces the demo startup. Leave the engine in place, create your own resources and use the Reference for deeper explanations. Download the example artwork, audio and Sonso code checkpoints in <a href="downloads/all-example-files.zip">one ZIP</a> or the individual bundles in each chapter.</p>
 <p><strong>What you need:</strong> a working engine checkout from Part 1. Keep the same project, and reuse existing scripts (including <code>rpg_items</code>, <code>rpg_enc_enemies</code> and <code>rpg_enc_sets</code>) instead of replacing them. You can skip Fonts and Accents if you only use the default ASCII glyphs. The original artwork includes 46 distinct sprite assets (81 frames) in this part, counting the optional protagonist fall and landing sprites.</p>
 <table>
 <thead>
@@ -2676,7 +2676,7 @@
 <li><strong><a href="your-game/the-fall/">The fall to the Dark World</a></strong> — the front door opens onto nothing, the screen goes black, and the character drops into the first Dark World room, in Dark World clothes</li>
 <li><strong><a href="your-game/berto-sprites/">A new character: Berto's sprites</a></strong> — sizes, origin, the feet-sized collision mask, the naming scheme, and an example Berto to import, checked in the first Dark World room</li>
 <li><strong><a href="your-game/berto-party-member/">Making Berto a party member</a></strong> — the actor object, the <code>party_m</code> constructor, registering with <code>party_m_initialize</code>, a face portrait and a voice</li>
-<li><strong><a href="your-game/berto-joins/">Berto joins the party</a></strong> — the arch opens onto a second cave, Berto stands there until you talk to him, joins with a tune, and follows the character through every door</li>
+<li><strong><a href="your-game/berto-joins/">Berto joins the party</a></strong> — the arch opens onto a second cave, Berto initially joins when you talk to him, then follows the character through every door; Chapter 23 upgrades this meeting to an automatic cutscene</li>
 <li><strong><a href="your-game/berto-battle-sprites/">Berto's battle sprites</a></strong> — the <code>battle_sprites</code> struct, an example set, and his menu icons</li>
 <li><strong><a href="your-game/berto-stats/">Berto's stats, equipment and spell</a></strong> — description, power stats, a weapon, armour and a spell</li>
 <li><strong><a href="your-game/the-first-fight/">The first fight</a></strong> — the cave mouth opens onto a mushroom cave, a shy enemy on the map starts a fight, Berto hums along in an ACT that needs him, and the enemy stays beaten</li>
@@ -2743,7 +2743,7 @@
 </code></pre></div>
 <p>References to engine source look like <code>objects/o_enc/Step_0.gml:336</code> — path, then line. Everything here was checked against the source rather than remembered, and those references are there so you can check too.</p>
 <div class="admonition info">
-<p class="admonition-title">Verified against engine commit <code>73280a31</code></p>
+<p class="admonition-title">Verified against engine commit <code>0ae53448</code></p>
 <p>Line numbers drift as the engine changes. Paths and behaviour are far more stable than the numbers — if a reference does not line up, search for the surrounding code instead.</p>
 </div>
 <p>The game runs at <strong>30 frames per second</strong>, and every duration in this book is given in frames: 30 frames is one second.</p>

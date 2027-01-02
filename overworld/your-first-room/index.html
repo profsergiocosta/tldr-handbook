@@ -3136,6 +3136,7 @@
 <a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>Background          Background   1200      Solid background color (#161224)
 </code></pre></div>
 <p><img alt="Foreground is drawn in front of y-sorted actors; walls and ground are behind them" src="../../images/overworld/preview/room-depth-order.svg" /></p>
+<p>Select the <strong>Background</strong> layer and set its <strong>Colour</strong> to <code>#161224</code> (RGB 22, 18, 36), leaving its Sprite empty.</p>
 <div class="admonition tip">
 <p class="admonition-title">What the depth numbers do</p>
 <p><strong>Larger numbers are further back.</strong> GameMaker numbers the layers by their place in the list, so for every layer but one, putting them in this order is all you do; the numbers in the table are roughly what you will see, not values to type.</p>
@@ -3158,7 +3159,7 @@
 <p>Press <strong>Run</strong> (<span class="keys"><kbd class="key-f5">F5</kbd></span>). Hold <span class="keys"><kbd class="key-tab">Tab</kbd></span> + <span class="keys"><kbd class="key-r">R</kbd></span> (Room Select), and pick <code>room_sanctuary</code>.</p>
 <p>You should see Kris (and your party members) standing in the middle of a blank room, able to walk in four directions with smooth camera follow.</p>
 <div class="admonition tip">
-<p class="admonition-title">Start the game in this room</p>
+<p class="admonition-title">Test only: start in this room using Room Select</p>
 <p>Keep the startup code from Part 2. Use Room Select for tests, or enter through
 the permanent connection in Step 4 when it is ready. Test with Berto in your party.</p>
 </div>
@@ -3475,11 +3476,11 @@ the permanent connection in Step 4 when it is ready. Test with Berto in your par
 </tbody>
 </table>
 <p><img alt="Step 2.3: seven numbered collision rectangles, including the arch feet; the eastern corridor remains open" src="../../images/sanctuary/preview/sanctuary-build-08.svg" /></p>
-<p>The passage is three tiles (60 pixels) tall. Do not place a collision block across it: the warp in Step 7 will occupy the last 20 pixels of the hall immediately before the corridor. No diagonal blocks are needed for this rectangular layout. Nor should the roof of the arch have a collision block.</p>
+<p>The passage is three tiles (60 pixels) tall. Do not place a collision block across it: the warp in Step 4 will occupy the last 20 pixels of the hall immediately before the corridor. No diagonal blocks are needed for this rectangular layout. Nor should the roof of the arch have a collision block.</p>
 <p><strong>Test:</strong> Run the game. Walk directly into the walls and push diagonally against them. The party should slide along the edges without getting stuck or clipping outside. Walk between the two arch feet and verify the arch draws in front of the party. The open eastern corridor is not connected until Step 4; avoid walking off the right edge while testing the unfinished room.</p>
 <hr />
 <h2 id="step-3-a-readable-sign">Step 3 — A readable sign<a class="headerlink" href="#step-3-a-readable-sign" title="Permanent link">&para;</a></h2>
-<p>Place a sign near the entrance so the player has something to inspect.</p>
+<p>Place a sign near the western covered arch so the player has something to inspect. The entrance from Glowing Caves is on the eastern side.</p>
 <ol>
 <li>Create <strong><code>o_sanctuary_sign</code></strong>, set Parent <strong><code>o_ow_sign</code></strong>, Sprite <strong><code>spr_sanctuary_sign</code></strong>. Give it no new events.</li>
 <li>On <strong><code>Instances</code></strong>, place the new sign at <strong>(220, 360)</strong>.</li>
@@ -3596,10 +3597,10 @@ conflicting with the existing left marker 0 and right marker 1. Chapter 31 will 
 before continuing. Each warp uses the destination room's marker number, not its
 own room's marker. The party should arrive clear of the return warp.</p>
 <h3 id="option-b-doorway-with-opening-closing-sound-effects">Option B: Doorway with opening &amp; closing sound effects<a class="headerlink" href="#option-b-doorway-with-opening-closing-sound-effects" title="Permanent link">&para;</a></h3>
-<p>If you want a physical door <em>instead of</em> the open passage, keep the coordinates, rooms and markers in Option A and change the presentation:</p>
+<p>The course uses Option A. If you want a physical door <em>instead of</em> the open passage in a custom game, keep the coordinates, rooms, markers and two existing warps in Option A and change only the presentation. Do not add another warp on top of either one:</p>
 <ol>
 <li><strong>Draw the door:</strong> Place your own door tile on <code>t_buildings</code> or place a door prop sprite on the <code>shrine_art</code> Asset Layer. The supplied layout uses an open corridor instead.</li>
-<li><strong>Place the warp trigger:</strong> Place an <strong><code>o_trigger_warp</code></strong> right at the threshold of the door.</li>
+<li><strong>Reuse the warp trigger:</strong> Keep the corresponding <strong><code>o_trigger_warp</code></strong> at the threshold of the door.</li>
 <li><strong>Keep each trigger's scale:</strong> Use the scale in Option A for each room so it covers the passage.</li>
 <li><strong>Configure Variables in the Inspector:</strong></li>
 <li><code>target_room</code> and <code>target_marker</code>: Keep the matching values from Option A.</li>
@@ -3613,11 +3614,11 @@ own room's marker. The party should arrive clear of the return warp.</p>
 </div>
 <hr />
 <h3 id="setting-up-the-destination-landing-marker-o_dev_marker_land">Setting up the destination landing marker (<code>o_dev_marker_land</code>)<a class="headerlink" href="#setting-up-the-destination-landing-marker-o_dev_marker_land" title="Permanent link">&para;</a></h3>
-<p>Whichever transition style you use, the destination room <strong>must</strong> know where the party should land:</p>
+<p>Whichever transition style you use, the destination room <strong>must</strong> know where the party should land. You already placed both markers in Option A; this is a verification and explanation, not another placement step:</p>
 <p><img alt="A source warp targets another room and chooses a landing marker whose m_id matches target_marker; the player marker creates the party separately" src="../../images/overworld/preview/warp-and-landing.svg" /></p>
 <ol>
 <li>Open your destination room in the Room Editor.</li>
-<li>On the <strong><code>Instances</code></strong> layer, place an <strong><code>o_dev_marker_land</code></strong> right outside the doorway/corridor where the party should appear.</li>
+<li>On the <strong><code>Instances</code></strong> layer, select the existing <strong><code>o_dev_marker_land</code></strong> where the party should appear (use the coordinates in the table above).</li>
 <li>In its <strong>Variables</strong> panel, set:</li>
 <li><code>m_id</code>: The matching identifier configured in <code>target_marker</code> (e.g. <code>0</code> or <code>"entrance"</code>).</li>
 </ol>

@@ -2744,7 +2744,7 @@
 <li>Read the reply, then walk around to confirm control has returned. The front door must still be locked. Speak to Grandma again: the choice should reappear.</li>
 <li>Choose <strong>Of course!</strong>. Read the key-gift text to the end. Grandma's mouth should move while her lines type and stop at pauses for confirmation.</li>
 <li>Talk again: only the bakery reminder appears. Visit the bedroom and return to the living room: she still remembers giving you the key.</li>
-<li>Face the front door and press <span class="keys"><kbd class="key-z">Z</kbd></span>. If Chapter 9 is installed, the regular door-opening and fall scene should play. No change to its code was needed.</li>
+<li>Face the front door and press <span class="keys"><kbd class="key-z">Z</kbd></span>. On this fresh file, the regular door-opening and fall scene from Chapter 9 should play. No change to its code was needed.</li>
 </ol>
 <p>Once this works, use the existing save point later in the game to save your progress. An existing save that already has the key correctly takes the reminder path; this upgrade does not invalidate it.</p>
 <h2 id="dialogue-markup">Dialogue markup<a class="headerlink" href="#dialogue-markup" title="Permanent link">&para;</a></h2>
@@ -2855,7 +2855,7 @@ You can use 1 again in another room with non-persistent NPCs. See the
 </table>
 <p>Using the wrong one is a classic bug: <code>dialogue_start()</code> inside a battle opens the overworld box in the wrong place. In combat, always <code>encounter_scene_dialogue()</code>.</p>
 <h2 id="step-4-a-guide-npc-with-memory-and-portrait">Second exercise — Aster, a guide NPC with memory and portrait<a class="headerlink" href="#step-4-a-guide-npc-with-memory-and-portrait" title="Permanent link">&para;</a></h2>
-<p>Open <strong><code>room_sanctuary</code></strong> from <a href="../your-first-room/">Chapter 21B</a>. Import the guide and portrait sprites from its artwork bundle if needed. Let us add Aster, an original crystal guardian who gives directions and remembers when you speak to them again. Keep the sign, altar, lighting and eastern warp unchanged; do not create another room. If Aster already exists from the previous edition, compare and test the existing instance instead of adding another.</p>
+<p>For the editor changes, open <strong><code>room_sanctuary</code></strong> from <a href="../your-first-room/">Chapter 21B</a>. Import the guide and portrait sprites from its artwork bundle if needed. Let us add Aster, an original crystal guardian who gives directions and remembers when you speak to them again. Keep the sign, altar, lighting and eastern warp unchanged; do not create another room. If Aster already exists from the previous edition, compare and test the existing instance instead of adding another.</p>
 <div class="admonition note">
 <p class="admonition-title">Talking to Aster is optional for the player</p>
 <p>Aster gives a hint about the golden path. This is a dialogue-only interaction: the memory flag changes what Aster says on later visits, but does not unlock the shrine, grant an item, or start Berto's cutscene. The altar and the return passage work even if the player never talks to Aster. Build the NPC to practise dialogue and persistent memory; speaking to the NPC is not required to progress.</p>
@@ -2984,7 +2984,7 @@ You can use 1 again in another room with non-persistent NPCs. See the
 <div class="admonition success">
 <p class="admonition-title">Checkpoint — Chapter 22</p>
 <p>On a fresh test file, refuse first and verify that the front door is still locked. Then accept and read the gift to the end. Check that Grandma offers only the reminder after you revisit the living room, animation and controls work, and the existing door takes Kris into the Dark World. Keep the upgraded conversation.</p>
-<p>Return to the sanctuary, talk to Aster twice, and check the portrait, shorter follow-up line and altar. Talking to Aster is not required to reveal the prophecy. Save and reload to verify the remembered greeting. The sequence of exercises has been reorganized; verify it in GameMaker on a fresh test slot.</p>
+<p>Return to the sanctuary, talk to Aster twice, and check the portrait, shorter follow-up line and altar. Talking to Aster is not required to reveal the prophecy. For a normal-route test, continue from the house through the caves, recruit Berto, reach Glowing Caves and enter the central bottom passage. After meeting Aster, return east to Glowing Caves, save at the crystal, reload and revisit Aster to verify the remembered greeting. The sequence of exercises has been reorganized; verify it in GameMaker on a fresh test slot.</p>
 <p>Once this passes, <a href="../../getting-started/installation/#saving-your-progress">save a progress checkpoint</a>.</p>
 </div>
 <h2 id="next">Next<a class="headerlink" href="#next" title="Permanent link">&para;</a></h2>

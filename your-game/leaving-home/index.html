@@ -2569,7 +2569,7 @@ everything that happened there.</p>
 <tr>
 <td>Where the party is created</td>
 <td><code>o_dev_playermarker</code></td>
-<td><a href="../../overworld/your-first-room/#step-1-the-two-essential-objects">The sanctuary</a></td>
+<td><a href="../the-bedroom/#step-1-an-empty-light-world-room">The bedroom, Step 1</a></td>
 </tr>
 <tr>
 <td>Walls</td>
@@ -2579,12 +2579,12 @@ everything that happened there.</p>
 <tr>
 <td>Bedroom → living room, and back</td>
 <td><code>o_trigger_warp</code> in each room</td>
-<td><a href="../../overworld/your-first-room/#option-b-doorway-with-opening-closing-sound-effects">The sanctuary</a></td>
+<td><a href="#how-a-door-moves-the-party">How a door moves the party</a></td>
 </tr>
 <tr>
 <td>Where the party arrives</td>
 <td><code>o_dev_marker_land</code> in each room</td>
-<td><a href="../../overworld/your-first-room/#setting-up-the-destination-landing-marker-o_dev_marker_land">The sanctuary</a></td>
+<td><a href="#step-2-the-bedroom-door-becomes-an-exit">Step 2 below</a></td>
 </tr>
 <tr>
 <td>The couch</td>
@@ -2603,7 +2603,7 @@ everything that happened there.</p>
 </tr>
 </tbody>
 </table>
-<p>The bedroom from the last two chapters is not rebuilt, only given a real exit (Step 2)
+<p>The bedroom from Chapters 4 and 5 is not rebuilt, only given a real exit (Step 2)
 and a place to come back to (Step 3).</p>
 <h3 id="example-drawings">Example drawings<a class="headerlink" href="#example-drawings" title="Permanent link">&para;</a></h3>
 <p>As in <a href="../drawing-the-bedroom/#example-drawings">Drawing the bedroom</a>, I made one
@@ -2990,8 +2990,8 @@ the parent's code, so leave them alone.</p>
   typer, and clearing the box for the next page does not forget the link
   (<code>objects/o_text_typer/Other_12.gml:22</code> only stops the talking).</li>
 <li><strong>The memory is set after she speaks.</strong> <code>cutscene_func</code> puts <code>memory_set</code> in the
-  cutscene's list, after the dialogue, as in the guide NPC of
-  <a href="../../overworld/npcs-and-dialogue/#step-4-a-guide-npc-with-memory-and-portrait">The sanctuary</a>.
+  cutscene's list, after the dialogue. This builds on the bedroom desk memory flag,
+  and Chapter 22 will reuse this queued memory update with Aster.
   The key is handed over at the end of the talk, so that is when the flag goes up.
   The flag has a new category, <code>house</code>, because it belongs to the whole house, not to
   the bedroom.</li>

@@ -2861,12 +2861,10 @@ way the asset names in the code already exist, and you can compile after this st
 </code></pre></div>
 <p>Here is what the enemy sheet does:</p>
 <ul>
-<li><strong><code>attack = 2</code></strong> is the small cat from
-  <a href="../../battle-system/your-first-enemy/#step-2-the-minimum-enemy-that-compiles">Building Sonso, Step 2</a>
-  ("for a harmless cat, use 2"). Lumo is meant to be easy.</li>
-<li><strong><code>scared</code></strong> is a field of our own on the sheet, like Sonso's <code>mood</code>. The sheet lives
-  for the whole fight, so this is where Lumo remembers being waved at
-  (<a href="../../battle-system/your-first-enemy/#step-6-giving-him-a-voice">Building Sonso, Step 6</a>).</li>
+<li><strong><code>attack = 2</code></strong> sets a low attack stat: Lumo is meant to be an easy first fight. Chapter 26 will reuse the same approach for Sonso.</li>
+<li><strong><code>scared</code></strong> is a field of our own on the sheet. The sheet lives
+  for the whole fight, so this is where Lumo remembers being waved at. Chapter 26
+  will introduce a similar mood field for Sonso.</li>
 <li><strong><code>dialogue</code></strong> is a function bound with <code>method(self, ...)</code>, so it can read
   <code>scared</code>. It is called with no arguments, before each attack (Step 6 of the same
   chapter has the line that calls it).</li>
