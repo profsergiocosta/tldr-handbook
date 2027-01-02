@@ -190,7 +190,7 @@ Run from a **fresh test save/new game**, before receiving the house key. Room Se
 3. Read the reply, then walk around to confirm control has returned. The front door must still be locked. Speak to Grandma again: the choice should reappear.
 4. Choose **Of course!**. Read the key-gift text to the end. Grandma's mouth should move while her lines type and stop at pauses for confirmation.
 5. Talk again: only the bakery reminder appears. Visit the bedroom and return to the living room: she still remembers giving you the key.
-6. Face the front door and press ++z++. If Chapter 9 is installed, the regular door-opening and fall scene should play. No change to its code was needed.
+6. Face the front door and press ++z++. On this fresh file, the regular door-opening and fall scene from Chapter 9 should play. No change to its code was needed.
 
 Once this works, use the existing save point later in the game to save your progress. An existing save that already has the key correctly takes the reminder path; this upgrade does not invalidate it.
 
@@ -253,7 +253,7 @@ Using the wrong one is a classic bug: `dialogue_start()` inside a battle opens t
 
 ## Second exercise — Aster, a guide NPC with memory and portrait { #step-4-a-guide-npc-with-memory-and-portrait }
 
-Open **`room_sanctuary`** from [Chapter 21B](your-first-room.md). Import the guide and portrait sprites from its artwork bundle if needed. Let us add Aster, an original crystal guardian who gives directions and remembers when you speak to them again. Keep the sign, altar, lighting and eastern warp unchanged; do not create another room. If Aster already exists from the previous edition, compare and test the existing instance instead of adding another.
+For the editor changes, open **`room_sanctuary`** from [Chapter 21B](your-first-room.md). Import the guide and portrait sprites from its artwork bundle if needed. Let us add Aster, an original crystal guardian who gives directions and remembers when you speak to them again. Keep the sign, altar, lighting and eastern warp unchanged; do not create another room. If Aster already exists from the previous edition, compare and test the existing instance instead of adding another.
 
 !!! note "Talking to Aster is optional for the player"
     Aster gives a hint about the golden path. This is a dialogue-only interaction: the memory flag changes what Aster says on later visits, but does not unlock the shrine, grant an item, or start Berto's cutscene. The altar and the return passage work even if the player never talks to Aster. Build the NPC to practise dialogue and persistent memory; speaking to the NPC is not required to progress.
@@ -347,7 +347,7 @@ Both parents can block movement. Use **`o_actor_interactable`** when the object 
 !!! success "Checkpoint — Chapter 22"
     On a fresh test file, refuse first and verify that the front door is still locked. Then accept and read the gift to the end. Check that Grandma offers only the reminder after you revisit the living room, animation and controls work, and the existing door takes Kris into the Dark World. Keep the upgraded conversation.
 
-    Return to the sanctuary, talk to Aster twice, and check the portrait, shorter follow-up line and altar. Talking to Aster is not required to reveal the prophecy. Save and reload to verify the remembered greeting. The sequence of exercises has been reorganized; verify it in GameMaker on a fresh test slot.
+    Return to the sanctuary, talk to Aster twice, and check the portrait, shorter follow-up line and altar. Talking to Aster is not required to reveal the prophecy. For a normal-route test, continue from the house through the caves, recruit Berto, reach Glowing Caves and enter the central bottom passage. After meeting Aster, return east to Glowing Caves, save at the crystal, reload and revisit Aster to verify the remembered greeting. The sequence of exercises has been reorganized; verify it in GameMaker on a fresh test slot.
 
     Once this passes, [save a progress checkpoint](../getting-started/installation.md#saving-your-progress).
 

@@ -243,8 +243,8 @@ by the party member's `s_state` field (Susie's can be `"bangs"`, for example,
 !!! note "Climbing sprites"
     The `o_actor` object falls back to **Kris's** climbing sprites
     (`spr_kris_climb`, …, `objects/o_actor/Create_0.gml:77`). A new character
-    works in a climbing room, but climbs as Kris looks. This book does not cover
-    custom climbing sprites yet.
+    works in a climbing room, but climbs as Kris looks until you import Berto’s own
+    climbing sprites in [Chapter 18](../overworld/climbing.md).
 
 ---
 

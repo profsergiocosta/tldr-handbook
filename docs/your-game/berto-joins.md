@@ -392,11 +392,9 @@ please tell me.
   `sprite_index` to `spr_berto_left`, `spr_berto_right` or `spr_berto_up` before the
   talk, depending on where Kris stands, would make him face the character, as
   [The fall](the-fall.md#step-2-the-door-opens-onto-nothing) swaps the door's picture.
-- **Berto walking up to Kris.** Here Kris walks to Berto. A scene where Berto notices
-  Kris and comes over is `cutscene_actor_move`, as in
-  [The fall, Step 2](the-fall.md#step-2-the-door-opens-onto-nothing), but on an actor
-  that exists from the start, as the engine does with Noelle
-  (`rooms/room_test_cutscene/InstanceCreationCode_inst_172DAEE9.gml:9-12`).
+- **Berto walking up to Kris.** Here Kris walks to Berto. Chapter 23 upgrades this
+  same NPC and room into an automatic [recruitment cutscene](../overworld/cutscenes.md#tutorial-your-first-cutscene-in-6-steps),
+  without changing the party registration.
 - **Berto leaving.** [Party members](../reference/party-member.md#a-scene-where-he-leaves)
   has the scene for that, when the story needs it.
 

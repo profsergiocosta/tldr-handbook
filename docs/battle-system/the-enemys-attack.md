@@ -1,7 +1,7 @@
 # The enemy's attack
 
 !!! info "Before you begin"
-    Sonso's enemy and encounter compile and work. Keep the four events in his turn object as specified below; do not modify Lumo's turn.
+    Sonso's enemy and encounter from Chapter 26 compile and work. His encounter still uses the default turn; create his four-event custom turn when instructed in Step 8. Do not modify Lumo's turn.
 
 Direct continuation of [Building Sonso](your-first-enemy.md). There, Sonso got a
 sheet, an encounter, a voice and three ACTs, but he still attacks with one stationary
@@ -654,3 +654,7 @@ These are plain-text source snippets, not GameMaker asset packages. Open the fil
     Test each mood's attack in separate rounds. Confirm the blue/orange rules, clean-up between rounds and the map encounter. Remove temporary debug ACTs/test exaggerations before moving on. Lumo must still behave normally.
 
     Once this passes, [save a progress checkpoint](../getting-started/installation.md#saving-your-progress).
+
+## Next
+
+Continue to [Chapter 28 — The arena](the-arena.md) after Sonso’s map encounter and custom turn pass.

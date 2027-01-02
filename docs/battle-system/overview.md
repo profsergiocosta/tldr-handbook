@@ -1,7 +1,7 @@
 # How a fight works
 
 !!! info "Before you begin"
-    The conceptual guide below can be read at any time. For the practical steps starting at Step 1, keep the same *Beyond the Door* project. You need Lumo's complete fight from [Chapter 15](../your-game/the-first-fight.md), including the **Check**, **Wave** and **Hum** ACTs, and Kris and Berto in the party. The sanctuary is not needed. If you finished Chapter 24 in the Light World, return to the caves before testing combat.
+    The conceptual guide below can be read at any time. For the practical steps starting at Step 1, keep the same *Beyond the Door* project. You need Lumo's complete fight from [Chapter 15](../your-game/the-first-fight.md), including the **Check**, **Wave** and **Hum** ACTs, and Kris and Berto in the party. In the linear course, the sanctuary and return portal are already built; these combat exercises do not change them. If you finished Chapter 24 in the Light World, return to the caves before testing combat.
 
 You have already made a fight. Now we will use that same fight to understand its implementation, and make two small improvements that remain in the game:
 
@@ -488,3 +488,7 @@ if !is_undefined(timer_end) && timer > timer_end
     Complete the three-round Wave → Hum → SPARE exercise in a test session. Check that the menu text changes, the target indicator appears, and the round trace confirms the event order. Try one graze. Remove the temporary diagnostic hooks, keep the two encounter improvements, and return to your real save without recording the practice rewards.
 
     No new room or sprite was needed. These edits were checked against the engine source, but the new encounter feedback and trace still need a GameMaker play-through. [Save a progress checkpoint](../getting-started/installation.md#saving-your-progress) for the project files.
+
+## Next
+
+Continue to [Chapter 26 — Building Sonso](your-first-enemy.md) after the Lumo exercise passes.

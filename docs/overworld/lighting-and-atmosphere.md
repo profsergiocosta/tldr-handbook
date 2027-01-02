@@ -235,8 +235,8 @@ The standard party actor creates the separate `o_eff_lighting_controller` automa
 - [ ] Walking near the pool reflects the party; stepping away removes the reflection.
 - [ ] The pool's trigger changes the atmosphere on entry and restores it on exit, more than once.
 - [ ] The cave music and footsteps work.
-- [ ] If you built the expansion, travel through the cliff, corridor and Forgotten Gate and return via the shortcut. The older rooms retain their lighting.
-- [ ] Save, quit and reload. The earlier unlocked gate and defeated patrol remain in their recorded states if you completed those chapters.
+- [ ] Travel through the cliff, corridor and Forgotten Gate and return via the shortcut. The older rooms retain their lighting.
+- [ ] Save, quit and reload. The earlier unlocked gate and defeated patrol remain in their recorded states.
 
 ### If something does not work
 

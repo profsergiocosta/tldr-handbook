@@ -14,7 +14,8 @@ the character dropping from above and getting up in the second.
 
 Most of the pieces are old. Rooms and walls are as in [The bedroom](the-bedroom.md),
 a text that plays once on arrival is the bedroom's opening text, and the queue of steps
-that makes a scene was explained in [Cutscenes and camera](../overworld/cutscenes.md).
+that makes a scene is the same one used for the bedroom opening and Grandma.
+[Chapter 23 — Cutscenes and camera](../overworld/cutscenes.md) explains it in more depth later.
 Two things are new: a scene that **changes room** in the middle, and a character drawn
 somewhere other than where it stands, which is how the fall is done.
 
@@ -26,7 +27,7 @@ somewhere other than where it stands, which is how the fall is done.
 |---|---|---|
 | The open door | a second sprite for `o_living_front_door`, `spr_living_front_door_open` | [Drawing the bedroom](drawing-the-bedroom.md#step-2-swap-it-into-the-room) |
 | The scene at the door | `o_living_front_door`'s `interaction_code`, now a cutscene | [Cutscenes and camera](../overworld/cutscenes.md#how-the-cutscene-queue-works) |
-| The Dark World room | `room_dark_arrival`, with `o_dev_world` left on `WORLD_TYPE.DARK` | [The sanctuary](../overworld/your-first-room.md#step-1-the-two-essential-objects) |
+| The Dark World room | `room_dark_arrival`, with `o_dev_world` left on `WORLD_TYPE.DARK` | [Step 3 below](#step-3-the-first-dark-world-room) |
 | Where the character lands | `o_dev_playermarker` | the same |
 | Walls | `o_block` | [The bedroom](the-bedroom.md#step-2-floor-and-walls) |
 | The landing | `o_trigger` over the marker, with a memory flag | [The bedroom](the-bedroom.md#step-6-the-opening-text) |

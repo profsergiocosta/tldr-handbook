@@ -206,7 +206,7 @@ cave, below the tunnel.
 
 ![Glowcave with left warp (30,60) to meeting marker 1, right warp (250,60) to rest marker 0, and landing marker 1 (280,100).](../images/dark-world/preview/glowcave-two-entrances.svg)
 
-**All eight warps, at a glance.** Use this table to check the finished map in the Room Editor. All eight use scale 2 × 1 and `exit_direction = DIR.DOWN`. Each `target_marker` matches the **destination** landing marker's `m_id`; it does not refer to a marker in the source room.
+**All eight warps, at a glance.** Use this table to check the map at the end of Chapter 16 in the Room Editor; later chapters add more passages. All eight use scale 2 × 1 and `exit_direction = DIR.DOWN`. Each `target_marker` matches the **destination** landing marker's `m_id`; it does not refer to a marker in the source room.
 
 | Source room | Warp (X, Y) | `target_room` | `target_marker` | Destination landing (X, Y) |
 |---|---|---|---:|---|

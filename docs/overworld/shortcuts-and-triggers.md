@@ -7,9 +7,11 @@ Beyond the Corridor of Lights, an old gate blocks the party. A nearby switch ope
 
 ![The route through the caves, with the unlockable shortcut from Forgotten Gate to the save crystal in Glowing Caves.](../images/expansion/preview/expansion-route.svg)
 
+*This diagram shows the cave loop through Chapter 20. The sanctuary branches off Glowing Caves in Chapter 21B, not Forgotten Gate.*
+
 ## Why build a shortcut?
 
-The first time through these caves, the player follows the long route: climbing the cliff, crossing the corridor and opening the gate. Once the gate is open, the shortcut doors connect the Forgotten Gate directly to the familiar save room. From then on, the party can return in either direction without repeating those challenges. This completes a loop through the caves: the right arch of Forgotten Gate is the shortcut itself, not an unfinished passage to a fifth cave. Chapter 21 takes place back in Glowing Caves; [Chapter 24](light-and-dark-world.md#step-3-add-a-return-portal-in-forgotten-gate) later adds a separate portal in the **lower-right corner** to return to the Light World. The north-east stone door and the lower-right portal are two different connections.
+The first time through these caves, the player follows the long route: climbing the cliff, crossing the corridor and opening the gate. Once the gate is open, the shortcut doors connect the Forgotten Gate directly to the familiar save room. From then on, the party can return in either direction without repeating those challenges. This completes a loop through the caves: the right arch of Forgotten Gate is the shortcut itself, not an unfinished passage to a fifth cave. Chapter 21A returns to Glowing Caves for lighting, and 21B connects the sanctuary through its bottom passage; [Chapter 24](light-and-dark-world.md#step-3-add-a-return-portal-in-forgotten-gate) later adds a separate portal in the **lower-right corner** to return to the Light World. The north-east stone door and the lower-right portal are two different connections.
 
 | Exit from Forgotten Gate | How to use it | Destination |
 |---|---|---|
@@ -359,7 +361,7 @@ Looping a room is a separate mechanic, not needed for this route. See the engine
 !!! success "Checkpoint — Chapter 20"
     Approach the closed partition, use the switch and verify that collision changes with the artwork. Reach the rest cave via the new shortcut and return using its room menu. Save, reload and verify that the flag keeps the gate open.
 
-    Finish the chapter back at the Glowing Caves crystal, ready to add lighting to that room in Chapter 21.
+    Finish the chapter back at the Glowing Caves crystal, ready to add lighting in Chapter 21A and connect the new sanctuary in 21B.
 
     Once this passes, [save a progress checkpoint](../getting-started/installation.md#saving-your-progress).
 

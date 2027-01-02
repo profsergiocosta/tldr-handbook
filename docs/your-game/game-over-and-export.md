@@ -580,7 +580,7 @@ as a bug in this chapter and please tell me.
   320 × 90, drawn twice as big (`objects/o_gameover/Draw_64.gml:24`); the engine finds
   it by the name in `datafiles/loc/game_over.json` (lines 2-4). Drawing over it, or
   making a new sprite and putting its name there, changes the picture.
-- **Losing on the map.** In the optional part, hazards on the map can take HP too, and
+- **Losing on the map.** In Part 3, hazards on the map can take HP too, and
   a party with nobody above 1 HP goes to the same screen
   ([Hazards, chases and dodging](../overworld/hazards-and-chases.md#overworld-game-over-dodge_gameover)).
 - **The parts of the start still borrowed from the engine**: a logo of your own, your

@@ -1,7 +1,7 @@
 # Building a second enemy: Sonso { #your-first-enemy }
 
 !!! info "Before you begin"
-    Use the existing working Lumo scripts and the mushroom cave (`room_dark_glowcave`) from Chapter 15. The sanctuary is not needed. Create Sonso's actor before referring to it. Append both constructors and preserve the existing debug-picker entries.
+    Use the existing working Lumo scripts and the mushroom cave (`room_dark_glowcave`) from Chapter 15. Keep the sanctuary and all other existing rooms unchanged. Create Sonso's actor before referring to it. Append both constructors and preserve the existing debug-picker entries.
 
 After Lumo, build a more expressive fight, in seven steps. The enemy gets a sheet,
 an encounter, a voice and the ACTs that make him a puzzle;

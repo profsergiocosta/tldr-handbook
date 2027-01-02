@@ -485,7 +485,7 @@ The tile, eight times bigger, and as a file:
 flowers](../images/pixel-art/preview/grass_x8.png)
 
 A modular wall can repeat sideways, in which case its left and right edges must meet.
-Part 2 instead places a complete 320 × 60 back-wall sprite once. It can contain doors
+Part 2 instead places a complete 320 × 60 back-wall sprite once. Chapter 21B demonstrates the tile-based alternative in the larger [sanctuary](../overworld/your-first-room.md#paint-many-tiles-at-once). It can contain doors
 and decoration without repeating. A darker base or skirting board helps distinguish
 the floor from the wall.
 [Drawing the bedroom](../your-game/drawing-the-bedroom.md#step-4-the-wall-and-the-floor)

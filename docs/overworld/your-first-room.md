@@ -85,6 +85,8 @@ Background          Background   1200      Solid background color (#161224)
 
 ![Foreground is drawn in front of y-sorted actors; walls and ground are behind them](../images/overworld/preview/room-depth-order.svg)
 
+Select the **Background** layer and set its **Colour** to `#161224` (RGB 22, 18, 36), leaving its Sprite empty.
+
 !!! tip "What the depth numbers do"
     **Larger numbers are further back.** GameMaker numbers the layers by their place in the list, so for every layer but one, putting them in this order is all you do; the numbers in the table are roughly what you will see, not values to type.
 
@@ -111,7 +113,7 @@ Press **Run** (++f5++). Hold ++tab++ + ++r++ (Room Select), and pick `room_sanct
 
 You should see Kris (and your party members) standing in the middle of a blank room, able to walk in four directions with smooth camera follow.
 
-!!! tip "Start the game in this room"
+!!! tip "Test only: start in this room using Room Select"
     Keep the startup code from Part 2. Use Room Select for tests, or enter through
     the permanent connection in Step 4 when it is ready. Test with Berto in your party.
 
@@ -274,7 +276,7 @@ Switch to the **`collisions`** layer (Instance Layer, above the ordinary artwork
 
 ![Step 2.3: seven numbered collision rectangles, including the arch feet; the eastern corridor remains open](../images/sanctuary/preview/sanctuary-build-08.svg)
 
-The passage is three tiles (60 pixels) tall. Do not place a collision block across it: the warp in Step 7 will occupy the last 20 pixels of the hall immediately before the corridor. No diagonal blocks are needed for this rectangular layout. Nor should the roof of the arch have a collision block.
+The passage is three tiles (60 pixels) tall. Do not place a collision block across it: the warp in Step 4 will occupy the last 20 pixels of the hall immediately before the corridor. No diagonal blocks are needed for this rectangular layout. Nor should the roof of the arch have a collision block.
 
 **Test:** Run the game. Walk directly into the walls and push diagonally against them. The party should slide along the edges without getting stuck or clipping outside. Walk between the two arch feet and verify the arch draws in front of the party. The open eastern corridor is not connected until Step 4; avoid walking off the right edge while testing the unfinished room.
 
@@ -282,7 +284,7 @@ The passage is three tiles (60 pixels) tall. Do not place a collision block acro
 
 ## Step 3 — A readable sign
 
-Place a sign near the entrance so the player has something to inspect.
+Place a sign near the western covered arch so the player has something to inspect. The entrance from Glowing Caves is on the eastern side.
 
 1. Create **`o_sanctuary_sign`**, set Parent **`o_ow_sign`**, Sprite **`spr_sanctuary_sign`**. Give it no new events.
 2. On **`Instances`**, place the new sign at **(220, 360)**.
@@ -352,10 +354,10 @@ own room's marker. The party should arrive clear of the return warp.
 
 ### Option B: Doorway with opening & closing sound effects
 
-If you want a physical door *instead of* the open passage, keep the coordinates, rooms and markers in Option A and change the presentation:
+The course uses Option A. If you want a physical door *instead of* the open passage in a custom game, keep the coordinates, rooms, markers and two existing warps in Option A and change only the presentation. Do not add another warp on top of either one:
 
 1. **Draw the door:** Place your own door tile on `t_buildings` or place a door prop sprite on the `shrine_art` Asset Layer. The supplied layout uses an open corridor instead.
-2. **Place the warp trigger:** Place an **`o_trigger_warp`** right at the threshold of the door.
+2. **Reuse the warp trigger:** Keep the corresponding **`o_trigger_warp`** at the threshold of the door.
 3. **Keep each trigger's scale:** Use the scale in Option A for each room so it covers the passage.
 4. **Configure Variables in the Inspector:**
    - `target_room` and `target_marker`: Keep the matching values from Option A.
@@ -370,12 +372,12 @@ If you want a physical door *instead of* the open passage, keep the coordinates,
 
 ### Setting up the destination landing marker (`o_dev_marker_land`)
 
-Whichever transition style you use, the destination room **must** know where the party should land:
+Whichever transition style you use, the destination room **must** know where the party should land. You already placed both markers in Option A; this is a verification and explanation, not another placement step:
 
 ![A source warp targets another room and chooses a landing marker whose m_id matches target_marker; the player marker creates the party separately](../images/overworld/preview/warp-and-landing.svg)
 
 1. Open your destination room in the Room Editor.
-2. On the **`Instances`** layer, place an **`o_dev_marker_land`** right outside the doorway/corridor where the party should appear.
+2. On the **`Instances`** layer, select the existing **`o_dev_marker_land`** where the party should appear (use the coordinates in the table above).
 3. In its **Variables** panel, set:
    - `m_id`: The matching identifier configured in `target_marker` (e.g. `0` or `"entrance"`).
 

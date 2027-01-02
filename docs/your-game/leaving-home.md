@@ -24,15 +24,15 @@ A second one-screen room, **`room_living_room`**, and a way between it and the b
 | Piece | Object | Explained in |
 |---|---|---|
 | The Light World switch | `o_dev_world` with `world` set to `WORLD_TYPE.LIGHT` | [The bedroom](the-bedroom.md#step-1-an-empty-light-world-room) |
-| Where the party is created | `o_dev_playermarker` | [The sanctuary](../overworld/your-first-room.md#step-1-the-two-essential-objects) |
+| Where the party is created | `o_dev_playermarker` | [The bedroom, Step 1](the-bedroom.md#step-1-an-empty-light-world-room) |
 | Walls | `o_block` | [The bedroom](the-bedroom.md#step-2-floor-and-walls) |
-| Bedroom → living room, and back | `o_trigger_warp` in each room | [The sanctuary](../overworld/your-first-room.md#option-b-doorway-with-opening-closing-sound-effects) |
-| Where the party arrives | `o_dev_marker_land` in each room | [The sanctuary](../overworld/your-first-room.md#setting-up-the-destination-landing-marker-o_dev_marker_land) |
+| Bedroom → living room, and back | `o_trigger_warp` in each room | [How a door moves the party](#how-a-door-moves-the-party) |
+| Where the party arrives | `o_dev_marker_land` in each room | [Step 2 below](#step-2-the-bedroom-door-becomes-an-exit) |
 | The couch | `o_living_couch`, a child of `o_ow_sign` | [The bedroom](the-bedroom.md#step-3-the-bed) |
 | Grandma | `o_living_grandma`, a child of `o_ow_npc` | [NPCs and dialogue](../overworld/npcs-and-dialogue.md#an-npc) |
 | The front door | `o_living_front_door`, a child of `o_ow_interactable` | [The bedroom](the-bedroom.md#step-4-something-to-examine-the-desk) |
 
-The bedroom from the last two chapters is not rebuilt, only given a real exit (Step 2)
+The bedroom from Chapters 4 and 5 is not rebuilt, only given a real exit (Step 2)
 and a place to come back to (Step 3).
 
 ### Example drawings
@@ -405,8 +405,8 @@ How the pieces fit:
   typer, and clearing the box for the next page does not forget the link
   (`objects/o_text_typer/Other_12.gml:22` only stops the talking).
 - **The memory is set after she speaks.** `cutscene_func` puts `memory_set` in the
-  cutscene's list, after the dialogue, as in the guide NPC of
-  [The sanctuary](../overworld/npcs-and-dialogue.md#step-4-a-guide-npc-with-memory-and-portrait).
+  cutscene's list, after the dialogue. This builds on the bedroom desk memory flag,
+  and Chapter 22 will reuse this queued memory update with Aster.
   The key is handed over at the end of the talk, so that is when the flag goes up.
   The flag has a new category, `house`, because it belongs to the whole house, not to
   the bedroom.

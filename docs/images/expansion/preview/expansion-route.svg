@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 238" role="img" aria-labelledby="title desc">
   <title id="title">The Dark World expansion route</title>
-  <desc id="desc">Glowing Caves connects to Crystal Cliff, Corridor of Lights and Forgotten Gate. The shortcut door at Forgotten Gate’s right arch returns to Glowing Caves, which Chapter 21 improves with lighting.</desc>
+  <desc id="desc">Glowing Caves connects to Crystal Cliff, Corridor of Lights and Forgotten Gate. The shortcut door at Forgotten Gate’s right arch returns to Glowing Caves, which Chapter 21A improves with lighting.</desc>
   <defs>
     <marker id="normal" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L8 4L0 8Z" fill="#a8a4b8"/></marker>
     <marker id="shortcut" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L8 4L0 8Z" fill="#80e2ad"/></marker>
@@ -30,7 +30,7 @@
     </g>
     <g fill="#dcd1e9" font-size="10.5">
       <text x="84" y="47">Save crystal · Part 2</text>
-      <text x="84" y="63" fill="#ffdd8b">Lighting · Chapter 21</text>
+      <text x="84" y="63" fill="#ffdd8b">Lighting · Chapter 21A</text>
       <text x="256" y="47">Climbing</text>
       <text x="256" y="63">Chapter 18</text>
       <text x="256" y="145">Chases and dodging</text>

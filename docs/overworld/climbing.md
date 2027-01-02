@@ -5,7 +5,7 @@
 
 Part 3 continues **Beyond the Door**, the game you built in Part 2. We will extend its Dark World rather than start a new test project:
 
-![The route for Part 3, with Crystal Cliff highlighted. This chapter opens the passage from Glowing Caves; the dashed connections are built in later chapters.](../images/expansion/preview/climbing-route.svg)
+![The route for Part 3, with Crystal Cliff highlighted. This chapter opens the passage from Glowing Caves; the dashed connections are built in later chapters. The diagram focuses on the cave route through Chapter 20; Chapter 21B adds the sanctuary branch from Glowing Caves.](../images/expansion/preview/climbing-route.svg)
 
 *In this chapter, connect Glowing Caves to Crystal Cliff, climb the rock and use a one-way slope to descend quickly. Later chapters extend the route.*
 

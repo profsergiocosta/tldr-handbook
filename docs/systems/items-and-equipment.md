@@ -1,7 +1,7 @@
 # Items and equipment
 
 !!! info "Before you begin"
-    Keep Berto's `rpg_items` and current inventory. The complete cave route from Chapters 15–20 and the return portal from Chapter 24 are already built. Append items rather than replacing Berto’s existing weapon, armour and spell.
+    Keep Berto's `rpg_items` and current inventory. The cave route from Chapters 15–20, the sanctuary from 21B and the return portal from Chapter 24 are already built. Complete the main-route battle exercises through Chapter 29 before adding these rewards. Append items rather than replacing Berto’s existing weapon, armour and spell.
 
 In tlDR Engine, all items (snacks, key items, swords, defensive ribbons and magic spells) inherit from a single structure: the **`item()` constructor** (`scripts/item/item.gml`). Each kind has its own child to start from: `item_consumable()` for snacks, `item_weapon()` and `item_armor()` for equipment, `item_spell()` for spells. Items can be used from the overworld pause menu, selected during turn-based combat, equipped by specific party members, bought/sold in shops, or discovered inside chests.
 

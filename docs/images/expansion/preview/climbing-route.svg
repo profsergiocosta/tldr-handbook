@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 238" role="img" aria-labelledby="title desc">
   <title id="title">The Dark World expansion: Crystal Cliff</title>
-  <desc id="desc">Chapter 18 opens the passage between the existing Glowing Caves and Crystal Cliff. Later chapters extend the route through Corridor of Lights and Forgotten Gate. Chapter 21 improves the existing Glowing Caves.</desc>
+  <desc id="desc">Chapter 18 opens the passage between the existing Glowing Caves and Crystal Cliff. Later chapters extend the route through Corridor of Lights and Forgotten Gate. Chapter 21A improves the existing Glowing Caves.</desc>
   <defs>
     <marker id="normal" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L8 4L0 8Z" fill="#a8a4b8"/></marker>
   </defs>
@@ -29,7 +29,7 @@
     </g>
     <g fill="#dcd1e9" font-size="10.5">
       <text x="84" y="47">Save crystal · Part 2</text>
-      <text x="84" y="63" fill="#ffdd8b">Lighting · Chapter 21</text>
+      <text x="84" y="63" fill="#ffdd8b">Lighting · Chapter 21A</text>
       <text x="256" y="47" fill="#fff0cb">Climbing</text>
       <text x="256" y="63" fill="#fff0cb">Chapter 18 · here</text>
       <text x="256" y="145">Chases and dodging</text>

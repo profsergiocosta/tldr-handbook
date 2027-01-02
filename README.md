@@ -111,7 +111,7 @@ Pushing to `main` publishes to GitHub Pages automatically
 
 ## About the engine references
 
-**Verified against tlDR Engine commit `73280a31`.** Line numbers drift as the engine
+**Verified against tlDR Engine commit `0ae53448`.** Line numbers drift as the engine
 changes; file paths and behaviour are far more stable than the numbers. If a
 reference does not line up, search for the surrounding code instead — and please
 open an issue.

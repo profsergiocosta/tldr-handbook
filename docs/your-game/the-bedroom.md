@@ -23,7 +23,7 @@ A one-screen room called **`room_bedroom`**:
 | Piece | Object | Explained in |
 |---|---|---|
 | The Light World switch | `o_dev_world` with `world` set to `WORLD_TYPE.LIGHT` | [Light World and Dark World](../overworld/light-and-dark-world.md#what-makes-a-room-a-light-world-room) |
-| Where the character stands | `o_dev_playermarker` | [The sanctuary](../overworld/your-first-room.md#step-1-the-two-essential-objects) |
+| Where the character stands | `o_dev_playermarker` | [Step 1 below](#step-1-an-empty-light-world-room) |
 | Walls | `o_block` | [Rooms and collision](../overworld/rooms-and-collision.md#walls) |
 | The bed | `o_bedroom_bed`, a child of `o_ow_sign` | [NPCs and dialogue](../overworld/npcs-and-dialogue.md#a-sign) |
 | The desk, with a drawing on it | `o_bedroom_desk`, a child of `o_ow_interactable` | [NPCs and dialogue](../overworld/npcs-and-dialogue.md#the-two-families) |
@@ -198,9 +198,7 @@ Two pages of text appear in the Light World box.
 ## Step 4 — Something to examine: the desk
 
 The desk is a little different: the first time, it tells you what is on it; after that,
-it remembers. This is the memory pattern from the guide NPC in
-[The sanctuary](../overworld/npcs-and-dialogue.md#step-4-a-guide-npc-with-memory-and-portrait),
-without the cutscene.
+it remembers. This is our first use of a memory flag. You will reuse this pattern with a cutscene when adding [Aster in Chapter 22](../overworld/npcs-and-dialogue.md#step-4-a-guide-npc-with-memory-and-portrait).
 
 1. **Create → Object**, name it **`o_bedroom_desk`**, **Sprite** `spr_default_alt_2`
    (orange), **Parent** **`o_ow_interactable`**.

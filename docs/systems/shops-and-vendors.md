@@ -1,7 +1,7 @@
 # Shops and vendors
 
 !!! info "Before you begin"
-    The custom items from Chapter 30 compile. Return to Glowing Caves (`room_dark_rest`) with the lighting from Chapter 21. Keep its existing passages, save crystal, pool and shortcut. Use a separate return marker for the shop.
+    The custom items from Chapter 30 compile. Return to Glowing Caves (`room_dark_rest`) with the lighting from Chapter 21A and the sanctuary passage from 21B. Keep its existing passages, save crystal, pool and shortcut. Use a separate return marker for the shop.
 
 A shop is a place where players exchange their in-game money (Dark Dollars, D$) for items. Selling exchanges owned items back for money; talking does not normally change money or inventory. A shopkeeper can also be a character who reveals information about the world.
 

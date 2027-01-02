@@ -91,7 +91,7 @@ Get the engine running and learn the editor, events and console. The small movem
 
 ### 🎮 Part 2 — Build Your First Game
 
-Build **Beyond the Door** one working feature at a time. The first three practical chapters give you a furnished room and working dialogue before you replace the demo startup. Leave the engine in place, create your own resources and use the Reference for deeper explanations. Download the example artwork, audio and Sonso code checkpoints in [one ZIP](downloads/all-example-files.zip) or the individual bundles in each chapter.
+Build **Beyond the Door** one working feature at a time. Chapters 4 and 5 give you a furnished room and working dialogue; Chapter 6 is optional, and Chapter 7 replaces the demo startup. Leave the engine in place, create your own resources and use the Reference for deeper explanations. Download the example artwork, audio and Sonso code checkpoints in [one ZIP](downloads/all-example-files.zip) or the individual bundles in each chapter.
 
 **What you need:** a working engine checkout from Part 1. Keep the same project, and reuse existing scripts (including `rpg_items`, `rpg_enc_enemies` and `rpg_enc_sets`) instead of replacing them. You can skip Fonts and Accents if you only use the default ASCII glyphs. The original artwork includes 46 distinct sprite assets (81 frames) in this part, counting the optional protagonist fall and landing sprites.
 
@@ -113,7 +113,7 @@ After each successful checkpoint, save all assets, test from a fresh slot and co
 * **[The fall to the Dark World](your-game/the-fall.md)** — the front door opens onto nothing, the screen goes black, and the character drops into the first Dark World room, in Dark World clothes
 * **[A new character: Berto's sprites](your-game/berto-sprites.md)** — sizes, origin, the feet-sized collision mask, the naming scheme, and an example Berto to import, checked in the first Dark World room
 * **[Making Berto a party member](your-game/berto-party-member.md)** — the actor object, the `party_m` constructor, registering with `party_m_initialize`, a face portrait and a voice
-* **[Berto joins the party](your-game/berto-joins.md)** — the arch opens onto a second cave, Berto stands there until you talk to him, joins with a tune, and follows the character through every door
+* **[Berto joins the party](your-game/berto-joins.md)** — the arch opens onto a second cave, Berto initially joins when you talk to him, then follows the character through every door; Chapter 23 upgrades this meeting to an automatic cutscene
 * **[Berto's battle sprites](your-game/berto-battle-sprites.md)** — the `battle_sprites` struct, an example set, and his menu icons
 * **[Berto's stats, equipment and spell](your-game/berto-stats.md)** — description, power stats, a weapon, armour and a spell
 * **[The first fight](your-game/the-first-fight.md)** — the cave mouth opens onto a mushroom cave, a shy enemy on the map starts a fight, Berto hums along in an ACT that needs him, and the enemy stays beaten
@@ -198,7 +198,7 @@ function rpg_enemy_sonso() : enemy() constructor {
 
 References to engine source look like `objects/o_enc/Step_0.gml:336` — path, then line. Everything here was checked against the source rather than remembered, and those references are there so you can check too.
 
-!!! info "Verified against engine commit `73280a31`"
+!!! info "Verified against engine commit `0ae53448`"
     Line numbers drift as the engine changes. Paths and behaviour are far more stable than the numbers — if a reference does not line up, search for the surrounding code instead.
 
 The game runs at **30 frames per second**, and every duration in this book is given in frames: 30 frames is one second.

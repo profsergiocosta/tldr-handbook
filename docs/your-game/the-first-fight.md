@@ -291,12 +291,10 @@ function rpg_enemy_lumo() : enemy() constructor {
 
 Here is what the enemy sheet does:
 
-- **`attack = 2`** is the small cat from
-  [Building Sonso, Step 2](../battle-system/your-first-enemy.md#step-2-the-minimum-enemy-that-compiles)
-  ("for a harmless cat, use 2"). Lumo is meant to be easy.
-- **`scared`** is a field of our own on the sheet, like Sonso's `mood`. The sheet lives
-  for the whole fight, so this is where Lumo remembers being waved at
-  ([Building Sonso, Step 6](../battle-system/your-first-enemy.md#step-6-giving-him-a-voice)).
+- **`attack = 2`** sets a low attack stat: Lumo is meant to be an easy first fight. Chapter 26 will reuse the same approach for Sonso.
+- **`scared`** is a field of our own on the sheet. The sheet lives
+  for the whole fight, so this is where Lumo remembers being waved at. Chapter 26
+  will introduce a similar mood field for Sonso.
 - **`dialogue`** is a function bound with `method(self, ...)`, so it can read
   `scared`. It is called with no arguments, before each attack (Step 6 of the same
   chapter has the line that calls it).
